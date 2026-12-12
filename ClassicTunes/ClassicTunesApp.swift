@@ -280,6 +280,15 @@ struct ClassicTunesApp: App {
             HelpCommands()
         }
 
+        // Videos play in their own window, apart from the music player.
+        WindowGroup("Video", id: "video-player", for: VideoPlayRequest.self) { $request in
+            if let request {
+                VideoPlayerView(request: request)
+                    .frame(minWidth: 480, minHeight: 270)
+            }
+        }
+        .defaultSize(width: 960, height: 540)
+
         Settings {
             SettingsView()
                 .environmentObject(appearanceManager)

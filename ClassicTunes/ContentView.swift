@@ -78,6 +78,9 @@ struct ContentView: View {
     @State private var m3UExportURL: URL?
     
     @State private var isDeviceSelected = false
+    @State private var selectedVideoKind: VideoKind?
+    @StateObject private var videoLibrary = VideoLibrary()
+    @Environment(\.openWindow) private var openWindow
 
     // Menu command support
     @FocusState private var isSearchFieldFocused: Bool
@@ -349,7 +352,8 @@ struct ContentView: View {
             onMiniPlayerToggle: toggleMiniPlayer,
             searchText: $searchText,
             searchFieldFocus: $isSearchFieldFocused,
-            viewModeEnabled: !isDeviceSelected && !showITunesStore
+            viewModeEnabled: !isDeviceSelected && !showITunesStore,
+            coverFlowEnabled: selectedVideoKind == nil
         )
     }
 
@@ -367,7 +371,8 @@ struct ContentView: View {
                         libraryActive: $libraryActive,
                         showITunesStore: $showITunesStore,
                         //connectedDevice: deviceMonitor.connectedDevice,
-                        isDeviceSelected: $isDeviceSelected
+                        isDeviceSelected: $isDeviceSelected,
+                        selectedVideoKind: $selectedVideoKind
                     )
                     .tint(appearanceManager.themeColor)
 
@@ -386,6 +391,17 @@ struct ContentView: View {
                         allLibrarySongs: songs,
                         playlists: playlists.filter { !$0.isSystem }.map { $0.resolved(against: songs) }
                     )
+                } else if let kind = selectedVideoKind {
+                    VideoLibraryView(
+                        kind: kind,
+                        library: videoLibrary,
+                        isGrid: isAlbumView,
+                        searchText: searchText,
+                        onPlay: { item in
+                            openWindow(id: "video-player", value: VideoPlayRequest(path: item.url.path, title: item.title))
+                        }
+                    )
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
                     mainContentArea()
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -580,6 +596,8 @@ struct ContentView: View {
             }
             .onReceive(NotificationCenter.default.publisher(for: Notification.Name("AddToUpNextPlayNext")), perform: handleAddToUpNextNotification)
             .onReceive(NotificationCenter.default.publisher(for: .ChooseMusicFolderRequested)) { _ in showFileImporter = true }
+            .onReceive(NotificationCenter.default.publisher(for: .ChooseVideoFolderRequested)) { _ in videoLibrary.chooseFolder() }
+            .onReceive(NotificationCenter.default.publisher(for: .RescanVideosRequested)) { _ in videoLibrary.rescan() }
             .onReceive(NotificationCenter.default.publisher(for: .RescanLibraryRequested)) { _ in rescanLibrary() }
             .onReceive(NotificationCenter.default.publisher(for: .PlayHistoryDidClear), perform: handlePlayHistoryCleared)
             .preferredColorScheme(appAppearance == "light" ? .light : appAppearance == "dark" ? .dark : nil)
@@ -592,6 +610,14 @@ struct ContentView: View {
             .focusedSceneValue(\.newPlaylistAction, newPlaylistAction)
             .focusedSceneValue(\.newSmartPlaylistAction, newSmartPlaylistAction)
             .focusedSceneValue(\.importMusicAction, importMusicAction)
+            // Video has no Cover Flow, so entering it from Cover Flow falls back to the list.
+            .onChange(of: selectedVideoKind) { _, kind in
+                if kind != nil {
+                    isCoverFlowActive = false
+                    // Files added while the app was open show up when the page is opened.
+                    videoLibrary.rescan()
+                }
+            }
             .focusedSceneValue(\.importPlaylistAction, importPlaylistAction)
             .focusedSceneValue(\.exportPlaylistAction, exportPlaylistMenuAction())
             .focusedSceneValue(\.focusSearchFieldAction, focusSearchFieldAction)
@@ -659,6 +685,7 @@ struct ContentView: View {
     }
 
     private func showCoverFlowAction() {
+        guard selectedVideoKind == nil else { return }
         isCoverFlowActive = true
         isAlbumView = false
     }

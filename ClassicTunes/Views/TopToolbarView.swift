@@ -39,6 +39,8 @@ struct TopToolbarView: View {
     var searchFieldFocus: FocusState<Bool>.Binding
 
     var viewModeEnabled = true
+    // Cover Flow needs album art, which video does not have.
+    var coverFlowEnabled = true
 
     @Environment(\.colorScheme) private var colorScheme
 
@@ -179,11 +181,11 @@ struct TopToolbarView: View {
                 isCoverFlowActive = false
             }
             .disabled(!viewModeEnabled)
-            toggleButton(icon: "square.stack.3d.down.forward", isActive: viewModeEnabled && isCoverFlowActive) {
+            toggleButton(icon: "square.stack.3d.down.forward", isActive: viewModeEnabled && coverFlowEnabled && isCoverFlowActive) {
                 isCoverFlowActive = true
                 isAlbumView = false
             }
-            .disabled(!viewModeEnabled)
+            .disabled(!viewModeEnabled || !coverFlowEnabled)
             toggleButton(icon: "shuffle", isActive: isShuffleEnabled) { isShuffleEnabled.toggle() }
             RepeatButton(isRepeatAll: $isRepeatEnabled, isRepeatOne: $isRepeatOne)
         }

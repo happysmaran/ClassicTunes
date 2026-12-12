@@ -9,6 +9,7 @@ import SwiftUI
 struct SettingsView: View {
     @EnvironmentObject private var appearanceManager: AppearanceManager
     @AppStorage("musicFolderBookmark") private var musicFolderBookmarkData: Data = Data()
+    @AppStorage("videoFolderBookmark") private var videoFolderBookmarkData: Data = Data()
     @AppStorage("resumeLastSongOnLaunch") private var resumeLastSongOnLaunch: Bool = false
     @AppStorage("pauseOnOutputDeviceChange") private var pauseOnOutputDeviceChange: Bool = false
     // Selected Settings tab; persisted so menu commands can open a specific tab ("general", "backgrounds", "equalizer", "shortcuts").
@@ -112,6 +113,23 @@ struct SettingsView: View {
                             NotificationCenter.default.post(name: .RescanLibraryRequested, object: nil)
                         }
                         .disabled(musicFolderBookmarkData.isEmpty)
+                    }
+                    .controlSize(.small)
+
+                    LabeledContent(String(localized: "Video Folder", defaultValue: "Video Folder")) {
+                        Text(folderPath(for: videoFolderBookmarkData))
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                            .foregroundStyle(.secondary)
+                    }
+                    HStack {
+                        Button(String(localized: "Change…", defaultValue: "Change…")) {
+                            NotificationCenter.default.post(name: .ChooseVideoFolderRequested, object: nil)
+                        }
+                        Button(String(localized: "Rescan Videos Now", defaultValue: "Rescan Videos Now")) {
+                            NotificationCenter.default.post(name: .RescanVideosRequested, object: nil)
+                        }
+                        .disabled(videoFolderBookmarkData.isEmpty)
                     }
                     .controlSize(.small)
                 }
@@ -324,10 +342,12 @@ struct SettingsView: View {
     }
 
     // The music folder's path, resolved from the saved security-scoped bookmark (without opening access).
-    private var musicFolderPath: String {
+    private var musicFolderPath: String { folderPath(for: musicFolderBookmarkData) }
+
+    private func folderPath(for bookmark: Data) -> String {
         var isStale = false
-        guard !musicFolderBookmarkData.isEmpty,
-              let url = try? URL(resolvingBookmarkData: musicFolderBookmarkData, options: [.withSecurityScope], relativeTo: nil, bookmarkDataIsStale: &isStale)
+        guard !bookmark.isEmpty,
+              let url = try? URL(resolvingBookmarkData: bookmark, options: [.withSecurityScope], relativeTo: nil, bookmarkDataIsStale: &isStale)
         else { return NSLocalizedString("settings.library.noFolder", comment: "") }
         return url.path
     }
@@ -507,5 +527,7 @@ struct ShortcutLocalMonitor: NSViewRepresentable {
 extension Notification.Name {
     static let ChooseMusicFolderRequested = Notification.Name("ChooseMusicFolderRequested")
     static let RescanLibraryRequested = Notification.Name("RescanLibraryRequested")
+    static let ChooseVideoFolderRequested = Notification.Name("ChooseVideoFolderRequested")
+    static let RescanVideosRequested = Notification.Name("RescanVideosRequested")
     static let PlayHistoryDidClear = Notification.Name("PlayHistoryDidClear")
 }

@@ -12,6 +12,7 @@ struct SidebarView: View {
     @Binding var showITunesStore: Bool
     @EnvironmentObject var deviceMonitor: iPodDeviceMonitor
     @Binding var isDeviceSelected: Bool
+    @Binding var selectedVideoKind: VideoKind?
 
     @State private var showComingSoon = false
     @State private var comingSoonSection = ""
@@ -30,6 +31,7 @@ struct SidebarView: View {
                         isSelected: isDeviceSelected,
                         onSelect: {
                             isDeviceSelected = true
+                            selectedVideoKind = nil
                             selectedPlaylistID = nil
                             libraryActive = false
                             showITunesStore = false
@@ -41,6 +43,7 @@ struct SidebarView: View {
             Section("sidebar.library") {
                 Button(action: {
                     isDeviceSelected = false
+                    selectedVideoKind = nil
                     selectedPlaylistID = nil
                     libraryActive = true
                     showITunesStore = false
@@ -50,17 +53,29 @@ struct SidebarView: View {
                 }
                 .buttonStyle(ITunesSidebarButtonStyle(selected: libraryActive && selectedPlaylistID == nil))
 
-                Button(action: { comingSoonSection = NSLocalizedString("sidebar.movies", comment: ""); showComingSoon = true }) {
+                Button(action: {
+                    selectedVideoKind = .movie
+                    isDeviceSelected = false
+                    selectedPlaylistID = nil
+                    libraryActive = false
+                    showITunesStore = false
+                }) {
                     Label("sidebar.movies", systemImage: "film")
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .buttonStyle(ITunesSidebarButtonStyle(selected: false))
+                .buttonStyle(ITunesSidebarButtonStyle(selected: selectedVideoKind == .movie))
 
-                Button(action: { comingSoonSection = NSLocalizedString("sidebar.tvShows", comment: ""); showComingSoon = true }) {
+                Button(action: {
+                    selectedVideoKind = .tvShow
+                    isDeviceSelected = false
+                    selectedPlaylistID = nil
+                    libraryActive = false
+                    showITunesStore = false
+                }) {
                     Label("sidebar.tvShows", systemImage: "tv")
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .buttonStyle(ITunesSidebarButtonStyle(selected: false))
+                .buttonStyle(ITunesSidebarButtonStyle(selected: selectedVideoKind == .tvShow))
 
                 Button(action: { comingSoonSection = NSLocalizedString("sidebar.podcasts", comment: ""); showComingSoon = true }) {
                     Label("sidebar.podcasts", systemImage: "mic")
@@ -84,6 +99,7 @@ struct SidebarView: View {
             Section("sidebar.store") {
                 Button(action: {
                     isDeviceSelected = false
+                    selectedVideoKind = nil
                     selectedPlaylistID = nil
                     libraryActive = false
                     showITunesStore = true
@@ -98,6 +114,7 @@ struct SidebarView: View {
                 ForEach(allPlaylists) { playlist in
                     Button(action: {
                         isDeviceSelected = false
+                        selectedVideoKind = nil
                         selectedPlaylistID = playlist.id
                         libraryActive = false
                         showITunesStore = false
