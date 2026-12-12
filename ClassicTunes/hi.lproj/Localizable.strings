@@ -475,3 +475,28 @@
 "duplicates.failed" = "फ़ाइल को ट्रैश में नहीं ले जाया जा सका।";
 "duplicates.done" = "पूर्ण";
 "duplicates.cancel" = "रद्द करें";
+
+/* Video library */
+"Change…" = "बदलें…";
+"Choose" = "चुनें";
+"Choose Folder…" = "फ़ोल्डर चुनें…";
+"Choose the folder that contains your movies and TV shows." = "वह फ़ोल्डर चुनें जिसमें आपकी फ़िल्में और टीवी शो हैं।";
+"ClassicTunes plays MP4, M4V and MOV files. Other formats such as MKV and AVI are not supported." = "ClassicTunes MP4, M4V और MOV फ़ाइलें चलाता है। MKV और AVI जैसे अन्य फ़ॉर्मैट समर्थित नहीं हैं।";
+"Date Added" = "जोड़ने की तारीख़";
+"Episode" = "एपिसोड";
+"Name" = "नाम";
+"No Movies" = "कोई फ़िल्म नहीं";
+"No TV Shows" = "कोई टीवी शो नहीं";
+"No Video Folder" = "कोई वीडियो फ़ोल्डर नहीं";
+"Play" = "बजाएँ";
+"Rescan" = "दोबारा स्कैन करें";
+"Rescan Videos Now" = "वीडियो अभी दोबारा स्कैन करें";
+"Season" = "सीज़न";
+"Show" = "शो";
+"Show in Finder" = "Finder में दिखाएँ";
+"Size" = "आकार";
+"Time" = "अवधि";
+"Video Folder" = "वीडियो फ़ोल्डर";
+"Year" = "वर्ष";
+"%lld episodes" = "%lld एपिसोड";
+"%lld movies" = "%lld फ़िल्में";

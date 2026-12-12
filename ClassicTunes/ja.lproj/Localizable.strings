@@ -475,3 +475,28 @@
 "duplicates.failed" = "ファイルをゴミ箱に入れられませんでした。";
 "duplicates.done" = "完了";
 "duplicates.cancel" = "キャンセル";
+
+/* Video library */
+"Change…" = "変更…";
+"Choose" = "選択";
+"Choose Folder…" = "フォルダを選択…";
+"Choose the folder that contains your movies and TV shows." = "映画とテレビ番組が入っているフォルダを選択してください。";
+"ClassicTunes plays MP4, M4V and MOV files. Other formats such as MKV and AVI are not supported." = "ClassicTunesはMP4、M4V、MOVファイルを再生します。MKVやAVIなどの他の形式には対応していません。";
+"Date Added" = "追加日";
+"Episode" = "エピソード";
+"Name" = "名前";
+"No Movies" = "映画がありません";
+"No TV Shows" = "テレビ番組がありません";
+"No Video Folder" = "ビデオフォルダがありません";
+"Play" = "再生";
+"Rescan" = "再スキャン";
+"Rescan Videos Now" = "ビデオを今すぐ再スキャン";
+"Season" = "シーズン";
+"Show" = "番組";
+"Show in Finder" = "Finderで表示";
+"Size" = "サイズ";
+"Time" = "時間";
+"Video Folder" = "ビデオフォルダ";
+"Year" = "年";
+"%lld episodes" = "%lld エピソード";
+"%lld movies" = "%lld 本の映画";

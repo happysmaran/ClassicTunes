@@ -475,3 +475,28 @@
 "duplicates.failed" = "ఫైల్‌ను ట్రాష్‌కి తరలించడం సాధ్యం కాలేదు.";
 "duplicates.done" = "పూర్తయింది";
 "duplicates.cancel" = "రద్దు చేయి";
+
+/* Video library */
+"Change…" = "మార్చండి…";
+"Choose" = "ఎంచుకోండి";
+"Choose Folder…" = "ఫోల్డర్‌ను ఎంచుకోండి…";
+"Choose the folder that contains your movies and TV shows." = "మీ సినిమాలు మరియు టీవీ షోలు ఉన్న ఫోల్డర్‌ను ఎంచుకోండి.";
+"ClassicTunes plays MP4, M4V and MOV files. Other formats such as MKV and AVI are not supported." = "ClassicTunes MP4, M4V మరియు MOV ఫైళ్లను ప్లే చేస్తుంది. MKV, AVI వంటి ఇతర ఫార్మాట్‌లకు మద్దతు లేదు.";
+"Date Added" = "జోడించిన తేదీ";
+"Episode" = "ఎపిసోడ్";
+"Name" = "పేరు";
+"No Movies" = "సినిమాలు లేవు";
+"No TV Shows" = "టీవీ షోలు లేవు";
+"No Video Folder" = "వీడియో ఫోల్డర్ లేదు";
+"Play" = "ప్లే చేయండి";
+"Rescan" = "మళ్లీ స్కాన్ చేయండి";
+"Rescan Videos Now" = "వీడియోలను ఇప్పుడే మళ్లీ స్కాన్ చేయండి";
+"Season" = "సీజన్";
+"Show" = "షో";
+"Show in Finder" = "Finderలో చూపండి";
+"Size" = "పరిమాణం";
+"Time" = "సమయం";
+"Video Folder" = "వీడియో ఫోల్డర్";
+"Year" = "సంవత్సరం";
+"%lld episodes" = "%lld ఎపిసోడ్‌లు";
+"%lld movies" = "%lld సినిమాలు";

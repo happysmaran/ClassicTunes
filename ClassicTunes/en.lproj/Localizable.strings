@@ -473,3 +473,28 @@
 "duplicates.failed" = "The file could not be moved to the Trash.";
 "duplicates.done" = "Done";
 "duplicates.cancel" = "Cancel";
+
+/* Video library */
+"Change…" = "Change…";
+"Choose" = "Choose";
+"Choose Folder…" = "Choose Folder…";
+"Choose the folder that contains your movies and TV shows." = "Choose the folder that contains your movies and TV shows.";
+"ClassicTunes plays MP4, M4V and MOV files. Other formats such as MKV and AVI are not supported." = "ClassicTunes plays MP4, M4V and MOV files. Other formats such as MKV and AVI are not supported.";
+"Date Added" = "Date Added";
+"Episode" = "Episode";
+"Name" = "Name";
+"No Movies" = "No Movies";
+"No TV Shows" = "No TV Shows";
+"No Video Folder" = "No Video Folder";
+"Play" = "Play";
+"Rescan" = "Rescan";
+"Rescan Videos Now" = "Rescan Videos Now";
+"Season" = "Season";
+"Show" = "Show";
+"Show in Finder" = "Show in Finder";
+"Size" = "Size";
+"Time" = "Time";
+"Video Folder" = "Video Folder";
+"Year" = "Year";
+"%lld episodes" = "%lld episodes";
+"%lld movies" = "%lld movies";

@@ -475,3 +475,28 @@
 "duplicates.failed" = "Die Datei konnte nicht in den Papierkorb gelegt werden.";
 "duplicates.done" = "Fertig";
 "duplicates.cancel" = "Abbrechen";
+
+/* Video library */
+"Change…" = "Ändern …";
+"Choose" = "Auswählen";
+"Choose Folder…" = "Ordner auswählen …";
+"Choose the folder that contains your movies and TV shows." = "Wähle den Ordner mit deinen Filmen und TV-Sendungen.";
+"ClassicTunes plays MP4, M4V and MOV files. Other formats such as MKV and AVI are not supported." = "ClassicTunes spielt MP4-, M4V- und MOV-Dateien ab. Andere Formate wie MKV und AVI werden nicht unterstützt.";
+"Date Added" = "Hinzugefügt am";
+"Episode" = "Folge";
+"Name" = "Name";
+"No Movies" = "Keine Filme";
+"No TV Shows" = "Keine TV-Sendungen";
+"No Video Folder" = "Kein Videoordner";
+"Play" = "Wiedergabe";
+"Rescan" = "Neu einlesen";
+"Rescan Videos Now" = "Videos jetzt neu einlesen";
+"Season" = "Staffel";
+"Show" = "Sendung";
+"Show in Finder" = "Im Finder zeigen";
+"Size" = "Größe";
+"Time" = "Dauer";
+"Video Folder" = "Videoordner";
+"Year" = "Jahr";
+"%lld episodes" = "%lld Folgen";
+"%lld movies" = "%lld Filme";

@@ -475,3 +475,28 @@
 "duplicates.failed" = "无法将文件移到废纸篓。";
 "duplicates.done" = "完成";
 "duplicates.cancel" = "取消";
+
+/* Video library */
+"Change…" = "更改…";
+"Choose" = "选取";
+"Choose Folder…" = "选取文件夹…";
+"Choose the folder that contains your movies and TV shows." = "请选取包含电影和电视节目的文件夹。";
+"ClassicTunes plays MP4, M4V and MOV files. Other formats such as MKV and AVI are not supported." = "ClassicTunes 可播放 MP4、M4V 和 MOV 文件。不支持 MKV、AVI 等其他格式。";
+"Date Added" = "添加日期";
+"Episode" = "剧集";
+"Name" = "名称";
+"No Movies" = "没有电影";
+"No TV Shows" = "没有电视节目";
+"No Video Folder" = "没有视频文件夹";
+"Play" = "播放";
+"Rescan" = "重新扫描";
+"Rescan Videos Now" = "立即重新扫描视频";
+"Season" = "季";
+"Show" = "节目";
+"Show in Finder" = "在 Finder 中显示";
+"Size" = "大小";
+"Time" = "时间";
+"Video Folder" = "视频文件夹";
+"Year" = "年份";
+"%lld episodes" = "%lld 集";
+"%lld movies" = "%lld 部电影";

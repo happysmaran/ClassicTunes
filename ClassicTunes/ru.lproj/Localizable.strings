@@ -475,3 +475,28 @@
 "duplicates.failed" = "Не удалось переместить файл в Корзину.";
 "duplicates.done" = "Готово";
 "duplicates.cancel" = "Отменить";
+
+/* Video library */
+"Change…" = "Изменить…";
+"Choose" = "Выбрать";
+"Choose Folder…" = "Выбрать папку…";
+"Choose the folder that contains your movies and TV shows." = "Выберите папку с вашими фильмами и ТВ-программами.";
+"ClassicTunes plays MP4, M4V and MOV files. Other formats such as MKV and AVI are not supported." = "ClassicTunes воспроизводит файлы MP4, M4V и MOV. Другие форматы, например MKV и AVI, не поддерживаются.";
+"Date Added" = "Дата добавления";
+"Episode" = "Серия";
+"Name" = "Название";
+"No Movies" = "Нет фильмов";
+"No TV Shows" = "Нет ТВ-программ";
+"No Video Folder" = "Нет папки с видео";
+"Play" = "Воспроизвести";
+"Rescan" = "Пересканировать";
+"Rescan Videos Now" = "Пересканировать видео";
+"Season" = "Сезон";
+"Show" = "Программа";
+"Show in Finder" = "Показать в Finder";
+"Size" = "Размер";
+"Time" = "Время";
+"Video Folder" = "Папка с видео";
+"Year" = "Год";
+"%lld episodes" = "Серий: %lld";
+"%lld movies" = "Фильмов: %lld";

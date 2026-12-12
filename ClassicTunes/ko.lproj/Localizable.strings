@@ -475,3 +475,28 @@
 "duplicates.failed" = "파일을 휴지통으로 이동할 수 없습니다.";
 "duplicates.done" = "완료";
 "duplicates.cancel" = "취소";
+
+/* Video library */
+"Change…" = "변경…";
+"Choose" = "선택";
+"Choose Folder…" = "폴더 선택…";
+"Choose the folder that contains your movies and TV shows." = "영화와 TV 프로그램이 들어 있는 폴더를 선택하세요.";
+"ClassicTunes plays MP4, M4V and MOV files. Other formats such as MKV and AVI are not supported." = "ClassicTunes는 MP4, M4V, MOV 파일을 재생합니다. MKV, AVI 같은 다른 형식은 지원되지 않습니다.";
+"Date Added" = "추가한 날짜";
+"Episode" = "에피소드";
+"Name" = "이름";
+"No Movies" = "영화 없음";
+"No TV Shows" = "TV 프로그램 없음";
+"No Video Folder" = "비디오 폴더 없음";
+"Play" = "재생";
+"Rescan" = "다시 스캔";
+"Rescan Videos Now" = "비디오 지금 다시 스캔";
+"Season" = "시즌";
+"Show" = "프로그램";
+"Show in Finder" = "Finder에서 보기";
+"Size" = "크기";
+"Time" = "시간";
+"Video Folder" = "비디오 폴더";
+"Year" = "연도";
+"%lld episodes" = "에피소드 %lld개";
+"%lld movies" = "영화 %lld편";
