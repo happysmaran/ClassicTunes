@@ -1,44 +1,34 @@
 import SwiftUI
 
-// The app's Settings window, with two tabs:
-//   1. "General" — appearance (light/dark/system) and theme color.
-//   2. "Backgrounds" — album grid and song list background color/image.
-//   3. "Shortcuts" — a reassignable list of keyboard shortcuts for menu actions,
-//      grouped by category (File, Edit, View, Controls), with a reset-to-defaults action.
-// All preferences are persisted via @AppStorage (backed by UserDefaults).
+// The Settings window: General, Backgrounds, Equalizer and Shortcuts tabs. Preferences persist via @AppStorage.
 struct SettingsView: View {
     @EnvironmentObject private var appearanceManager: AppearanceManager
     @AppStorage("musicFolderBookmark") private var musicFolderBookmarkData: Data = Data()
     @AppStorage("videoFolderBookmark") private var videoFolderBookmarkData: Data = Data()
     @AppStorage("resumeLastSongOnLaunch") private var resumeLastSongOnLaunch: Bool = false
     @AppStorage("pauseOnOutputDeviceChange") private var pauseOnOutputDeviceChange: Bool = false
-    // Selected Settings tab; persisted so menu commands can open a specific tab ("general", "backgrounds", "equalizer", "shortcuts").
+    // Persisted so menu commands can open a specific tab ("general", "backgrounds", "equalizer", "shortcuts").
     @AppStorage("settingsSelectedTab") private var selectedTab: String = "general"
     @ObservedObject private var stableVolumeIndex = StableVolumeIndex.shared
     @State private var showClearHistoryConfirm = false
     @State private var showResetAppearanceConfirm = false
 
-    // Crossfade is wired up in the Playback section; the sound enhancer is declared
-    // but not yet wired into a UI section (marked "todo" by the original author).
+    // TODO: no UI section exists yet for the sound enhancer settings.
     @AppStorage("isCrossfadeEnabled") private var isCrossfadeEnabled: Bool = false
     @AppStorage("crossfadeDuration") private var crossfadeDuration: Double = 6.0
     @AppStorage("isStableVolumeEnabled") private var isStableVolumeEnabled: Bool = false
     @AppStorage("isSoundEnhancerEnabled") private var isSoundEnhancerEnabled: Bool = false
     @AppStorage("soundEnhancerIntensity") private var soundEnhancerIntensity: Double = 5.0
 
-    // --- Keyboard shortcut preferences, each persisted individually ---
-    // File menu shortcuts
     @AppStorage("shortcut.newPlaylist") private var shortcutNewPlaylist: String = "⌘⇧N"
     @AppStorage("shortcut.newSmartPlaylist") private var shortcutNewSmartPlaylist: String = "⌘⌥N"
     @AppStorage("shortcut.importMusic") private var shortcutImportMusic: String = "⌘O"
     @AppStorage("shortcut.importPlaylist") private var shortcutImportPlaylist: String = "⌘⇧O"
     @AppStorage("shortcut.exportPlaylist") private var shortcutExportPlaylist: String = "⌘⇧E"
 
-    // Edit menu shortcuts
     @AppStorage("shortcut.deletePlaylist") private var shortcutDeletePlaylist: String = "⌫"
     @AppStorage("shortcut.find") private var shortcutFind: String = "⌘F"
 
-    // View menu shortcuts
     @AppStorage("shortcut.showAsList") private var shortcutShowAsList: String = "⌘1"
     @AppStorage("shortcut.showAsAlbums") private var shortcutShowAsAlbums: String = "⌘2"
     @AppStorage("shortcut.showAsCoverFlow") private var shortcutShowAsCoverFlow: String = "⌘3"
@@ -48,7 +38,6 @@ struct SettingsView: View {
     @AppStorage("shortcut.toggleVisualizer") private var shortcutToggleVisualizer: String = "⌘T"
     @AppStorage("shortcut.showEqualizer") private var shortcutShowEqualizer: String = "⌘⌥E"
 
-    // Playback control shortcuts
     @AppStorage("shortcut.playPause") private var shortcutPlayPause: String = "Space"
     @AppStorage("shortcut.nextSong") private var shortcutNextSong: String = "⌘→"
     @AppStorage("shortcut.previousSong") private var shortcutPreviousSong: String = "⌘←"
@@ -63,9 +52,6 @@ struct SettingsView: View {
             // MARK: - General Tab
             Form {
                 Section(header: Text("settings.appearance")) {
-                    // Segmented control for choosing app appearance; applying
-                    // the new appearance is triggered explicitly via onChange
-                    // rather than relying on the AppStorage write alone.
                     Picker("settings.appAppearance", selection: $appearanceManager.appAppearance) {
                         Text("settings.system").tag("system")
                         Text("settings.light").tag("light")
@@ -76,7 +62,6 @@ struct SettingsView: View {
                         appearanceManager.applyAppearance()
                     }
 
-                    // Explains the currently selected appearance option.
                     Text(helpText)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -180,7 +165,6 @@ struct SettingsView: View {
             }
 
             // MARK: - Backgrounds Tab
-            // Per-view background customization: color style plus optional image.
             Form {
                 Section(header: Text("settings.albumGrid")) {
                     BackgroundOptionsSection(target: .albumGrid)
@@ -202,8 +186,6 @@ struct SettingsView: View {
                 .tag("equalizer")
 
             // MARK: - Shortcuts Tab
-            // Scrollable list of shortcut groups, each rendered as a card-like
-            // section via the shortcutSection helper, plus a "Reset Defaults" action.
             ScrollView {
                 VStack(spacing: 20) {
                     shortcutSection(title: "shortcuts.group.file") {
@@ -242,7 +224,6 @@ struct SettingsView: View {
                     }
 
                     // MARK: - Reset Actions Section
-                    // Card with a button to restore every shortcut to its factory default.
                     VStack(spacing: 0) {
                         HStack {
                             Text("shortcuts.resetHint")
@@ -275,8 +256,6 @@ struct SettingsView: View {
         .environment(\.themeColor, appearanceManager.themeColor)
     }
 
-    // Builds a titled, card-styled group of shortcut rows (used for File,
-    // Edit, View, and Controls groups in the Shortcuts tab).
     @ViewBuilder
     private func shortcutSection<Content: View>(title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -298,7 +277,7 @@ struct SettingsView: View {
         }
     }
 
-    // Progress of the Stable Volume index while it builds, then a short summary of what it found.
+    // Index build progress, then a summary of what it found.
     @ViewBuilder
     private var stableVolumeStatus: some View {
         if stableVolumeIndex.isAnalyzing {
@@ -315,7 +294,6 @@ struct SettingsView: View {
         }
     }
 
-    // Restores every shortcut @AppStorage value to its original factory default.
     private func resetToDefaultBindings() {
         shortcutNewPlaylist = "⌘⇧N"
         shortcutNewSmartPlaylist = "⌘⌥N"
@@ -352,7 +330,6 @@ struct SettingsView: View {
         return url.path
     }
 
-    // Shows the user playlists file (or its folder, if nothing has been saved yet) in Finder.
     private func revealPlaylistsInFinder() {
         let bundleID = Bundle.main.bundleIdentifier ?? "ClassicTunes"
         guard let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else { return }
@@ -365,7 +342,6 @@ struct SettingsView: View {
         }
     }
 
-    // Wipes play counts, Recently Played history and last-played dates, then tells the library to refresh.
     private func clearPlayHistory() {
         for key in ["playCounts", "playHistory", lastPlayedKey] {
             UserDefaults.standard.removeObject(forKey: key)
@@ -373,7 +349,6 @@ struct SettingsView: View {
         NotificationCenter.default.post(name: .PlayHistoryDidClear, object: nil)
     }
 
-    // Restores appearance mode, theme color and both view backgrounds to their defaults.
     private func resetAllAppearance() {
         appearanceManager.appAppearance = "system"
         appearanceManager.themeColorName = ThemeColorOption.blue.rawValue
@@ -381,8 +356,6 @@ struct SettingsView: View {
         BackgroundTarget.songList.resetStorage()
     }
 
-    // Returns the localized help text describing the currently selected
-    // appearance mode (system/light/dark), shown beneath the appearance picker.
     private var helpText: String {
         switch appearanceManager.appAppearance {
         case "light": return NSLocalizedString("settings.appearanceHelp.light", comment: "")
@@ -392,15 +365,12 @@ struct SettingsView: View {
     }
 }
 
-// A single circular swatch button in the Theme Color picker; shows a
-// checkmark when it's the currently selected theme color.
 struct ThemeColorSwatch: View {
     let option: ThemeColorOption
     let isSelected: Bool
     let onSelect: () -> Void
 
-    // A rainbow swatch fill for the "system" option — the same convention macOS
-    // itself uses for the "Multicolor" accent option in System Settings.
+    // Rainbow fill for "system", like the "Multicolor" accent option in macOS System Settings.
     private static let systemSwatchGradient = AngularGradient(
         gradient: Gradient(colors: [.red, .orange, .yellow, .green, .blue, .purple, .red]),
         center: .center
@@ -427,12 +397,9 @@ struct ThemeColorSwatch: View {
     }
 }
 
-// A single row in the Shortcuts tab: a label plus a button that, when
-// clicked, starts "listening" mode and captures the next key combo pressed.
 struct ShortcutAssignerRow: View {
     let title: LocalizedStringKey
     @Binding var shortcut: String
-    // True while waiting for the user to press a new key combination.
     @State private var isListening = false
 
     var body: some View {
@@ -442,16 +409,12 @@ struct ShortcutAssignerRow: View {
                     .font(.body)
                 Spacer()
                 Button(action: { isListening.toggle() }) {
-                    // Shows "Press keys..." while listening, otherwise the
-                    // currently assigned shortcut string.
                     Text(isListening ? NSLocalizedString("shortcuts.pressKeys", comment: "") : shortcut)
                         .font(.system(.body, design: .monospaced))
                         .frame(width: 110)
                 }
                 .buttonStyle(.bordered)
                 .tint(isListening ? nil : Color.secondary)
-                // Invisible helper view that installs/removes the actual
-                // NSEvent key-down monitor used to capture the new shortcut.
                 .background(ShortcutLocalMonitor(isListening: $isListening, shortcut: $shortcut))
             }
             .padding(.horizontal, 10)
@@ -462,11 +425,7 @@ struct ShortcutAssignerRow: View {
     }
 }
 
-// An invisible NSView-backed helper that installs a local NSEvent monitor
-// for key-down events while `isListening` is true, translates the captured
-// key combo (modifiers + key) into a display string, and writes it into
-// `shortcut`. This is the actual mechanism behind ShortcutAssignerRow's
-// "click to record a new shortcut" behavior.
+// Installs a local key-down monitor while `isListening`, turning the pressed combo into the display string stored in `shortcut`.
 struct ShortcutLocalMonitor: NSViewRepresentable {
     @Binding var isListening: Bool
     @Binding var shortcut: String
@@ -475,31 +434,26 @@ struct ShortcutLocalMonitor: NSViewRepresentable {
         let view = NSView()
         DispatchQueue.main.async {
             NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
-                // Ignore key events unless this row is actively listening.
                 guard isListening else { return event }
 
-                // Special-case Space and Delete/Backspace, which don't map
-                // cleanly to a printable character via charactersIgnoringModifiers.
-                if event.keyCode == 49 { // Space
+                // Space and Delete don't map to a printable character via charactersIgnoringModifiers.
+                if event.keyCode == 49 {
                     shortcut = "Space"
                     isListening = false
                     return nil
                 }
-                if event.keyCode == 51 { // Delete/Backspace
+                if event.keyCode == 51 {
                     shortcut = "⌫"
                     isListening = false
                     return nil
                 }
 
-                // Build the modifier-symbol prefix (⌘⇧⌥) for the recorded combo.
                 var modifiers = ""
                 if event.modifierFlags.contains(.command) { modifiers += "⌘" }
                 if event.modifierFlags.contains(.shift) { modifiers += "⇧" }
                 if event.modifierFlags.contains(.option) { modifiers += "⌥" }
                 if event.modifierFlags.contains(.control) { modifiers += " Boot" }
 
-                // Translate the pressed key into a display string, mapping
-                // arrow-key function-key characters to arrow glyphs.
                 var keyStr = event.charactersIgnoringModifiers ?? ""
                 if let first = keyStr.first {
                     if first == Character(UnicodeScalar(NSUpArrowFunctionKey)!) { keyStr = "↑" }
@@ -509,12 +463,10 @@ struct ShortcutLocalMonitor: NSViewRepresentable {
                 }
 
                 if !keyStr.isEmpty {
-                    // Commit the new shortcut string and stop listening.
                     shortcut = "\(modifiers)\(keyStr.uppercased())"
                     isListening = false
                     return nil
                 }
-                // Not listening for a recognizable key — let the event pass through.
                 return event
             }
         }

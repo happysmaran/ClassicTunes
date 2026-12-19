@@ -1,8 +1,7 @@
 import SwiftUI
 import Combine
 
-// A single-line text that scrolls side to side when it is too long to fit
-// in `maxWidth`. Text that fits is shown as-is of course.
+// Single-line text that scrolls sideways when it doesn't fit in `maxWidth`.
 struct MarqueeText: View {
     let text: String
     let maxWidth: CGFloat
@@ -41,18 +40,15 @@ struct MarqueeText: View {
     }
 }
 
-// A text component that cyclically transitions through an array of strings at a fixed temporal interval.
+// Cycles through `texts` at a fixed interval.
 struct AnimatedLabel: View {
-    // The collection of localizable string tokens or plain text messages to rotate through.
     let texts: [String]
     
     @State private var currentIndex = 0
 
     var body: some View {
-        // Guard against empty arrays to prevent out-of-bounds runtime crashes
         if !texts.isEmpty {
             Text(texts[currentIndex % texts.count])
-                // Identifies unique views to help the transition engine evaluate structural modifications
                 .id(currentIndex)
                 // Gentle side-to-side slide: new text drifts in from the right, old drifts out to the left.
                 .transition(.asymmetric(

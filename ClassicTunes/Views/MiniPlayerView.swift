@@ -1,20 +1,15 @@
 import SwiftUI
 import AVFoundation
 
-// A small floating "mini player" in the style of the classic iTunes MiniPlayer:
-// a brushed-metal bar with round transport buttons on the left and an inset
-// "LCD" display (artwork, title/artist, scrub bar and times) on the right.
-// Accent colors come from the app's theme color.
+// iTunes MiniPlayer: a brushed-metal bar with transport buttons and an inset LCD (artwork, title/artist, scrub bar,
+// times). Accents follow the theme color.
 struct MiniPlayerView: View {
-    // Currently playing song (nil shows a placeholder Apple logo state).
     @Binding var selectedSong: Song?
     @Binding var isPlaying: Bool
     @Binding var volume: Double
-    // Playback position is expressed as a 0...1 fraction of playbackDuration.
     @ObservedObject var clock: PlaybackClock
     @Binding var playbackDuration: Double
 
-    // Action callbacks wired up by the parent/owner of this view.
     let onPlayPause: () -> Void
     let onPrevious: () -> Void
     let onNext: () -> Void
@@ -24,8 +19,6 @@ struct MiniPlayerView: View {
     let upcomingSongs: [Song]
     let onPlayUpcoming: (Song) -> Void
 
-    // Custom initializer needed because the bindings are declared with
-    // underscored backing storage (_selectedSong, etc.) for explicit wiring.
     init(
         selectedSong: Binding<Song?>,
         isPlaying: Binding<Bool>,
@@ -54,8 +47,7 @@ struct MiniPlayerView: View {
         self.onPlayUpcoming = onPlayUpcoming
     }
 
-    // True while the user is actively dragging the scrub bar; used to
-    // avoid fighting with external playback-position updates mid-drag.
+    // True while the scrub bar is dragged, so external position updates don't fight the drag.
     @State private var isSeeking = false
     // Local mirror of `isPlaying` so the play/pause icon refreshes immediately.
     @State private var displayPlaying = false
@@ -81,7 +73,6 @@ struct MiniPlayerView: View {
 
             upNextQueue
         }
-        // Width is fixed; height starts at the bar height (the minimum) and can grow to show the queue.
         .frame(minWidth: Self.width, maxWidth: Self.width,
                minHeight: Self.barHeight, maxHeight: .infinity, alignment: .top)
         .clipped()
@@ -89,14 +80,12 @@ struct MiniPlayerView: View {
         .tint(theme)
         .environment(\.themeColor, theme)
         .onAppear { displayPlaying = isPlaying }
-        // Position ticks and song changes also resync the icon.
         .onChange(of: clock.position) { displayPlaying = isPlaying }
         .onChange(of: selectedSong) { displayPlaying = isPlaying }
     }
 
     // MARK: - Chrome
 
-    // Brushed-metal bar, matching the app's light/dark chrome.
     private var metalBackground: some View {
         LinearGradient(
             colors: isDark
@@ -124,7 +113,6 @@ struct MiniPlayerView: View {
         .disabled(selectedSong == nil)
     }
 
-    // Round transport button using the same styling as the main toolbar's playback buttons.
     private func roundButton(_ symbol: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol)
@@ -397,7 +385,6 @@ struct ThemedScrubBar: View {
                         position = min(max(value.location.x / proxy.size.width, 0), 1)
                     }
                     .onEnded { _ in
-                        // Commit the seek once the drag ends.
                         if isSeeking {
                             onSeek(position)
                             isSeeking = false
@@ -409,7 +396,6 @@ struct ThemedScrubBar: View {
     }
 }
 
-// Formats a duration in seconds as "M:SS" for display.
 func formatPlaybackTime(_ seconds: Double) -> String {
     let totalSeconds = Int(seconds.isFinite ? max(seconds, 0) : 0)
     return String(format: "%d:%02d", totalSeconds / 60, totalSeconds % 60)

@@ -2,21 +2,15 @@ import AppKit
 import CryptoKit
 import ImageIO
 
-// A content-addressed, on-disk store for album artwork.
-//
-// Songs used to embed their artwork bytes directly, so every track of an album carried its own
-// copy of the same image in memory, in every playlist containing it, in drag payloads and in the
-// saved playlists file. A song now holds only a short `artworkKey` (a hash of the image bytes),
-// so identical artwork is stored once no matter how many songs use it.
+// Content-addressed on-disk artwork. A song holds only an `artworkKey` (a hash of the image bytes), so
+// identical artwork is stored once however many songs, playlists and drag payloads reference it.
 nonisolated final class ArtworkStore: @unchecked Sendable {
 
     static let shared = ArtworkStore()
 
-    // Where the image files live, or `nil` if Application Support is unavailable (memory-only then).
     private let directory: URL?
 
-    // Raw bytes and decoded images are cached separately; both are cost-limited so memory stays
-    // bounded however large the library is. `NSCache` is thread-safe and evicts under pressure.
+    // Cost-limited so memory stays bounded for any library size.
     private let dataCache = NSCache<NSString, NSData>()
     private let imageCache = NSCache<NSString, NSImage>()
 
@@ -29,7 +23,6 @@ nonisolated final class ArtworkStore: @unchecked Sendable {
         }
     }
 
-    // `~/Library/Application Support/<bundle id>/Artwork`.
     static var defaultDirectory: URL? {
         guard let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else { return nil }
         let bundleID = Bundle.main.bundleIdentifier ?? "ClassicTunes"
@@ -38,9 +31,7 @@ nonisolated final class ArtworkStore: @unchecked Sendable {
             .appendingPathComponent("Artwork", isDirectory: true)
     }
 
-    // MARK: - Storing and reading
 
-    // Saves the image bytes (if they aren't stored already) and returns the key that identifies them.
     @discardableResult
     func store(_ data: Data) -> String {
         let digest = SHA256.hash(data: data)
@@ -52,14 +43,12 @@ nonisolated final class ArtworkStore: @unchecked Sendable {
         return key
     }
 
-    // Whether the image for `key` can still be read (it may be missing if the cache folder was cleared).
     func contains(_ key: String) -> Bool {
         if dataCache.object(forKey: key as NSString) != nil { return true }
         guard let url = fileURL(for: key) else { return false }
         return FileManager.default.fileExists(atPath: url.path)
     }
 
-    // The original image bytes for `key`.
     func data(for key: String) -> Data? {
         if let cached = dataCache.object(forKey: key as NSString) { return cached as Data }
         guard let url = fileURL(for: key), let data = try? Data(contentsOf: url) else { return nil }
@@ -67,7 +56,6 @@ nonisolated final class ArtworkStore: @unchecked Sendable {
         return data
     }
 
-    // The full-size decoded image, cached so views don't decode the same bytes on every render.
     func image(for key: String) -> NSImage? {
         let cacheKey = key as NSString
         if let cached = imageCache.object(forKey: cacheKey) { return cached }
@@ -76,8 +64,7 @@ nonisolated final class ArtworkStore: @unchecked Sendable {
         return image
     }
 
-    // A downscaled copy for grids and lists, so a screenful of covers doesn't mean a screenful of
-    // full-resolution decodes.
+    // Downscaled for grids and lists so a screenful of covers isn't a screenful of full-size decodes.
     func thumbnail(for key: String, maxPixelSize: Int) -> NSImage? {
         let cacheKey = "\(key)@\(maxPixelSize)" as NSString
         if let cached = imageCache.object(forKey: cacheKey) { return cached }
@@ -94,16 +81,10 @@ nonisolated final class ArtworkStore: @unchecked Sendable {
         return image
     }
 
-    // MARK: - Cleanup
 
-    // Deletes stored images that no song references any more (covers that were replaced or removed,
-    // songs that left the library, store-preview artwork).
-    //
-    // - Parameters:
-    //   - referenced: Every key still in use. Anything else is a candidate for deletion.
-    //   - minimumAge: Unreferenced files newer than this are kept, so artwork that was just written
-    //     by a scan or edit that `referenced` doesn't know about yet can't be deleted underneath it.
-    // - Returns: How many files were deleted.
+    // Deletes stored images no song references. Files newer than `minimumAge` are kept so artwork just
+    // written by a scan or edit that `referenced` doesn't know about yet isn't deleted underneath it.
+    // Returns the number of files deleted.
     @discardableResult
     func prune(keeping referenced: Set<String>, minimumAge: TimeInterval = 24 * 60 * 60) -> Int {
         guard let directory,

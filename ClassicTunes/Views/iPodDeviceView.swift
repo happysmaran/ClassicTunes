@@ -12,9 +12,8 @@ private func loc(_ key: StaticString, _ fallback: String.LocalizationValue) -> S
 
 // MARK: - Root iPod Panel
 
-// The page shown when an iPod is connected, laid out like iTunes' device page: tabs along the
-// top (Summary, Music), a capacity bar with the Sync button along the bottom. Music is staged
-// here and only written to the iPod when Sync is pressed.
+// The device page: Summary and Music tabs and a capacity bar with the Sync button. Music is staged here and
+// written to the iPod only when Sync is pressed.
 struct iPodDeviceView: View {
     @Environment(\.themeColor) private var themeColor
     @Environment(\.colorScheme) private var colorScheme
@@ -27,7 +26,6 @@ struct iPodDeviceView: View {
     private enum Tab: Hashable { case summary, music }
 
     @State private var tab: Tab = .summary
-    // Tracks currently stored on the connected device, as read from its database.
     @State private var deviceTracks: [iTunesSD_BETrack] = []
     @State private var info = iPodDeviceInfo()
     @State private var podName: String?
@@ -242,7 +240,6 @@ struct iPodDeviceView: View {
         }
     }
 
-    // iTunes' layout: bold labels right-aligned against their values.
     private var infoGrid: some View {
         let model = [device.modelName ?? info.productType ?? device.generation.rawValue, info.modelNumber].compactMap { $0 }.joined(separator: " · ")
         let rows: [(String, String?)] = [
@@ -330,7 +327,6 @@ struct iPodDeviceView: View {
             .foregroundColor(.secondary)
     }
 
-    // The rounded bordered box iTunes puts around each group of settings.
     private func panel<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
         content()
             .padding(16)
@@ -511,7 +507,6 @@ struct iPodDeviceView: View {
 
     // MARK: Capacity bar
 
-    // The coloured Audio / Other / Free breakdown with the Sync button beside it.
     private var capacityBar: some View {
         HStack(alignment: .center, spacing: 18) {
             VStack(alignment: .leading, spacing: 1) {
@@ -860,7 +855,6 @@ struct iPodDeviceView: View {
 // reads as part of the same window.
 private struct ClassicBarBackground: View {
     enum Edge { case top, bottom }
-    // The edge that carries the dark separator line, facing the content.
     let edge: Edge
     @Environment(\.colorScheme) private var colorScheme
 
@@ -916,8 +910,6 @@ private struct ClassicPushButtonStyle: ButtonStyle {
 
 // MARK: - Sync Song Row
 
-// One staged song: artwork, name, artist, length and a remove button, on a single line like an
-// iTunes list row.
 private struct SyncSongRow: View {
     let song: Song
     let onRemove: () -> Void
@@ -960,8 +952,6 @@ private struct SyncSongRow: View {
 
 // MARK: - Song Picker Sheet
 
-// Modal sheet for browsing the full library and multi-selecting songs to add to the sync list.
-// Supports live search across title, artist and album, and flags songs already queued.
 struct SongPickerSheet: View {
     @Environment(\.themeColor) private var themeColor
     let allSongs: [Song]
@@ -1084,7 +1074,6 @@ final class iPodNames: ObservableObject {
     }
 }
 
-// Sidebar row for the connected iPod, used to navigate into the device page.
 struct SidebarDeviceEntry: View {
     let device: iPodDevice
     let isSelected: Bool

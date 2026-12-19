@@ -1,8 +1,6 @@
 import Foundation
 
-// Sync failures were invisible: the UI shows one line and the app console is gone after quit.
-// The log goes to the Mac (survives the iPod being ejected) and to the iPod itself, so a failed
-// sync can be diagnosed later from either side.
+// Sync log kept on the Mac (survives ejecting the iPod) and on the iPod, so a failed sync can be diagnosed from either side.
 enum SyncLog {
     private static let lock = NSLock()
     private static var lines: [String] = []

@@ -4,7 +4,6 @@ import Combine
 import MediaPlayer
 import UniformTypeIdentifiers
 
-// Main Application Manager
 
 class AppDelegate: NSObject, NSApplicationDelegate {
     
@@ -13,11 +12,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
     
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
-        // Switch to accessory mode when the last window is closed
         NSApp.setActivationPolicy(.accessory)
         NSApp.deactivate()
         
-        // Do not terminate the app
         return false
     }
 }
@@ -46,29 +43,22 @@ struct ContentView: View {
     @State private var smartPlaylistToEdit: Playlist?
     @StateObject private var playlistManager = PlaylistManager()
     
-    // Playlist selection
     @State private var showPlaylistSelectionSheet = false
     @State private var songToAddToPlaylist: Song?
 
-    // Song metadata editing
     @State private var songForInfo: Song?
 
-    // MiniPlayer states
     @AppStorage("isMiniPlayerActive") private var isMiniPlayerActive = false
     @State private var miniPlayerWindow: NSWindow?
 
-    // Observer tokens
     @State private var miniPlayerCloseObserver: NSObjectProtocol?
 
-    // Sidebar artwork drawer and library stats
     @State private var showArtworkPane = false
     @State private var displayedTotalBytes = 0
 
-    // Up Next states
     @State private var showUpNext = false
     @State private var dropTargetIndex: Int? = nil
 
-    // Lyrics states
     @State private var showVisualizer = false
     @State private var showLyrics = false
     @State private var lyricsText: String = ""
@@ -82,7 +72,6 @@ struct ContentView: View {
     @StateObject private var videoLibrary = VideoLibrary()
     @Environment(\.openWindow) private var openWindow
 
-    // Menu command support
     @FocusState private var isSearchFieldFocused: Bool
     @State private var volumeBeforeMute: Double = 0.5
     @State private var showKeyboardShortcuts = false
@@ -102,7 +91,6 @@ struct ContentView: View {
         playlists.first(where: { $0.id == id })?.resolved(against: songs)
     }
 
-    // Inserts a new smart playlist or replaces the edited one, then persists.
     private func saveSmartPlaylist(_ playlist: Playlist) {
         if let index = playlistManager.userPlaylists.firstIndex(where: { $0.id == playlist.id }) {
             playlistManager.userPlaylists[index] = playlist
@@ -122,7 +110,6 @@ struct ContentView: View {
     }
     
     private var displayedSongs: [Song] {
-        // Build base list depending on selected playlist or full library
         let baseUnfiltered: [Song]
         if let playlistID = selectedPlaylistID,
            let playlist = playlist(withID: playlistID) {
@@ -131,7 +118,6 @@ struct ContentView: View {
             baseUnfiltered = songs
         }
 
-        // Deduplicate while preserving the visible order
         var seen = Set<UUID>()
         var orderedUnique: [Song] = []
         for s in baseUnfiltered {
@@ -141,13 +127,11 @@ struct ContentView: View {
             }
         }
 
-        // If there's no search text, return as-is
         let trimmedQuery = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedQuery.isEmpty else {
             return orderedUnique
         }
 
-        // Case-insensitive filtering by title, artist, or album
         let q = trimmedQuery.lowercased()
         return orderedUnique.filter { song in
             song.title.lowercased().contains(q) ||
@@ -162,9 +146,7 @@ struct ContentView: View {
         albumListCache.albums(for: displayed)
     }
 
-    // Build the playback context based on current selection, sorted alphabetically
     private func playbackContext(for seedSong: Song?) -> [Song] {
-        // Determine base list according to current UI context
         let base: [Song]
         if let _ = selectedPlaylistID {
             base = displayedSongs
@@ -173,7 +155,6 @@ struct ContentView: View {
         } else {
             base = displayedSongs
         }
-        // Deduplicate while preserving order
         var seen = Set<UUID>()
         var deduped: [Song] = []
         for s in base {
@@ -182,7 +163,6 @@ struct ContentView: View {
                 deduped.append(s)
             }
         }
-        // Sort alphabetically by title, then artist
         return deduped.sorted { a, b in
             let t = a.title.localizedCaseInsensitiveCompare(b.title)
             if t == .orderedSame {
@@ -230,7 +210,6 @@ struct ContentView: View {
             } else if showVisualizer {
                 VisualizerView()
             } else if isCoverFlowActive {
-                // Evaluate the (deduped/filtered) song list once per render.
                 let displayed = displayedSongs
                 CoverFlowView(
                     albums: albumsForCoverFlow(from: displayed),
@@ -252,8 +231,7 @@ struct ContentView: View {
                 )
             } else {
                 VStack(spacing: 0) {
-                    // iTunes-style playlist header — only when a playlist is selected
-                    // This thing kept showing up in the regular view T-T
+                    // Only when a playlist is selected.
                     if let playlistID = selectedPlaylistID,
                        let playlist = playlist(withID: playlistID) {
                         PlaylistHeaderView(
@@ -291,7 +269,7 @@ struct ContentView: View {
                     )
                     .environmentObject(playlistManager)
                     .tint(appearanceManager.themeColor)
-                    // Do not remove below func. It breaks without it.
+                    // TODO: this modifier is load-bearing; the cause has not been identified.
                     .ignoresSafeArea()
                 }
             }
@@ -310,9 +288,7 @@ struct ContentView: View {
             }
     }
 
-    // The full (non-mini-player) layout, with all modifiers applied in
-    // separate chunks so the type checker solves each piece independently
-    // instead of one enormous chained expression.
+    // Modifiers are applied in separate chunks so the type checker solves each piece independently.
     private var fullPlayerView: some View {
         let base = mainPlayerLayout
         let withImporters = applyImportersAndLifecycle(base)
@@ -328,7 +304,7 @@ struct ContentView: View {
             Divider()
             bottomBarSection
         }
-        .background(Color(nsColor: .windowBackgroundColor)) // Use system window background
+        .background(Color(nsColor: .windowBackgroundColor))
     }
 
     private var topToolbarSection: some View {
@@ -370,7 +346,6 @@ struct ContentView: View {
                         smartPlaylistToEdit: $smartPlaylistToEdit,
                         libraryActive: $libraryActive,
                         showITunesStore: $showITunesStore,
-                        //connectedDevice: deviceMonitor.connectedDevice,
                         isDeviceSelected: $isDeviceSelected,
                         selectedVideoKind: $selectedVideoKind
                     )
@@ -433,7 +408,6 @@ struct ContentView: View {
         }
     }
 
-    // Artwork for the current song, shown in a drawer at the bottom of the sidebar.
     private var sidebarArtworkPane: some View {
         Group {
             if let image = engine.selectedSong?.artworkImage {
@@ -448,7 +422,6 @@ struct ContentView: View {
                     .background(Color.secondary.opacity(0.15))
             }
         }
-        // Thin frame around the artwork.
         .overlay(Rectangle().stroke(Color.primary.opacity(0.35), lineWidth: 1))
         .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
         .padding(10)
@@ -538,7 +511,7 @@ struct ContentView: View {
                 }
         }
         .frame(height: 40)
-        .background(Color(nsColor: .windowBackgroundColor)) // Use system window background
+        .background(Color(nsColor: .windowBackgroundColor))
     }
 
     private func showM3UImporterAction() {
@@ -777,19 +750,14 @@ struct ContentView: View {
         musicFolderAccess = nil
     }
 
-    // Registers exactly once, ever, since it runs from PlayerEngine's
-    // private init() rather than from this View's onAppear — see
-    // PlayerEngine.swift for why that distinction matters.
+    // Registered once: runs from PlayerEngine's private init() rather than onAppear (see PlayerEngine.swift).
     private static var lifecycleObserversConfigured = false
 
     private func handleContentViewAppear() {
         print("Running loadSongsOnce at launch")
         loadSongsOnce()
 
-        // Refresh these every time the view appears (window reopened, mini
-        // player closed, etc.) so the engine always asks the currently
-        // visible UI for playback context / side effects, without ever
-        // holding on to a stale View instance itself.
+        // Refreshed on every appear so the engine asks the visible UI and never holds a stale View instance.
         engine.contextProvider = { [self] song in playbackContext(for: song) }
         engine.onSongChanged = { [self] song in
             incrementPlayCount(for: song)
@@ -805,7 +773,6 @@ struct ContentView: View {
         if !Self.lifecycleObserversConfigured {
             Self.lifecycleObserversConfigured = true
 
-            // Stop security-scoped access cleanly when the app quits
             NotificationCenter.default.addObserver(
                 forName: NSApplication.willTerminateNotification,
                 object: nil,
@@ -816,13 +783,8 @@ struct ContentView: View {
     }
 
     private func handleContentViewDisappear() {
-        // Intentionally a no-op for playback bookkeeping: the time observer
-        // and end-of-song observer must keep running even while the window
-        // is hidden/closed (mini player, traffic-light close) so playback
-        // position keeps updating and the next song still starts
-        // automatically when the current one ends. They are only ever torn
-        // down in stopCurrentPlayback(), when we actually swap to a new
-        // AVPlayer/AVPlayerItem.
+        // Intentionally empty: the time and end-of-song observers must keep running while the window is hidden
+        // (mini player, close button) so the next song still starts. They are torn down only in `stopCurrentPlayback()`.
     }
 
     private func handleWillTerminate(_ notification: Notification) {
@@ -921,10 +883,8 @@ struct ContentView: View {
             var lastImportedID: UUID? = nil
             for url in urls {
                 importPlaylistFromM3U(url: url)
-                // After importPlaylistFromM3U appends and selects, capture current selection
                 lastImportedID = selectedPlaylistID
             }
-            // Keep the last imported playlist selected
             if let last = lastImportedID {
                 selectedPlaylistID = last
             }
@@ -962,7 +922,6 @@ struct ContentView: View {
         }
     }
 
-    // Re-reads the current music folder (used by Settings → "Rescan Library Now").
     private func rescanLibrary() {
         guard let folderURL = musicFolderAccess else { return }
         Task {
@@ -973,7 +932,6 @@ struct ContentView: View {
         }
     }
 
-    // Recomputes play counts and the smart playlists after Settings clears play history.
     private func handlePlayHistoryCleared(_ output: Notification) {
         refreshSongPlayCounts()
         generateSystemPlaylists()
@@ -1004,9 +962,7 @@ struct ContentView: View {
         }
     }
 
-    // Thin wrapper: preserves the "don't try to play without folder access"
-    // guard, then hands off to PlayerEngine (the single source of truth for
-    // everything else — queues, shuffle/repeat, the AVPlayer itself).
+    // Refuses to play without folder access; everything else is PlayerEngine's.
     private func playSong(_ song: Song) {
         guard musicFolderAccess != nil else {
             print("No folder access retained.")
@@ -1015,7 +971,7 @@ struct ContentView: View {
         engine.playSong(song)
     }
 
-    // Installs a freshly scanned library: counts, smart lists and the Stable Volume index all depend on it.
+    // Play counts, smart lists and the Stable Volume index all depend on the library.
     private func applyLoadedSongs(_ loaded: [Song]) {
         songs = loaded
         refreshSongPlayCounts()
@@ -1024,7 +980,6 @@ struct ContentView: View {
         pruneUnusedArtwork()
     }
 
-    // Deletes cached artwork that neither the library nor any playlist refers to any more.
     private func pruneUnusedArtwork() {
         // An empty library usually means the music folder was unavailable, not that every song was
         // removed, so don't delete anything on that basis.
@@ -1038,8 +993,7 @@ struct ContentView: View {
         }
     }
 
-    // Copies every song's saved play count onto the library. The counts are read once and the
-    // library is assigned once, instead of reading the counts table and mutating the array per song.
+    // One read of the counts table and one assignment, not a table read and array mutation per song.
     private func refreshSongPlayCounts() {
         let counts = getAllPlayCounts()
         var updated = songs
@@ -1049,7 +1003,6 @@ struct ContentView: View {
         songs = updated
     }
 
-    // The library without repeated entries, in library order.
     private func uniqueLibrarySongs() -> [Song] {
         var seen = Set<UUID>()
         return songs.filter { seen.insert($0.id).inserted }
@@ -1134,13 +1087,11 @@ struct ContentView: View {
                 var foundLyrics: String? = nil
 
                 for item in allItems {
-                    // 1. Check the identifier (e.g., "id3/USLT")
                     let id = item.identifier?.rawValue ?? ""
 
-                    // 2. Check the raw key (can be String or Number)
+                    // The raw key can be a String or a Number
                     let keyAttribute = item.key as? String ?? ""
 
-                    // 3. Common Key
                     let commonKey = item.commonKey?.rawValue ?? ""
 
                     if id.contains("USLT") || id.contains("©lyr") ||
@@ -1160,9 +1111,8 @@ struct ContentView: View {
                     } else {
                         checkForExternalLRC(for: song)
 
-                        // If no lyrics found locally, attempt to fetch from LRCLib
                         Task {
-                            // Give checkForExternalLRC a moment to update state
+                            // Lets checkForExternalLRC update state first.
                             try? await Task.sleep(nanoseconds: 50_000_000)
                             if self.lyricsText == NSLocalizedString("lyrics.tryingOnline", comment: "") {
                                 if let fetched = await self.fetchLyricsFromLRCLib(for: song) {
@@ -1203,7 +1153,7 @@ struct ContentView: View {
     }
 
     private func fetchLyricsFromLRCLib(for song: Song) async -> String? {
-        // Prepare a clean query (remove punctuation that can hurt matching)
+        // Punctuation hurts matching.
         let rawQuery = "\(song.title) \(song.artist)"
         let cleaned = rawQuery.replacingOccurrences(of: ",", with: " ")
                               .replacingOccurrences(of: "(", with: " ")
@@ -1217,7 +1167,6 @@ struct ContentView: View {
             "https://lrclib.net"
         ]
 
-        // Common decode type
         struct LRCLibResult: Decodable { let syncedLyrics: String?; let plainLyrics: String? }
 
         for base in hosts {
@@ -1239,12 +1188,10 @@ struct ContentView: View {
                 }
             } catch {
                 print("LRCLib fetch failed at \(base): \(error)")
-                // Try next host
                 continue
             }
         }
 
-        // If all attempts failed
         await MainActor.run {
             if self.lyricsText.isEmpty || self.lyricsText == NSLocalizedString("lyrics.tryingOnline", comment: "") {
                 self.lyricsText = NSLocalizedString("lyrics.noOnline", comment: "")
@@ -1265,7 +1212,6 @@ struct ContentView: View {
 
         let cleanedLines: [String] = lines.compactMap { line in
             var line = line
-            // Skip pure header lines entirely
             if let headerRegex = headerRegex, headerRegex.firstMatch(in: line, options: [], range: NSRange(location: 0, length: (line as NSString).length)) != nil {
                 return nil
             }
@@ -1289,7 +1235,6 @@ struct ContentView: View {
         return cleanedLines.joined(separator: "\n")
     }
 
-    // MiniPlayer functionality
     private func toggleMiniPlayer() {
         if isMiniPlayerActive {
             closeMiniPlayer()
@@ -1301,19 +1246,16 @@ struct ContentView: View {
     private func openMiniPlayer() {
         isMiniPlayerActive = true
 
-        // Hide main window
         if let mainWindow = NSApp.mainWindow {
             mainWindow.orderOut(nil)
         }
 
-        // Create and show mini player window
         let miniPlayerView = MiniPlayerHost(engine: engine, onClose: closeMiniPlayer)
 
         let hostingController = NSHostingController(rootView: miniPlayerView.environmentObject(appearanceManager))
 
-        // The window is vertically resizable: dragging it taller than the default bar reveals Up Next.
-        // The hosting controller derives the window's min/max size from the SwiftUI view,
-        // so the content always lays out to match the window as it is resized.
+        // Vertically resizable: dragging it taller reveals Up Next. The hosting controller derives min/max size
+        // from the SwiftUI view so the content tracks the window.
         hostingController.sizingOptions = [.minSize, .maxSize]
 
         let window = NSWindow(
@@ -1331,16 +1273,13 @@ struct ContentView: View {
         window.center()
         window.makeKeyAndOrderFront(nil)
 
-        // Make the window stay on top
         window.level = .floating
         window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
 
-        // Set the appearance based on appAppearance
         updateWindowAppearance(window)
 
         miniPlayerWindow = window
 
-        // Set up notification to detect when mini player is closed
         miniPlayerCloseObserver = NotificationCenter.default.addObserver(
             forName: NSWindow.willCloseNotification,
             object: window,
@@ -1357,7 +1296,6 @@ struct ContentView: View {
         case "dark":
             window.appearance = NSAppearance(named: .darkAqua)
         default:
-            // System default
             window.appearance = nil
         }
     }
@@ -1373,11 +1311,9 @@ struct ContentView: View {
               let playlist = playlist(withID: playlistID) else {
             return
         }
-        // Build M3U content
         let lines = buildM3UContent(for: playlist)
         let content = lines.joined(separator: "\n")
 
-        // Ask user for save location using NSSavePanel
         let panel = NSSavePanel()
         panel.allowedContentTypes = [UTType(filenameExtension: "m3u"), UTType(filenameExtension: "m3u8")].compactMap { $0 }
         panel.canCreateDirectories = true
@@ -1396,12 +1332,11 @@ struct ContentView: View {
     private func buildM3UContent(for playlist: Playlist) -> [String] {
         var lines: [String] = ["#EXTM3U"]
         for song in playlist.songs {
-            let duration = -1 // Cant get the info, so uhh ignore it
+            let duration = -1  // -1: unknown
             let title = song.title
             let artist = song.artist
             let display = artist.isEmpty ? title : "\(artist) - \(title)"
             lines.append("#EXTINF:\(duration),\(display)")
-            // Prefer relative path if within the selected music folder access
             if let base = musicFolderAccess {
                 let path = song.url.path
                 let basePath = base.path
@@ -1421,13 +1356,9 @@ struct ContentView: View {
         return name.components(separatedBy: invalid).joined(separator: "_")
     }
 
-    // Normalize strings for more forgiving matching
     private func normalizeForMatching(_ s: String) -> String {
-        // Normalize to NFC to avoid different Unicode compositions
         let nfc = s.precomposedStringWithCanonicalMapping
-        // Remove diacritics and lowercase with locale-aware rules
         let folded = nfc.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
-        // Replace common separators with a space
         let replaced = folded
             .replacingOccurrences(of: "_", with: " ")
             .replacingOccurrences(of: "-", with: " ")
@@ -1437,7 +1368,6 @@ struct ContentView: View {
             .replacingOccurrences(of: "\u{2212}", with: " ") // minus sign
             .replacingOccurrences(of: "\u{2043}", with: " ") // hyphen bullet
             .replacingOccurrences(of: "\u{30A0}", with: " ") // katakana-hiragana double hyphen
-        // Keep letters and numbers from all scripts plus whitespace
         var scalars: [UnicodeScalar] = []
         scalars.reserveCapacity(replaced.unicodeScalars.count)
         for sc in replaced.unicodeScalars {
@@ -1446,14 +1376,11 @@ struct ContentView: View {
             }
         }
         let filtered = String(String.UnicodeScalarView(scalars))
-        // Collapse whitespace
         let components = filtered.components(separatedBy: .whitespacesAndNewlines).filter { !$0.isEmpty }
         return components.joined(separator: " ")
     }
     
-    // Parse M3U content into entries with optional EXTINF metadata
     private func parseM3UEntries(text: String, baseDirectory: URL) -> [(path: String, title: String?, artist: String?)] {
-        // Normalize line endings and strip BOM
         var content = text.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")
         if content.hasPrefix("\u{FEFF}") { content.removeFirst() }
 
@@ -1469,8 +1396,7 @@ struct ContentView: View {
                 // Format: #EXTINF:duration,Title - Artist
                 if let commaRange = line.range(of: ",") {
                     let meta = String(line[commaRange.upperBound...]).trimmingCharacters(in: .whitespaces)
-                    // Split on common separators between Title and Artist
-                    // Prefer "Title - Artist" ordering as in your sample
+                    // Title/Artist separators, in order of preference.
                     let seps = [" - ", " – ", " — ", " | ", " ~ ", " by "]
                     var t: String? = nil
                     var a: String? = nil
@@ -1488,20 +1414,15 @@ struct ContentView: View {
             }
             if line.hasPrefix("#") { continue } // other comments
 
-            // Path line
-            // Remove optional surrounding quotes
             if line.hasPrefix("\"") && line.hasSuffix("\"") && line.count >= 2 {
                 line = String(line.dropFirst().dropLast())
             }
-            // Convert Windows backslashes
             line = line.replacingOccurrences(of: "\\", with: "/")
-            // Percent decoding
             if let decoded = line.removingPercentEncoding {
                 line = decoded
             } else if let url = URL(string: line), let decoded = url.path.removingPercentEncoding {
                 line = decoded
             }
-            // Precompose and tame excessive slashes
             line = line.precomposedStringWithCanonicalMapping
             if let regex = try? NSRegularExpression(pattern: #"/{3,}"#) {
                 let ns = line as NSString
@@ -1517,14 +1438,11 @@ struct ContentView: View {
         return entries
     }
 
-    // Decode playlist data with best-effort encoding detection (handles non-Latin encodings)
     private func decodePlaylistText(from data: Data) -> String? {
-        // Try automatic detection via NSString
         if let detected = NSString(data: data, encoding: String.Encoding.utf8.rawValue) as String? {
             return detected
         }
 
-        // Common Unicode encodings with BOM or without
         let unicodeEncodings: [String.Encoding] = [
             .utf8, .utf16, .utf16LittleEndian, .utf16BigEndian, .utf32, .utf32LittleEndian, .utf32BigEndian
         ]
@@ -1532,7 +1450,6 @@ struct ContentView: View {
             if let s = String(data: data, encoding: enc) { return s }
         }
 
-        // Common legacy encodings used in Asian locales
         let legacyCandidates: [CFStringEncodings] = [
             .shiftJIS, // Japanese
             .GB_18030_2000, // Simplified Chinese
@@ -1545,7 +1462,6 @@ struct ContentView: View {
             if let s = String(data: data, encoding: enc) { return s }
         }
 
-        // Treat bytes as the ISO-8859-1 and promote to Unicode
         if let s = String(data: data, encoding: .isoLatin1) { return s }
 
         return nil
@@ -1556,11 +1472,8 @@ struct ContentView: View {
             let data = try Data(contentsOf: url)
             let text = decodePlaylistText(from: data) ?? (String(data: data, encoding: .utf8) ?? "")
             let baseDir = url.deletingLastPathComponent()
-            // Replace parseM3U with parseM3UEntries
             let entries = parseM3UEntries(text: text, baseDirectory: baseDir)
 
-            // Build fast lookup maps for name-based matching
-            // Map normalized "title artist" -> [Song]
             var titleArtistMap: [String: [Song]] = [:]
             var titleOnlyMap: [String: [Song]] = [:]
             for s in songs {
@@ -1575,23 +1488,18 @@ struct ContentView: View {
                 }
             }
 
-            // Helper to resolve a path string to an absolute URL
             func resolveURL(for path: String) -> URL {
-                // If it's a file URL string
                 if let u = URL(string: path), u.scheme == "file" {
                     return u.standardizedFileURL
                 }
 
-                // Expand tilde and standardize
                 let expanded = (path as NSString).expandingTildeInPath
 
-                // Absolute POSIX path
                 if expanded.hasPrefix("/") {
                     let p = expanded.precomposedStringWithCanonicalMapping
                     return URL(fileURLWithPath: p).standardizedFileURL
                 }
 
-                // Relative path: prefer selected music folder if available
                 if let base = musicFolderAccess {
                     let p = expanded.precomposedStringWithCanonicalMapping
                     return base.appendingPathComponent(p).standardizedFileURL
@@ -1601,22 +1509,19 @@ struct ContentView: View {
                 }
             }
 
-            // Helper to derive best-guess title/artist from a filename
             func parseTitleArtist(from filename: String) -> (title: String, artist: String?) {
                 let name = (filename as NSString).deletingPathExtension.precomposedStringWithCanonicalMapping
-                // Split on common separators
                 let separators = [" - ", " – ", " — ", " | ", " ~ ", " by "]
                 for sep in separators {
                     if let range = name.range(of: sep, options: [.caseInsensitive]) {
                         let left = String(name[..<range.lowerBound]).trimmingCharacters(in: .whitespacesAndNewlines)
                         let right = String(name[range.upperBound...]).trimmingCharacters(in: .whitespacesAndNewlines)
-                        // Heuristic: assume "Artist - Title" first
+                        // Assumes "Artist - Title" ordering.
                         let artist = left
                         let title = right
                         return (title: title, artist: artist.isEmpty ? nil : artist)
                     }
                 }
-                // If no separator, return whole name as title
                 return (title: name, artist: nil)
             }
 
@@ -1628,8 +1533,7 @@ struct ContentView: View {
                 let extTitle = entry.title
                 let extArtist = entry.artist
 
-                // Try direct file path match (standardized and resolving symlinks)
-                // Do not attempt to remove the try catches. It will break
+                // TODO: document why removing the try/catch below breaks matching.
                 let resolvedURL = resolveURL(for: raw).standardizedFileURL
                 let targetResolved = (resolvedURL.resolvingSymlinksInPath())
                 if let match = songs.first(where: { ($0.url.standardizedFileURL == targetResolved) || (($0.url.resolvingSymlinksInPath()) == targetResolved) }) {
@@ -1640,7 +1544,7 @@ struct ContentView: View {
                     continue
                 }
 
-                // On case/diacritic-insensitive file systems, compare normalized paths as a fallback
+                // On case/diacritic-insensitive file systems, fall back to comparing normalized paths.
                 let targetPathNorm = targetResolved.path.precomposedStringWithCanonicalMapping.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: .current)
                 if let match = songs.first(where: {
                     $0.url.path.precomposedStringWithCanonicalMapping.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: .current) == targetPathNorm
@@ -1652,7 +1556,6 @@ struct ContentView: View {
                     continue
                 }
 
-                // 2) Try EXTINF-based matching (Title - Artist) if available
                 if let t = extTitle {
                     let titleKey = normalizeForMatching(t)
                     var candidate: Song? = nil
@@ -1671,7 +1574,6 @@ struct ContentView: View {
                     }
                 }
 
-                // 2) Fallback to name-based matching using filename
                 let filename = (raw as NSString).lastPathComponent
                 let guess = parseTitleArtist(from: filename)
                 let titleKey = normalizeForMatching(guess.title)
@@ -1682,7 +1584,6 @@ struct ContentView: View {
                     let artistKey = normalizeForMatching(artist)
                     let keyTA = (titleKey + " " + artistKey).trimmingCharacters(in: .whitespaces)
                     if let list = titleArtistMap[keyTA] {
-                        // Prefer exact artist+title match
                         candidate = list.first
                     }
                 }
@@ -1691,22 +1592,19 @@ struct ContentView: View {
                     if list.count == 1 {
                         candidate = list.first
                     } else {
-                        // Try to disambiguate using artist name present in the path
                         let loweredPath = normalizeForMatching(raw)
                         candidate = list.first { s in
                             let artistKey = normalizeForMatching(s.artist)
                             return !artistKey.isEmpty && loweredPath.contains(artistKey)
                         }
-                        // As another fallback, try matching by filename against each song's URL (preserve non-Latin characters)
+                        // Filename fallback; preserves non-Latin characters.
                         if candidate == nil {
                             let rawFilename = (raw as NSString).lastPathComponent
                             let rawPrecomposed = rawFilename.precomposedStringWithCanonicalMapping
 
-                            // Exact case-sensitive match on precomposed strings
                             if let exact = songs.first(where: { $0.url.lastPathComponent.precomposedStringWithCanonicalMapping == rawPrecomposed }) {
                                 candidate = exact
                             } else {
-                                // Case and diacritic-insensitive match on precomposed strings
                                 candidate = songs.first { s in
                                     let lhs = s.url.lastPathComponent.precomposedStringWithCanonicalMapping.folding(options: [.diacriticInsensitive], locale: .current)
                                     let rhs = rawPrecomposed.folding(options: [.diacriticInsensitive], locale: .current)
@@ -1721,7 +1619,6 @@ struct ContentView: View {
                     importedSongs.append(match)
                     seenIDs.insert(match.id)
                 } else {
-                    // Could not match this entry; skip silently.
                 }
             }
 
@@ -1732,7 +1629,6 @@ struct ContentView: View {
                 return
             }
 
-            // Ask user to create a new playlist name
             let defaultName = url.deletingPathExtension().lastPathComponent
             let newName = suggestUniquePlaylistName(basedOn: defaultName)
             let newPlaylist = Playlist(name: newName, songs: importedSongs, isSystem: false)
@@ -1763,15 +1659,12 @@ struct ContentView: View {
     private func closeMiniPlayer() {
         isMiniPlayerActive = false
 
-        // Close mini player window
         miniPlayerWindow?.close()
         miniPlayerWindow = nil
 
-        // Show main window
         if let mainWindow = NSApp.mainWindow {
             mainWindow.makeKeyAndOrderFront(nil)
         } else {
-            // If main window reference is lost, we need to recreate the app window
             NSApp.windows.first?.makeKeyAndOrderFront(nil)
         }
 
@@ -1902,11 +1795,9 @@ struct UpNextView: View {
     private func dropZone(at index: Int) -> some View {
         let isActive = insertionIndex == index
         ZStack {
-            // Tall invisible hit area
             Rectangle()
                 .fill(Color.clear)
                 .frame(height: 12)
-            // Visible accent line when active
             if isActive {
                 Capsule()
                     .fill(.tint)
@@ -1963,12 +1854,11 @@ struct UpNextView: View {
             DispatchQueue.main.async {
                 draggingIndex = -1
                 insertionIndex = nil
-                // Destination after accounting for removal of source
                 let dest: Int
                 if src < targetIndex {
-                    dest = targetIndex - 1  // shifting down: target shifts left after removal
+                    dest = targetIndex - 1
                 } else if src == targetIndex || src == targetIndex - 1 {
-                    return  // no-op, already in position
+                    return
                 } else {
                     dest = targetIndex
                 }
@@ -2008,7 +1898,6 @@ struct UpNextView: View {
     }
 }
 
-// Song block card used in the Up Next queue
 private struct UpNextSongBlock: View {
     let song: Song
     let index: Int
@@ -2058,7 +1947,6 @@ private struct UpNextSongBlock: View {
 }
 
 
-// Lyrics view implementation
 struct LyricsView: View {
     let currentSong: Song?
     let lyrics: String

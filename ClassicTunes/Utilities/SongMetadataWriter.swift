@@ -3,7 +3,6 @@ import AVFoundation
 import CoreMedia
 import ImageIO
 
-// Errors surfaced while attempting to rewrite a track's embedded tags on disk.
 enum SongMetadataWriteError: LocalizedError {
     case unsupportedFormat
     case exportSessionUnavailable
@@ -31,23 +30,16 @@ enum SongTagField: CaseIterable {
     case composer, comment, albumArtist, grouping, compilation, bpm, artwork
 }
 
-// Rewrites a song's editable tags directly into its audio file container.
-//
-// Every format is handled by finding the container's tag/metadata region and swapping it
-// out, leaving the encoded audio bytes completely untouched:
-//   - m4a / mp4 / aac: re-muxed via `AVAssetExportSession`'s passthrough preset, which lets
-//     AVFoundation itself relocate the `moov` atom without touching sample data.
-//   - mp3: an ID3v2 tag is rewritten at the head of the file, keeping the existing tag's version.
-//   - wav: a RIFF `LIST`/`INFO` chunk is rewritten.
-//   - flac: the `VORBIS_COMMENT` metadata block is rewritten.
-//
-// Only the fields that changed are replaced. Everything else already in the file (lyrics, ratings,
-// ReplayGain, gapless data, extra pictures, custom fields...) is carried over untouched, including
-// fields this app doesn't read or display. That also means a field the app failed to read from a
-// file is never overwritten with a placeholder just because the song was saved.
+// Rewrites a song's editable tags in place by swapping the container's tag region, leaving the encoded audio
+// untouched. Only changed fields are replaced; everything else in the file (lyrics, ratings, ReplayGain, gapless
+// data, extra pictures, custom fields) is carried over, so a field the app failed to read is never overwritten
+// with a placeholder.
+//   - m4a / mp4 / aac: `AVAssetExportSession` passthrough; AVFoundation relocates `moov` without touching samples.
+//   - mp3: ID3v2 tag rewritten at the head of the file, keeping the existing tag's version.
+//   - wav: RIFF `LIST`/`INFO` chunk.
+//   - flac: `VORBIS_COMMENT` metadata block.
 enum SongMetadataWriter {
 
-    // Reports whether `write` can persist tag edits into the file at this URL.
     static func canWriteToFile(_ url: URL) -> Bool {
         switch url.pathExtension.lowercased() {
         case "m4a", "mp4", "aac", "mp3", "wav", "flac": return true
@@ -77,13 +69,8 @@ enum SongMetadataWriter {
         return changed
     }
 
-    // Dispatches to the format-appropriate tag writer for the song's file extension.
-    //
-    // - Parameters:
-    //   - song: The edited metadata to persist.
-    //   - original: The song as it was before editing. Only fields that differ from it are written.
-    //     Pass `nil` to write every field.
-    //   - url: The location of the audio file to rewrite in place.
+    // Dispatches by file extension and rewrites `url` in place. Only fields that differ from `original` are
+    // written; nil writes every field.
     static func write(_ song: Song, replacing original: Song? = nil, to url: URL) async throws {
         let changed = changedFields(from: original, to: song)
         guard !changed.isEmpty else { return }
@@ -104,13 +91,11 @@ enum SongMetadataWriter {
 
     // MARK: - Field values
 
-    // A text value, or nil if it is blank (blank means "remove the tag").
     private static func nonBlank(_ value: String?) -> String? {
         guard let value, !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
         return value
     }
 
-    // The tag value for a text-like field, or nil when the field should be absent from the file.
     private static func textValue(of field: SongTagField, in song: Song) -> String? {
         switch field {
         case .title: return nonBlank(song.title)
@@ -158,7 +143,6 @@ enum SongMetadataWriter {
     // Key spaces holding the iTunes-style atoms (`itsk`) and freeform atoms (`itlk`) of an MP4 file.
     private static let carriedMPEG4KeySpaces: Set<String> = ["itsk", "itlk"]
 
-    // The file's existing iTunes-style items, minus the ones for changed fields, plus the new values.
     private static func mergedMPEG4Metadata(
         for song: Song,
         changed: Set<SongTagField>,
@@ -188,7 +172,6 @@ enum SongMetadataWriter {
         return items
     }
 
-    // The raw identifiers an MP4 file may store this field under (including legacy alternates).
     private static func mpeg4Identifiers(for field: SongTagField) -> [String] {
         switch field {
         case .title: return [AVMetadataIdentifier.iTunesMetadataSongName.rawValue]
@@ -210,7 +193,6 @@ enum SongMetadataWriter {
         }
     }
 
-    // The new MPEG-4 atoms for one changed field (none when the field is being cleared).
     private static func mpeg4Items(for field: SongTagField, in song: Song) -> [AVMetadataItem] {
         guard let identifier = mpeg4Identifiers(for: field).first.map({ AVMetadataIdentifier(rawValue: $0) }) else { return [] }
         switch field {
@@ -270,7 +252,6 @@ enum SongMetadataWriter {
 
     // MARK: - Shared artwork helpers
 
-    // Sniffs the image container format from its leading bytes; falls back to JPEG.
     private static func imageMIMEType(for data: Data) -> String {
         if data.starts(with: [0x89, 0x50, 0x4E, 0x47]) { return "image/png" }
         return "image/jpeg"
@@ -288,15 +269,12 @@ enum SongMetadataWriter {
 
     // MARK: - MP3 (ID3v2)
 
-    // One frame of an existing ID3v2 tag, kept exactly as it was stored.
     struct ID3Frame {
         let id: String
-        // The whole frame: 10-byte header followed by the payload.
         let raw: Data
         var payload: Data { Data(raw.dropFirst(10)) }
     }
 
-    // An existing ID3v2 tag at the start of a file.
     struct ID3Tag {
         let majorVersion: UInt8
         let frames: [ID3Frame]
@@ -417,8 +395,7 @@ enum SongMetadataWriter {
         _ = try FileManager.default.replaceItemAt(url, withItemAt: tempURL)
     }
 
-    // Whether an existing frame holds a value for one of the changed fields (and is therefore
-    // superseded by the new value, or removed if the field was cleared).
+    // True when the frame holds a field being changed, so the new value supersedes it (or removes it if cleared).
     static func id3FrameIsReplaced(_ frame: ID3Frame, changed: Set<SongTagField>) -> Bool {
         switch frame.id {
         case "TIT2": return changed.contains(.title)
@@ -446,7 +423,6 @@ enum SongMetadataWriter {
         }
     }
 
-    // The picture type byte of an APIC payload: encoding, null-terminated MIME type, then the type.
     private static func id3PictureType(_ payload: Data) -> UInt8? {
         var index = 1
         while index < payload.count, payload[index] != 0 { index += 1 }
@@ -474,7 +450,6 @@ enum SongMetadataWriter {
         }
     }
 
-    // The ID3 frame for one changed field, or nil when the field is being cleared.
     private static func id3Frame(for field: SongTagField, in song: Song, version: UInt8) -> Data? {
         switch field {
         case .title: return textValue(of: field, in: song).map { id3TextFrame("TIT2", $0, version: version) }
@@ -509,7 +484,6 @@ enum SongMetadataWriter {
         return id3Frame("COMM", payload, version: version)
     }
 
-    // Picture type 0x03 ("Cover (front)") with Latin-1 encoded, empty-description payload.
     private static func id3PictureFrame(_ data: Data, version: UInt8) -> Data {
         var payload = Data([0x00]) // encoding: ISO-8859-1
         payload.append((imageMIMEType(for: data)).data(using: .isoLatin1) ?? Data())
@@ -557,7 +531,6 @@ enum SongMetadataWriter {
 
     // MARK: - WAV (RIFF LIST/INFO chunk)
 
-    // The INFO subchunk IDs used for each field (WAV has no equivalent for the others).
     private static func riffInfoID(for field: SongTagField) -> String? {
         switch field {
         case .title: return "INAM"
@@ -571,10 +544,8 @@ enum SongMetadataWriter {
         }
     }
 
-    // Rebuilds the file's top-level RIFF chunks verbatim, dropping any existing LIST/INFO chunk and
-    // appending a freshly built one. The INFO entries for fields that didn't change (and any the app
-    // doesn't manage, like software or copyright) are carried into the new chunk. `fmt ` and `data`
-    // (the audio) are untouched.
+    // Rebuilds the top-level RIFF chunks verbatim except for the LIST/INFO chunk, which is rebuilt: entries for
+    // unchanged fields and ones the app doesn't manage (software, copyright) are carried over. `fmt ` and `data` are untouched.
     private static func writeWAV(_ song: Song, changed: Set<SongTagField>, to url: URL) throws {
         let data = try Data(contentsOf: url)
         guard data.count >= 12,
@@ -620,7 +591,6 @@ enum SongMetadataWriter {
         try rebuilt.write(to: url, options: .atomic)
     }
 
-    // The (id, text bytes) pairs inside an INFO list's body (the bytes after the "INFO" marker).
     private static func parseRIFFInfoEntries(_ body: Data) -> [(id: String, payload: Data)] {
         var entries: [(id: String, payload: Data)] = []
         var offset = 0
@@ -681,7 +651,6 @@ enum SongMetadataWriter {
 
     // MARK: - FLAC (VORBIS_COMMENT metadata block)
 
-    // The Vorbis comment field names used for each field.
     private static func vorbisNames(for field: SongTagField) -> [String] {
         switch field {
         case .title: return ["TITLE"]
@@ -701,10 +670,9 @@ enum SongMetadataWriter {
         }
     }
 
-    // Rebuilds the file's metadata block chain. The existing VORBIS_COMMENT block is read and rewritten
-    // with only the changed fields replaced (every other comment, and the vendor string, is kept), and
-    // PICTURE blocks are kept unless the artwork changed, in which case only front-cover pictures are
-    // replaced. STREAMINFO and every other block keep their original order; audio frames are untouched.
+    // Rebuilds the metadata block chain. The VORBIS_COMMENT block keeps every comment and the vendor string except
+    // changed fields; PICTURE blocks are kept unless the artwork changed, which replaces only front covers. STREAMINFO
+    // and other blocks keep their order; audio frames are untouched.
     private static func writeFLAC(_ song: Song, changed: Set<SongTagField>, to url: URL) throws {
         let data = try Data(contentsOf: url)
         guard data.count >= 4, data.subdata(in: 0..<4).elementsEqual(Array("fLaC".utf8)) else {
@@ -746,7 +714,6 @@ enum SongMetadataWriter {
         }
         let audioData = data.subdata(in: offset..<data.count)
 
-        // Drop the comments for changed fields, then add their new values.
         let replacedNames = Set(changed.flatMap { vorbisNames(for: $0) })
         comments.removeAll { comment in
             guard let separator = comment.firstIndex(of: "=") else { return false }
@@ -779,7 +746,6 @@ enum SongMetadataWriter {
         try rebuilt.write(to: url, options: .atomic)
     }
 
-    // Splits a VORBIS_COMMENT payload into its vendor string and "NAME=value" comments.
     static func parseVorbisComment(_ payload: Data) throws -> (vendor: String, comments: [String]) {
         func malformed() -> SongMetadataWriteError {
             .malformedFile("This file's Vorbis comments couldn't be read safely. No changes were made.")

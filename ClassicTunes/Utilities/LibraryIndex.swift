@@ -1,33 +1,25 @@
 import Foundation
 
-// A saved copy of the parsed library, so launching doesn't mean re-reading the tags of every file.
-//
-// Each entry remembers the file's modification date and size when it was parsed. On the next scan a
-// file whose fingerprint still matches reuses its saved `Song`; only new or changed files go back
-// through AVFoundation. Artwork is not stored here (songs only hold an `ArtworkStore` key).
+// Saved parse results so launching doesn't re-read every file's tags. An entry is reused while the
+// file's fingerprint matches; artwork lives in `ArtworkStore`.
 nonisolated struct LibraryIndex: Codable {
 
     struct Entry: Codable {
         var modified: Double
         var size: Int
-        // Inode change time. The kernel updates it on any write and, unlike `modified`, it can't be
-        // set back by `touch` or `cp -p`, so an edit that preserves the modification date and size
-        // is still noticed. Entries saved before this field existed decode as `nil` and are
-        // re-parsed once.
+        // Inode change time: updated by any write and, unlike `modified`, can't be set back by `touch` or
+        // `cp -p`, so an edit that preserves modification date and size is still noticed. Nil is re-parsed.
         var changed: Double? = nil
         var song: Song
     }
 
-    // Bump when `Entry`/`Song` change in a way that makes old indexes unusable.
-    // (2: FLAC and WAV tags and artwork are now read, so songs saved by version 1 have stale values.)
-    // (3: m4a comment, track, disc, grouping and predefined genre are now read.)
+    // Bump when `Entry` or `Song` change so that old indexes become unusable.
     static let currentVersion = 3
 
     var version = LibraryIndex.currentVersion
-    // Keyed by the file's path.
     var entries: [String: Entry] = [:]
 
-    // `~/Library/Application Support/<bundle id>/library.v1.json`.
+    // `~/Library/Application Support/<bundle id>/library.v<currentVersion>.json`.
     static var defaultURL: URL? {
         guard let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else { return nil }
         let bundleID = Bundle.main.bundleIdentifier ?? "ClassicTunes"
@@ -66,7 +58,6 @@ nonisolated enum LibraryScanner {
     // task group on a large library would try to open thousands of files at once.
     static let maxConcurrentLoads = 8
 
-    // An audio file found on disk along with the values that decide whether its saved entry is current.
     struct File {
         let url: URL
         let modified: Double
@@ -75,12 +66,8 @@ nonisolated enum LibraryScanner {
         let created: Date?
     }
 
-    // Scans `folderURL` recursively.
-    //
-    // - Parameters:
-    //   - folderURL: The music folder (security-scoped access must already be active).
-    //   - indexURL: Where the index is read from and written to; `nil` disables the index.
-    // - Returns: The library's songs, in directory-enumeration order.
+    // Recursive. Security-scoped access to `folderURL` must already be active; a nil `indexURL` disables
+    // the index. Songs come back in directory-enumeration order.
     static func scan(folderURL: URL, indexURL: URL? = LibraryIndex.defaultURL) async -> [Song] {
         // Directory enumeration and index decoding are synchronous and can take a while on a big
         // library, so keep them off the caller's (usually the main) actor.
@@ -98,7 +85,6 @@ nonisolated enum LibraryScanner {
             }
         }
 
-        // Parse only the new or changed files, a few at a time.
         await withTaskGroup(of: (Int, Song?).self) { group in
             var next = 0
             func launchNext() {

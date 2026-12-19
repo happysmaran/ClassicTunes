@@ -5,20 +5,14 @@ import AppKit
 import Combine
 import CoreAudio
 
-/// The playback position, kept apart from `PlayerEngine` on purpose.
-///
-/// It changes every second while a song plays. If it were an ordinary `@Published` property of the
-/// engine, every view observing the engine (notably `ContentView`, which owns the whole library
-/// list) would be re-evaluated on each tick. Only the views that actually draw the position
-/// (the toolbar's now-playing display and the mini player) observe this object.
+/// Playback position, kept out of `PlayerEngine` because it changes every second and would re-evaluate
+/// every view observing the engine (notably `ContentView`). Only views that draw the position observe it.
 final class PlaybackClock: ObservableObject {
     /// Fraction of the song played, 0...1.
     @Published var position: Double = 0.0
 }
 
-/// Owns all audio-playback state and logic for the app as a single,
-/// process-lifetime singleton, instead of the older state living in
-/// `ContentView`'s `@State`.
+/// Owns playback state and logic as a process-lifetime singleton.
 final class PlayerEngine: ObservableObject {
     static let shared = PlayerEngine()
 
@@ -34,8 +28,7 @@ final class PlayerEngine: ObservableObject {
         get { clock.position }
         set { clock.position = newValue }
     }
-    /// Bumped whenever the player starts or stops. Views that read `player?.rate` used to refresh
-    /// only because the position ticked; this tells them when play/pause actually changes.
+    /// Bumped when playback starts or stops, so views reading `player?.rate` refresh on play/pause.
     @Published private(set) var playStateRevision = 0
     @Published var playbackDuration: Double = 1.0
     @Published var upcomingSongs: [Song] = []
@@ -111,14 +104,10 @@ final class PlayerEngine: ObservableObject {
     private var gainFactor: Float { isStableVolumeEnabled ? songGain : 1 }
     private var effectiveVolume: Float { Float(volume) * gainFactor }
 
-    /// Set (and refreshed) by ContentView every time it appears. Lets the
-    /// engine ask "what's the current library/playlist/album context" using
-    /// whatever is currently visible.
+    /// Set by ContentView each time it appears; returns the current library, playlist or album context.
     var contextProvider: (Song?) -> [Song] = { _ in [] }
 
-    /// Set (and refreshed) by ContentView every time it appears. Runs
-    /// UI-facing side effects (play counts, system playlists, lyrics)
-    /// whenever a new song starts.
+    /// Set by ContentView each time it appears; runs UI side effects (play counts, system playlists, lyrics) when a song starts.
     var onSongChanged: ((Song) -> Void)?
 
     private init() {

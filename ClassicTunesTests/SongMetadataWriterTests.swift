@@ -403,7 +403,7 @@ struct FLACWriterTests {
         var edited = original
         edited.title = "New Title"
         edited.composer = "New Composer"
-        edited.artworkData = pngA   // different from the file's front cover bytes? same bytes: still "changed" from nil
+        edited.artworkData = pngA  // // an unchanged-from-nil cover still counts as changed
         try await SongMetadataWriter.write(edited, replacing: original, to: fixture.url)
 
         let result = parse(try Data(contentsOf: fixture.url))

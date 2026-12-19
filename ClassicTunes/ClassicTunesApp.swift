@@ -1,6 +1,6 @@
 import SwiftUI
 
-// MARK: - Focused values used to wire menu commands to whichever window/scene is focused.
+// MARK: - Focused values used to wire menu commands to the focused window or scene.
 // Help taken with Claude (and also in fixing type-check errors)
 
 private struct DeletePlaylistActionKey: FocusedValueKey {
@@ -599,9 +599,7 @@ struct HelpCommands: Commands {
 
 // MARK: - Settings window helper
 
-/// Opens the Settings window by triggering the app menu's "Settings…" (⌘,) item,
-/// which works on every supported macOS version. Falls back to the responder-chain
-/// selectors if that item can't be found.
+/// Invokes the app menu's "Settings…" item, which works on every supported macOS version; falls back to responder-chain selectors.
 func openSettingsWindow() {
     NSApp.activate(ignoringOtherApps: true)
     if let appMenu = NSApp.mainMenu?.items.first?.submenu,

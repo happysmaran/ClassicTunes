@@ -1,26 +1,21 @@
 import Foundation
 
-// Represents a collection of songs within the application, such as user-created playlists or default system views.
+// A user, smart or system playlist.
 struct Playlist: Identifiable, Codable {
     
-    // The unique identifier for the playlist.
     let id: UUID
     
-    // The display name of the playlist.
     var name: String
     
-    // The collection of songs contained within this playlist.
     var songs: [Song]
     
-    // A flag indicating whether this is a default, un-deletable system playlist (e.g., "Library", "Purchased").
+    // System playlists cannot be deleted.
     var isSystem: Bool = false
     
-    // The rules defining a smart playlist, or `nil` for a regular playlist. Smart playlists don't
-    // store their songs; `songs` is recomputed from the library via `resolved(against:)`.
+    // Nil for regular playlists. Smart playlists store rules, not songs; `songs` is derived via `resolved(against:)`.
     var smartRules: SmartPlaylistRules? = nil
     
-    // System playlists are created with English names that act as stable identifiers, so the
-    // UI shows this localized label instead of `name`.
+    // System playlists use English names as stable identifiers; this is the localized label.
     var displayName: String {
         guard isSystem else { return name }
         let keys = ["Recently Played": "recentlyPlayed", "Top 25 Most Played": "top25",
@@ -29,14 +24,6 @@ struct Playlist: Identifiable, Codable {
         return NSLocalizedString("playlist.system.\(key)", comment: "")
     }
 
-    // Initializes a new Playlist instance.
-    //
-    // - Parameters:
-    //   - id: A unique identifier for the playlist. Defaults to a new UUID.
-    //   - name: The visible title of the playlist.
-    //   - songs: An initial array of `Song` objects to include in the playlist.
-    //   - isSystem: Explicitly marks if this playlist is a core system playlist. Defaults to `false`.
-    //   - smartRules: Rules making this a smart playlist. Defaults to `nil` (regular playlist).
     init(id: UUID = UUID(), name: String, songs: [Song], isSystem: Bool = false, smartRules: SmartPlaylistRules? = nil) {
         self.id = id
         self.name = name

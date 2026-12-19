@@ -2,9 +2,7 @@ import Foundation
 import AppKit
 
 extension iPodSyncEngine {
-    // MARK: Entry points
 
-    // Default per device family: see SyncMode.
     static func defaultMode(for generation: iPodGeneration) -> SyncMode {
         generation == .classic ? .additive : .mirror
     }
@@ -60,7 +58,6 @@ extension iPodSyncEngine {
 
     private func setPhase(_ phase: SyncProgress.Phase) async { await MainActor.run { progress.phase = phase } }
 
-    // MARK: Sync
 
     // Reads the device, works out what differs from `songs`, then applies only that difference
     // and writes the database once at the end.
@@ -221,9 +218,7 @@ extension iPodSyncEngine {
                 progress.phase = .done
             }
         } catch {
-            // The database is written last so on failure the device still holds the old one and
-            // only the files copied during this run get removed if needed. This is to avoid
-            // corruption
+            // Written last: on failure the device still holds the old database and only the files copied in this run are removed.
             for url in copied { try? fm.removeItem(at: url) }
             await pipeline?.discardPending()
             SyncLog.record("FAILED: \(error.localizedDescription) [\(error)]")
@@ -232,7 +227,6 @@ extension iPodSyncEngine {
         }
     }
 
-    // MARK: Single-track operations
 
     func addTrack(_ song: Song, to device: iPodDevice) async throws {
         await sync(songs: [song], to: device, mode: .additive)
@@ -259,8 +253,7 @@ extension iPodSyncEngine {
         return removed
     }
 
-    // Removes every song from the iPod: its database entries, the music files and the cover art.
-    // The Mac library is untouched. A backup of the database is saved first.
+    // The Mac library is untouched; a database backup is saved first.
     func clearDevice(_ device: iPodDevice) async {
         guard let base = resolveAccess(for: device) else {
             await setPhase(.failed(NSLocalizedString("sync.access.denied", comment: "")))

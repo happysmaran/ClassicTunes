@@ -1,15 +1,13 @@
 import Foundation
 
-// A persistent persistence coordinator managing the reading, writing, and lifecycle migration of playlists to disk.
+// Reads and writes the playlists file, keeping one backup and importing playlists from earlier UserDefaults storage.
 final class PlaylistStore {
 
-    // The global singleton reference access point across the thread environment workspace.
     static let shared = PlaylistStore()
 
-    // The local target name designating the isolated data format layout structure.
     private let fileName = "userPlaylists.v1.json"
 
-    // Legacy keys tracking older data storage points marked for active filesystem migration.
+    // Where playlists were stored before the JSON file; read once by `migrateIfNeeded`.
     private let userDefaultsKeys = ["userPlaylists.v1", "playlists"]
 
     // Overrides where the playlists file lives (used by tests); `nil` means Application Support.
@@ -19,9 +17,6 @@ final class PlaylistStore {
         self.directoryOverride = directory
     }
 
-    // Resolves the uniform resource path mapping out the Application Support subdirectory assigned to this sandbox app environment.
-    //
-    // - Returns: A platform file target system url address reference, or `nil` if workspace directories fail creation hooks.
     private func playlistsFileURL() -> URL? {
         do {
             let fm = FileManager.default
@@ -48,18 +43,14 @@ final class PlaylistStore {
         fileURL.appendingPathExtension("bak")
     }
 
-    // Pulls structural array models back out from the binary file stream registers while executing legacy schema checks.
-    //
-    // A file that exists but can't be decoded is never silently treated as "no playlists": it is set
-    // aside (so the next save can't overwrite it) and the backup is tried instead.
-    //
-    // - Returns: A decoded matrix collection array containing the saved structural `Playlist` objects.
+    // An existing file that can't be decoded is set aside (so the next save can't overwrite it) and the
+    // backup is tried instead; it is never treated as "no playlists".
     func load() -> [Playlist] {
         migrateIfNeeded()
         guard let fileURL = playlistsFileURL() else { return [] }
 
         guard FileManager.default.fileExists(atPath: fileURL.path) else {
-            return []   // First launch, or nothing saved yet.
+            return []
         }
 
         do {
@@ -83,18 +74,13 @@ final class PlaylistStore {
         return []
     }
 
-    // Converts active memory configuration elements into structured structural notation strings and writes them to a file safely.
-    //
-    // This engine utilizes atomic backup writing steps (`.atomic`) to fully insulate parameters against file corruption events during unexpected system drops.
-    //
-    // - Parameter playlists: Structural content registry maps marked for physical file commitment.
     func save(_ playlists: [Playlist]) {
         guard let fileURL = playlistsFileURL() else { return }
         do {
             let encoder = JSONEncoder()
             let data = try encoder.encode(playlists)
 
-            // Keep the previous version around so a bad write (or a bug) is recoverable.
+            // A bad write (or a bug) stays recoverable from the previous version.
             let fm = FileManager.default
             if fm.fileExists(atPath: fileURL.path) {
                 let backupURL = backupFileURL(for: fileURL)
@@ -103,7 +89,6 @@ final class PlaylistStore {
             }
 
             try data.write(to: fileURL, options: [.atomic])
-            // Ensure we do not keep oversized data in UserDefaults
             let defaults = UserDefaults.standard
             for key in userDefaultsKeys {
                 if defaults.object(forKey: key) != nil {
@@ -115,10 +100,8 @@ final class PlaylistStore {
         }
     }
 
-    // Decodes a playlists file and moves its songs onto path-derived IDs.
-    //
-    // Playlists saved by older versions hold songs with random per-scan IDs that no longer match the
-    // library (or the play history); recomputing the ID from each song's path re-links them.
+    // Songs saved with random per-scan IDs no longer match the library or play history; recomputing
+    // each ID from the song's path re-links them.
     private func decodePlaylists(at url: URL) throws -> [Playlist] {
         let data = try Data(contentsOf: url)
         var playlists = try JSONDecoder().decode([Playlist].self, from: data)
@@ -141,9 +124,6 @@ final class PlaylistStore {
         }
     }
 
-    // A one-time safety check tracking structural database evolution changes.
-    //
-    // Evaluates whether legacy layout data vectors reside under past preference registries; if discovered, it parses, checks structural formatting stability, maps to file blocks, and clears long-term preference memory blocks.
     private func migrateIfNeeded() {
         guard let fileURL = playlistsFileURL() else { return }
         let fm = FileManager.default
@@ -153,11 +133,9 @@ final class PlaylistStore {
         for key in userDefaultsKeys {
             if let data = defaults.data(forKey: key) {
                 do {
-                    // Validate by decoding before writing to disk
                     let decoder = JSONDecoder()
                     _ = try decoder.decode([Playlist].self, from: data)
                     try data.write(to: fileURL, options: [.atomic])
-                    // Clear the large value from UserDefaults after successful migration
                     defaults.removeObject(forKey: key)
                     print("PlaylistStore: Migrated playlists from UserDefaults key '\(key)' to \(fileURL.path)")
                     return

@@ -206,7 +206,7 @@ struct WAVReaderTests {
 @MainActor
 struct LosslessTagRoundTripTests {
 
-    // The scenario from the original bug: tag a real FLAC/WAV in the app, then load it back.
+    // Tags a real FLAC/WAV through the app's writer, then loads it back.
     @Test(arguments: [AudioFixtureFormat.flac, AudioFixtureFormat.wav])
     func tagsWrittenByTheAppAreReadBack(format: AudioFixtureFormat) async throws {
         let directory = try makeScratchDirectory()

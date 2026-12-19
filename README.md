@@ -11,16 +11,16 @@ After the UI overhaul of the Music app in macOS 26 diverged from the long-standi
 - Playlists and Smart Playlists (with smart m3u support)
 - Tunes Store (via the iTunes API)
 - Lyrics support (with lrclib or metadata)
-- iPod Syncing (1st-2nd gen Shuffles for now)
+- iPod syncing for Shuffles, Classics, Minis and Nanos (1st–4th generation), with automatic conversion of FLAC, Ogg and Opus
+- Movies and TV Shows in list and grid views, with a separate video player window (MP4, M4V, MOV)
+- FLAC, Ogg Vorbis and Opus playback
+- Duplicate finder, metadata editor and equalizer
 - Discord Rich Presence (with MusicPresence)
 - Color and theme customization
-- Classic iTunes 7–10 aesthetics
-
-I ran out of things to say.
 
 ## Download
 
-**[Download ClassicTunes 1.4](https://github.com/happysmaran/ClassicTunes/releases/download/1.4/ClassicTunes.zip)** · [Website](https://classictunes.smaran-vallabhaneni.com/) · [All releases](https://github.com/happysmaran/ClassicTunes/releases)
+**[Download the latest release](https://github.com/happysmaran/ClassicTunes/releases/latest)** · [Website](https://classictunes.smaran-vallabhaneni.com/) · [All releases](https://github.com/happysmaran/ClassicTunes/releases)
 
 **System requirements:** macOS 14 Sonoma or later, Apple Silicon (M-series and A-series).
 
@@ -44,7 +44,7 @@ The app and the website are available in 11 languages: English, 简体中文, Fr
 </p>
 
 <p align="center">
-  <img src="docs/assets/ipo_syncing.png" width="49%" alt="iPod syncing (1st-2nd gen Shuffles)" />
+  <img src="docs/assets/ipo_syncing.png" width="49%" alt="iPod syncing" />
   <img src="docs/assets/discord_rpc.png" width="49%" alt="Discord Rich Presence (with MusicPresence)" />
 </p>
 

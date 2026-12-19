@@ -139,7 +139,6 @@ struct SidebarView: View {
                     }
                 }
                 
-                // The sheet lets the user choose between a regular and a smart playlist.
                 Button(action: {
                     showNewPlaylistSheet = true
                 }) {
@@ -158,7 +157,6 @@ struct SidebarView: View {
         }
     }
     
-    // Stupid type-checking thing why aaaaaaaaaaaaaaaaaaaaaaaaaaa
     
     private func handleDrop(providers: [NSItemProvider], for playlist: Playlist) -> Bool {
         // Smart playlists are rule-driven; songs can't be dropped into them.
@@ -197,7 +195,6 @@ struct SidebarView: View {
         }
 
         group.notify(queue: .main) {
-            // Clear hover state and select playlist so user sees updates immediately
             withAnimation { dropHoverPlaylistID = nil }
             if handled {
                 selectedPlaylistID = playlist.id
@@ -243,9 +240,7 @@ struct ITunesSidebarButtonStyle: ButtonStyle {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.themeColor) private var themeColor
 
-    // A richer 3-stop version of the classic Aqua "lickable" blue, deepest
-    // in the middle so the glass-shine overlay above it has real contrast
-    // to catch the light against.
+    // Deepest in the middle so the glass-shine overlay has contrast to catch the light.
     private var selectionColors: [Color] {
         // Any non-default theme derives the same light/mid/deep ramp from its own color.
         if themeColor != .iTunesBlue {
@@ -289,9 +284,7 @@ struct ITunesSidebarButtonStyle: ButtonStyle {
                     )
                 )
                 .overlay(
-                    // Faint glass-shine over the top edge only — just enough
-                    // to keep the pill from looking perfectly flat, without
-                    // the more pronounced glossy "reflection" band it had before.
+                    // Faint glass shine over the top edge only.
                     RoundedRectangle(cornerRadius: 6, style: .continuous)
                         .fill(
                             LinearGradient(

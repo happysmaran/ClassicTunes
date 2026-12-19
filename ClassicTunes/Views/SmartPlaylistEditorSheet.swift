@@ -3,10 +3,8 @@ import SwiftUI
 // A modal sheet for building or editing a smart playlist's name, rules, and optional limit.
 struct SmartPlaylistEditorSheet: View {
 
-    // The playlist being edited, or `nil` when creating a new one.
     let existing: Playlist?
 
-    // Called with the finished playlist when the user confirms.
     let onSave: (Playlist) -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -107,7 +105,6 @@ struct SmartPlaylistEditorSheet: View {
     }
 }
 
-// One editable rule: field, operator, value(s), and a remove button.
 private struct SmartRuleRow: View {
     @Binding var rule: SmartRule
     let onRemove: () -> Void

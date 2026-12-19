@@ -3,15 +3,13 @@ import AVKit
 import AVFoundation
 import AppKit
 
-// A data transport container mapping out top-level response payloads returned from the iTunes Search API web endpoint[span_3](start_span)[span_3](end_span).
+// Response envelope of the iTunes Search API.
 struct iTunesSearchResponse: Codable {
-    // The absolute cardinality count describing items contained within the server's return envelope[span_4](start_span)[span_4](end_span).
     let resultCount: Int
-    // The structural array matrix holding discrete result item models populated by the response[span_5](start_span)[span_5](end_span).
     let results: [iTunesItem]
 }
 
-// A flexible, decodable model representation mapping out unified store entity properties from the Tunes Store catalog[span_6](start_span)[span_6](end_span).
+// A Tunes Store catalog item: song, album, movie, book, etc.
 struct iTunesItem: Codable, Identifiable {
     let trackId: Int?
     let collectionId: Int?
@@ -21,19 +19,18 @@ struct iTunesItem: Codable, Identifiable {
     let collectionName: String?
     let artistName: String?
     
-    // Categorization label identifying asset types such as "song", "album", "music-video", etc[span_7](start_span)[span_7](end_span).
+    // e.g. "song", "album", "music-video"
     let kind: String?
     let trackNumber: Int?
     let trackCount: Int?
     let discNumber: Int?
     let discCount: Int?
     
-    // Remote address locator supplying temporary 30-second audio stream segments[span_8](start_span)[span_8](end_span).
+    // 30-second audio preview.
     let previewUrl: String?
     let artworkUrl100: String?
     let artworkUrl600: String?
     
-    // Direct deeper link context to access assets within Apple's first-party environment applications[span_9](start_span)[span_9](end_span).
     let trackViewUrl: String?
     let collectionViewUrl: String?
     
@@ -46,17 +43,14 @@ struct iTunesItem: Codable, Identifiable {
     let primaryGenreName: String?
     let releaseDate: String?
     
-    // Evaluates structural identities to establish a unique identification signature for the view layer[span_10](start_span)[span_10](end_span).
     var id: String {
         "\(trackId ?? collectionId ?? artistId ?? 0)_\(trackName ?? "")"
     }
     
-    // Inspects resolution definitions to return the largest dimensional asset available[span_11](start_span)[span_11](end_span).
     var bestArtworkURL: String? {
         artworkUrl600 ?? artworkUrl100
     }
     
-    // Normalizes descriptive strings depending on underlying media types to display clear view values[span_12](start_span)[span_12](end_span).
     var displayTitle: String {
         if kind == "album" || kind?.contains("album") == true {
             return collectionName ?? trackName ?? NSLocalizedString("store.unknown", comment: "")
@@ -64,20 +58,17 @@ struct iTunesItem: Codable, Identifiable {
         return trackName ?? collectionName ?? NSLocalizedString("store.unknown", comment: "")
     }
     
-    // Exposes fallback creator tags assigned to the localized record[span_13](start_span)[span_13](end_span).
     var displaySubtitle: String {
         artistName ?? ""
     }
 }
 
-// A comprehensive workspace viewport that implements asynchronous network lookups against Apple Store assets[span_14](start_span)[span_14](end_span).
 struct iTunesStoreView: View {
     @State private var searchText: String = ""
     @State private var results: [iTunesItem] = []
     @State private var isLoading: Bool = false
     @State private var selectedMedia: String = "music"
     
-    // Translatable localized mapping vectors defining query category targets passed down to endpoint query items[span_15](start_span)[span_15](end_span).
     let mediaOptions = [
         (NSLocalizedString("store.media.music", comment: "music"), "music"),
         (NSLocalizedString("store.media.movies", comment: "movies"), "movie"),
@@ -115,7 +106,6 @@ struct iTunesStoreView: View {
         }
     }
 
-    // Title, media picker and search field grouped into one toolbar-like header.
     private var header: some View {
         VStack(spacing: 12) {
             Text("store.title")
@@ -178,7 +168,6 @@ struct iTunesStoreView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    // Assembles an asynchronous HTTP transport worker that dispatches query streams directly to Apple servers[span_16](start_span)[span_16](end_span).
     private func performSearch() {
         guard !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             results = []
@@ -221,9 +210,7 @@ struct iTunesStoreView: View {
     }
 }
 
-// A graphical interface component mapping layout cells, text items, artwork items, and buttons for store data[span_24](start_span)[span_24](end_span).
 struct StoreItemView: View {
-    // The structural information source map containing server metadata[span_25](start_span)[span_25](end_span).
     let item: iTunesItem
     
     @ObservedObject private var engine = PlayerEngine.shared

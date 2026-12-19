@@ -1,11 +1,7 @@
 import Foundation
 
-// Tags read straight from a file's own metadata structures.
-//
-// AVFoundation exposes FLAC (Vorbis comments) and WAV (RIFF INFO) tags under key spaces that
-// `Song.load` doesn't map, so those files used to load with the filename as the title and
-// "Unknown Artist". Reading the structures directly is deterministic, case-insensitive for Vorbis
-// field names, and also finds FLAC cover art.
+// Tags read directly from FLAC (Vorbis comments, cover art), WAV (RIFF INFO) and Ogg files, whose tags
+// AVFoundation exposes under key spaces `Song.load` doesn't map.
 nonisolated struct EmbeddedTags: Equatable {
     var title: String?
     var artist: String?
@@ -220,13 +216,11 @@ nonisolated enum EmbeddedTagReader {
 
     // MARK: - Helpers
 
-    // The integer at the start of "3" or "3/12".
     private static func leadingInt(_ text: String) -> Int? {
         let head = text.split(separator: "/", maxSplits: 1).first.map(String.init) ?? text
         return Int(head.trimmingCharacters(in: .whitespaces))
     }
 
-    // Moves the read position forward without reading the bytes.
     private static func skip(_ handle: FileHandle, by length: Int) -> Bool {
         guard let position = try? handle.offset() else { return false }
         return (try? handle.seek(toOffset: position + UInt64(length))) != nil

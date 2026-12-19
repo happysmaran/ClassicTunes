@@ -28,7 +28,6 @@ final class AudioAnalyzer {
     private let lock = NSLock()
     private var _isActive = false
 
-    // Output, guarded by `lock`.
     private var bands = [Float](repeating: 0, count: AudioAnalyzer.bandCount)
     private var waveform = [Float](repeating: 0, count: AudioAnalyzer.waveformCount)
     private var level: Float = 0
@@ -65,7 +64,6 @@ final class AudioAnalyzer {
         return Snapshot(bands: bands, waveform: waveform, level: level)
     }
 
-    // Clears the display, e.g. when playback stops.
     func reset() {
         lock.lock()
         bands = [Float](repeating: 0, count: Self.bandCount)
@@ -98,7 +96,6 @@ final class AudioAnalyzer {
 
         vDSP_vmul(input, 1, window, 1, &input, 1, vDSP_Length(n))
 
-        // Real FFT: pack even/odd samples into split complex, transform, take magnitudes.
         real.withUnsafeMutableBufferPointer { realPtr in
             imag.withUnsafeMutableBufferPointer { imagPtr in
                 var split = DSPSplitComplex(realp: realPtr.baseAddress!, imagp: imagPtr.baseAddress!)
@@ -112,7 +109,6 @@ final class AudioAnalyzer {
             }
         }
 
-        // Group bins into log-spaced bands and convert to a 0...1 dB-scaled height.
         for b in 0..<Self.bandCount {
             let lo = bandEdges[b]
             let hi = max(lo + 1, bandEdges[b + 1])

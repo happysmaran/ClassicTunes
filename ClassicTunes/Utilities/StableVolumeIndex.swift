@@ -2,11 +2,9 @@ import Foundation
 import AVFoundation
 import Combine
 
-// The loudness index behind "Stable Volume". Like iTunes' Sound Check, every song in the
-// library is measured once when the option is turned on; the results are saved to disk and
-// only songs that are new or changed since the last run get measured again.
-// AVPlayer can only attenuate (volume is capped at 1.0), so songs louder than the
-// target are turned down and quieter songs are left alone.
+// Loudness index behind "Stable Volume". Each song is measured once and the result saved; only new or
+// changed songs are measured again. AVPlayer can only attenuate (volume caps at 1.0), so louder songs
+// are turned down to the target and quieter ones are left alone.
 @MainActor
 final class StableVolumeIndex: ObservableObject {
     static let shared = StableVolumeIndex()
@@ -19,7 +17,6 @@ final class StableVolumeIndex: ObservableObject {
         var size: Int
     }
 
-    // Progress of the index build, shown in Settings.
     @Published private(set) var isAnalyzing = false
     @Published private(set) var completed = 0
     @Published private(set) var total = 0
@@ -31,7 +28,6 @@ final class StableVolumeIndex: ObservableObject {
     private static let maxAttenuation: Float = 12
     // Length of the section of each song that gets measured.
     private nonisolated static let sampleSeconds: Double = 30
-    // Songs measured at the same time while building the index.
     private static let concurrency = 2
 
     private var libraryURLs: [URL] = []
@@ -43,7 +39,6 @@ final class StableVolumeIndex: ObservableObject {
 
     // MARK: - Summary for Settings
 
-    // How many analyzed songs get turned down at all.
     var adjustedCount: Int {
         entries.values.filter { Self.attenuation(for: $0.level) > 0.5 }.count
     }
@@ -56,7 +51,6 @@ final class StableVolumeIndex: ObservableObject {
         resync()
     }
 
-    // Re-checks the last known library against the saved index, measuring only what's missing or changed.
     func resync() {
         guard UserDefaults.standard.bool(forKey: "isStableVolumeEnabled") else {
             task?.cancel()

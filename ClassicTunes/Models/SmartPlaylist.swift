@@ -1,13 +1,11 @@
 import Foundation
 
-// A song attribute that a smart playlist rule can test.
 enum SmartRuleField: String, Codable, CaseIterable, Identifiable {
     case title, artist, album, albumArtist, genre, composer, grouping, comment
     case year, playCount, bpm, trackNumber, discNumber, duration
 
     var id: String { rawValue }
 
-    // Whether the field is compared numerically (otherwise it is compared as text).
     var isNumeric: Bool {
         switch self {
         case .year, .playCount, .bpm, .trackNumber, .discNumber, .duration: return true
@@ -19,17 +17,13 @@ enum SmartRuleField: String, Codable, CaseIterable, Identifiable {
         NSLocalizedString("smartPlaylist.field.\(rawValue)", comment: "smart playlist field")
     }
 
-    // The operators that make sense for this field.
     var availableOperators: [SmartRuleOperator] {
         isNumeric ? SmartRuleOperator.numericOperators : SmartRuleOperator.textOperators
     }
 }
 
-// How a rule compares a song attribute to the rule's value.
 enum SmartRuleOperator: String, Codable, CaseIterable, Identifiable {
-    // Text
     case contains, doesNotContain, `is`, isNot, startsWith, endsWith
-    // Numeric
     case equals, notEquals, greaterThan, lessThan, inRange
 
     var id: String { rawValue }
@@ -42,16 +36,15 @@ enum SmartRuleOperator: String, Codable, CaseIterable, Identifiable {
     }
 }
 
-// A single "field operator value" condition.
 struct SmartRule: Identifiable, Codable, Hashable {
     var id = UUID()
     var field: SmartRuleField = .artist
     var op: SmartRuleOperator = .contains
     var value: String = ""
-    // Upper bound, only used by the `inRange` operator.
+    // Used only by `inRange`.
     var secondValue: String = ""
 
-    // Whether the rule has enough input to be evaluated. Incomplete rules are ignored.
+    // Incomplete rules are ignored when evaluating.
     var isComplete: Bool {
         let first = value.trimmingCharacters(in: .whitespaces)
         if first.isEmpty { return false }
@@ -122,7 +115,6 @@ struct SmartRule: Identifiable, Codable, Hashable {
     }
 }
 
-// How a limited smart playlist chooses which songs to keep.
 enum SmartLimitSelection: String, Codable, CaseIterable, Identifiable {
     case random, mostPlayed, leastPlayed, title, artist, album, newestYear, oldestYear
 
@@ -133,16 +125,13 @@ enum SmartLimitSelection: String, Codable, CaseIterable, Identifiable {
     }
 }
 
-// The full definition of a smart playlist: its rules plus optional limit.
 struct SmartPlaylistRules: Codable, Hashable {
     var rules: [SmartRule] = [SmartRule()]
-    // When true every rule must match; otherwise any one rule is enough.
     var matchAll: Bool = true
     var limitEnabled: Bool = false
     var limit: Int = 25
     var selection: SmartLimitSelection = .mostPlayed
 
-    // Evaluates the rules against the library and applies the optional limit.
     func songs(from library: [Song]) -> [Song] {
         let active = rules.filter { $0.isComplete }
         var seen = Set<UUID>()
@@ -170,9 +159,7 @@ struct SmartPlaylistRules: Codable, Hashable {
 extension Playlist {
     var isSmart: Bool { smartRules != nil }
 
-    // Returns the playlist with its songs filled in from the library when it is a smart playlist.
-    // Regular and system playlists are returned unchanged, so callers (display, M3U export) treat
-    // every playlist type the same way.
+    // Fills in `songs` for smart playlists; other playlists are returned unchanged, so display and M3U export treat all types alike.
     func resolved(against library: [Song]) -> Playlist {
         guard let rules = smartRules else { return self }
         var copy = self

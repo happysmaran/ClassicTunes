@@ -2,9 +2,7 @@ import SwiftUI
 import Combine
 import UniformTypeIdentifiers
 
-// The set of selectable app theme (accent) colors, offered as a picker in Settings.
-// `system` tracks the user's macOS accent/highlight color preference (NSColor.controlAccentColor)
-// instead of a fixed value, so the app matches whatever the user picks in System Settings.
+// Selectable accent colors. `system` follows the macOS accent color instead of a fixed value.
 enum ThemeColorOption: String, CaseIterable, Identifiable {
     case system, blue, graphite, red, orange, yellow, green, purple, pink
 
@@ -24,8 +22,7 @@ enum ThemeColorOption: String, CaseIterable, Identifiable {
         }
     }
 
-    // The macOS accent color except if it uses stock macOS blue it is swapped
-    // for iTunes blue
+    // The macOS accent color, except stock macOS blue is swapped for iTunes blue.
     private static var systemAccentColor: Color {
         let accent = NSColor.controlAccentColor.usingColorSpace(.sRGB)
         let stockBlue = NSColor.systemBlue.usingColorSpace(.sRGB)
@@ -75,26 +72,21 @@ extension Color {
     }
 }
 
-// A centralized lifecycle coordinator that maps user skin selections onto core platform window rails.
 final class AppearanceManager: ObservableObject {
-    // Long-term backing reference key mapping preference selections.
     @AppStorage("appAppearance") var appAppearance: String = "system" {
         didSet {
-            // Guarantee layout mutations happen inside the Main Actor context loop
             Task { @MainActor in
                 applyAppearance()
             }
         }
     }
 
-    // Persisted theme (accent) color selection, applied app-wide via `.tint(...)`.
     @AppStorage("appThemeColor") var themeColorName: String = ThemeColorOption.blue.rawValue {
         didSet {
             objectWillChange.send()
         }
     }
 
-    // Resolves the persisted theme color name to an actual SwiftUI Color.
     var themeColor: Color {
         (ThemeColorOption(rawValue: themeColorName) ?? .blue).color
     }
@@ -119,7 +111,6 @@ final class AppearanceManager: ObservableObject {
         }
     }
 
-    // Evaluates preference state metrics to yield clear conditional style frames for SwiftUI views.
     func currentColorScheme() -> ColorScheme? {
         switch appAppearance {
         case "light": return .light
@@ -128,10 +119,8 @@ final class AppearanceManager: ObservableObject {
         }
     }
 
-    // Iterates through every application window lane to transition interface properties safely.
     @MainActor
     func applyAppearance() {
-        // Resolve target Aqua styles depending on exact string key tokens
         let appearanceName: NSAppearance.Name
         switch appAppearance {
         case "light":
@@ -139,20 +128,18 @@ final class AppearanceManager: ObservableObject {
         case "dark":
             appearanceName = .darkAqua
         default:
-            // Fall back to standard native system environment styling definitions
             appearanceName = .vibrantDark
         }
         
         let targetAppearance = NSAppearance(named: appearanceName)
         
-        // Iterate through ALL windows instead of just the leading array index
+        // Every window, not only the first one.
         for window in NSApplication.shared.windows {
             if window.appearance != targetAppearance {
                 window.appearance = targetAppearance
             }
         }
         
-        // Notify downstream SwiftUI layout paths to redraw their content matrices
         objectWillChange.send()
     }
 }

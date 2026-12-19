@@ -1,7 +1,6 @@
 import Foundation
 
-// Movies and TV episodes are kept apart because the sidebar lists them separately and an
-// episode is identified by show, season and number rather than by title alone.
+// Movies and TV episodes are listed separately; an episode is identified by show, season and number.
 nonisolated enum VideoKind: String, CaseIterable, Codable {
     case movie
     case tvShow
@@ -23,7 +22,6 @@ nonisolated struct VideoItem: Identifiable, Hashable {
 
     var resolutionLabel: String { width > 0 && height > 0 ? "\(width)×\(height)" : "" }
 
-    // Episodes read as "Show · S1E3" under the title so a grid of thumbnails stays identifiable.
     var subtitle: String {
         if kind == .tvShow {
             var parts: [String] = []
@@ -35,8 +33,7 @@ nonisolated struct VideoItem: Identifiable, Hashable {
     }
 }
 
-// What the pop-out player window is opened with. It carries the path rather than the item so
-// the value stays Codable, which window scenes require.
+// Carries a path rather than a `VideoItem` because window scenes require a Codable value.
 nonisolated struct VideoPlayRequest: Codable, Hashable {
     var path: String
     var title: String

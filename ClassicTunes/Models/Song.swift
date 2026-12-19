@@ -3,73 +3,51 @@ import AVFoundation
 import AppKit
 import CryptoKit
 
-// Represents a single audio track within the application along with its associated metadata and artwork.
 nonisolated struct Song: Identifiable, Codable, Hashable {
     
-    // Identifies the song. Derived from the file's path (see `stableID(for:)`) rather than random, so
-    // play counts, history and playlist membership still match after the library is rescanned.
+    // Derived from the file path (see `stableID(for:)`) so play counts and playlist membership survive rescans.
     var id: UUID
 
-    // The local file system URL pointing to the audio file.
     let url: URL
     
-    // The title of the track. Defaults to the filename if metadata is missing.
+    // Falls back to the filename when untagged.
     var title: String
     
-    // The artist who performed the track.
     var artist: String
     
-    // The album name the track belongs to.
     var album: String
     
-    // The musical genre of the track.
     var genre: String
     
-    // The position of the track within its album or disc sequence.
     var trackNumber: Int? = nil
     
-    // The disc index if the track belongs to a multi-disc set.
     var discNumber: Int? = nil
     
-    // The release or recording year.
     var year: String? = nil
     
-    // The composer of the piece.
     var composer: String? = nil
     
-    // An optional user or encoder comment stored in the metadata.
     var comment: String? = nil
     
-    // The album-level artist, used when the track artist differs from the album's primary credit (e.g. compilations, features).
     var albumArtist: String? = nil
     
-    // A free-form grouping/work name, distinct from genre (e.g. a classical movement or concept grouping).
     var grouping: String? = nil
     
-    // Whether this track is considered part of a various-artists compilation album.
     var compilation: Bool = false
     
-    // Tempo of the track in beats per minute.
     var bpm: Int? = nil
     
-    // The total duration of the track in seconds.
     var duration: TimeInterval? = nil
     
-    // The number of times this song has been fully played back.
     var playCount: Int = 0
     
-    // Identifies this song's artwork in `ArtworkStore`. The image bytes themselves are not part of the
-    // song, so copies of a song (playlists, queues, drag payloads) stay small.
+    // Key into `ArtworkStore`; keeps copies of a song (playlists, queues, drag payloads) small.
     var artworkKey: String? = nil
 
-    // When the file was added to the library (its creation date), captured during the scan so
-    // "Recently Added" doesn't have to stat every file again.
+    // File creation date, captured during the scan so "Recently Added" needn't stat every file.
     var dateAdded: Date? = nil
 
-    // Initializes a new Song instance with full control over metadata parameters.
-    //
-    // - Parameter id: Defaults to an ID derived from `url`, so the same file always gets the same ID.
-    // - Parameter artworkData: Stored in `ArtworkStore`; the song keeps only the resulting key.
+    // `id` defaults to one derived from `url`. `artworkData` goes to `ArtworkStore`; the song keeps only the key.
     init(
         id: UUID? = nil,
         url: URL,
@@ -117,11 +95,8 @@ nonisolated struct Song: Identifiable, Codable, Hashable {
 // MARK: - Stable identity
 
 nonisolated extension Song {
-    // A deterministic ID for the file at `url`: the same path always yields the same UUID.
-    //
-    // Song IDs used to be random per scan, so everything keyed by ID (play counts, history, playlist
-    // membership) was orphaned on every relaunch. The path is normalized first so the same file
-    // reached through differently-composed Unicode or a `..` segment doesn't get two identities.
+    // Same path, same UUID, so everything keyed by song ID survives rescans. The path is normalized so
+    // differently-composed Unicode or `..` segments don't create two identities.
     static func stableID(for url: URL) -> UUID {
         let path = url.standardizedFileURL.path.precomposedStringWithCanonicalMapping
         var bytes = Array(SHA256.hash(data: Data(path.utf8)).prefix(16))
@@ -133,8 +108,7 @@ nonisolated extension Song {
         ))
     }
 
-    // The same song with its ID recomputed from its path. Used to migrate songs that were saved
-    // (in playlists) back when IDs were random.
+    // Recomputes the ID from the path, to migrate songs saved with random IDs.
     func withStableID() -> Song {
         var copy = self
         copy.id = Song.stableID(for: url)
@@ -145,18 +119,15 @@ nonisolated extension Song {
 // MARK: - Artwork
 
 nonisolated extension Song {
-    // The embedded album artwork bytes, read from (and written to) `ArtworkStore`.
     var artworkData: Data? {
         get { artworkKey.flatMap { ArtworkStore.shared.data(for: $0) } }
         set { artworkKey = newValue.map { ArtworkStore.shared.store($0) } }
     }
 
-    // The full-size artwork image, decoded once and cached.
     var artworkImage: NSImage? {
         artworkKey.flatMap { ArtworkStore.shared.image(for: $0) }
     }
 
-    // A downscaled artwork image for grids and small views.
     func artworkThumbnail(maxPixelSize: Int = 300) -> NSImage? {
         artworkKey.flatMap { ArtworkStore.shared.thumbnail(for: $0, maxPixelSize: maxPixelSize) }
     }
@@ -168,13 +139,12 @@ nonisolated extension Song {
     private enum CodingKeys: String, CodingKey {
         case id, url, title, artist, album, genre, trackNumber, discNumber, year, composer, comment
         case albumArtist, grouping, compilation, bpm, duration, playCount, artworkKey, dateAdded
-        // Written by earlier versions, which embedded the artwork bytes in every song. Read-only.
+        // Read-only: older saves embedded artwork bytes in the song; they move into `ArtworkStore`.
         case legacyArtworkData = "artworkData"
     }
 
-    // Tolerant decoding: every field added after the first release is optional on disk, so a file
-    // saved by an older version still loads instead of failing (and discarding the whole playlist
-    // file) over a missing key. Artwork embedded by older versions is moved into `ArtworkStore`.
+    // Every field added after the first release is optional on disk, so older saved files still load
+    // instead of losing the whole playlist file over a missing key.
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         let url = try c.decode(URL.self, forKey: .url)
@@ -228,19 +198,10 @@ nonisolated extension Song {
 }
 
 extension Song {
-    // Asynchronously extracts embedded metadata from an audio file URL to construct a new `Song` entry.
-    //
-    // This utilizes modern `AVFoundation` async asset loading APIs to pull both tag-format-agnostic
-    // common metadata and raw file format specific tags (such as ID3 and MP4 atoms) concurrently.
-    //
-    // - Parameters:
-    //   - url: The file system path to the audio track.
-    //   - dateAdded: The file's creation date, if the caller already has it from a directory scan.
-    // - Returns: A fully-populated `Song` structural model. Embedded artwork is saved to `ArtworkStore`.
-    // - Throws: An error if the asset cannot read structural metadata property states.
+    // Reads tags and artwork (saved to `ArtworkStore`) from `url`. `dateAdded` is the creation date
+    // when the caller already has it from a directory scan. Throws if the metadata can't be read.
     static func load(from url: URL, dateAdded: Date? = nil) async throws -> Song {
-        // Ogg Vorbis and Opus are outside AVFoundation, so their tags and length come from the
-        // bundled decoder instead.
+        // AVFoundation can't open Ogg Vorbis/Opus; tags and length come from the bundled decoder.
         if OggAudio.isOgg(url) {
             guard let info = OggAudio.scan(url) else { throw OggAudio.DecodeError("\(url.lastPathComponent) is not a readable Ogg Vorbis or Opus file.") }
             let tags = info.tags
@@ -266,12 +227,10 @@ extension Song {
         }
         let asset = AVURLAsset(url: url)
 
-        // Load duration and both metadata collections in one async call each.
         let duration     = try await asset.load(.duration).seconds
-        let commonItems  = try await asset.load(.commonMetadata)   // tag-format-agnostic
-        let allItems     = try await asset.load(.metadata)         // raw tag access (ID3 / MP4 / etc.)
+        let commonItems  = try await asset.load(.commonMetadata)
+        let allItems     = try await asset.load(.metadata)
 
-        // Pull values out of the common keyspace first (works across MP3, AAC, FLAC, etc.)
         var title    = url.deletingPathExtension().lastPathComponent
         var artist   = "Unknown Artist"
         var album    = "Unknown Album"
@@ -282,7 +241,6 @@ extension Song {
         var artworkData: Data?   = nil
 
         for item in commonItems {
-            // '.load(.value)' is the modern replacement for the deprecated `.value` property
             guard let value = try? await item.load(.value) else { continue }
 
             switch item.commonKey {
@@ -325,49 +283,41 @@ extension Song {
             if let key = item.key as? String {
                 switch key {
 
-                // Track number — stored as "n" or "n/total" in ID3
+                // Track number: "n" or "n/total"
                 case "TRCK":
                     trackNumber = parseLeadingIntPair(value as? String).0
 
-                // Disc number — stored as "n" or "n/total" in ID3
+                // Disc number: "n" or "n/total"
                 case "TPOS":
                     discNumber = parseLeadingIntPair(value as? String).0
 
-                // Genre (ID3 numeric codes like "(17)" or plain text)
+                // Genre: numeric code like "(17)" or plain text
                 case "TCON":
                     if let raw = value as? String, !raw.isEmpty {
                         genre = parseID3Genre(raw)
                     }
 
-                // Year / recording date
                 case "TDRC", "TYER", "TDAT":
                     year = year ?? (value as? String)
 
-                // Composer
                 case "TCOM":
                     composer = composer ?? (value as? String)
 
-                // Comment
                 case "COMM":
                     comment = comment ?? (value as? String)
 
-                // Album artist
                 case "TPE2":
                     albumArtist = albumArtist ?? (value as? String)
 
-                // Grouping / content group description
                 case "TIT1":
                     grouping = grouping ?? (value as? String)
 
-                // iTunes compilation flag
                 case "TCMP":
                     compilation = compilation || (value as? String) == "1" || (value as? NSNumber)?.intValue == 1
 
-                // Beats per minute
                 case "TBPM":
                     bpm = bpm ?? parseLeadingIntPair(value as? String).0
 
-                // Artwork (ID3 APIC frame)
                 case "APIC":
                     artworkData = artworkData ?? (value as? Data)
 
@@ -379,8 +329,7 @@ extension Song {
             if let key = item.key as? NSNumber {
                 switch key.uint32Value {
 
-                // trkn  — track number: binary pair (number, total) as Apple's apps write it, or a
-                // plain integer as older versions of this app wrote it
+                // trkn: (number, total) binary pair, or a plain integer.
                 case 0x74726B6E:
                     trackNumber = trackNumber ?? mp4TrackOrDisc(value)
 
@@ -394,8 +343,7 @@ extension Song {
                         genre = raw
                     }
 
-                // gnre — predefined genre: a 1-based index into the ID3 genre list. It only fills in
-                // a genre if no ©gen text was found (which always wins, whatever order atoms come in).
+                // gnre: 1-based ID3 genre index, used only when no ©gen text exists (©gen wins regardless of atom order).
                 case 0x676E7265:
                     if let raw = value as? String, !raw.isEmpty {
                         genre = raw
@@ -419,8 +367,7 @@ extension Song {
                 case 0x61415254:
                     albumArtist = albumArtist ?? (value as? String)
 
-                // ©grp — grouping (Apple's Music app), or grup (what AVFoundation's own grouping
-                // identifier writes)
+                // ©grp (Music app) or grup (AVFoundation's grouping identifier).
                 case 0xA9677270, 0x67727570:
                     grouping = grouping ?? (value as? String)
 
@@ -442,8 +389,7 @@ extension Song {
             }
         }
 
-        // FLAC and WAV keep their tags in structures `Song.load` doesn't map above, so read those
-        // files' tags directly. Values found there replace the filename/"Unknown" placeholders.
+        // FLAC and WAV tags aren't mapped above; values found here replace the filename/"Unknown" placeholders.
         if let embedded = EmbeddedTagReader.read(from: url) {
             title = embedded.title ?? title
             artist = embedded.artist ?? artist
@@ -483,8 +429,7 @@ extension Song {
     }
 }
 
-// Extracts a leading integer (and, if present, the "total" following a slash) from formatted tag
-// strings, e.g. "03/12" yields (3, 12), while "03" yields (3, nil).
+// "03/12" gives (3, 12); "03" gives (3, nil).
 private func parseLeadingIntPair(_ string: String?) -> (Int?, Int?) {
     guard let s = string?.trimmingCharacters(in: .whitespaces), !s.isEmpty else { return (nil, nil) }
     let parts = s.components(separatedBy: "/")
@@ -493,7 +438,7 @@ private func parseLeadingIntPair(_ string: String?) -> (Int?, Int?) {
     return (number, total)
 }
 
-// An integer MP4 atom value, whether AVFoundation presents it as a number or as raw big-endian bytes.
+// MP4 integer atoms arrive as a number or as raw big-endian bytes.
 private func mp4Integer(_ value: Any?) -> Int? {
     if let number = value as? NSNumber { return number.intValue }
     if let data = value as? Data, (1...8).contains(data.count) {
@@ -502,14 +447,12 @@ private func mp4Integer(_ value: Any?) -> Int? {
     return nil
 }
 
-// The number from a track/disc atom. Apple's apps store a binary (reserved, number, total) record;
-// older versions of this app stored a plain integer.
+// Apple's apps write a binary (reserved, number, total) record; some taggers write a plain integer.
 private func mp4TrackOrDisc(_ value: Any?) -> Int? {
     if let data = value as? Data, data.count >= 4 { return parseMP4Pair(data)?.0 }
     return mp4Integer(value)
 }
 
-// Decodes sequential MP4 atom binary payloads to parse position index numbers from raw data structures.
 private func parseMP4Pair(_ data: Data?) -> (Int, Int)? {
     guard let data = data, data.count >= 4 else { return nil }
     // Bytes 0-1 are padding; bytes 2-3 = track/disc number; bytes 4-5 = total (if present)
@@ -517,23 +460,19 @@ private func parseMP4Pair(_ data: Data?) -> (Int, Int)? {
     return number > 0 ? (number, data.count >= 6 ? Int(data[4]) << 8 | Int(data[5]) : 0) : nil
 }
 
-// Resolves legacy ID3 numeric or grouped genre specifications into structural mapping identifiers.
 private func parseID3Genre(_ raw: String) -> String {
-    // Strip surrounding parentheses from numeric codes, e.g. "(17)" → "Rock"
     if raw.hasPrefix("("), let close = raw.firstIndex(of: ")") {
         let code = String(raw[raw.index(after: raw.startIndex)..<close])
         if let index = Int(code), index < id3Genres.count {
             return id3Genres[index]
         }
     }
-    // Numeric string without parentheses
     if let index = Int(raw), index < id3Genres.count {
         return id3Genres[index]
     }
     return raw
 }
 
-// Index mapping definition for legacy ID3 tag genre designations.
 private let id3Genres: [String] = [
     "Blues","Classic Rock","Country","Dance","Disco","Funk","Grunge","Hip-Hop",
     "Jazz","Metal","New Age","Oldies","Other","Pop","R&B","Rap","Reggae","Rock",

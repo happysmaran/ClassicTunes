@@ -1,16 +1,14 @@
 import SwiftUI
 import AVKit
 
-// A master controller utility bar containing playback management, hardware status tracking, and interface viewport toggles.
+// Playback controls, now-playing display and view toggles.
 struct TopToolbarView: View {
     // MARK: - Navigation & View Binding Mappings
     @Binding var isAlbumView: Bool
     @Binding var selectedSong: Song?
     @Binding var isPlaying: Bool
     
-    // Trigger action running back-channel track operations to pull up the previous playlist entry.
     var playPrevious: () -> Void
-    // Trigger action running forward-channel track operations to skip onto the upcoming queue entry.
     var playNext: () -> Void
     
     // MARK: - Audio Properties
@@ -19,7 +17,6 @@ struct TopToolbarView: View {
     @ObservedObject var clock: PlaybackClock
     @Binding var playbackDuration: Double
     
-    // Dynamic adjustment worker syncing position seek changes directly into core player lines.
     var onSeek: (Double) -> Void
     @Binding var isSeeking: Bool
     
@@ -31,7 +28,6 @@ struct TopToolbarView: View {
     var onStop: () -> Void
     @Binding var isCoverFlowActive: Bool
     
-    // Secondary container callback used to pop open detached lightweight desktop widget layouts.
     var onMiniPlayerToggle: (() -> Void)? = nil
     
     // MARK: - Input Utilities
@@ -76,8 +72,7 @@ struct TopToolbarView: View {
     }
 
     private var volumeControl: some View {
-        // Small speaker glyphs flanking a groove with a round glossy knob.
-        // haha knob
+        // Speaker glyphs flanking a groove with a round glossy knob.
         HStack(spacing: 5) {
             Image(systemName: "speaker.fill")
                 .font(.system(size: 9))
@@ -89,7 +84,7 @@ struct TopToolbarView: View {
                 .foregroundColor(.secondary)
         }
             .onChange(of: volume) {
-                // Magic-number indicator downstream notifying active audio pipelines to recalibrate decibel rails
+                // Sentinel: -1 asks the player pipeline to recalibrate.
                 onSeek(-1)
             }
     }
@@ -148,7 +143,6 @@ struct TopToolbarView: View {
                 .lineLimit(1)
                 .truncationMode(.tail)
 
-            // Elapsed time, scrub bar and remaining time, as in the mini player.
             HStack(spacing: 6) {
                 Text(formatPlaybackTime(clock.position * playbackDuration))
                 ThemedScrubBar(
@@ -281,7 +275,6 @@ struct ClassicVolumeSlider: View {
             let isDark = colorScheme == .dark
 
             ZStack(alignment: .leading) {
-                // Recessed groove
                 Capsule()
                     .fill(LinearGradient(
                         colors: [Color.black.opacity(isDark ? 0.8 : 0.55), Color.black.opacity(isDark ? 0.5 : 0.25)],
@@ -300,7 +293,6 @@ struct ClassicVolumeSlider: View {
                     .overlay(Capsule().stroke(Color.black.opacity(0.25), lineWidth: 0.5))
                     .frame(width: knobX, height: grooveHeight)
 
-                // Glossy knob
                 Circle()
                     .fill(LinearGradient(
                         colors: [Color(white: 1.0), Color(white: 0.78), Color(white: 0.62)],
@@ -309,7 +301,6 @@ struct ClassicVolumeSlider: View {
                     ))
                     .overlay(Circle().stroke(Color.black.opacity(0.55), lineWidth: 0.75))
                     .overlay(
-                        // Specular highlight on the upper half
                         Ellipse()
                             .fill(LinearGradient(
                                 colors: [Color.white.opacity(0.9), Color.white.opacity(0.1)],
@@ -347,7 +338,6 @@ struct ClassicVolumeSlider: View {
     }
 }
 
-// A standalone interface button designed to cycle state parameters seamlessly through unified repeating audio paradigms.
 struct RepeatButton: View {
     @Binding var isRepeatAll: Bool
     @Binding var isRepeatOne: Bool
@@ -376,7 +366,6 @@ struct RepeatButton: View {
         .buttonStyle(.borderless)
     }
 
-    // Progresses loop patterns sequentially between Off, Loop All, and Loop Single Item track constraints.
     private func cycleRepeatMode() {
         if !isRepeatAll && !isRepeatOne {
             isRepeatAll = true

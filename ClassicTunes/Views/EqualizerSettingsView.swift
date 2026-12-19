@@ -55,7 +55,6 @@ struct EqualizerSettingsView: View {
         )
     }
 
-    // One vertical slider with its dB readout above and frequency label below.
     private func bandSlider(_ index: Int) -> some View {
         VStack(spacing: 6) {
             Text(String(format: "%+.0f", equalizer.gains[index]))

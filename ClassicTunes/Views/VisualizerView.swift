@@ -50,7 +50,6 @@ private final class VisualizerState {
     /// Tunnel travel, integrated from the speed each frame so rings don't jump when loudness changes.
     var tunnelPosition: Double = 0
 
-    // Accessibility visualizers
     /// Smoothed 0...1 energy in the bass (<~250 Hz), mid, and treble (>~4 kHz) ranges.
     var bassLevel: Float = 0, midLevel: Float = 0, trebleLevel: Float = 0
     /// 1 right after a detected beat, decaying toward 0.

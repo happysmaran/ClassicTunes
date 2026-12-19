@@ -3,8 +3,6 @@ import DiskArbitration
 import AppKit
 import Combine
 
-// MARK: - iPod Device Model
-// This file is hella cursed enough you can peruse around here to your liking
 
 struct iPodDevice: Identifiable, Equatable {
     let id: UUID = UUID()
@@ -30,7 +28,6 @@ enum iPodGeneration: String {
     case unknown  = "iPod (Unknown)"
 }
 
-// MARK: - Device Monitor (DiskArbitration)
 
 // Watches for USB volume mounts and identifies iPod Shuffles by filesystem fingerprint.
 final class iPodDeviceMonitor: ObservableObject {
@@ -48,7 +45,6 @@ final class iPodDeviceMonitor: ObservableObject {
         stopMonitoring()
     }
 
-    // MARK: DiskArbitration Setup
 
     private func startMonitoring() {
         session = DASessionCreate(kCFAllocatorDefault)
@@ -56,7 +52,6 @@ final class iPodDeviceMonitor: ObservableObject {
 
         DASessionSetDispatchQueue(session, queue)
 
-        // Register for disk appearance (covers already-mounted volumes on launch)
         DARegisterDiskAppearedCallback(
             session,
             [kDADiskDescriptionVolumeMountableKey: true] as CFDictionary,
@@ -78,7 +73,6 @@ final class iPodDeviceMonitor: ObservableObject {
             Unmanaged.passUnretained(self).toOpaque()
         )
 
-        // Register for disk disappearance
         DARegisterDiskDisappearedCallback(
             session,
             nil,
@@ -94,17 +88,14 @@ final class iPodDeviceMonitor: ObservableObject {
         session = nil
     }
 
-    // MARK: Callbacks
 
     private func handleDiskAppeared(_ disk: DADisk) {
         guard let desc = DADiskCopyDescription(disk) as? [String: Any] else { return }
 
-        // Only care about volumes with a mount point
         guard let mountURL = (desc[kDADiskDescriptionVolumePathKey as String] as? URL) else { return }
 
         print("iPodDeviceMonitor: disk appeared at \(mountURL.path)")
 
-        // Check if this looks like an iPod
         guard let device = identifyiPodShuffle(at: mountURL, description: desc) else {
             if (desc[kDADiskDescriptionDeviceInternalKey as String] as? Bool) == false {
                 refresh(after: 1.5)
@@ -166,19 +157,16 @@ final class iPodDeviceMonitor: ObservableObject {
         }
     }
 
-    // MARK: iPod Identification
 
     // Returns an iPodDevice if the volume looks like an iPod Shuffle, nil otherwise.
     private func identifyiPodShuffle(at url: URL, description: [String: Any]) -> iPodDevice? {
         let fm = FileManager.default
 
-        // 1) Gather DiskArbitration hints
         let volumeName = (description[kDADiskDescriptionVolumeNameKey as String] as? String) ?? url.lastPathComponent
         let bsdName    = (description[kDADiskDescriptionMediaBSDNameKey as String] as? String) ?? ""
         let model      = (description[kDADiskDescriptionDeviceModelKey as String] as? String) ?? ""
         let vendor     = (description[kDADiskDescriptionDeviceVendorKey as String] as? String) ?? ""
 
-        // 2) Probe filesystem markers if we can (case variants included)
         let possibleControlPaths = [
             url.appendingPathComponent("iPod_Control"),
             url.appendingPathComponent("IPOD_CONTROL")
@@ -203,14 +191,12 @@ final class iPodDeviceMonitor: ObservableObject {
             hasiTunesDB = fm.fileExists(atPath: dbPathCaps.path) || fm.fileExists(atPath: dbPathLower.path)
         }
 
-        // 3) Decide if this looks like an iPod at all
         let looksLikeIPodByFS = (controlDir != nil) || hasiTunesSD || hasiTunesDB
         let looksLikeIPodByDA = model.localizedCaseInsensitiveContains("ipod") ||
                                 vendor.localizedCaseInsensitiveContains("ipod") ||
                                 volumeName.localizedCaseInsensitiveContains("ipod")
         guard looksLikeIPodByFS || looksLikeIPodByDA else { return nil }
 
-        // 4) Determine capacity/free space (best-effort)
         let values = try? url.resourceValues(forKeys: [.volumeTotalCapacityKey, .volumeAvailableCapacityKey])
         let capacity  = Int64(values?.volumeTotalCapacity  ?? 0)
         let freeSpace = Int64(values?.volumeAvailableCapacity ?? 0)
@@ -245,12 +231,10 @@ final class iPodDeviceMonitor: ObservableObject {
             freeSpace: freeSpace
         )
 
-        // Debug print so we can see detection in the console
         print("iPodDeviceMonitor: Detected potential iPod at \(url.path) — generation: \(device.generation.rawValue)")
         return device
     }
 
-    // MARK: Manual Scan (called on app launch to catch already-mounted devices)
 
     func scanMountedVolumes() {
         queue.async { [weak self] in
@@ -274,12 +258,9 @@ final class iPodDeviceMonitor: ObservableObject {
     }
 }
 
-// MARK: - Sync Engine
 
-// Handles the actual file copy + database write operations.
 final class iPodSyncEngine: ObservableObject {
     var grantedVolumeURL: URL? = nil
-    // MARK: Progress reporting
 
     struct SyncProgress {
         var phase: Phase = .idle
@@ -313,12 +294,9 @@ final class iPodSyncEngine: ObservableObject {
 
     @Published var progress = SyncProgress()
 
-    // Sync, add and remove live in Sync/SyncEngine.swift.
 
-    // MARK: Filesystem flush
 
     func syncFilesystem(at url: URL) {
-        // Open the volume and call fsync to flush dirty pages before eject
         if let fd = Darwin.open(url.path, O_RDONLY) as Int32?,
            fd >= 0 {
             _ = Darwin.fsync(fd)
@@ -335,7 +313,6 @@ final class iPodSyncEngine: ObservableObject {
         }
     }
     
-    // MARK: Permissions Persistence
     func persistAccess(for url: URL, bsdName: String) {
         do {
             let bookmarkData = try url.bookmarkData(
@@ -362,7 +339,6 @@ final class iPodSyncEngine: ObservableObject {
                     }
             
             if isStale {
-                // Re-save if OS flagged it as stale
                 persistAccess(for: url, bsdName: bsdName)
             }
             _ = url.startAccessingSecurityScopedResource()
@@ -374,7 +350,6 @@ final class iPodSyncEngine: ObservableObject {
     }
 }
 
-// MARK: - Eject Helper
 
 extension iPodSyncEngine {
     // Asks macOS to unmount and eject the iPod volume. Another process (Spotlight indexing the

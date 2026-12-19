@@ -1,10 +1,8 @@
 import SwiftUI
 import ImageIO
 
-// Recreates the classic iTunes "Cover Flow" browsing mode: a horizontally
-// scrubbable 3D carousel of album covers (with reflections), backed by a
-// slider, album name/artist caption, and a song list below that can show
-// either all songs or just the songs of the currently centered album.
+// Cover Flow: a scrubbable 3D carousel of album covers with reflections, above a song list that shows
+// all songs or only the centered album's.
 struct CoverFlowView: View {
     let albums: [AlbumInfo]
     @Binding var selectedAlbum: String?
@@ -12,7 +10,6 @@ struct CoverFlowView: View {
     var onAlbumSelect: (String) -> Void
     var songs: [Song] = []
 
-    // Added bindings for playback management
     @Binding var selectedSong: Song?
     @Binding var currentPlaybackSongs: [Song]
     @Binding var shuffleQueue: [Song]
@@ -20,99 +17,76 @@ struct CoverFlowView: View {
     @Binding var isRepeatOne: Bool
     @Binding var isRepeatEnabled: Bool
 
-    // Index of the album currently centered/highlighted in the carousel
-    // (updates live while dragging the slider or tapping a cover).
+    // Album centered in the carousel; updates live while dragging the slider.
     @State private var currentIndex: Int = 0
-    @State private var committedIndex: Int = 0 // Index committed after interaction ends
+    @State private var committedIndex: Int = 0  // settles once interaction ends
     @State private var sliderValue: Double = 0.0
-    @State private var showAllSongs = true // New state to toggle between all songs and album songs
-    @State private var isInteracting = false // Track interaction to defer playback and commit index
+    @State private var showAllSongs = true
+    @State private var isInteracting = false  // defers playback and the committed index until interaction ends
     @StateObject private var playlistManager = PlaylistManager()
 
-    // Size of the carousel's container, captured via GeometryReader, used to
-    // compute a responsive cover size.
     @State private var containerSize: CGSize = .zero
 
-    // Height of the whole Cover Flow view (stage + caption + slider + controls
-    // + song list), used to detect when vertical space is tight.
+    // Whole-view height, to detect tight vertical space.
     @State private var viewHeight: CGFloat = 0
 
-    // Base height of the carousel stage. It is 280pt unless the window is too
-    // short to also leave `CoverFlowMetrics.minSongListHeight` for the song
-    // list, in which case the stage shrinks and the caption/slider block slides
-    // up over the bottom of it (hiding the reflections behind it).
+    // 280pt unless the window is too short to leave `CoverFlowMetrics.minSongListHeight` for the song list;
+    // then the stage shrinks and the caption/slider block slides up over its bottom, hiding the reflections.
     private var baseStageHeight: CGFloat {
         guard viewHeight > 0 else { return CoverFlowMetrics.fullStageHeight }
         let budget = viewHeight - CoverFlowMetrics.reservedBelowStage
         return min(CoverFlowMetrics.fullStageHeight, max(CoverFlowMetrics.minStageHeight, budget))
     }
 
-    // Height the layout actually gives the black box behind the carousel
-    // (measured), and the smallest height its content needs.
+    // Measured height of the black box behind the carousel, and the smallest height its content needs.
     @State private var boxHeight: CGFloat = 0
     private var naturalBoxHeight: CGFloat {
         baseStageHeight + CoverFlowMetrics.captionAndSliderHeight + CoverFlowMetrics.bottomMargin
     }
 
-    // Height of the region above the caption/slider block (the gradient area).
     private var stageRegionHeight: CGFloat {
         let box = max(boxHeight, naturalBoxHeight)
         return box - CoverFlowMetrics.captionAndSliderHeight - CoverFlowMetrics.bottomMargin
     }
 
-    // The caption and slider are pinned to the bottom of the box, a fixed
-    // distance from its edge. Any spare height goes to the stage, so covers grow
-    // on large windows (up to `maxStageHeight`); beyond that the extra is just
-    // more backdrop above the stage.
+    // Caption and slider are pinned to the box bottom. Spare height goes to the stage (covers grow up to
+    // `maxStageHeight`); beyond that it is backdrop above the stage.
     private var stageHeight: CGFloat {
         min(CoverFlowMetrics.maxStageHeight, max(baseStageHeight, stageRegionHeight))
     }
 
-    // 0 with plenty of vertical space, ramping to 1 as the stage is squeezed
-    // (over the first 40pt of lost height, so the change is gradual).
+    // 0 with room, ramping to 1 over the first 40pt of lost height so the change is gradual.
     private var stageSqueeze: CGFloat {
         min(1, max(0, (CoverFlowMetrics.fullStageHeight - baseStageHeight) / 40))
     }
 
-    // How strongly to back the caption/slider block with black so the
-    // reflections that run behind it are hidden: when vertical space is tight,
-    // or when the window is narrow enough to count as compact. (This no longer
-    // moves the covers; their vertical position comes only from `topMargin`.)
+    // How strongly the caption/slider block is backed with black to hide the reflections behind it: when
+    // vertical space is tight or the window is compact.
     private var dropAmount: CGFloat {
         max(stageSqueeze, CoverFlowMetrics.compactness(forWidth: containerSize.width))
     }
 
     private var coverSize: CGFloat {
-        // Base on height so covers fill the stage; cap so they don't overflow on wide windows
         let heightBased = containerSize.height * 0.7
         let widthCap = containerSize.width * 0.25
         let baseSize = min(heightBased, widthCap)
 
-        // Side covers are tilted toward the camera, so their outer edges are
-        // drawn taller than the cover itself (see CoverFlowMetrics). On smaller
-        // windows that makes them poke out of the top of the stage and look
-        // bigger than the centered cover. Shrink the covers just enough that
-        // the magnified edges fit under the usual top gap, fading the shrink
-        // in as the window gets narrower so larger windows are unchanged.
+        // Tilted side covers' outer edges draw taller than the cover and poke out of the stage on small windows.
+        // Shrink covers so the magnified edges fit under the top gap, fading in as the window narrows so larger
+        // windows are unchanged.
         let fitSize = CoverFlowMetrics.compactFitGap / ((CoverFlowMetrics.edgeMagnification - 1) / 2)
         let compactness = CoverFlowMetrics.compactness(forWidth: containerSize.width)
         let compactSize = baseSize + (min(baseSize, fitSize) - baseSize) * compactness
 
-        // Hard limit: with the top margin reserved (see `coverFlowContent`), the
-        // magnified outer edges must still fit inside the stage height,
-        // regardless of window width.
+        // Hard limit: the magnified outer edges must fit inside the stage height at any width.
         let backdropAboveStage = max(0, stageRegionHeight - stageHeight)
         let stageLimit = max(0, (containerSize.height - 4 - CoverFlowMetrics.topMargin + backdropAboveStage)
             / CoverFlowMetrics.edgeMagnification)
         return min(compactSize, stageLimit)
     }
 
-    // Only render a window of items around the current index
-    // Rendering every album cover at once would be wasteful (and most are
-    // off-screen anyway), so only a window of `visibleRange` items on each
-    // side of the current index gets built into the view tree.
-    // The count is derived from how many covers it takes to fan out to the
-    // window edge at the current cover size, so a tighter fan shows more covers.
+    // Only `visibleRange` covers on each side of the current index are built: as many as it takes to fan
+    // out to the window edge at the current cover size.
     private var visibleRange: Int {
         let size = coverSize
         guard size > 0, containerSize.width > 0 else { return CoverFlowMetrics.minVisibleRange }
@@ -132,20 +106,15 @@ struct CoverFlowView: View {
         return (start...end).map { ($0, sortedAlbums[$0]) }
     }
 
-    // `albums` arrives already sorted (by `AlbumListCache`, using the shared
-    // normalized sort key), so there is no need to re-sort on every read.
+    // `albums` arrives already sorted by `AlbumListCache`.
     private var sortedAlbums: [AlbumInfo] { albums }
 
-    // Songs for the committed album (prevents list churn while sliding).
-    // Uses `committedIndex` rather than the live `currentIndex` so the song
-    // list below doesn't flicker/reload while the user is still scrubbing.
-    // Each album already carries its songs, so this is a lookup, not a filter.
+    // Uses `committedIndex`, not `currentIndex`, so the list doesn't reload while scrubbing.
     private var albumSongs: [Song] {
         guard committedIndex < sortedAlbums.count else { return [] }
         return sortedAlbums[committedIndex].songs
     }
 
-    // All songs or album songs based on toggle
     private var displayedSongs: [Song] {
         showAllSongs ? songs : albumSongs
     }
@@ -154,11 +123,8 @@ struct CoverFlowView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // The black "box" behind the carousel. It is greedy, so it takes
-            // whatever height the layout gives it, but its own minimum is just the
-            // natural height of the stage + caption + slider. The visible content
-            // is an overlay so it never feeds back into the box's size, which lets
-            // us measure the box and lay the content out within it.
+            // Greedy black box whose minimum is the natural height of stage + caption + slider. The content is an
+            // overlay so it never feeds back into the box size, which lets us measure the box.
             Color.black
                 .frame(maxWidth: .infinity, minHeight: naturalBoxHeight)
                 .background(
@@ -171,16 +137,13 @@ struct CoverFlowView: View {
                     }
                 )
                 .overlay(alignment: .top) {
-                    // The Backgrounds (Back)
-                    // A dark gradient behind the carousel, fading to solid black
-                    // further down behind the text/slider.
+                    // Dark gradient fading to solid black behind the text and slider.
                     backgroundColor
                         .frame(maxWidth: .infinity)
                         .frame(height: stageRegionHeight)
                 }
                 .overlay(alignment: .bottom) {
                     VStack(spacing: 0) {
-                        // CoverFlow & Reflections (Middle)
                         // The actual 3D carousel content, sized from the available geometry.
                         GeometryReader { geometry in
                             coverFlowContent(geometry: geometry)
@@ -192,16 +155,11 @@ struct CoverFlowView: View {
                         .frame(maxWidth: .infinity)
                         .frame(height: stageHeight)
 
-                        // Text & Slider (Front)
-                        // Foreground layer: album name/artist caption plus the scrub
-                        // slider, pinned to the bottom of the box.
                         VStack(spacing: 0) {
                             albumInfoSection
                             sliderSection
                         }
-                        // When the covers are dropped the reflections sit behind this block, so
-                        // give it a black backing (fading in at its top edge) to hide
-                        // them. Fully transparent when there is room.
+                        // Black backing, fading in at its top edge, hides the reflections behind this block when covers are dropped.
                         .background(
                             LinearGradient(
                                 stops: [
@@ -216,7 +174,6 @@ struct CoverFlowView: View {
                     }
                     .padding(.bottom, CoverFlowMetrics.bottomMargin)
                 }
-                // The outermost covers fade away into the distance at each side.
                 .overlay(alignment: .top) {
                     edgeFade
                         .frame(height: stageRegionHeight)
@@ -226,8 +183,6 @@ struct CoverFlowView: View {
 
             controlsSection
 
-            // Song list beneath the carousel — either every song in the
-            // library or just the centered album's songs, depending on the toggle.
             SongListView(
                 isAlbumView: false,
                 songs: songs,
@@ -243,9 +198,8 @@ struct CoverFlowView: View {
                         onAlbumSelect(albumName)
                     }
                 },
-                playlistSongs: displayedSongs, // This will be filtered based on showAllSongs
+                playlistSongs: displayedSongs,
                 onAddToPlaylist: { song in
-                    // Handle adding song to playlist
                     print("Adding \(song.title) to playlist")
                 }
             )
@@ -268,16 +222,11 @@ struct CoverFlowView: View {
         )
         .clipShape(Rectangle())
         .onChange(of: committedIndex) { _, newValue in
-            // Whenever the committed (settled) index changes, propagate the
-            // newly centered album out via the `selectedAlbum` binding.
             if newValue < sortedAlbums.count {
                 selectedAlbum = sortedAlbums[newValue].name
-                // sliderValue follows currentIndex during interaction
             }
         }
         .onAppear {
-            // On first appearance, jump straight to whichever album is
-            // already selected (if any), otherwise default to the first album.
             if let selected = selectedAlbum,
                let index = sortedAlbums.firstIndex(where: { $0.name == selected }) {
                 currentIndex = index
@@ -289,22 +238,18 @@ struct CoverFlowView: View {
                 sliderValue = 0.0
             }
 
-            // Update CoverFlow when selected song changes
             updateCoverFlowIndexIfNeeded()
         }
         .onChange(of: selectedSong) {
-            // Keep the carousel in sync if a song gets selected elsewhere in
-            // the app (e.g. from a different view), by jumping to its album.
+            // A song selected elsewhere moves the carousel to its album.
             updateCoverFlowIndexIfNeeded()
         }
         .focusable(false)
         .buttonStyle(PlainButtonStyle())
     }
 
-    // Fades the carousel out at the left and right edges. It re-draws the stage
-    // backdrop (so it blends seamlessly) through a mask that is opaque at the
-    // edges and clear toward the middle, on top of the covers. Cheap: two small
-    // gradients, nothing is rendered offscreen per cover.
+    // Re-draws the stage backdrop through a mask that is opaque at the edges, so covers fade out seamlessly.
+    // Two gradients; nothing is rendered offscreen per cover.
     private var edgeFade: some View {
         let width = max(CoverFlowMetrics.edgeFadeMinWidth,
                         min(CoverFlowMetrics.edgeFadeMaxWidth,
@@ -339,8 +284,7 @@ struct CoverFlowView: View {
             )
     }
 
-    // Dark vertical gradient used behind the carousel stage, with a soft
-    // overhead "spotlight" glow centered above the stage.
+    // Vertical gradient behind the stage with a soft spotlight above it.
     private var backgroundColor: some View {
         ZStack {
             LinearGradient(
@@ -364,7 +308,6 @@ struct CoverFlowView: View {
         }
     }
 
-    // Caption showing the centered album's name and artist, shown above the slider.
     private var albumInfoSection: some View {
         Group {
             if !sortedAlbums.isEmpty && currentIndex < sortedAlbums.count {
@@ -382,8 +325,6 @@ struct CoverFlowView: View {
         }
     }
 
-    // The "1 ... N" scrub bar beneath the album caption, used to quickly
-    // jump to any album by index.
     private var sliderSection: some View {
         Group {
             if sortedAlbums.count > 1 {
@@ -408,9 +349,7 @@ struct CoverFlowView: View {
                         onEditingChanged: { isEditing in
                             isInteracting = isEditing
                             if !isEditing {
-                                // Once the user releases the slider, commit
-                                // the index and (after a short delay so the
-                                // settle animation can finish) start playback.
+                                // Commits the index on release and starts playback after the settle animation.
                                 committedIndex = currentIndex
                                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
                                     playCurrentAlbum()
@@ -434,13 +373,10 @@ struct CoverFlowView: View {
         }
     }
 
-    // Row beneath the carousel/slider holding the "All Songs" / "Album
-    // Songs" toggle button that controls which songs the list below shows.
     private var controlsSection: some View {
         HStack {
             Spacer()
 
-            // Toggle button to switch between all songs and album songs
             Button(action: {
                 showAllSongs.toggle()
             }) {
@@ -464,33 +400,21 @@ struct CoverFlowView: View {
         .background(Color(nsColor: .windowBackgroundColor))
     }
 
-    // Builds the carousel's ZStack of CoverFlowItemView covers, positioning
-    // each visible album cover horizontally based on its distance from the
-    // current center index, and wiring up tap-to-select behavior.
     private func coverFlowContent(geometry: GeometryProxy) -> some View {
         let size = geometry.size
         let coverWidth = coverSize
-        // Each item's frame holds cover + reflection, so the cover occupies the top half
         let frameHeight = coverWidth * 2.0  // cover + equal-height reflection area
         let centerX = size.width / 2
-        // Keep a small gap above the cover, proportional to the stage
-        // height rather than a fixed point offset, so the stack of
-        // cover+reflection stays inside the visible stage instead of
-        // sliding off it on unusually short/tall windows.
-        // Side covers are tilted toward the camera, so their outer top corners
-        // are drawn higher than the cover itself (by up to `edgeMagnification`).
-        // Whatever the window size, keep the highest of those corners at least
-        // `topMargin` below the top border of the box, at every size. Backdrop
-        // above the stage (when the stage is capped) counts toward that margin.
+        // The gap above the cover scales with stage height so cover and reflection stay inside the stage.
+        // Tilted side covers' top corners draw higher by up to `edgeMagnification`; the highest must stay
+        // `topMargin` below the box top, counting any backdrop above a capped stage.
         let backdropAboveStage = max(0, stageRegionHeight - stageHeight)
         let topGap = max(0, coverWidth * (CoverFlowMetrics.edgeMagnification - 1) / 2
             + CoverFlowMetrics.topMargin - backdropAboveStage)
-        // The covers are placed purely by the top margin above; nothing else
-        // shifts them vertically, so that margin is the same at every size.
+        // Only the top margin positions covers vertically, so it is the same at every size.
         let itemCenterY = topGap + frameHeight / 2
 
         return ZStack {
-            // Soft pool of light on the "floor" directly beneath the centered cover
             Ellipse()
                 .fill(
                     RadialGradient(
@@ -531,14 +455,12 @@ struct CoverFlowView: View {
                 .position(x: xPosition, y: itemCenterY)
                 .zIndex(Double(sortedAlbums.count) - abs(Double(index - currentIndex)))
                 .onTapGesture {
-                    // Tapping a cover animates it to the center, then commits
-                    // the index and starts playback after the animation settles.
+                    // Animates to center, then commits and plays once settled.
                     isInteracting = true
                     withAnimation(.easeInOut(duration: 0.3)) {
                         currentIndex = index
                         sliderValue = Double(index)
                     }
-                    // Commit the index and play slightly after the animation
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
                         committedIndex = index
                         selectAndPlay(album: album)
@@ -553,14 +475,9 @@ struct CoverFlowView: View {
         }
     }
 
-    // Computes the horizontal screen position (cell center) for a cover at
-    // `index`, relative to `currentIndex`. The centered cover sits at `centerX`.
-    // Side covers pivot on their inner edge, so each one is placed by where that
-    // edge falls: a small gap from the centered cover's edge, then steps that
-    // shrink toward a minimum (see `CoverFlowMetrics.innerEdgeOffset`). Spacing
-    // scales with the cover size rather than being stretched to the window
-    // width, so the fan stays tight; `visibleRange` supplies enough covers to
-    // reach the edge.
+    // Side covers pivot on their inner edge, so each is placed by where that edge falls: a small gap from
+    // the centered cover, then steps that shrink to a minimum (`CoverFlowMetrics.innerEdgeOffset`). Spacing
+    // scales with cover size to keep the fan tight.
     private func calculateXPosition(
         for index: Int,
         currentIndex: Int,
@@ -584,13 +501,11 @@ struct CoverFlowView: View {
         }
     }
 
-    // Marks `album` as selected and notifies the parent via onAlbumSelect.
     private func selectAndPlay(album: AlbumInfo) {
         selectedAlbum = album.name
         onAlbumSelect(album.name)
     }
 
-    // Plays the album currently sitting at `committedIndex` (used after the
     // slider settles on a new position).
     private func playCurrentAlbum() {
         guard committedIndex < sortedAlbums.count else { return }
@@ -598,9 +513,6 @@ struct CoverFlowView: View {
         selectAndPlay(album: album)
     }
 
-    // Update CoverFlow index when selected song changes
-    // If the externally-selected song belongs to a different album than the
-    // one currently centered, animate the carousel over to that album.
     private func updateCoverFlowIndexIfNeeded() {
         guard let song = selectedSong,
               let albumIndex = sortedAlbums.firstIndex(where: { $0.name == song.album }) else {
@@ -624,27 +536,20 @@ enum CoverFlowMetrics {
     static let baseRotation: Double = 65
     static let maxExtraRotation: Double = 8
 
-    // Vertical layout. The carousel stage is normally 280pt tall; below it sit
-    // the caption (~63pt), slider (~40pt) and controls row (~28pt) — measured
-    // by eye, so approximate — and the song list, which is guaranteed at least
-    // `minSongListHeight` before the stage is allowed to shrink.
+    // Normally a 280pt stage; below it are the caption (~63pt), slider (~40pt) and controls (~28pt), measured
+    // by eye. The song list keeps at least `minSongListHeight` before the stage may shrink.
     static let fullStageHeight: CGFloat = 280
     static let minStageHeight: CGFloat = 170
-    // On roomy windows the stage may grow past `fullStageHeight` (bigger covers)
-    // up to this height; the caption/slider block stays pinned to the bottom,
-    // `bottomMargin` from the edge.
+    // Roomy windows may grow the stage to this height; the caption/slider block stays `bottomMargin` from the bottom.
     static let maxStageHeight: CGFloat = 520
     static let bottomMargin: CGFloat = 16
-    // Width of the fade at each side, as a fraction of the stage width, clamped.
     static let edgeFadeFraction: CGFloat = 0.09
     static let edgeFadeMinWidth: CGFloat = 48
     static let edgeFadeMaxWidth: CGFloat = 160
     // Minimum space between the highest corner of any tilted cover and the top
     // border of the carousel box.
     static let topMargin: CGFloat = 20
-    // Reference room used only to decide how much to shrink covers on compact
-    // windows (cover size at which the tilted edges' overshoot equals this gap).
-    // Positioning always uses `topMargin`.
+    // Used only to decide how much to shrink covers on compact windows; positioning uses `topMargin`.
     static let compactFitGap: CGFloat = 24
     static let minSongListHeight: CGFloat = 160
     static let captionAndSliderHeight: CGFloat = 63 + 40
@@ -689,22 +594,16 @@ enum CoverFlowMetrics {
     }
 }
 
-// Lightweight, identifiable model representing one album in the carousel.
-// It only holds the key of the album's artwork in `ArtworkStore`; the bytes are
-// read, and decoded, lazily and off the main thread through `AlbumArtworkLoader`,
-// and only for covers that are actually on screen.
+// One album in the carousel. Holds only an `ArtworkStore` key; bytes are read and decoded lazily off the
+// main thread by `AlbumArtworkLoader`, only for covers on screen.
 struct AlbumInfo: Identifiable {
-    // Album names are unique within the carousel, so the name makes a stable
-    // identity that survives the list being rebuilt.
+    // Album names are unique in the carousel, so the name is a stable identity across rebuilds.
     var id: String { name }
     let name: String
     let artist: String
     let artworkStoreKey: String?
-    // Every song in this album, in library order, so per-album lookups don't
-    // need to filter the whole library.
     let songs: [Song]
-    // Changes whenever the artwork changes; keys the decoded-image cache and
-    // re-triggers loading if the album's artwork is edited.
+    // Changes whenever the artwork does; keys the decoded-image cache.
     let artworkKey: String
 
     init(name: String, artist: String, artworkStoreKey: String?, songs: [Song] = []) {
@@ -712,26 +611,21 @@ struct AlbumInfo: Identifiable {
         self.artist = artist
         self.artworkStoreKey = artworkStoreKey
         self.songs = songs
-        // The store key is a hash of the image, so it changes exactly when the artwork does.
         self.artworkKey = "\(name)|\(artworkStoreKey ?? "none")"
     }
 
-    // The album's artwork bytes, read from the store on demand.
     var artworkData: Data? {
         artworkStoreKey.flatMap { ArtworkStore.shared.data(for: $0) }
     }
 }
 
-// Builds the sorted album list for Cover Flow and memoizes it, so it is only
-// recomputed when the library (or the filtered/selected song set) actually
-// changes rather than on every SwiftUI body evaluation.
+// Memoizes the sorted album list so it is recomputed only when the library or song set changes.
 final class AlbumListCache {
     private var signature: Int?
     private var albums: [AlbumInfo] = []
 
     func albums(for songs: [Song]) -> [AlbumInfo] {
-        // Cheap fingerprint of everything the carousel depends on. Artwork is
-        // represented by its store key, which changes whenever the image does.
+        // Fingerprint of everything the carousel depends on; artwork is represented by its store key.
         var hasher = Hasher()
         hasher.combine(songs.count)
         for song in songs {
@@ -747,13 +641,11 @@ final class AlbumListCache {
         let newSignature = hasher.finalize()
         if newSignature == signature { return albums }
 
-        // Group songs by album in a single pass, remembering library order.
         var songsByAlbum: [String: [Song]] = [:]
         for song in songs {
             songsByAlbum[song.album, default: []].append(song)
         }
 
-        // Compute each sort key once rather than inside the comparator.
         var entries: [(key: String, name: String, songs: [Song])] = []
         entries.reserveCapacity(songsByAlbum.count)
         for (name, albumSongs) in songsByAlbum {
@@ -772,12 +664,9 @@ final class AlbumListCache {
     }
 }
 
-// Decodes album artwork on a background thread and "bakes" each cover into a
-// single finished image (artwork, rounded corners, glass sheen and hairline
-// border) so the carousel only has to draw one flat image per cover instead
-// of re-compositing a clip mask and two overlays every frame. Effects that
-// depend on distance from center (rotation, shadow, saturation, brightness,
-// reflection fade) stay live in the view. Results are kept in bounded caches.
+// Decodes artwork off the main thread and bakes each cover (rounded corners, glass sheen, hairline border)
+// into one flat image, so the carousel draws a single image per cover instead of compositing a mask and two
+// overlays every frame. Distance-dependent effects stay live in the view. Caches are bounded.
 enum AlbumArtworkLoader {
     // Decoded thumbnails (cost-limited by pixel bytes); needed only to re-bake
     // when the cover's on-screen size changes.
@@ -787,7 +676,6 @@ enum AlbumArtworkLoader {
         return cache
     }()
 
-    // Finished covers, keyed by artwork + display size bucket.
     private static let coverCache: NSCache<NSString, NSImage> = {
         let cache = NSCache<NSString, NSImage>()
         cache.totalCostLimit = 96 * 1024 * 1024
@@ -815,8 +703,7 @@ enum AlbumArtworkLoader {
         return coverCache.object(forKey: coverKey(for: album, displayWidth: displayWidth))
     }
 
-    // Returns the baked cover for `album` at `displayWidth` points (the
-    // cover's long side), or nil if the album has no decodable artwork.
+    // The baked cover at `displayWidth` points (long side), or nil when the album has no decodable artwork.
     static func cover(for album: AlbumInfo, displayWidth: CGFloat) async -> NSImage? {
         guard displayWidth > 0, let data = album.artworkData else { return nil }
         let key = coverKey(for: album, displayWidth: displayWidth)
@@ -826,7 +713,6 @@ enum AlbumArtworkLoader {
         let cachedThumbnail = thumbnailCache.object(forKey: thumbnailKey)?
             .cgImage(forProposedRect: nil, context: nil, hints: nil)
 
-        // Decode (if needed) and bake off the main thread.
         let result = await Task.detached(priority: .userInitiated) { () -> (thumbnail: CGImage, baked: CGImage)? in
             let thumbnail = cachedThumbnail ?? downsample(data: data, maxPixelSize: maxPixelSize)
             guard let thumbnail, let baked = bake(thumbnail, displayWidth: displayWidth) else { return nil }
@@ -838,7 +724,6 @@ enum AlbumArtworkLoader {
         let image = NSImage(cgImage: baked, size: NSSize(width: baked.width, height: baked.height))
         coverCache.setObject(image, forKey: key, cost: baked.width * baked.height * 4)
         if cachedThumbnail == nil {
-            // Keep the unbaked thumbnail for later re-bakes (e.g. window resize).
             let thumbnail = result.thumbnail
             let thumbImage = NSImage(cgImage: thumbnail, size: NSSize(width: thumbnail.width, height: thumbnail.height))
             thumbnailCache.setObject(thumbImage, forKey: thumbnailKey, cost: thumbnail.width * thumbnail.height * 4)
@@ -846,8 +731,7 @@ enum AlbumArtworkLoader {
         return image
     }
 
-    // Uses ImageIO's thumbnail generation to decode directly to the target
-    // pixel size, far cheaper than decoding full-size then resizing.
+    // ImageIO decodes straight to the target size, far cheaper than decoding full size and resizing.
     private nonisolated static func downsample(data: Data, maxPixelSize: Int) -> CGImage? {
         let sourceOptions: [CFString: Any] = [kCGImageSourceShouldCache: false]
         guard let source = CGImageSourceCreateWithData(data as CFData, sourceOptions as CFDictionary) else { return nil }
@@ -860,11 +744,8 @@ enum AlbumArtworkLoader {
         return CGImageSourceCreateThumbnailAtIndex(source, 0, thumbOptions as CFDictionary)
     }
 
-    // Draws the finished cover: the artwork clipped to a 3pt rounded rect,
-    // then (unclipped, exactly like the former SwiftUI overlay) the top-down
-    // glass sheen using additive blending, then a 1pt inside hairline border.
-    // Point-based metrics are scaled by pixels-per-point so the result matches
-    // the live-composited look at `displayWidth`.
+    // Artwork clipped to a 3pt rounded rect, a top-down additive glass sheen, and a 1pt inside hairline.
+    // Point metrics scale by pixels-per-point to match the live-composited look.
     private nonisolated static func bake(_ image: CGImage, displayWidth: CGFloat) -> CGImage? {
         let width = image.width
         let height = image.height
@@ -886,7 +767,6 @@ enum AlbumArtworkLoader {
 
         context.interpolationQuality = .high
 
-        // Artwork, clipped to the rounded rect.
         context.saveGState()
         context.addPath(CGPath(roundedRect: rect, cornerWidth: radius, cornerHeight: radius, transform: nil))
         context.clip()
@@ -918,7 +798,6 @@ enum AlbumArtworkLoader {
             context.restoreGState()
         }
 
-        // Hairline border drawn inside the edge (matches `strokeBorder`).
         let inset = lineWidth / 2
         let borderRect = rect.insetBy(dx: inset, dy: inset)
         let borderRadius = max(0, radius - inset)
@@ -931,20 +810,16 @@ enum AlbumArtworkLoader {
     }
 }
 
-// Renders a single album cover + its reflection in the carousel, applying
-// 3D rotation, saturation/brightness falloff, and shadow based on how far
-// the item is from the centered index.
+// One cover with its reflection, rotated, desaturated and shadowed by distance from the centered index.
 struct CoverFlowItemView: View {
     let album: AlbumInfo
     let index: Int
     let currentIndex: Int
     let geometry: GeometryProxy
     let isInteracting: Bool
-    // Width (points) of the cover area; the baked cover is sized to match.
     let coverWidth: CGFloat
 
-    // Finished (baked) cover image, loaded lazily and asynchronously (nil
-    // until ready, or if the album has no artwork).
+    // Baked cover; nil until loaded or when the album has no artwork.
     @State private var artwork: NSImage?
 
     init(album: AlbumInfo, index: Int, currentIndex: Int, geometry: GeometryProxy, isInteracting: Bool, coverWidth: CGFloat) {
@@ -954,32 +829,26 @@ struct CoverFlowItemView: View {
         self.geometry = geometry
         self.isInteracting = isInteracting
         self.coverWidth = coverWidth
-        // Seed from the cache so already-baked covers appear immediately.
         let displayWidth = AlbumArtworkLoader.bucketedWidth(coverWidth)
         _artwork = State(initialValue: AlbumArtworkLoader.cachedCover(for: album, displayWidth: displayWidth))
     }
 
-    // Identity of the baked image: re-runs loading when artwork or size bucket changes.
     private var bakeID: String {
         "\(album.artworkKey)|\(Int(AlbumArtworkLoader.bucketedWidth(coverWidth)))"
     }
 
-    // Whether this is the cover currently centered in the carousel.
     private var isCenterItem: Bool {
         index == currentIndex
     }
 
-    // How many positions away from center this item is.
     private var distanceFromCenter: Int {
         abs(index - currentIndex)
     }
 
-    // Center item is fully saturated; side items get progressively desaturated.
     private var itemSaturation: Double {
         return isCenterItem ? 1.0 : max(0.5, 1.0 - (Double(distanceFromCenter) * 0.2))
     }
 
-    // Brightness drops off for far items
     private var itemBrightness: Double {
         return isCenterItem ? 0.0 : max(-0.35, -Double(distanceFromCenter) * 0.1)
     }
@@ -988,8 +857,6 @@ struct CoverFlowItemView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // Main cover
-            // The cover artwork, tilted in 3D away from the camera unless centered.
             coverImage
                 .rotation3DEffect(
                     .degrees(rotationAngle),
@@ -998,21 +865,10 @@ struct CoverFlowItemView: View {
                     perspective: CoverFlowMetrics.perspective
                 )
 
-            // Reflection
-            // A second copy of the same cover, flipped vertically and faded
-            // out via a gradient mask, to simulate a glossy reflective floor.
-            // The falloff is steep (most of the reflection has vanished by
-            // ~40% of its height) so it reads as a quick glossy sheen rather
-            // than a full mirror image — closer items get a brighter, taller
-            // reflection than items further from center.
-            //
-            // The flip and fade happen *before* the 3D rotation, and the
-            // rotation uses the same angle as the cover with its pivot/eye
-            // level placed at the cover's vertical center (half a cell above
-            // the reflection). That way the reflection is foreshortened exactly
-            // like the cover and shares the cover's bottom edge, instead of
-            // being tilted about its own center (which pulled it away from the
-            // cover on the outer side).
+            // Reflection: the cover flipped and faded steeply (mostly gone by ~40% of its height), brighter and taller
+            // for closer items. Flip and fade happen before the 3D rotation, which uses the cover's angle with its
+            // pivot at the cover's vertical center, so the reflection foreshortens like the cover and shares its
+            // bottom edge instead of tilting about its own center.
             coverImage
                 .scaleEffect(x: 1, y: -1) // flip vertically
                 .mask(
@@ -1050,15 +906,10 @@ struct CoverFlowItemView: View {
         .buttonStyle(PlainButtonStyle())
     }
 
-    // The actual cover artwork view: the album's artwork image if available,
-    // otherwise a generated gradient placeholder with a music-note icon and
-    // album name. A subtle top-down glass sheen is layered over the artwork
-    // (the "glossy" highlight classic CoverFlow covers had), and shadow
-    // intensity/blur increases for the centered item.
+    // The artwork, or a gradient placeholder with a music note and the album name.
     @ViewBuilder
     private var coverImage: some View {
         if let image = artwork {
-            // Rounded corners, sheen and border are already baked in.
             Image(nsImage: image)
                 .resizable()
                 .scaledToFit()
@@ -1095,13 +946,10 @@ struct CoverFlowItemView: View {
         }
     }
 
-    // Drop shadow whose intensity/blur grows for the centered item.
     private var coverShadow: CoverShadow {
         CoverShadow(isCenter: isCenterItem)
     }
 
-    // Soft glass highlight running along the top of the cover, fading out
-    // by the upper-third
     private var glossOverlay: some View {
         LinearGradient(
             gradient: Gradient(stops: [
@@ -1116,17 +964,13 @@ struct CoverFlowItemView: View {
         .allowsHitTesting(false)
     }
 
-    // Side covers shrink slightly the farther they are from center
-    // (currently computed but not applied anywhere in body — see usage notes).
+    // TODO: computed but not applied anywhere in body.
     private var scaleEffect: CGFloat {
         guard !isCenterItem else { return 1.0 }
         return max(0.65, 1.0 - CGFloat(distanceFromCenter) * 0.1)
     }
 
-    // 3D rotation angle for this cover: 0° when centered, otherwise a base
-    // rotation (~65°) plus a small extra amount that grows with distance
-    // from center (capped at +8°), flipped in sign depending on which side
-    // of the center the cover is on.
+    // 0° when centered; otherwise ~65° plus up to 8° growing with distance, signed by side.
     private var rotationAngle: Double {
         guard !isCenterItem else { return 0 }
         let baseRotation = CoverFlowMetrics.baseRotation
@@ -1135,24 +979,19 @@ struct CoverFlowItemView: View {
         return index < currentIndex ? rotation : -rotation
     }
 
-    // The anchor point the 3D rotation pivots around: centered covers pivot
-    // around their own center, while side covers pivot from their inner edge
-    // (the edge facing the center) so they appear to "fan out".
+    // Centered covers pivot on their center; side covers on their inner edge so they fan out.
     private var rotationAnchor: UnitPoint {
         guard !isCenterItem else { return .center }
         let diff = index - currentIndex
         return diff < 0 ? .trailing : .leading
     }
 
-    // Same horizontal pivot as the cover, but vertically at the cover's center,
-    // which sits half a cell above the reflection (the reflection is directly
-    // below the cover and the same height).
+    // Same horizontal pivot, vertically at the cover's center, half a cell above the reflection.
     private var reflectionRotationAnchor: UnitPoint {
         UnitPoint(x: rotationAnchor.x, y: -0.5)
     }
 }
 
-// Shadow applied to each cover; stronger and softer for the centered cover.
 private struct CoverShadow: ViewModifier {
     let isCenter: Bool
 
@@ -1166,9 +1005,8 @@ private struct CoverShadow: ViewModifier {
     }
 }
 
-// Custom-drawn slider used beneath the Cover Flow carousel, styled to look
-// like the classic iTunes scrub bar (dark capsule track + an oval thumb with
-// a gradient/highlight), driven by a raw DragGesture rather than the system Slider.
+// Scrub bar in the classic iTunes style (dark capsule track, oval thumb). A raw DragGesture rather than
+// the system Slider so it can be fully styled.
 struct ClassicCoverFlowSlider: View {
     @Binding var value: Double
     let range: ClosedRange<Double>
@@ -1180,17 +1018,13 @@ struct ClassicCoverFlowSlider: View {
             let thumbWidth: CGFloat = 36
             let thumbHeight: CGFloat = 16
 
-            // Calculate usable width so the thumb doesn't slide out of bounds
             let usableWidth = geo.size.width - thumbWidth
-            // Normalize value between 0.0 and 1.0
             let percentage = (usableWidth > 0) ? (value - range.lowerBound) / (range.upperBound - range.lowerBound) : 0
 
-            // Calculate positions
             let thumbX = (thumbWidth / 2) + (usableWidth * CGFloat(percentage))
             let centerY = geo.size.height / 2
 
             ZStack {
-                // Track: Uniform dark grey with an inner shadow/border look
                 Capsule()
                     .fill(Color(white: 0.15))
                     .overlay(
@@ -1199,7 +1033,6 @@ struct ClassicCoverFlowSlider: View {
                     .frame(height: trackHeight)
                     .position(x: geo.size.width / 2, y: centerY)
 
-                // Thumb: Wide oval, dark gradient, bright top highlight
                 Capsule()
                     .fill(
                         LinearGradient(
@@ -1218,13 +1051,9 @@ struct ClassicCoverFlowSlider: View {
                     .position(x: thumbX, y: centerY)
                     .shadow(color: .black.opacity(0.6), radius: 2, x: 0, y: 2)
                     .gesture(
-                        // Drag the thumb directly (rather than relying on a
-                        // system Slider) so the track/thumb can be fully
-                        // custom-styled while still updating `value` live.
                         DragGesture(minimumDistance: 0)
                             .onChanged { drag in
                                 onEditingChanged(true)
-                                // Calculate new value based on drag position
                                 let newOffset = drag.location.x - (thumbWidth / 2)
                                 let clampedOffset = max(0, min(newOffset, usableWidth))
                                 let newPercentage = clampedOffset / usableWidth

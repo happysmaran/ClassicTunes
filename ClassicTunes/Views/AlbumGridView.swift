@@ -1,38 +1,26 @@
 import SwiftUI
 import AppKit
 
-// A responsive collection view component that arranges library songs into discrete, resizable album covers[span_2](start_span)[span_2](end_span).
-//
-// Features an interactive custom size control slider and inline dropdown detailed track disclosures[span_3](start_span)[span_3](end_span).
+// Grid of album covers with an adjustable size and an inline drawer listing the expanded album's tracks.
 struct AlbumGridView: View {
-    // The comprehensive repository of audio tracks to map into albums[span_4](start_span)[span_4](end_span).
     var songs: [Song]
     
-    // The currently active selected album name string, if any[span_5](start_span)[span_5](end_span).
     var selectedAlbum: String?
     
-    // Callback closure triggered upon selecting an entire album cell[span_6](start_span)[span_6](end_span).
     var onAlbumSelect: (String) -> Void
     
-    // Callback closure passing a single specific track selection back up the view tree[span_7](start_span)[span_7](end_span).
     var onSongSelect: (Song) -> Void = { _ in }
     
-    // State variable controlling the uniform side length dimension of album art preview cells[span_8](start_span)[span_8](end_span).
     @State private var coverSize: CGFloat = 120
     
-    // Tracking state holding the identifier of the album currently expanded inline to reveal tracks[span_9](start_span)[span_9](end_span).
     @State private var expandedAlbum: String? = nil
     
-    // Persistent app setting defining user aesthetic preferences for grid environments[span_10](start_span)[span_10](end_span).
     @AppStorage("albumGridBackgroundStyle") private var albumGridBackgroundStyle: String = "light"
     
-    // The system illumination context environment property[span_11](start_span)[span_11](end_span).
     @Environment(\.colorScheme) private var colorScheme
     
-    // The application-wide window theme and color preference coordinator[span_12](start_span)[span_12](end_span).
     @EnvironmentObject private var appearanceManager: AppearanceManager
 
-    // Determines if the contextual render pass requires a dark color signature[span_13](start_span)[span_13](end_span).
     private var isAppDark: Bool {
         if let forced = appearanceManager.currentColorScheme() {
             return forced == .dark
@@ -41,7 +29,6 @@ struct AlbumGridView: View {
         }
     }
 
-    // Dictates the target style sheet environment constraints passed downstream[span_14](start_span)[span_14](end_span).
     private var gridColorScheme: ColorScheme {
         if albumGridBackgroundStyle == "custom" {
             return customBackgroundColor.isDark ? .dark : .light
@@ -56,7 +43,6 @@ struct AlbumGridView: View {
         Color(hex: customColorHex) ?? .gray
     }
 
-    // Evaluates environmental contexts to establish the underlying frame fill color[span_15](start_span)[span_15](end_span).
     private var effectiveBackgroundColor: Color {
         if albumGridBackgroundStyle == "custom" {
             return customBackgroundColor
@@ -101,7 +87,6 @@ struct AlbumGridView: View {
         .environment(\.colorScheme, gridColorScheme)
     }
     
-    // An custom geometric slider tracking drag interactions to alter cell bounds interactively[span_16](start_span)[span_16](end_span).
     private var sizeSlider: some View {
         HStack {
             Spacer()
@@ -131,7 +116,6 @@ struct AlbumGridView: View {
         .padding(.top, 8)
     }
     
-    // Calculates optimal dynamic rows to distribute albums across fluid geometric columns safely[span_17](start_span)[span_17](end_span).
     private var albumGrid: some View {
         let groupedAlbums = Dictionary(grouping: songs) { $0.album }
         let sortedAlbums = groupedAlbums.keys.sorted { lhs, rhs in
@@ -188,14 +172,12 @@ struct AlbumGridView: View {
         }
     }
     
-    // Handles explicit track user selection actions, notifications, and visual list resetting[span_18](start_span)[span_18](end_span).
     private func handleSongSelect(_ song: Song) {
         onSongSelect(song)
         NotificationCenter.default.post(name: .PlaybackDidRequestSong, object: song)
         withAnimation(.easeInOut(duration: 0.3)) { expandedAlbum = nil }
     }
 
-    // Renders a basic vertical thumbnail cell that handles click interactions to reveal detailed songs[span_19](start_span)[span_19](end_span).
     private func albumCellWithDetailCollapsedOnly(album: String) -> some View {
         VStack {
             if let image = songs.first(where: { $0.album == album })?.artworkThumbnail(maxPixelSize: 400) {
@@ -229,7 +211,6 @@ struct AlbumGridView: View {
         }
     }
 
-    // Alternative structure parsing individual component alignment grids[span_20](start_span)[span_20](end_span).
     private func albumCellWithDetail(album: String) -> some View {
         VStack(spacing: 0) {
             VStack {
@@ -262,7 +243,6 @@ struct AlbumGridView: View {
         }
     }
     
-    // The default image symbol placeholder structure rendered when embedded file artwork is completely missing[span_21](start_span)[span_21](end_span).
     private var fallbackArtwork: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 8)
@@ -280,16 +260,13 @@ struct AlbumGridView: View {
 // iTunes 8-style inline drawer: a dark panel with a pointer toward the selected album, artwork and
 // album info on the left, and a striped track list on the right.
 struct AlbumDetailView: View {
-    // The name string describing the focused album item.
     let albumName: String
     
-    // The tracks belonging to this album.
     let songs: [Song]
     
     // Horizontal position (in the drawer's coordinate space) of the pointer tip, centered under the selected cover.
     var arrowX: CGFloat = 60
     
-    // Callback action triggered upon selecting an individual track row.
     let onSongSelect: (Song) -> Void
     
     // Custom panel color; nil uses the stock dark or light gradient.
@@ -300,7 +277,6 @@ struct AlbumDetailView: View {
     
     @State private var hoveredSongID: UUID?
     
-    // Primary content color that contrasts with the panel.
     private var fg: Color { isLightPanel ? .black : .white }
     
     private var panelGradient: LinearGradient {
@@ -350,7 +326,6 @@ struct AlbumDetailView: View {
         .padding(.vertical, 4)
     }
     
-    // Artwork with title, artist, and summary stats beneath.
     private var albumInfo: some View {
         VStack(alignment: .leading, spacing: 8) {
             Group {
@@ -399,7 +374,6 @@ struct AlbumDetailView: View {
         return "\(count), \(Self.formatTime(totalDuration))"
     }
     
-    // Striped, hoverable list of tracks.
     private var trackList: some View {
         ScrollView(.vertical, showsIndicators: true) {
             LazyVStack(spacing: 0) {
@@ -546,6 +520,6 @@ private struct DrawerShape: Shape {
 // MARK: - Notification Extensions
 
 extension Notification.Name {
-    // Dispatched globally across system notification pipelines whenever a standalone album grid cell requests immediate track playback routing[span_27](start_span)[span_27](end_span).
+    // Posted when an album grid cell asks for immediate playback.
     static let PlaybackDidRequestSong = Notification.Name("PlaybackDidRequestSong")
 }

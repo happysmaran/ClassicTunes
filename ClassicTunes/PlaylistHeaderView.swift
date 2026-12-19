@@ -2,17 +2,13 @@ import SwiftUI
 import AppKit
 import UniformTypeIdentifiers
 
-// Persists custom playlist cover artwork to disk (Application Support),
-// keyed by playlist UUID. Images are written as JPEG to keep file sizes small.
-// Keyed by playlist UUID string. Images are written as JPEG to Application Support.
+// Persists custom playlist cover art as JPEG in Application Support, keyed by playlist UUID.
 final class PlaylistArtworkStore {
     static let shared = PlaylistArtworkStore()
     private init() {}
 
     private let fm = FileManager.default
 
-    // Resolves (and creates if needed) the app-specific directory under
-    // Application Support where playlist artwork JPEGs are stored.
     private var artworkDir: URL? {
         guard let appSupport = try? fm.url(
             for: .applicationSupportDirectory,
@@ -30,12 +26,10 @@ final class PlaylistArtworkStore {
         return dir
     }
 
-    // Builds the on-disk file URL for a given playlist's artwork file.
     private func fileURL(for playlistID: UUID) -> URL? {
         artworkDir?.appendingPathComponent("\(playlistID.uuidString).jpg")
     }
 
-    // Load artwork for a playlist, returns nil if none saved.
     func load(for playlistID: UUID) -> NSImage? {
         guard let url = fileURL(for: playlistID),
               fm.fileExists(atPath: url.path),
@@ -43,11 +37,9 @@ final class PlaylistArtworkStore {
         return NSImage(data: data)
     }
 
-    // Persist artwork for a playlist. Pass nil to delete.
     func save(_ image: NSImage?, for playlistID: UUID) {
         guard let url = fileURL(for: playlistID) else { return }
         if let image {
-            // Compress as JPEG for smaller storage
             if let tiff = image.tiffRepresentation,
                let bmp = NSBitmapImageRep(data: tiff),
                let jpeg = bmp.representation(using: .jpeg, properties: [.compressionFactor: 0.85]) {
@@ -58,30 +50,22 @@ final class PlaylistArtworkStore {
         }
     }
 
-    // Delete artwork when a playlist is deleted.
     func delete(for playlistID: UUID) {
         guard let url = fileURL(for: playlistID) else { return }
         try? fm.removeItem(at: url)
     }
 }
 
-// The iTunes-style header shown at the top.
-// Displays the playlist's artwork (custom photo or a mosaic of song
-// artworks), its name, play/shuffle buttons, and a song count + duration
-// summary line — mirroring the classic iTunes playlist header layout.
+// iTunes-style playlist header: artwork (custom photo or mosaic), name, play/shuffle buttons, and a song count and duration line.
 struct PlaylistHeaderView: View {
     let playlist: Playlist
     let onPlay: () -> Void
     let onShuffle: () -> Void
 
-    // User-chosen custom artwork for this playlist, loaded from PlaylistArtworkStore.
     @State private var customImage: NSImage? = nil
     @State private var isHoveringArtwork = false
     @Environment(\.colorScheme) private var colorScheme
 
-    // Duration sum derived from parsed metadata (Song.duration)
-    // Formats the playlist's total duration as "<h> hour(s), <m> minute(s)"
-    // or just "<m> minute(s)" when under an hour.
     private var durationString: String {
         let total = playlist.songs.reduce(0.0) { acc, song in
             let secs = song.duration ?? 0
@@ -97,7 +81,6 @@ struct PlaylistHeaderView: View {
         }
     }
 
-    // Formats the playlist's song count with correct singular/plural wording.
     private var songCountString: String {
         let count = playlist.songs.count
         return Self.localizedCount(count, singular: "playlistHeader.songCount", plural: "playlistHeader.songCountPlural")
@@ -113,18 +96,14 @@ struct PlaylistHeaderView: View {
         ZStack(alignment: .leading) {
 
             HStack(spacing: 16) {
-                // Artwork square — click to change
                 artworkThumbnail()
 
-                // Title + controls + metadata
                 VStack(alignment: .leading, spacing: 6) {
-                    // Playlist name
                     Text(playlist.displayName)
                         .font(.system(size: 22, weight: .semibold))
                         .foregroundColor(colorScheme == .dark ? .white : .black)
                         .lineLimit(1)
 
-                    // Play / Shuffle buttons
                     HStack(spacing: 8) {
                         headerButton(systemImage: "play.fill", accessibilityLabel: "playlistHeader.play") {
                             onPlay()
@@ -134,7 +113,6 @@ struct PlaylistHeaderView: View {
                         }
                     }
 
-                    // Song count · duration
                     Text("\(songCountString) · \(durationString)")
                         .font(.caption)
                         .foregroundColor(colorScheme == .dark
@@ -150,22 +128,15 @@ struct PlaylistHeaderView: View {
         .frame(maxWidth: .infinity)
         .frame(height: 110)
         .onAppear {
-            // Load any previously saved custom artwork when the view first appears.
             customImage = PlaylistArtworkStore.shared.load(for: playlist.id)
         }
         .onChange(of: playlist.id) {
-            // If the displayed playlist changes (e.g. user picks a different
-            // playlist in the sidebar), reset and reload artwork for the new one.
             customImage = nil
             customImage = PlaylistArtworkStore.shared.load(for: playlist.id)
         }
     }
 
-    // Artwork thumbnail
 
-    // Renders the clickable artwork square: either the custom saved image or
-    // a generated mosaic, plus a camera-icon overlay shown on hover, and a
-    // context menu for changing/removing the custom photo.
     @ViewBuilder
     private func artworkThumbnail() -> some View {
         ZStack {
@@ -175,7 +146,6 @@ struct PlaylistHeaderView: View {
                         .resizable()
                         .aspectRatio(contentMode: .fill)
                 } else {
-                    // Mosaic of first four song artworks (same as iTunes)
                     mosaicThumbnail()
                 }
             }
@@ -183,7 +153,6 @@ struct PlaylistHeaderView: View {
             .clipShape(RoundedRectangle(cornerRadius: 8))
             .shadow(radius: 4)
 
-            // Camera overlay on hover
             if isHoveringArtwork {
                 RoundedRectangle(cornerRadius: 8)
                     .fill(Color.black.opacity(0.45))
@@ -208,9 +177,7 @@ struct PlaylistHeaderView: View {
         .help("artwork.help")
     }
 
-    // Builds a 2x2 mosaic from up to the first four songs' artwork (or a
-    // single image, or a fallback music-note icon if no artwork exists),
-    // matching the classic iTunes "auto-generated playlist cover" look.
+    // 2x2 mosaic of up to four songs' artwork; a single image or a music-note fallback otherwise.
     @ViewBuilder
     private func mosaicThumbnail() -> some View {
         let artworks: [NSImage] = playlist.songs
@@ -218,7 +185,6 @@ struct PlaylistHeaderView: View {
             .compactMap { $0.artworkThumbnail(maxPixelSize: 300) }
 
         if artworks.isEmpty {
-            // Fallback: music note icon
             ZStack {
                 Color(nsColor: .quaternaryLabelColor)
                 Image(systemName: "music.note.list")
@@ -230,7 +196,6 @@ struct PlaylistHeaderView: View {
                 .resizable()
                 .aspectRatio(contentMode: .fill)
         } else {
-            // Pad to exactly 4 entries by cycling through what we have
             let padded: [NSImage] = (0..<4).map { artworks[$0 % artworks.count] }
             GeometryReader { geo in
                 let half = geo.size.width / 2
@@ -256,8 +221,6 @@ struct PlaylistHeaderView: View {
         }
     }
 
-    // Header button helper
-    // Shared pill-shaped button style used for the play/shuffle controls.
     @ViewBuilder
     private func headerButton(systemImage: String,
                                accessibilityLabel: String,
@@ -279,9 +242,6 @@ struct PlaylistHeaderView: View {
         .accessibilityLabel(accessibilityLabel)
     }
 
-    // Photo picker
-    // Presents an NSOpenPanel for choosing a new custom artwork image, then
-    // persists it via PlaylistArtworkStore and updates the on-screen thumbnail.
     private func pickArtwork() {
         let panel = NSOpenPanel()
         panel.title = "artwork.changePhoto"

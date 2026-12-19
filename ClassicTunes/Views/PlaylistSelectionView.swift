@@ -1,7 +1,6 @@
 import SwiftUI
 
-// A sheet/dialog that lets the user pick an existing playlist to add a given
-// song to. Shows a checkmark next to playlists that already contain the song.
+// Picks an existing playlist to add a song to; playlists that already contain it show a checkmark.
 struct PlaylistSelectionView: View {
     let song: Song
     let onAddToPlaylist: (Playlist) -> Void
@@ -25,8 +24,6 @@ struct PlaylistSelectionView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .padding()
             } else {
-                // List every user playlist; tapping a row adds the song to
-                // that playlist and dismisses the sheet.
                 List(playlistManager.userPlaylists.filter { !$0.isSmart }) { playlist in
                     HStack {
                         VStack(alignment: .leading) {
@@ -38,7 +35,6 @@ struct PlaylistSelectionView: View {
                                 .foregroundColor(.secondary)
                         }
                         Spacer()
-                        // Show a checkmark if the song is already in this playlist.
                         if playlist.songs.contains(where: { $0.id == song.id }) {
                             Image(systemName: "checkmark")
                                 .foregroundStyle(.tint)
