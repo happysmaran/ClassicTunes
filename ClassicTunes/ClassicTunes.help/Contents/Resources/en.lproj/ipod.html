@@ -1,24 +1,47 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Syncing an iPod Shuffle</title>
-<meta name="AppleTitle" content="Syncing an iPod Shuffle">
-<meta name="description" content="Add songs to a 1st or 2nd generation iPod Shuffle.">
+<title>Syncing an iPod</title>
+<meta name="AppleTitle" content="Syncing an iPod">
+<meta name="description" content="Sync music, convert formats, and manage click wheel games on an iPod.">
 <meta name="robots" content="index, follow">
 <link rel="stylesheet" href="shared/styles.css">
 </head><body>
-<header><a href="index.html">&larr; ClassicTunes Help</a><h1>Syncing an iPod Shuffle</h1></header>
+<header><a href="index.html">&larr; ClassicTunes Help</a><h1>Syncing an iPod</h1></header>
 <main>
 
-<p>ClassicTunes can, at the moment, sync to <b>1st and 2nd generation iPod Shuffle</b> devices. More devices are planned in the future.</p>
+<p>ClassicTunes syncs music to iPod Shuffles (1st to 4th generation) and to iPod Classic, Video, Mini and Nano models. Connect the iPod in disk mode. It appears under <b>Devices</b> in the sidebar; select it to open its page.</p>
+<p>The first time, ClassicTunes asks you to grant access to the iPod. Choose the iPod’s volume and click <b>Grant Access</b>.</p>
+
 <h2>Sync songs</h2>
 <ol>
-<li>Connect the iPod. It appears under <b>Devices</b> in the sidebar; select it.</li>
-<li>Click <b>Add Songs…</b> in the view. In the picker, choose songs and click <b>Add to Sync List</b>.</li>
-<li>Click <b>Sync</b> and confirm. ClassicTunes writes the iPod’s database and audio files.</li>
+<li>Open the <b>Music</b> tab and click <b>Add Songs…</b>. In the picker, choose songs and click <b>Add to Sync List</b>.</li>
+<li>Choose what happens when syncing. <b>Add the selected songs</b> keeps everything already on the iPod. <b>Make the iPod match the selected songs</b> removes everything else.</li>
+<li>Click <b>Sync</b> and confirm.</li>
 </ol>
-<p class="note"><b>Syncing replaces all songs currently on the iPod</b> with the sync list. This behavior is intended to be replaced with better syncing logic in the future.</p>
-<h2>Eject</h2>
-<p>Wait for <b>Sync complete</b>, then click <b>Eject iPod</b> and confirm. Ejecting during a sync can corrupt the device.</p>
+<p class="note">Shuffles always match the selected songs, because they hold only what ClassicTunes put there. Other iPods default to adding, since they are often shared with iTunes or Finder.</p>
+
+<h2>Keep the whole library on the iPod</h2>
+<p>Turn on <b>Sync the entire music library automatically</b> to keep every library song on the iPod. ClassicTunes updates it when songs are added, changed or deleted. Other songs on the iPod are removed.</p>
+
+<h2>Convert songs</h2>
+<p>FLAC, Ogg and Opus files are converted to AAC while they are copied, because iPods cannot play them. <b>Convert higher bitrate songs to</b> also re-encodes songs above the rate you choose, to save space. Your Mac library is not changed.</p>
+
+<h2>Clear and eject</h2>
+<p><b>Clear iPod…</b> removes every song and all cover art from the iPod. Your Mac library is not changed.</p>
+<p>Wait for <b>Sync complete</b>, then click the eject button and confirm. Ejecting during a sync can corrupt the device.</p>
+
+<h2>Storage</h2>
+<p>The bar at the bottom shows how the iPod’s space is used: <b>Audio</b>, <b>Games</b> (on models that run games), <b>Other</b> and <b>Free</b>.</p>
+
+<h2>Games</h2>
+<p>The iPod Video (5th and 5.5th generation), iPod Classic and iPod Nano (3rd to 5th generation) have a <b>Games</b> tab for click wheel games.</p>
+<ul>
+<li><b>On this iPod</b> lists the installed games. Select games and click <b>Remove…</b> to delete them along with their saved progress and high scores.</li>
+<li><b>Available games</b> lists the games in a collection folder. Click <b>Choose Folder…</b> to pick one, or <b>Download Collection…</b> to download the preserved collection (about 1.8 GB, from GitHub). Select games and click <b>Add to iPod</b>.</li>
+<li>Games that only run on the iPod Video are hidden for other models.</li>
+</ul>
+<p class="note">Games launch only if the iPod already has a game authorization file (<b>IC-Info.sidb</b>). ClassicTunes copies games but cannot create or change that file. If the iPod has none, the Games tab shows a warning.</p>
+
 <h2>Remove a song from the sync list</h2>
 <p>Use the remove button beside the song before you sync.</p>
 </main></body></html>

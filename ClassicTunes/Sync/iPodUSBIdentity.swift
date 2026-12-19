@@ -89,11 +89,18 @@ enum iPodUSBIdentity {
         0x1300: "iPod shuffle (1st generation)",
         0x1301: "iPod shuffle (2nd generation)",
         0x1302: "iPod shuffle (3rd generation)",
+        0x1303: "iPod shuffle (4th generation)",
     ]
 
     static func design(bsdName: String) -> iPodDesign {
         guard let ids = usbIDs(bsdName: bsdName), ids.vendor == appleVendorID else { return .generic }
         return iPodDesign(usbProductID: ids.product)
+    }
+
+    // iPod Video, Classic and Nano 3rd to 5th generation are the models whose firmware runs click wheel games.
+    static func supportsGames(bsdName: String) -> Bool {
+        guard let ids = usbIDs(bsdName: bsdName), ids.vendor == appleVendorID else { return false }
+        return [0x1209, 0x1261, 0x1262, 0x1263, 0x1265].contains(ids.product)
     }
 
     static func modelName(bsdName: String) -> String? {

@@ -4,7 +4,7 @@ enum iPodDesign {
     case thirdGen, clickWheel, mini
     case nanoSlim, nanoFat, nanoTall, nanoCurved
     case classic
-    case shuffleStick, shuffleClip, shuffleBar
+    case shuffleStick, shuffleClip, shuffleBar, shuffleSquare
     case generic
 
     // Keyed by USB product ID
@@ -21,6 +21,7 @@ enum iPodDesign {
         case 0x1300: self = .shuffleStick
         case 0x1301: self = .shuffleClip
         case 0x1302: self = .shuffleBar
+        case 0x1303: self = .shuffleSquare
         default: self = .generic
         }
     }
@@ -37,6 +38,7 @@ enum iPodDesign {
         case .classic: return "iPodGlyphClassic"
         case .shuffleStick: return "iPodGlyphShuffleStick"
         case .shuffleClip: return "iPodGlyphShuffleClip"
+        case .shuffleSquare: return "iPodGlyphShuffleSquare"
         case .shuffleBar: return "iPodGlyphShuffleBar"
         }
     }

@@ -12,7 +12,7 @@ private func loc(_ key: StaticString, _ fallback: String.LocalizationValue) -> S
 
 // MARK: - Root iPod Panel
 
-// The device page: Summary and Music tabs and a capacity bar with the Sync button. Music is staged here and
+// The device page: Summary, Music and (on models that run click wheel games) Games tabs and a capacity bar with the Sync button. Music is staged here and
 // written to the iPod only when Sync is pressed.
 struct iPodDeviceView: View {
     @Environment(\.themeColor) private var themeColor
@@ -23,7 +23,7 @@ struct iPodDeviceView: View {
     // User playlists written to iTunesDB iPods; Shuffles have no playlist support.
     var playlists: [Playlist] = []
 
-    private enum Tab: Hashable { case summary, music }
+    private enum Tab: Hashable { case summary, music, games }
 
     @State private var tab: Tab = .summary
     @State private var deviceTracks: [iTunesSD_BETrack] = []
@@ -33,6 +33,7 @@ struct iPodDeviceView: View {
     // stale as soon as a sync finishes.
     @State private var audioBytes: Int64 = 0
     @State private var freeBytes: Int64?
+    @State private var gamesBytes: Int64 = 0
     @State private var loadError: String?
     @State private var isLoadingTracks = false
 
@@ -75,7 +76,8 @@ struct iPodDeviceView: View {
     private var free: Int64 { min(freeBytes ?? device.freeSpace, capacity) }
     private var used: Int64 { max(capacity - free, 0) }
     private var audio: Int64 { min(audioBytes, used) }
-    private var other: Int64 { max(used - audio, 0) }
+    private var games: Int64 { min(gamesBytes, max(used - audio, 0)) }
+    private var other: Int64 { max(used - audio - games, 0) }
     private var isBusy: Bool { syncEngine.progress.isActive }
 
     // MARK: Body
@@ -87,6 +89,11 @@ struct iPodDeviceView: View {
                 switch tab {
                 case .summary: summaryTab
                 case .music: musicTab
+                case .games:
+                    iPodGamesTab(device: device, syncEngine: syncEngine) { gameBytes, freeSpace in
+                        gamesBytes = gameBytes
+                        freeBytes = freeSpace
+                    }
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -157,6 +164,9 @@ struct iPodDeviceView: View {
         HStack(spacing: 2) {
             tabButton(.summary, title: loc("device.tab.summary", "Summary"))
             tabButton(.music, title: loc("device.tab.music", "Music"))
+            if device.supportsGames {
+                tabButton(.games, title: loc("device.tab.games", "Games"))
+            }
         }
         .frame(maxWidth: .infinity)
         .overlay(alignment: .trailing) {
@@ -520,6 +530,8 @@ struct iPodDeviceView: View {
                     HStack(spacing: 0) {
                         segment(width: geo.size.width * CGFloat(Double(audio) / total),
                                 colors: [themeColor.shaded(0.35), themeColor])
+                        segment(width: geo.size.width * CGFloat(Double(games) / total),
+                                colors: [Color(red: 0.72, green: 0.55, blue: 0.95), Color(red: 0.5, green: 0.3, blue: 0.82)])
                         segment(width: geo.size.width * CGFloat(Double(other) / total),
                                 colors: [Color(red: 1.0, green: 0.88, blue: 0.35), Color(red: 0.93, green: 0.74, blue: 0.1)])
                         Spacer(minLength: 0)
@@ -535,6 +547,9 @@ struct iPodDeviceView: View {
 
                 HStack(spacing: 18) {
                     legend(color: themeColor, title: loc("device.audio", "Audio"), bytes: audio)
+                    if device.supportsGames {
+                        legend(color: Color(red: 0.5, green: 0.3, blue: 0.82), title: loc("device.games", "Games"), bytes: games)
+                    }
                     legend(color: Color(red: 0.93, green: 0.74, blue: 0.1), title: loc("device.other", "Other"), bytes: other)
                     legend(color: Color(white: 0.45), title: loc("device.free", "Free"), bytes: free)
                     Spacer()
@@ -706,10 +721,12 @@ struct iPodDeviceView: View {
             $0 + DeviceFiles.fileSize(DeviceFiles.url(base: baseURL, devicePath: $1.filePath))
         }
         let freeSpace = DeviceFiles.availableBytes(at: baseURL)
+        let gameSize = device.supportsGames ? GameStore.totalBytes(base: baseURL) : 0
         let deviceInfo = iPodDeviceInfo.read(base: baseURL)
         await MainActor.run {
             deviceTracks = tracks
             audioBytes = audioSize
+            gamesBytes = gameSize
             freeBytes = freeSpace
             info = deviceInfo
             podName = storedName

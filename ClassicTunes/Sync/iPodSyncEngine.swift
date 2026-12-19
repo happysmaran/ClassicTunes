@@ -12,6 +12,7 @@ struct iPodDevice: Identifiable, Equatable {
     var generation: iPodGeneration = .unknown
     var design: iPodDesign = .generic
     var modelName: String?      // e.g. "iPod nano (3rd generation)"
+    var supportsGames = false
     var capacity: Int64 = 0     // bytes
     var freeSpace: Int64 = 0    // bytes
 
@@ -227,6 +228,7 @@ final class iPodDeviceMonitor: ObservableObject {
             generation: generation,
             design: iPodUSBIdentity.design(bsdName: bsdName),
             modelName: iPodUSBIdentity.modelName(bsdName: bsdName),
+            supportsGames: iPodUSBIdentity.supportsGames(bsdName: bsdName),
             capacity: capacity,
             freeSpace: freeSpace
         )

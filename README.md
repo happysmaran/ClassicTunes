@@ -12,6 +12,7 @@ After the UI overhaul of the Music app in macOS 26 diverged from the long-standi
 - Tunes Store (via the iTunes API)
 - Lyrics support (with lrclib or metadata)
 - iPod syncing for Shuffles, Classics, Minis and Nanos (1st–4th generation), with automatic conversion of FLAC, Ogg and Opus
+- Click wheel game management on supported iPods: install and remove games from a collection, with a Games segment in the capacity bar
 - Movies and TV Shows in list and grid views, with a separate video player window (MP4, M4V, MOV)
 - FLAC, Ogg Vorbis and Opus playback
 - Duplicate finder, metadata editor and equalizer
