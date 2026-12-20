@@ -532,6 +532,7 @@
 "%@ is already on this iPod." = "%@ ఇప్పటికే ఈ iPodలో ఉంది.";
 "The folder for %@ already exists on this iPod." = "%@ ఫోల్డర్ ఇప్పటికే ఈ iPodలో ఉంది.";
 "%@ has an invalid folder name." = "%@ ఫోల్డర్ పేరు చెల్లదు.";
+"The copy of %@ is incomplete." = "%@ యొక్క కాపీ అసంపూర్ణంగా ఉంది.";
 "These games need %@ but the iPod has %@ free." = "ఈ గేమ్‌లకు %@ అవసరం, కానీ iPodలో %@ ఖాళీ స్థలం ఉంది.";
 "The game collection needs about %@ of free space on this Mac." = "గేమ్ కలెక్షన్‌కు ఈ Macలో సుమారు %@ ఖాళీ స్థలం అవసరం.";
 "The downloaded game archive failed verification." = "డౌన్‌లోడ్ చేసిన గేమ్ ఆర్కైవ్ ధృవీకరణలో విఫలమైంది.";

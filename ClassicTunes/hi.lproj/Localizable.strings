@@ -532,6 +532,7 @@
 "%@ is already on this iPod." = "%@ पहले से इस iPod पर है।";
 "The folder for %@ already exists on this iPod." = "%@ का फ़ोल्डर इस iPod पर पहले से मौजूद है।";
 "%@ has an invalid folder name." = "%@ का फ़ोल्डर नाम अमान्य है।";
+"The copy of %@ is incomplete." = "%@ की प्रति अधूरी है।";
 "These games need %@ but the iPod has %@ free." = "इन गेम के लिए %@ चाहिए, पर iPod पर %@ जगह बची है।";
 "The game collection needs about %@ of free space on this Mac." = "गेम कलेक्शन के लिए इस Mac पर लगभग %@ खाली जगह चाहिए।";
 "The downloaded game archive failed verification." = "डाउनलोड किया गया गेम आर्काइव सत्यापन में विफल रहा।";

@@ -532,6 +532,7 @@
 "%@ is already on this iPod." = "%@はすでにこのiPodにあります。";
 "The folder for %@ already exists on this iPod." = "%@のフォルダはすでにこのiPodに存在します。";
 "%@ has an invalid folder name." = "%@のフォルダ名が無効です。";
+"The copy of %@ is incomplete." = "%@のコピーが不完全です。";
 "These games need %@ but the iPod has %@ free." = "これらのゲームには%@が必要ですが、iPodの空き容量は%@です。";
 "The game collection needs about %@ of free space on this Mac." = "ゲームコレクションには、このMacに約%@の空き容量が必要です。";
 "The downloaded game archive failed verification." = "ダウンロードしたゲームアーカイブの検証に失敗しました。";

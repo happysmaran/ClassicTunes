@@ -532,6 +532,7 @@
 "%@ is already on this iPod." = "%@ ya está en este iPod.";
 "The folder for %@ already exists on this iPod." = "La carpeta de %@ ya existe en este iPod.";
 "%@ has an invalid folder name." = "%@ tiene un nombre de carpeta no válido.";
+"The copy of %@ is incomplete." = "La copia de %@ está incompleta.";
 "These games need %@ but the iPod has %@ free." = "Estos juegos necesitan %@, pero el iPod tiene %@ libres.";
 "The game collection needs about %@ of free space on this Mac." = "La colección de juegos necesita unos %@ de espacio libre en este Mac.";
 "The downloaded game archive failed verification." = "El archivo de juegos descargado no superó la verificación.";

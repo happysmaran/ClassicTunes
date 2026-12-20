@@ -124,7 +124,7 @@ nonisolated enum GameStore {
                 throw GameFailure(message: String(localized: "The folder for \(game.title) already exists on this iPod."))
             }
             do {
-                try copy(game.url, to: destination)
+                try copy(game, to: destination)
             } catch {
                 try? fm.removeItem(at: destination)
                 throw error
@@ -133,19 +133,32 @@ nonisolated enum GameStore {
         }
     }
 
+    // The manifest is removed first so the iPod's firmware stops showing the game immediately,
+    // even when the remaining file cleanup is interrupted by an eject or crash.
     static func uninstall(_ game: IPodGame, from base: URL) throws {
         guard isSingleComponent(game.directory), isSingleComponent(game.identifier) else {
             throw GameFailure(message: String(localized: "\(game.title) has an invalid folder name."))
         }
         let fm = FileManager.default
-        try fm.removeItem(at: base.appendingPathComponent(gamesFolder).appendingPathComponent(game.directory))
+        let gameDir = base.appendingPathComponent(gamesFolder).appendingPathComponent(game.directory)
+        let manifest = gameDir.appendingPathComponent("Manifest.plist")
+        if fm.fileExists(atPath: manifest.path) { try fm.removeItem(at: manifest) }
+        try fm.removeItem(at: gameDir)
         for folder in dataFolders {
             let data = base.appendingPathComponent(folder).appendingPathComponent(game.identifier)
             if fm.fileExists(atPath: data.path) { try fm.removeItem(at: data) }
         }
     }
 
-    private static func copy(_ source: URL, to destination: URL) throws {
+    static func uninstall(_ games: [IPodGame], from base: URL, progress: @Sendable (Int) -> Void) throws {
+        for (index, game) in games.enumerated() {
+            try uninstall(game, from: base)
+            progress(index + 1)
+        }
+    }
+
+    private static func copy(_ game: IPodGame, to destination: URL) throws {
+        let source = game.url
         let fm = FileManager.default
         try fm.createDirectory(at: destination, withIntermediateDirectories: true)
         let relatives = try fm.subpathsOfDirectory(atPath: source.path)
@@ -163,6 +176,11 @@ nonisolated enum GameStore {
         }
         try fm.copyItem(at: source.appendingPathComponent("Manifest.plist"),
                         to: destination.appendingPathComponent("Manifest.plist"))
+
+        // A copy that returns without error can still leave files missing when the iPod is ejected mid-write.
+        for relative in relatives where !fm.fileExists(atPath: destination.appendingPathComponent(relative).path) {
+            throw GameFailure(message: String(localized: "The copy of \(game.title) is incomplete."))
+        }
     }
 
     private static func subdirectories(of folder: URL) -> [URL] {

@@ -9,9 +9,11 @@ final class IPodGamesModel: ObservableObject {
     @Published var hasAuthorization = true
     @Published var available: [IPodGame] = []
     @Published var sourceName: String?
-    @Published var isWorking = false
+    enum Operation { case installing, removing }
+    @Published var operation: Operation?
     @Published var completed = 0
     @Published var total = 0
+    var isWorking: Bool { operation != nil }
     @Published var errorMessage: String?
     @Published var collectionPhase: GameCollection.Phase?
     @Published var hasDownloadedCollection = GameCollection.isDownloaded
@@ -77,7 +79,7 @@ final class IPodGamesModel: ObservableObject {
 
     func install(_ games: [IPodGame], to base: URL) {
         guard !games.isEmpty, !isWorking else { return }
-        isWorking = true
+        operation = .installing
         errorMessage = nil
         completed = 0
         total = games.count
@@ -92,26 +94,28 @@ final class IPodGamesModel: ObservableObject {
                 errorMessage = error.localizedDescription
             }
             installed = await Task.detached { GameStore.installed(base: base) }.value
-            isWorking = false
+            operation = nil
         }
     }
 
     func uninstall(_ games: [IPodGame], from base: URL) {
         guard !games.isEmpty, !isWorking else { return }
-        isWorking = true
+        operation = .removing
         errorMessage = nil
         completed = 0
         total = games.count
         Task {
             do {
                 try await Task.detached {
-                    for game in games { try GameStore.uninstall(game, from: base) }
+                    try GameStore.uninstall(games, from: base) { done in
+                        Task { @MainActor in self.completed = done }
+                    }
                 }.value
             } catch {
                 errorMessage = error.localizedDescription
             }
             installed = await Task.detached { GameStore.installed(base: base) }.value
-            isWorking = false
+            operation = nil
         }
     }
 
@@ -235,6 +239,9 @@ struct iPodGamesTab: View {
                     .font(.caption)
                     .foregroundColor(.orange)
             }
+            if model.operation == .removing {
+                ProgressView(value: Double(model.completed), total: Double(max(model.total, 1)))
+            }
             if model.installed.isEmpty {
                 Text("No games are installed.").foregroundStyle(.secondary)
             } else {
@@ -280,7 +287,7 @@ struct iPodGamesTab: View {
                     }
                     .disabled(selectedAvailable.isEmpty || busy)
                 }
-                if model.isWorking {
+                if model.operation == .installing {
                     ProgressView(value: Double(model.completed), total: Double(max(model.total, 1)))
                 }
                 if candidates.isEmpty {

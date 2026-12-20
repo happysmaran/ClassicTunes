@@ -532,6 +532,7 @@
 "%@ is already on this iPod." = "“%@”已在此 iPod 上。";
 "The folder for %@ already exists on this iPod." = "“%@”的文件夹已存在于此 iPod 上。";
 "%@ has an invalid folder name." = "“%@”的文件夹名称无效。";
+"The copy of %@ is incomplete." = "%@的副本不完整。";
 "These games need %@ but the iPod has %@ free." = "这些游戏需要 %@，但 iPod 仅有 %@ 可用。";
 "The game collection needs about %@ of free space on this Mac." = "游戏合集需要此 Mac 上约 %@ 的可用空间。";
 "The downloaded game archive failed verification." = "下载的游戏压缩包未通过验证。";

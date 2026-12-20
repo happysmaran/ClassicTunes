@@ -530,6 +530,7 @@
 "%@ is already on this iPod." = "%@ is already on this iPod.";
 "The folder for %@ already exists on this iPod." = "The folder for %@ already exists on this iPod.";
 "%@ has an invalid folder name." = "%@ has an invalid folder name.";
+"The copy of %@ is incomplete." = "The copy of %@ is incomplete.";
 "These games need %@ but the iPod has %@ free." = "These games need %@ but the iPod has %@ free.";
 "The game collection needs about %@ of free space on this Mac." = "The game collection needs about %@ of free space on this Mac.";
 "The downloaded game archive failed verification." = "The downloaded game archive failed verification.";

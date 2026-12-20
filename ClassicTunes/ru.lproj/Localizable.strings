@@ -532,6 +532,7 @@
 "%@ is already on this iPod." = "«%@» уже есть на этом iPod.";
 "The folder for %@ already exists on this iPod." = "Папка «%@» уже существует на этом iPod.";
 "%@ has an invalid folder name." = "У «%@» недопустимое имя папки.";
+"The copy of %@ is incomplete." = "Копия «%@» неполная.";
 "These games need %@ but the iPod has %@ free." = "Этим играм нужно %@, но на iPod свободно %@.";
 "The game collection needs about %@ of free space on this Mac." = "Для коллекции игр нужно около %@ свободного места на этом Mac.";
 "The downloaded game archive failed verification." = "Загруженный архив игр не прошёл проверку.";

@@ -172,6 +172,39 @@ struct GameStoreTests {
         #expect(FileManager.default.fileExists(atPath: outside.path))
     }
 
+    @Test func batchUninstallReportsProgressPerGame() throws {
+        let base = try makeScratchDirectory("iPod")
+        try writeGame(in: gamesRoot(base), guid: "1", title: "A")
+        try writeGame(in: gamesRoot(base), guid: "2", title: "B")
+        try writeGame(in: gamesRoot(base), guid: "3", title: "C")
+        let all = GameStore.installed(base: base)
+        let reported = ProgressLog()
+        try GameStore.uninstall(Array(all.prefix(2)), from: base) { reported.append($0) }
+        #expect(reported.values == [1, 2])
+        #expect(GameStore.installed(base: base).count == 1)
+    }
+
+    // An interrupted install leaves a folder without a manifest; removing it must still work so the user can retry.
+    @Test func uninstallCleansUpAFolderWithoutAManifest() throws {
+        let base = try makeScratchDirectory("iPod")
+        let folder = try writeGame(in: gamesRoot(base), guid: "22020", title: "Asphalt", includeManifest: false)
+        let partial = IPodGame(directory: "22020", title: "Asphalt", version: "1", identifier: "22020", url: folder)
+        try GameStore.uninstall(partial, from: base)
+        #expect(!FileManager.default.fileExists(atPath: folder.path))
+    }
+
+    @Test func installedCopyHasEveryFileOfTheSource() throws {
+        let source = try makeScratchDirectory("Collection")
+        let base = try makeScratchDirectory("iPod")
+        let files = ["a/1.bin": "1", "a/b/2.bin": "2", "3.bin": "3", "iTunesArtwork": "art"]
+        try writeGame(in: source, guid: "14020", title: "PAC-MAN", files: files)
+        try GameStore.install(GameStore.available(in: source), to: base) { _ in }
+        let installed = gamesRoot(base).appendingPathComponent("14020")
+        for path in files.keys + ["Manifest.plist"] {
+            #expect(FileManager.default.fileExists(atPath: installed.appendingPathComponent(path).path))
+        }
+    }
+
     @Test func authorizationIsDetectedByItsFile() throws {
         let base = try makeScratchDirectory("iPod")
         #expect(!GameStore.hasAuthorization(base: base))

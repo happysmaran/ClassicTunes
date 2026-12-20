@@ -1,3 +1,6 @@
 .DS_Store
 xcuserdata/
 *.xcuserstate
+
+# Launch ad project (Blender scene, cutouts, renders)
+/ad/

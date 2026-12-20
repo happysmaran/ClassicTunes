@@ -532,6 +532,7 @@
 "%@ is already on this iPod." = "%@은(는) 이미 이 iPod에 있습니다.";
 "The folder for %@ already exists on this iPod." = "%@의 폴더가 이미 이 iPod에 있습니다.";
 "%@ has an invalid folder name." = "%@의 폴더 이름이 올바르지 않습니다.";
+"The copy of %@ is incomplete." = "%@의 사본이 불완전합니다.";
 "These games need %@ but the iPod has %@ free." = "이 게임들에는 %@이(가) 필요하지만 iPod의 여유 공간은 %@입니다.";
 "The game collection needs about %@ of free space on this Mac." = "게임 컬렉션에는 이 Mac에 약 %@의 여유 공간이 필요합니다.";
 "The downloaded game archive failed verification." = "다운로드한 게임 아카이브의 검증에 실패했습니다.";
