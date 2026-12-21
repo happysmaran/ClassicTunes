@@ -71,6 +71,8 @@ struct ContentView: View {
     @State private var selectedVideoKind: VideoKind?
     @StateObject private var videoLibrary = VideoLibrary()
     @State private var showBooks = false
+    @State private var showRadio = false
+    @StateObject private var radioStore = RadioStore()
     @StateObject private var bookLibrary = BookLibrary()
     @Environment(\.openWindow) private var openWindow
 
@@ -331,7 +333,7 @@ struct ContentView: View {
             searchText: $searchText,
             searchFieldFocus: $isSearchFieldFocused,
             viewModeEnabled: !isDeviceSelected && !showITunesStore,
-            coverFlowEnabled: selectedVideoKind == nil && !showBooks
+            coverFlowEnabled: selectedVideoKind == nil && !showBooks && !showRadio
         )
     }
 
@@ -350,7 +352,8 @@ struct ContentView: View {
                         showITunesStore: $showITunesStore,
                         isDeviceSelected: $isDeviceSelected,
                         selectedVideoKind: $selectedVideoKind,
-                        showBooks: $showBooks
+                        showBooks: $showBooks,
+                        showRadio: $showRadio
                     )
                     .tint(appearanceManager.themeColor)
 
@@ -380,6 +383,9 @@ struct ContentView: View {
                         }
                     )
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else if showRadio {
+                    RadioView(store: radioStore, searchText: searchText)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else if showBooks {
                     BookLibraryView(
                         library: bookLibrary,
@@ -402,7 +408,7 @@ struct ContentView: View {
                 UpNextView(
                     currentSong: engine.selectedSong,
                     upcomingSongs: $engine.upcomingSongs,
-                    isPlaying: (engine.player?.rate ?? 0) > 0,
+                    isPlaying: engine.isPlaying,
                     onSongSelect: engine.playSongFromUpNext,
                     onMove: engine.moveUpcomingSongs,
                     onDropSongs: engine.addSongsNext
@@ -630,7 +636,7 @@ struct ContentView: View {
             .focusedSceneValue(\.showLyricsValue, showLyrics)
             .focusedSceneValue(\.toggleMiniPlayerAction, toggleMiniPlayer)
             .focusedSceneValue(\.togglePlayPauseAction, togglePlayPauseAction)
-            .focusedSceneValue(\.isPlayingValue, engine.player?.rate != 0)
+            .focusedSceneValue(\.isPlayingValue, engine.isPlaying)
             .focusedSceneValue(\.playNextAction, engine.playNext)
             .focusedSceneValue(\.playPreviousAction, engine.playPrevious)
             .focusedSceneValue(\.increaseVolumeAction, increaseVolumeAction)
@@ -688,7 +694,7 @@ struct ContentView: View {
     }
 
     private func showCoverFlowAction() {
-        guard selectedVideoKind == nil, !showBooks else { return }
+        guard selectedVideoKind == nil, !showBooks, !showRadio else { return }
         isCoverFlowActive = true
         isAlbumView = false
     }
@@ -823,7 +829,7 @@ struct ContentView: View {
 
     private var isPlayingBinding: Binding<Bool> {
         Binding(
-            get: { (engine.player?.rate ?? 0) != 0 },
+            get: { engine.isPlaying },
             set: { shouldPlay in
                 if shouldPlay {
                     engine.play()

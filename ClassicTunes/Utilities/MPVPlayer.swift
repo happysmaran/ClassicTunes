@@ -48,6 +48,10 @@ import CoreMedia
 nonisolated final class MPVPlayer: @unchecked Sendable {
     var onState: (@Sendable (MPVPlaybackState) -> Void)?
     var onFrame: (@Sendable (CVPixelBuffer) -> Void)?
+    // Radio stations announce the current track as an ICY title inside the stream.
+    var onTitle: (@Sendable (String) -> Void)?
+    // Called with mpv's own description when a file or stream cannot be opened or breaks off.
+    var onError: (@Sendable (String) -> Void)?
 
     private var handle: OpaquePointer?
     private var renderContext: OpaquePointer?
@@ -59,7 +63,7 @@ nonisolated final class MPVPlayer: @unchecked Sendable {
     private var frameCount = 0
 
     // A headless player decodes without opening an audio device, for probing and thumbnails.
-    init?(headless: Bool = false) {
+    init?(headless: Bool = false, audioOnly: Bool = false) {
         guard let handle = mpv_create() else { return nil }
         self.handle = handle
         option("vo", "libmpv")
@@ -69,6 +73,18 @@ nonisolated final class MPVPlayer: @unchecked Sendable {
         option("osc", "no")
         option("input-default-bindings", "no")
         option("terminal", "no")
+        option("load-scripts", "no")
+        option("ytdl", "no")
+        option("load-stats-overlay", "no")
+        option("load-console", "no")
+        option("load-auto-profiles", "no")
+        option("load-select", "no")
+        option("load-positioning", "no")
+        option("load-commands", "no")
+        option("load-context-menu", "no")
+        option("config", "no")
+        // Radio streams have no picture, so skip video decoding entirely.
+        if audioOnly { option("vid", "no") }
         if headless {
             option("ao", "null")
             option("aid", "no")
@@ -90,6 +106,7 @@ nonisolated final class MPVPlayer: @unchecked Sendable {
         mpv_observe_property(handle, 0, "dwidth", MPV_FORMAT_INT64)
         mpv_observe_property(handle, 0, "dheight", MPV_FORMAT_INT64)
         mpv_observe_property(handle, 0, "eof-reached", MPV_FORMAT_FLAG)
+        mpv_observe_property(handle, 0, "metadata/by-key/icy-title", MPV_FORMAT_STRING)
         mpv_set_wakeup_callback(handle, { context in
             guard let context else { return }
             Unmanaged<MPVPlayer>.fromOpaque(context).takeUnretainedValue().drainEvents()
@@ -110,6 +127,8 @@ nonisolated final class MPVPlayer: @unchecked Sendable {
             self.handle = nil
             onState = nil
             onFrame = nil
+            onTitle = nil
+            onError = nil
         }
     }
 
@@ -120,7 +139,7 @@ nonisolated final class MPVPlayer: @unchecked Sendable {
             guard let handle else { return }
             mpv_set_property_string(handle, "start", seconds > 0 ? String(seconds) : "none")
             mpv_set_property_string(handle, "pause", paused ? "yes" : "no")
-            run(["loadfile", url.path])
+            run(["loadfile", url.isFileURL ? url.path : url.absoluteString])
         }
     }
 
@@ -237,6 +256,12 @@ nonisolated final class MPVPlayer: @unchecked Sendable {
             while let handle {
                 guard let event = mpv_wait_event(handle, 0)?.pointee, event.event_id != MPV_EVENT_NONE else { return }
                 if event.event_id == MPV_EVENT_SHUTDOWN { return }
+                if event.event_id == MPV_EVENT_END_FILE, let data = event.data {
+                    let end = data.assumingMemoryBound(to: mpv_event_end_file.self).pointee
+                    if end.reason == MPV_END_FILE_REASON_ERROR {
+                        onError?(String(cString: mpv_error_string(end.error)))
+                    }
+                }
                 if event.event_id == MPV_EVENT_PROPERTY_CHANGE, let data = event.data {
                     apply(data.assumingMemoryBound(to: mpv_event_property.self).pointee)
                 }
@@ -261,6 +286,13 @@ nonisolated final class MPVPlayer: @unchecked Sendable {
             let value = raw.assumingMemoryBound(to: Int32.self).pointee != 0
             if name == "pause" { state.isPaused = value }
             if name == "eof-reached" { state.hasEnded = value }
+        case MPV_FORMAT_STRING:
+            lock.unlock()
+            if name == "metadata/by-key/icy-title",
+               let text = raw.assumingMemoryBound(to: UnsafePointer<CChar>?.self).pointee {
+                onTitle?(String(cString: text))
+            }
+            return
         case MPV_FORMAT_INT64:
             let value = CGFloat(raw.assumingMemoryBound(to: Int64.self).pointee)
             if name == "dwidth" { state.videoSize.width = value }

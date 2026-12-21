@@ -14,6 +14,7 @@ struct SidebarView: View {
     @Binding var isDeviceSelected: Bool
     @Binding var selectedVideoKind: VideoKind?
     @Binding var showBooks: Bool
+    @Binding var showRadio: Bool
 
     @State private var showComingSoon = false
     @State private var comingSoonSection = ""
@@ -34,6 +35,7 @@ struct SidebarView: View {
                             isDeviceSelected = true
                             selectedVideoKind = nil
                             showBooks = false
+                            showRadio = false
                             selectedPlaylistID = nil
                             libraryActive = false
                             showITunesStore = false
@@ -47,6 +49,7 @@ struct SidebarView: View {
                     isDeviceSelected = false
                     selectedVideoKind = nil
                             showBooks = false
+                            showRadio = false
                     selectedPlaylistID = nil
                     libraryActive = true
                     showITunesStore = false
@@ -59,6 +62,7 @@ struct SidebarView: View {
                 Button(action: {
                     selectedVideoKind = .movie
                     showBooks = false
+                    showRadio = false
                     isDeviceSelected = false
                     selectedPlaylistID = nil
                     libraryActive = false
@@ -72,6 +76,7 @@ struct SidebarView: View {
                 Button(action: {
                     selectedVideoKind = .tvShow
                     showBooks = false
+                    showRadio = false
                     isDeviceSelected = false
                     selectedPlaylistID = nil
                     libraryActive = false
@@ -90,6 +95,7 @@ struct SidebarView: View {
 
                 Button(action: {
                     showBooks = true
+                    showRadio = false
                     selectedVideoKind = nil
                     isDeviceSelected = false
                     selectedPlaylistID = nil
@@ -101,11 +107,19 @@ struct SidebarView: View {
                 }
                 .buttonStyle(ITunesSidebarButtonStyle(selected: showBooks))
 
-                Button(action: { comingSoonSection = NSLocalizedString("sidebar.radio", comment: ""); showComingSoon = true }) {
+                Button(action: {
+                    showRadio = true
+                    showBooks = false
+                    selectedVideoKind = nil
+                    isDeviceSelected = false
+                    selectedPlaylistID = nil
+                    libraryActive = false
+                    showITunesStore = false
+                }) {
                     Label("sidebar.radio", systemImage: "radio")
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .buttonStyle(ITunesSidebarButtonStyle(selected: false))
+                .buttonStyle(ITunesSidebarButtonStyle(selected: showRadio))
             }
             
             Section("sidebar.store") {
@@ -113,6 +127,7 @@ struct SidebarView: View {
                     isDeviceSelected = false
                     selectedVideoKind = nil
                             showBooks = false
+                            showRadio = false
                     selectedPlaylistID = nil
                     libraryActive = false
                     showITunesStore = true
@@ -129,6 +144,7 @@ struct SidebarView: View {
                         isDeviceSelected = false
                         selectedVideoKind = nil
                             showBooks = false
+                            showRadio = false
                         selectedPlaylistID = playlist.id
                         libraryActive = false
                         showITunesStore = false

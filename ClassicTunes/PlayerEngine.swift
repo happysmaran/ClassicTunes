@@ -67,6 +67,9 @@ final class PlayerEngine: ObservableObject {
             UserDefaults.standard.set(volume, forKey: "playerVolume")
             // During a crossfade the fade timer owns the player volumes.
             if fadeTimer == nil { player?.volume = effectiveVolume }
+            #if canImport(Libmpv)
+            mpvStream?.setVolume(volume * 100)
+            #endif
             updateNowPlayingInfo()
         }
     }
@@ -214,6 +217,137 @@ final class PlayerEngine: ObservableObject {
         }
     }
 
+    // MARK: - Radio
+
+    /// True while a radio stream is playing, which has no duration to seek within.
+    var isLiveStream: Bool { previewKey?.hasPrefix(RadioStation.playbackKeyPrefix) == true }
+
+    private var streamTitleObserver: StreamTitleObserver?
+    private var itemStatusObservation: NSKeyValueObservation?
+
+    /// Set when a radio stream cannot be played; the radio view shows it as an alert.
+    @Published var streamError: String?
+
+    private func failStream(key: String, detail: String) {
+        guard previewKey == key else { return }
+        stop()
+        streamError = detail
+    }
+    private var isMPVPaused = false
+
+    // AVPlayer cannot read Ogg Vorbis or Opus, so those streams are played by libmpv.
+    #if canImport(Libmpv)
+    private var mpvStream: MPVPlayer?
+    #endif
+
+    private var hasMPVStream: Bool {
+        #if canImport(Libmpv)
+        mpvStream != nil
+        #else
+        false
+        #endif
+    }
+
+    /// Play state across both backends; views use this instead of reading `player?.rate`.
+    var isPlaying: Bool { hasMPVStream ? !isMPVPaused : (player?.rate ?? 0) != 0 }
+
+    private func setMPVPaused(_ paused: Bool) {
+        #if canImport(Libmpv)
+        guard let mpvStream else { return }
+        isMPVPaused = paused
+        mpvStream.setPaused(paused)
+        playStateRevision += 1
+        #endif
+    }
+
+    private func stopMPVStream() {
+        #if canImport(Libmpv)
+        mpvStream?.shutdown()
+        mpvStream = nil
+        #endif
+    }
+
+    private func startMPVStream(for station: RadioStation, song: Song) {
+        #if canImport(Libmpv)
+        stopCurrentPlayback()
+        guard let mpv = MPVPlayer(audioOnly: true) else { return }
+        let key = station.playbackKey
+        previewKey = key
+        selectedSong = song
+        playbackDuration = 0
+        playbackPosition = 0
+        isMPVPaused = false
+        mpv.onState = { [weak self] state in
+            Task { @MainActor in
+                guard let self, self.previewKey == key, self.hasMPVStream, self.isMPVPaused != state.isPaused else { return }
+                self.isMPVPaused = state.isPaused
+                self.playStateRevision += 1
+                self.updateNowPlayingInfo()
+            }
+        }
+        mpv.onError = { [weak self] detail in
+            Task { @MainActor in self?.failStream(key: key, detail: detail) }
+        }
+        mpv.onTitle = { [weak self] title in
+            Task { @MainActor in
+                guard let self, self.previewKey == key, var current = self.selectedSong else { return }
+                current.title = title
+                current.artist = station.name
+                self.selectedSong = current
+                self.updateNowPlayingInfo()
+            }
+        }
+        mpv.setVolume(volume * 100)
+        mpvStream = mpv
+        mpv.load(song.url)
+        playStateRevision += 1
+        updateNowPlayingInfo()
+        #endif
+    }
+
+    /// Streams play like store previews: through the main player, without play counts or history.
+    func playStation(_ station: RadioStation) {
+        guard let url = RadioStore.validStreamURL(station.url) else { return }
+        let song = Song(url: url, title: station.name, artist: NSLocalizedString("sidebar.radio", comment: ""),
+                        album: "", genre: "", duration: 0)
+        currentPlaybackSongs = [song]
+        if VideoFormats.isMPVAvailable, OggAudio.isOgg(url) {
+            startMPVStream(for: station, song: song)
+            return
+        }
+        setupNewPlayback(for: song, previewKey: station.playbackKey)
+
+        // Stations announce the current track in the stream; show it in place of the station name.
+        guard let item = playerItem else { return }
+        let key = station.playbackKey
+        let observer = StreamTitleObserver { [weak self] title in
+            Task { @MainActor in
+                guard let self, self.previewKey == key, var current = self.selectedSong else { return }
+                current.title = title
+                current.artist = station.name
+                self.selectedSong = current
+                self.updateNowPlayingInfo()
+            }
+        }
+        item.add(observer.output)
+        streamTitleObserver = observer
+
+        // Streams AVFoundation rejects (Ogg behind an address with no file extension, rarer codecs) get a
+        // second try in libmpv.
+        itemStatusObservation = item.observe(\.status, options: [.new]) { [weak self] item, _ in
+            guard item.status == .failed else { return }
+            let detail = item.error?.localizedDescription ?? ""
+            Task { @MainActor in
+                guard let self, self.previewKey == key else { return }
+                if VideoFormats.isMPVAvailable {
+                    self.startMPVStream(for: station, song: song)
+                } else {
+                    self.failStream(key: key, detail: detail)
+                }
+            }
+        }
+    }
+
     /// Ends the current store preview and clears the player.
     func stopPreview() {
         guard previewKey != nil else { return }
@@ -243,7 +377,8 @@ final class PlayerEngine: ObservableObject {
 
         // AVPlayer can't read Ogg, so the song is decoded first and played from the WAV.
         var playableURL = song.url
-        if OggAudio.isOgg(song.url) {
+        // Streams are endless, so they are never decoded ahead of playback.
+        if song.url.isFileURL, OggAudio.isOgg(song.url) {
             if let cached = OggPlaybackCache.cachedURL(for: song.url) {
                 playableURL = cached
             } else {
@@ -308,6 +443,9 @@ final class PlayerEngine: ObservableObject {
     }
 
     private func stopCurrentPlayback() {
+        streamTitleObserver = nil
+        itemStatusObservation = nil
+        stopMPVStream()
         // An automatic crossfade lets the outgoing song keep playing instead of pausing it.
         let shouldCrossfade = isCrossfadeArmed && player?.rate != 0
         finishCrossfade()
@@ -405,7 +543,7 @@ final class PlayerEngine: ObservableObject {
                 if self.previewKey == nil {
                     UserDefaults.standard.set(time.seconds, forKey: Self.lastPositionKey)
                 }
-                self.playbackPosition = time.seconds / max(self.playbackDuration, 0.1)
+                self.playbackPosition = self.isLiveStream ? 0 : time.seconds / max(self.playbackDuration, 0.1)
                 self.updateNowPlayingPlaybackInfo()
             }
         }
@@ -618,7 +756,9 @@ final class PlayerEngine: ObservableObject {
     }
 
     func togglePlayPause() {
-        if player?.rate != 0 {
+        if hasMPVStream {
+            setMPVPaused(!isMPVPaused)
+        } else if player?.rate != 0 {
             player?.pause()
             fadingOutPlayer?.pause()
         } else {
@@ -640,12 +780,14 @@ final class PlayerEngine: ObservableObject {
     }
 
     func play() {
+        setMPVPaused(false)
         player?.play()
         fadingOutPlayer?.play()
         updateNowPlayingInfo()
     }
 
     func pause() {
+        setMPVPaused(true)
         player?.pause()
         fadingOutPlayer?.pause()
     }
@@ -727,7 +869,7 @@ final class PlayerEngine: ObservableObject {
         if let player = player {
             nowPlayingInfo[MPNowPlayingInfoPropertyElapsedPlaybackTime] = player.currentTime().seconds
         }
-        nowPlayingInfo[MPNowPlayingInfoPropertyPlaybackRate] = player?.rate ?? 0
+        nowPlayingInfo[MPNowPlayingInfoPropertyPlaybackRate] = isPlaying ? 1.0 : 0.0
 
         MPNowPlayingInfoCenter.default().nowPlayingInfo = nowPlayingInfo
     }
@@ -738,7 +880,7 @@ final class PlayerEngine: ObservableObject {
         if let player = player {
             nowPlayingInfo[MPNowPlayingInfoPropertyElapsedPlaybackTime] = player.currentTime().seconds
         }
-        nowPlayingInfo[MPNowPlayingInfoPropertyPlaybackRate] = player?.rate ?? 0
+        nowPlayingInfo[MPNowPlayingInfoPropertyPlaybackRate] = isPlaying ? 1.0 : 0.0
 
         MPNowPlayingInfoCenter.default().nowPlayingInfo = nowPlayingInfo
     }

@@ -331,7 +331,7 @@ struct MiniPlayerHost: View {
     var body: some View {
         MiniPlayerView(
             selectedSong: $engine.selectedSong,
-            isPlaying: Binding(get: { (engine.player?.rate ?? 0) != 0 }, set: { shouldPlay in
+            isPlaying: Binding(get: { engine.isPlaying }, set: { shouldPlay in
                 if shouldPlay { engine.play() } else { engine.pause() }
             }),
             volume: $engine.volume,
