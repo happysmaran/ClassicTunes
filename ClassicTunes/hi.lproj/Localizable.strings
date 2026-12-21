@@ -481,7 +481,6 @@
 "Choose" = "चुनें";
 "Choose Folder…" = "फ़ोल्डर चुनें…";
 "Choose the folder that contains your movies and TV shows." = "वह फ़ोल्डर चुनें जिसमें आपकी फ़िल्में और टीवी शो हैं।";
-"ClassicTunes plays MP4, M4V and MOV files. Other formats such as MKV and AVI are not supported." = "ClassicTunes MP4, M4V और MOV फ़ाइलें चलाता है। MKV और AVI जैसे अन्य फ़ॉर्मैट समर्थित नहीं हैं।";
 "Date Added" = "जोड़ने की तारीख़";
 "Episode" = "एपिसोड";
 "Name" = "नाम";
@@ -489,6 +488,14 @@
 "No TV Shows" = "कोई टीवी शो नहीं";
 "No Video Folder" = "कोई वीडियो फ़ोल्डर नहीं";
 "Play" = "बजाएँ";
+"Get Info…" = "जानकारी प्राप्त करें…";
+"Type" = "प्रकार";
+"Movie" = "फिल्म";
+"TV Show" = "टीवी शो";
+"Save" = "सहेजें";
+"Revert" = "पहले जैसा करें";
+"Edits are not saved to the file due to file format." = "फ़ाइल प्रारूप के कारण संपादन फ़ाइल में सहेजे नहीं जा रहे हैं।";
+"ClassicTunes plays MP4, M4V, MOV, MKV, AVI, WebM and other common video formats." = "ClassicTunes MP4, M4V, MOV, MKV, AVI, WebM और अन्य सामान्य वीडियो प्रारूपों को चलाता है।";
 "Pause" = "रोकें";
 "Audio Track" = "ऑडियो ट्रैक";
 "Subtitles" = "उपशीर्षक";

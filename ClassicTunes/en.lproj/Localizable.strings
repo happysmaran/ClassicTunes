@@ -479,7 +479,6 @@
 "Choose" = "Choose";
 "Choose Folder…" = "Choose Folder…";
 "Choose the folder that contains your movies and TV shows." = "Choose the folder that contains your movies and TV shows.";
-"ClassicTunes plays MP4, M4V and MOV files. Other formats such as MKV and AVI are not supported." = "ClassicTunes plays MP4, M4V and MOV files. Other formats such as MKV and AVI are not supported.";
 "Date Added" = "Date Added";
 "Episode" = "Episode";
 "Name" = "Name";
@@ -487,6 +486,14 @@
 "No TV Shows" = "No TV Shows";
 "No Video Folder" = "No Video Folder";
 "Play" = "Play";
+"Get Info…" = "Get Info…";
+"Type" = "Type";
+"Movie" = "Movie";
+"TV Show" = "TV Show";
+"Save" = "Save";
+"Revert" = "Revert";
+"Edits are not saved to the file due to file format." = "Edits are not saved to the file due to file format.";
+"ClassicTunes plays MP4, M4V, MOV, MKV, AVI, WebM and other common video formats." = "ClassicTunes plays MP4, M4V, MOV, MKV, AVI, WebM and other common video formats.";
 "Pause" = "Pause";
 "Audio Track" = "Audio Track";
 "Subtitles" = "Subtitles";

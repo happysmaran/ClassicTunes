@@ -481,7 +481,6 @@
 "Choose" = "選択";
 "Choose Folder…" = "フォルダを選択…";
 "Choose the folder that contains your movies and TV shows." = "映画とテレビ番組が入っているフォルダを選択してください。";
-"ClassicTunes plays MP4, M4V and MOV files. Other formats such as MKV and AVI are not supported." = "ClassicTunesはMP4、M4V、MOVファイルを再生します。MKVやAVIなどの他の形式には対応していません。";
 "Date Added" = "追加日";
 "Episode" = "エピソード";
 "Name" = "名前";
@@ -489,6 +488,14 @@
 "No TV Shows" = "テレビ番組がありません";
 "No Video Folder" = "ビデオフォルダがありません";
 "Play" = "再生";
+"Get Info…" = "情報を見る…";
+"Type" = "種類";
+"Movie" = "映画";
+"TV Show" = "テレビ番組";
+"Save" = "保存";
+"Revert" = "元に戻す";
+"Edits are not saved to the file due to file format." = "ファイル形式の都合上、編集内容はファイルに保存されません。";
+"ClassicTunes plays MP4, M4V, MOV, MKV, AVI, WebM and other common video formats." = "ClassicTunesは、MP4、M4V、MOV、MKV、AVI、WebMなどの一般的な動画形式を再生できます。";
 "Pause" = "一時停止";
 "Audio Track" = "オーディオトラック";
 "Subtitles" = "字幕";

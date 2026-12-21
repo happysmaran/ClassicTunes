@@ -481,7 +481,6 @@
 "Choose" = "ఎంచుకోండి";
 "Choose Folder…" = "ఫోల్డర్‌ను ఎంచుకోండి…";
 "Choose the folder that contains your movies and TV shows." = "మీ సినిమాలు మరియు టీవీ షోలు ఉన్న ఫోల్డర్‌ను ఎంచుకోండి.";
-"ClassicTunes plays MP4, M4V and MOV files. Other formats such as MKV and AVI are not supported." = "ClassicTunes MP4, M4V మరియు MOV ఫైళ్లను ప్లే చేస్తుంది. MKV, AVI వంటి ఇతర ఫార్మాట్‌లకు మద్దతు లేదు.";
 "Date Added" = "జోడించిన తేదీ";
 "Episode" = "ఎపిసోడ్";
 "Name" = "పేరు";
@@ -489,6 +488,14 @@
 "No TV Shows" = "టీవీ షోలు లేవు";
 "No Video Folder" = "వీడియో ఫోల్డర్ లేదు";
 "Play" = "ప్లే చేయండి";
+"Get Info…" = "వివరాలు పొందండి…";
+"Type" = "రకం";
+"Movie" = "సినిమా";
+"TV Show" = "టీవీ షో";
+"Save" = "సేవ్ చేయండి";
+"Revert" = "తిరిగి మార్చండి";
+"Edits are not saved to the file due to file format." = "ఫైల్ ఫార్మాట్ కారణంగా మార్పులు ఫైల్‌కు సేవ్ చేయబడలేదు.";
+"ClassicTunes plays MP4, M4V, MOV, MKV, AVI, WebM and other common video formats." = "ClassicTunes MP4, M4V, MOV, MKV, AVI, WebM మరియు ఇతర సాధారణ వీడియో ఫార్మాట్‌లను ప్లే చేస్తుంది.";
 "Pause" = "పాజ్";
 "Audio Track" = "శ్రవణ ట్రాక్";
 "Subtitles" = "ఉపశీర్షికలు";

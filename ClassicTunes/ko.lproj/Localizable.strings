@@ -481,7 +481,6 @@
 "Choose" = "선택";
 "Choose Folder…" = "폴더 선택…";
 "Choose the folder that contains your movies and TV shows." = "영화와 TV 프로그램이 들어 있는 폴더를 선택하세요.";
-"ClassicTunes plays MP4, M4V and MOV files. Other formats such as MKV and AVI are not supported." = "ClassicTunes는 MP4, M4V, MOV 파일을 재생합니다. MKV, AVI 같은 다른 형식은 지원되지 않습니다.";
 "Date Added" = "추가한 날짜";
 "Episode" = "에피소드";
 "Name" = "이름";
@@ -489,6 +488,14 @@
 "No TV Shows" = "TV 프로그램 없음";
 "No Video Folder" = "비디오 폴더 없음";
 "Play" = "재생";
+"Get Info…" = "정보 보기…";
+"Type" = "유형";
+"Movie" = "영화";
+"TV Show" = "TV 프로그램";
+"Save" = "저장";
+"Revert" = "되돌리기";
+"Edits are not saved to the file due to file format." = "파일 형식상의 이유로 수정 내용이 파일에 저장되지 않습니다.";
+"ClassicTunes plays MP4, M4V, MOV, MKV, AVI, WebM and other common video formats." = "ClassicTunes는 MP4, M4V, MOV, MKV, AVI, WebM 및 기타 일반적인 동영상 형식을 재생합니다.";
 "Pause" = "일시 정지";
 "Audio Track" = "오디오 트랙";
 "Subtitles" = "자막";

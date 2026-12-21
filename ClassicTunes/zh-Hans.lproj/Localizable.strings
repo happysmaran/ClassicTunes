@@ -481,7 +481,6 @@
 "Choose" = "选取";
 "Choose Folder…" = "选取文件夹…";
 "Choose the folder that contains your movies and TV shows." = "请选取包含电影和电视节目的文件夹。";
-"ClassicTunes plays MP4, M4V and MOV files. Other formats such as MKV and AVI are not supported." = "ClassicTunes 可播放 MP4、M4V 和 MOV 文件。不支持 MKV、AVI 等其他格式。";
 "Date Added" = "添加日期";
 "Episode" = "剧集";
 "Name" = "名称";
@@ -489,6 +488,14 @@
 "No TV Shows" = "没有电视节目";
 "No Video Folder" = "没有视频文件夹";
 "Play" = "播放";
+"Get Info…" = "查看信息…";
+"Type" = "类型";
+"Movie" = "电影";
+"TV Show" = "电视节目";
+"Save" = "保存";
+"Revert" = "撤销";
+"Edits are not saved to the file due to file format." = "由于文件格式的限制，所做的修改不会保存到文件中。";
+"ClassicTunes plays MP4, M4V, MOV, MKV, AVI, WebM and other common video formats." = "ClassicTunes 支持播放 MP4、M4V、MOV、MKV、AVI、WebM 及其他常见视频格式。";
 "Pause" = "暂停";
 "Audio Track" = "音频轨道";
 "Subtitles" = "字幕";

@@ -26,6 +26,7 @@ struct VideoLibraryView: View {
     let onPlay: (VideoItem) -> Void
 
     @State private var selection: Set<String> = []
+    @State private var infoItem: VideoItem?
     @State private var sortOrder = [KeyPathComparator(\VideoItem.title)]
 
     private var visible: [VideoItem] {
@@ -52,7 +53,7 @@ struct VideoLibraryView: View {
                     title: kind == .movie
                         ? String(localized: "No Movies", defaultValue: "No Movies")
                         : String(localized: "No TV Shows", defaultValue: "No TV Shows"),
-                    detail: String(localized: "ClassicTunes plays MP4, M4V and MOV files. Other formats such as MKV and AVI are not supported.", defaultValue: "ClassicTunes plays MP4, M4V and MOV files. Other formats such as MKV and AVI are not supported."),
+                    detail: String(localized: "ClassicTunes plays MP4, M4V, MOV, MKV, AVI, WebM and other common video formats.", defaultValue: "ClassicTunes plays MP4, M4V, MOV, MKV, AVI, WebM and other common video formats."),
                     buttonTitle: String(localized: "Rescan", defaultValue: "Rescan")
                 ) { library.rescan() }
             } else if isGrid {
@@ -62,6 +63,13 @@ struct VideoLibraryView: View {
             }
             Divider()
             footer
+        }
+        .sheet(item: $infoItem) { item in
+            VideoInfoSheet(
+                item: item,
+                onSave: { library.update(item, with: $0) },
+                onRevert: { library.revert(item) }
+            )
         }
     }
 
@@ -123,6 +131,7 @@ struct VideoLibraryView: View {
     private func menu(for ids: Set<String>) -> some View {
         if let item = library.items.first(where: { ids.contains($0.id) }) {
             Button(String(localized: "Play", defaultValue: "Play")) { onPlay(item) }
+            Button(String(localized: "Get Info…", defaultValue: "Get Info…")) { infoItem = item }
             Button(String(localized: "Show in Finder", defaultValue: "Show in Finder")) {
                 NSWorkspace.shared.activateFileViewerSelecting([item.url])
             }

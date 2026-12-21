@@ -13,6 +13,7 @@ final class VideoLibrary: ObservableObject {
 
     private static let bookmarkKey = "videoFolderBookmark"
     private var access: URL?
+    private var edits = VideoMetadataStore.load()
 
     init() { restore() }
 
@@ -39,9 +40,30 @@ final class VideoLibrary: ObservableObject {
         isScanning = true
         Task {
             let found = await VideoScanner.scan(folderURL: folder)
-            items = found
+            items = found.map { item in edits[item.id].map(item.applying) ?? item }
             isScanning = false
         }
+    }
+
+    // Edits are layered over the scanned values so a rescan never loses them.
+    func update(_ item: VideoItem, with edit: VideoMetadataEdit) {
+        var combined = edits[item.id] ?? VideoMetadataEdit()
+        if let value = edit.title { combined.title = value }
+        if let value = edit.kind { combined.kind = value }
+        if let value = edit.showName { combined.showName = value }
+        if let value = edit.season { combined.season = value }
+        if let value = edit.episode { combined.episode = value }
+        if let value = edit.year { combined.year = value }
+        edits[item.id] = combined.isEmpty ? nil : combined
+        VideoMetadataStore.save(edits)
+        rescan()
+    }
+
+    func revert(_ item: VideoItem) {
+        guard edits[item.id] != nil else { return }
+        edits[item.id] = nil
+        VideoMetadataStore.save(edits)
+        rescan()
     }
 
     private func restore() {

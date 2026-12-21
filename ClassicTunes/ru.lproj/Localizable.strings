@@ -481,7 +481,6 @@
 "Choose" = "Выбрать";
 "Choose Folder…" = "Выбрать папку…";
 "Choose the folder that contains your movies and TV shows." = "Выберите папку с вашими фильмами и ТВ-программами.";
-"ClassicTunes plays MP4, M4V and MOV files. Other formats such as MKV and AVI are not supported." = "ClassicTunes воспроизводит файлы MP4, M4V и MOV. Другие форматы, например MKV и AVI, не поддерживаются.";
 "Date Added" = "Дата добавления";
 "Episode" = "Серия";
 "Name" = "Название";
@@ -489,6 +488,14 @@
 "No TV Shows" = "Нет ТВ-программ";
 "No Video Folder" = "Нет папки с видео";
 "Play" = "Воспроизвести";
+"Get Info…" = "Посмотреть информацию…";
+"Type" = "Тип";
+"Movie" = "Фильм";
+"TV Show" = "Телепередача";
+"Save" = "Сохранить";
+"Revert" = "Вернуть";
+"Edits are not saved to the file due to file format." = "Изменения не сохраняются в файле из-за особенностей его формата.";
+"ClassicTunes plays MP4, M4V, MOV, MKV, AVI, WebM and other common video formats." = "ClassicTunes поддерживает воспроизведение файлов в форматах MP4, M4V, MOV, MKV, AVI, WebM и других распространенных видеоформатах.";
 "Pause" = "Пауза";
 "Audio Track" = "Звуковая дорожка";
 "Subtitles" = "Субтитры";
