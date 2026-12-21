@@ -578,6 +578,11 @@ struct ContentView: View {
 
     @ViewBuilder
     private func applyFocusedSceneValues<V: View>(_ content: V) -> some View {
+        applyFocusedSceneValuesC(applyFocusedSceneValuesB(applyFocusedSceneValuesA(content)))
+    }
+
+    @ViewBuilder
+    private func applyFocusedSceneValuesA<V: View>(_ content: V) -> some View {
         content
             .focusedSceneValue(\.deletePlaylistAction, deletePlaylistAction())
             .focusedSceneValue(\.newPlaylistAction, newPlaylistAction)
@@ -598,6 +603,11 @@ struct ContentView: View {
             .focusedSceneValue(\.showAlbumGridAction, showAlbumGridAction)
             .focusedSceneValue(\.showCoverFlowAction, showCoverFlowAction)
             .focusedSceneValue(\.toggleUpNextAction, toggleUpNextMenuAction)
+    }
+
+    @ViewBuilder
+    private func applyFocusedSceneValuesB<V: View>(_ content: V) -> some View {
+        content
             .focusedSceneValue(\.showUpNextValue, showUpNext)
             .focusedSceneValue(\.toggleVisualizerAction, toggleVisualizerMenuAction)
             .focusedSceneValue(\.showVisualizerValue, showVisualizer)
@@ -610,6 +620,11 @@ struct ContentView: View {
             .focusedSceneValue(\.playPreviousAction, engine.playPrevious)
             .focusedSceneValue(\.increaseVolumeAction, increaseVolumeAction)
             .focusedSceneValue(\.decreaseVolumeAction, decreaseVolumeAction)
+    }
+
+    @ViewBuilder
+    private func applyFocusedSceneValuesC<V: View>(_ content: V) -> some View {
+        content
             .focusedSceneValue(\.toggleMuteAction, toggleMuteAction)
             .focusedSceneValue(\.isMutedValue, engine.volume == 0)
             .focusedSceneValue(\.toggleShuffleAction, toggleShuffleAction)
