@@ -10,6 +10,10 @@ jobs:
   build_and_test:
     runs-on: macos-latest
 
+    # Publishing the prerelease needs write access; pull requests from forks never get it.
+    permissions:
+      contents: write
+
     env:
       SCHEME_NAME: "ClassicTunes"
       BUILD_TARGET: "-project ClassicTunes.xcodeproj"
@@ -56,3 +60,18 @@ jobs:
         with:
           name: ClassicTunes-Unsigned
           path: ${{ github.workspace }}/build/ClassicTunes.app
+
+      # 7. Publish every master build as the rolling prerelease linked from the website.
+      # ditto keeps the app's executable bits, which the artifact zip above does not.
+      - name: Publish Prerelease
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ditto -c -k --keepParent build/ClassicTunes.app ClassicTunes.zip
+          gh release delete prerelease --cleanup-tag --yes || true
+          gh release create prerelease ClassicTunes.zip \
+            --prerelease \
+            --target "$GITHUB_SHA" \
+            --title "Prerelease build" \
+            --notes "Unsigned automatic build of commit $GITHUB_SHA. May be unstable."
