@@ -16,6 +16,7 @@ After the UI overhaul of the Music app in macOS 26 diverged from the long-standi
 - Movies and TV Shows in list and grid views, with a separate video player window (MP4, M4V, MOV, plus MKV, AVI, WebM and other formats through libmpv)
 - Books: EPUB and PDF library with a built-in reader (chapters, contents, text size, themes) and remembered reading position
 - Internet radio: save stream URLs one at a time or import a text, M3U or PLS list; plays through the main player with track titles when the station sends them
+- Podcasts: search or paste an RSS feed URL, browse episodes, stream or download them
 - FLAC, Ogg Vorbis and Opus playback
 - Duplicate finder, metadata editor and equalizer
 - Discord Rich Presence (with MusicPresence)

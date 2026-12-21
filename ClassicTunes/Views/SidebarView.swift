@@ -15,6 +15,7 @@ struct SidebarView: View {
     @Binding var selectedVideoKind: VideoKind?
     @Binding var showBooks: Bool
     @Binding var showRadio: Bool
+    @Binding var showPodcasts: Bool
 
     @State private var showComingSoon = false
     @State private var comingSoonSection = ""
@@ -36,6 +37,7 @@ struct SidebarView: View {
                             selectedVideoKind = nil
                             showBooks = false
                             showRadio = false
+                            showPodcasts = false
                             selectedPlaylistID = nil
                             libraryActive = false
                             showITunesStore = false
@@ -50,6 +52,7 @@ struct SidebarView: View {
                     selectedVideoKind = nil
                             showBooks = false
                             showRadio = false
+                            showPodcasts = false
                     selectedPlaylistID = nil
                     libraryActive = true
                     showITunesStore = false
@@ -63,6 +66,7 @@ struct SidebarView: View {
                     selectedVideoKind = .movie
                     showBooks = false
                     showRadio = false
+                    showPodcasts = false
                     isDeviceSelected = false
                     selectedPlaylistID = nil
                     libraryActive = false
@@ -77,6 +81,7 @@ struct SidebarView: View {
                     selectedVideoKind = .tvShow
                     showBooks = false
                     showRadio = false
+                    showPodcasts = false
                     isDeviceSelected = false
                     selectedPlaylistID = nil
                     libraryActive = false
@@ -87,15 +92,25 @@ struct SidebarView: View {
                 }
                 .buttonStyle(ITunesSidebarButtonStyle(selected: selectedVideoKind == .tvShow))
 
-                Button(action: { comingSoonSection = NSLocalizedString("sidebar.podcasts", comment: ""); showComingSoon = true }) {
+                Button(action: {
+                    showPodcasts = true
+                    showRadio = false
+                    showBooks = false
+                    selectedVideoKind = nil
+                    isDeviceSelected = false
+                    selectedPlaylistID = nil
+                    libraryActive = false
+                    showITunesStore = false
+                }) {
                     Label("sidebar.podcasts", systemImage: "mic")
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .buttonStyle(ITunesSidebarButtonStyle(selected: false))
+                .buttonStyle(ITunesSidebarButtonStyle(selected: showPodcasts))
 
                 Button(action: {
                     showBooks = true
                     showRadio = false
+                    showPodcasts = false
                     selectedVideoKind = nil
                     isDeviceSelected = false
                     selectedPlaylistID = nil
@@ -109,6 +124,7 @@ struct SidebarView: View {
 
                 Button(action: {
                     showRadio = true
+                    showPodcasts = false
                     showBooks = false
                     selectedVideoKind = nil
                     isDeviceSelected = false
@@ -128,6 +144,7 @@ struct SidebarView: View {
                     selectedVideoKind = nil
                             showBooks = false
                             showRadio = false
+                            showPodcasts = false
                     selectedPlaylistID = nil
                     libraryActive = false
                     showITunesStore = true
@@ -145,6 +162,7 @@ struct SidebarView: View {
                         selectedVideoKind = nil
                             showBooks = false
                             showRadio = false
+                            showPodcasts = false
                         selectedPlaylistID = playlist.id
                         libraryActive = false
                         showITunesStore = false

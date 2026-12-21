@@ -217,6 +217,30 @@ final class PlayerEngine: ObservableObject {
         }
     }
 
+    // MARK: - Podcasts
+
+    /// Episodes stream through the main player like store previews: no play counts or history.
+    /// A downloaded copy, when there is one, plays from disk instead of the network.
+    func playEpisode(_ episode: PodcastEpisode, show: PodcastShow, localURL: URL? = nil) {
+        guard let url = localURL ?? URL(string: episode.audioURL) else { return }
+        let song = Song(url: url, title: episode.title, artist: show.title, album: show.title,
+                        genre: "Podcast", duration: episode.duration)
+        currentPlaybackSongs = [song]
+        let key = episode.playbackKey
+        // Picks up where the listener stopped, unless the episode was finished.
+        let resume = PodcastProgressStore.shared.resumePosition(for: episode.id) ?? 0
+        setupNewPlayback(for: song, startAt: resume, previewKey: key)
+
+        guard let artworkURL = show.artworkURL.flatMap(URL.init(string:)) else { return }
+        Task { @MainActor [weak self] in
+            guard let (data, _) = try? await URLSession.shared.data(from: artworkURL),
+                  let self, self.previewKey == key, var current = self.selectedSong else { return }
+            current.artworkData = data
+            self.selectedSong = current
+            self.updateNowPlayingInfo()
+        }
+    }
+
     // MARK: - Radio
 
     /// True while a radio stream is playing, which has no duration to seek within.
@@ -443,6 +467,7 @@ final class PlayerEngine: ObservableObject {
     }
 
     private func stopCurrentPlayback() {
+        PodcastProgressStore.shared.flush()
         streamTitleObserver = nil
         itemStatusObservation = nil
         stopMPVStream()
@@ -542,6 +567,8 @@ final class PlayerEngine: ObservableObject {
             if !self.isSeeking {
                 if self.previewKey == nil {
                     UserDefaults.standard.set(time.seconds, forKey: Self.lastPositionKey)
+                } else if let key = self.previewKey, let id = PodcastEpisode.episodeID(fromKey: key) {
+                    PodcastProgressStore.shared.record(id: id, position: time.seconds, duration: self.playbackDuration)
                 }
                 self.playbackPosition = self.isLiveStream ? 0 : time.seconds / max(self.playbackDuration, 0.1)
                 self.updateNowPlayingPlaybackInfo()
@@ -557,6 +584,9 @@ final class PlayerEngine: ObservableObject {
         playbackEndObserver = NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: item, queue: .main) { [weak self] _ in
             guard let self else { return }
             if self.previewKey != nil {
+                if let key = self.previewKey, let id = PodcastEpisode.episodeID(fromKey: key) {
+                    PodcastProgressStore.shared.finish(id: id)
+                }
                 self.stopPreview()
             } else if self.isRepeatOne {
                 self.player?.seek(to: .zero)
@@ -787,6 +817,7 @@ final class PlayerEngine: ObservableObject {
     }
 
     func pause() {
+        PodcastProgressStore.shared.flush()
         setMPVPaused(true)
         player?.pause()
         fadingOutPlayer?.pause()

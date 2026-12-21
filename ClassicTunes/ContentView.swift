@@ -72,6 +72,8 @@ struct ContentView: View {
     @StateObject private var videoLibrary = VideoLibrary()
     @State private var showBooks = false
     @State private var showRadio = false
+    @State private var showPodcasts = false
+    @StateObject private var podcastStore = PodcastStore()
     @StateObject private var radioStore = RadioStore()
     @StateObject private var bookLibrary = BookLibrary()
     @Environment(\.openWindow) private var openWindow
@@ -333,7 +335,7 @@ struct ContentView: View {
             searchText: $searchText,
             searchFieldFocus: $isSearchFieldFocused,
             viewModeEnabled: !isDeviceSelected && !showITunesStore,
-            coverFlowEnabled: selectedVideoKind == nil && !showBooks && !showRadio
+            coverFlowEnabled: selectedVideoKind == nil && !showBooks && !showRadio && !showPodcasts
         )
     }
 
@@ -353,7 +355,8 @@ struct ContentView: View {
                         isDeviceSelected: $isDeviceSelected,
                         selectedVideoKind: $selectedVideoKind,
                         showBooks: $showBooks,
-                        showRadio: $showRadio
+                        showRadio: $showRadio,
+                        showPodcasts: $showPodcasts
                     )
                     .tint(appearanceManager.themeColor)
 
@@ -383,6 +386,9 @@ struct ContentView: View {
                         }
                     )
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else if showPodcasts {
+                    PodcastsView(store: podcastStore, searchText: searchText)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else if showRadio {
                     RadioView(store: radioStore, searchText: searchText)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -694,7 +700,7 @@ struct ContentView: View {
     }
 
     private func showCoverFlowAction() {
-        guard selectedVideoKind == nil, !showBooks, !showRadio else { return }
+        guard selectedVideoKind == nil, !showBooks, !showRadio, !showPodcasts else { return }
         isCoverFlowActive = true
         isAlbumView = false
     }

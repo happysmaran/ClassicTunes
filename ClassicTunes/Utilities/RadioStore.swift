@@ -153,9 +153,12 @@ nonisolated final class StreamTitleObserver: NSObject, AVPlayerItemMetadataOutpu
     func metadataOutput(_ output: AVPlayerItemMetadataOutput,
                         didOutputTimedMetadataGroups groups: [AVTimedMetadataGroup],
                         from track: AVPlayerItemTrack?) {
-        for group in groups {
-            for item in group.items where item.identifier == .icyMetadataStreamTitle || item.commonKey == .commonKeyTitle {
-                if let title = item.stringValue?.trimmingCharacters(in: .whitespacesAndNewlines), !title.isEmpty {
+        let items = groups.flatMap(\.items).filter {
+            $0.identifier == .icyMetadataStreamTitle || $0.commonKey == .commonKeyTitle
+        }
+        Task { @MainActor [onTitle] in
+            for item in items {
+                if let title = try? await item.load(.stringValue)?.trimmingCharacters(in: .whitespacesAndNewlines), !title.isEmpty {
                     onTitle(title)
                     return
                 }

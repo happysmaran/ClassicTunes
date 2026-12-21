@@ -6,5 +6,10 @@
 	<string>ClassicTunes.help</string>
 	<key>CFBundleHelpBookName</key>
 	<string>com.smaran.ClassicTunes.help</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
 </dict>
 </plist>
