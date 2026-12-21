@@ -14,6 +14,7 @@ After the UI overhaul of the Music app in macOS 26 diverged from the long-standi
 - iPod syncing for Shuffles, Classics, Minis and Nanos (1st–4th generation), with automatic conversion of FLAC, Ogg and Opus
 - Click wheel game management on supported iPods: install and remove games from a collection, with a Games segment in the capacity bar
 - Movies and TV Shows in list and grid views, with a separate video player window (MP4, M4V, MOV, plus MKV, AVI, WebM and other formats through libmpv)
+- Books: EPUB and PDF library with a built-in reader (chapters, contents, text size, themes) and remembered reading position
 - FLAC, Ogg Vorbis and Opus playback
 - Duplicate finder, metadata editor and equalizer
 - Discord Rich Presence (with MusicPresence)

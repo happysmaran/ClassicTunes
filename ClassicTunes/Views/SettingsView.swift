@@ -5,6 +5,7 @@ struct SettingsView: View {
     @EnvironmentObject private var appearanceManager: AppearanceManager
     @AppStorage("musicFolderBookmark") private var musicFolderBookmarkData: Data = Data()
     @AppStorage("videoFolderBookmark") private var videoFolderBookmarkData: Data = Data()
+    @AppStorage("bookFolderBookmark") private var bookFolderBookmarkData: Data = Data()
     @AppStorage("resumeLastSongOnLaunch") private var resumeLastSongOnLaunch: Bool = false
     @AppStorage("pauseOnOutputDeviceChange") private var pauseOnOutputDeviceChange: Bool = false
     // Persisted so menu commands can open a specific tab ("general", "backgrounds", "equalizer", "shortcuts").
@@ -115,6 +116,23 @@ struct SettingsView: View {
                             NotificationCenter.default.post(name: .RescanVideosRequested, object: nil)
                         }
                         .disabled(videoFolderBookmarkData.isEmpty)
+                    }
+                    .controlSize(.small)
+
+                    LabeledContent(String(localized: "Book Folder", defaultValue: "Book Folder")) {
+                        Text(folderPath(for: bookFolderBookmarkData))
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                            .foregroundStyle(.secondary)
+                    }
+                    HStack {
+                        Button(String(localized: "Change…", defaultValue: "Change…")) {
+                            NotificationCenter.default.post(name: .ChooseBookFolderRequested, object: nil)
+                        }
+                        Button(String(localized: "Rescan Books Now", defaultValue: "Rescan Books Now")) {
+                            NotificationCenter.default.post(name: .RescanBooksRequested, object: nil)
+                        }
+                        .disabled(bookFolderBookmarkData.isEmpty)
                     }
                     .controlSize(.small)
                 }
@@ -481,5 +499,7 @@ extension Notification.Name {
     static let RescanLibraryRequested = Notification.Name("RescanLibraryRequested")
     static let ChooseVideoFolderRequested = Notification.Name("ChooseVideoFolderRequested")
     static let RescanVideosRequested = Notification.Name("RescanVideosRequested")
+    static let ChooseBookFolderRequested = Notification.Name("ChooseBookFolderRequested")
+    static let RescanBooksRequested = Notification.Name("RescanBooksRequested")
     static let PlayHistoryDidClear = Notification.Name("PlayHistoryDidClear")
 }

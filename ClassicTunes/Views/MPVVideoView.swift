@@ -134,9 +134,11 @@ private final class MPVSurfaceView: NSView {
     required init?(coder: NSCoder) { nil }
 
     func attach(_ player: MPVPlayer) {
-        let layer = displayLayer
+        // The layer is only touched on the main queue; the closure itself runs on the render thread.
+        nonisolated(unsafe) let layer = displayLayer
         player.onFrame = { buffer in
-            guard let sample = Self.sampleBuffer(buffer) else { return }
+            guard let built = Self.sampleBuffer(buffer) else { return }
+            nonisolated(unsafe) let sample = built
             DispatchQueue.main.async {
                 if layer.status == .failed { layer.flush() }
                 layer.enqueue(sample)
@@ -158,7 +160,7 @@ private final class MPVSurfaceView: NSView {
         player.setRenderSize(width: Int(bounds.width * scale), height: Int(bounds.height * scale))
     }
 
-    private static func sampleBuffer(_ pixels: CVPixelBuffer) -> CMSampleBuffer? {
+    private nonisolated static func sampleBuffer(_ pixels: CVPixelBuffer) -> CMSampleBuffer? {
         var format: CMVideoFormatDescription?
         CMVideoFormatDescriptionCreateForImageBuffer(allocator: nil, imageBuffer: pixels, formatDescriptionOut: &format)
         guard let format else { return nil }

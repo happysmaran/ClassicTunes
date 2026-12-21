@@ -70,6 +70,8 @@ struct ContentView: View {
     @State private var isDeviceSelected = false
     @State private var selectedVideoKind: VideoKind?
     @StateObject private var videoLibrary = VideoLibrary()
+    @State private var showBooks = false
+    @StateObject private var bookLibrary = BookLibrary()
     @Environment(\.openWindow) private var openWindow
 
     @FocusState private var isSearchFieldFocused: Bool
@@ -329,7 +331,7 @@ struct ContentView: View {
             searchText: $searchText,
             searchFieldFocus: $isSearchFieldFocused,
             viewModeEnabled: !isDeviceSelected && !showITunesStore,
-            coverFlowEnabled: selectedVideoKind == nil
+            coverFlowEnabled: selectedVideoKind == nil && !showBooks
         )
     }
 
@@ -347,7 +349,8 @@ struct ContentView: View {
                         libraryActive: $libraryActive,
                         showITunesStore: $showITunesStore,
                         isDeviceSelected: $isDeviceSelected,
-                        selectedVideoKind: $selectedVideoKind
+                        selectedVideoKind: $selectedVideoKind,
+                        showBooks: $showBooks
                     )
                     .tint(appearanceManager.themeColor)
 
@@ -374,6 +377,16 @@ struct ContentView: View {
                         searchText: searchText,
                         onPlay: { item in
                             openWindow(id: "video-player", value: VideoPlayRequest(path: item.url.path, title: item.title))
+                        }
+                    )
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else if showBooks {
+                    BookLibraryView(
+                        library: bookLibrary,
+                        isGrid: isAlbumView,
+                        searchText: searchText,
+                        onOpen: { item in
+                            openWindow(id: "book-reader", value: BookReadRequest(path: item.url.path, title: item.title))
                         }
                     )
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -571,6 +584,8 @@ struct ContentView: View {
             .onReceive(NotificationCenter.default.publisher(for: .ChooseMusicFolderRequested)) { _ in showFileImporter = true }
             .onReceive(NotificationCenter.default.publisher(for: .ChooseVideoFolderRequested)) { _ in videoLibrary.chooseFolder() }
             .onReceive(NotificationCenter.default.publisher(for: .RescanVideosRequested)) { _ in videoLibrary.rescan() }
+            .onReceive(NotificationCenter.default.publisher(for: .ChooseBookFolderRequested)) { _ in bookLibrary.chooseFolder() }
+            .onReceive(NotificationCenter.default.publisher(for: .RescanBooksRequested)) { _ in bookLibrary.rescan() }
             .onReceive(NotificationCenter.default.publisher(for: .RescanLibraryRequested)) { _ in rescanLibrary() }
             .onReceive(NotificationCenter.default.publisher(for: .PlayHistoryDidClear), perform: handlePlayHistoryCleared)
             .preferredColorScheme(appAppearance == "light" ? .light : appAppearance == "dark" ? .dark : nil)
@@ -673,7 +688,7 @@ struct ContentView: View {
     }
 
     private func showCoverFlowAction() {
-        guard selectedVideoKind == nil else { return }
+        guard selectedVideoKind == nil, !showBooks else { return }
         isCoverFlowActive = true
         isAlbumView = false
     }

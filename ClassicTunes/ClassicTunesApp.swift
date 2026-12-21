@@ -289,6 +289,15 @@ struct ClassicTunesApp: App {
         }
         .defaultSize(width: 960, height: 540)
 
+        // Books open in their own window, apart from the music player.
+        WindowGroup("Book", id: "book-reader", for: BookReadRequest.self) { $request in
+            if let request {
+                BookReaderView(request: request)
+                    .frame(minWidth: 420, minHeight: 480)
+            }
+        }
+        .defaultSize(width: 760, height: 900)
+
         Settings {
             SettingsView()
                 .environmentObject(appearanceManager)

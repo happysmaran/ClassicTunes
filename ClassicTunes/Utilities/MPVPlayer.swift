@@ -314,7 +314,7 @@ extension MPVPlayer {
     }
 }
 
-private final class FrameBox: @unchecked Sendable {
+private nonisolated final class FrameBox: @unchecked Sendable {
     private let lock = NSLock()
     private var buffer: CVPixelBuffer?
     var latest: CVPixelBuffer? { lock.lock(); defer { lock.unlock() }; return buffer }

@@ -272,7 +272,7 @@ struct iTunesSD_LEDatabase {
         return header
     }
 
-    private static func serialiseTrack(_ track: iTunesSD_LETrack) -> Data {
+    private nonisolated static func serialiseTrack(_ track: iTunesSD_LETrack) -> Data {
         var record = track.raw ?? Data(count: iTunesSD_LETrack.recordSize)
         record.replaceSubrange(0..<4, with: Data("rths".utf8))
         record.writeLE(UInt32(iTunesSD_LETrack.recordSize), at: 4)
@@ -298,7 +298,7 @@ struct iTunesSD_LEDatabase {
         return record
     }
 
-    private static func serialisePlaylist(_ playlist: iTunesSD_LEPlaylist) -> Data {
+    private nonisolated static func serialisePlaylist(_ playlist: iTunesSD_LEPlaylist) -> Data {
         var record = playlist.raw ?? Data(count: playlistRecordHeaderSize)
         let isMusic = playlist.type == iTunesSD_LEPlaylist.masterType || playlist.type == iTunesSD_LEPlaylist.normalType
         record.replaceSubrange(0..<4, with: Data("lphs".utf8))

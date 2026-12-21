@@ -239,7 +239,7 @@ final class ITunesDBDocument {
 
     private static let readableStringTypes: Set<UInt32> = [1, 2, 3, 4, 5]
 
-    private static func readTrack(_ mhit: DBChunk) -> ClassicDeviceTrack? {
+    private nonisolated static func readTrack(_ mhit: DBChunk) -> ClassicDeviceTrack? {
         guard mhit.magic == "mhit", let id = mhit.header.readLE(UInt32.self, at: 0x10) else { return nil }
         var strings: [UInt32: String] = [:]
         for mhod in mhit.children where mhod.magic == "mhod" {
