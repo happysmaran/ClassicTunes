@@ -302,7 +302,7 @@ final class PlayerEngine: ObservableObject {
         playbackPosition = 0
         isMPVPaused = false
         mpv.onState = { [weak self] state in
-            Task { @MainActor in
+            Task { @MainActor [weak self] in
                 guard let self, self.previewKey == key, self.hasMPVStream, self.isMPVPaused != state.isPaused else { return }
                 self.isMPVPaused = state.isPaused
                 self.playStateRevision += 1
@@ -310,10 +310,10 @@ final class PlayerEngine: ObservableObject {
             }
         }
         mpv.onError = { [weak self] detail in
-            Task { @MainActor in self?.failStream(key: key, detail: detail) }
+            Task { @MainActor [weak self] in self?.failStream(key: key, detail: detail) }
         }
         mpv.onTitle = { [weak self] title in
-            Task { @MainActor in
+            Task { @MainActor [weak self] in
                 guard let self, self.previewKey == key, var current = self.selectedSong else { return }
                 current.title = title
                 current.artist = station.name
@@ -345,7 +345,7 @@ final class PlayerEngine: ObservableObject {
         guard let item = playerItem else { return }
         let key = station.playbackKey
         let observer = StreamTitleObserver { [weak self] title in
-            Task { @MainActor in
+            Task { @MainActor [weak self] in
                 guard let self, self.previewKey == key, var current = self.selectedSong else { return }
                 current.title = title
                 current.artist = station.name
@@ -361,7 +361,7 @@ final class PlayerEngine: ObservableObject {
         itemStatusObservation = item.observe(\.status, options: [.new]) { [weak self] item, _ in
             guard item.status == .failed else { return }
             let detail = item.error?.localizedDescription ?? ""
-            Task { @MainActor in
+            Task { @MainActor [weak self] in
                 guard let self, self.previewKey == key else { return }
                 if VideoFormats.isMPVAvailable {
                     self.startMPVStream(for: station, song: song)

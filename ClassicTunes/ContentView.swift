@@ -53,7 +53,7 @@ struct ContentView: View {
 
     @State private var miniPlayerCloseObserver: NSObjectProtocol?
 
-    @State private var showArtworkPane = false
+    @State private var showArtworkPane = UserDefaults.standard.bool(forKey: "showArtworkPane")
     @State private var displayedTotalBytes = 0
 
     @State private var showUpNext = false
@@ -707,6 +707,7 @@ struct ContentView: View {
 
     private func toggleArtworkPaneAction() {
         withAnimation { showArtworkPane.toggle() }
+        UserDefaults.standard.set(showArtworkPane, forKey: "showArtworkPane")
     }
 
     private func toggleUpNextMenuAction() {
