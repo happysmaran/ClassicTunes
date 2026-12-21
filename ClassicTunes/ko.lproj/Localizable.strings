@@ -489,6 +489,10 @@
 "No TV Shows" = "TV 프로그램 없음";
 "No Video Folder" = "비디오 폴더 없음";
 "Play" = "재생";
+"Pause" = "일시 정지";
+"Audio Track" = "오디오 트랙";
+"Subtitles" = "자막";
+"Volume" = "음량";
 "Rescan" = "다시 스캔";
 "Rescan Videos Now" = "비디오 지금 다시 스캔";
 "Season" = "시즌";

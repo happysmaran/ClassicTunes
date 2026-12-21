@@ -489,6 +489,10 @@
 "No TV Shows" = "テレビ番組がありません";
 "No Video Folder" = "ビデオフォルダがありません";
 "Play" = "再生";
+"Pause" = "一時停止";
+"Audio Track" = "オーディオトラック";
+"Subtitles" = "字幕";
+"Volume" = "音量";
 "Rescan" = "再スキャン";
 "Rescan Videos Now" = "ビデオを今すぐ再スキャン";
 "Season" = "シーズン";

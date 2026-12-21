@@ -62,9 +62,9 @@ final class VideoLibrary: ObservableObject {
 }
 
 // Reads only container headers, so a large library scans quickly and no frames are decoded.
-// Only AVFoundation-readable containers are listed; MKV, AVI and WebM cannot be played here.
+// AVFoundation reads mp4, m4v and mov; the other containers are listed only when libmpv is built in.
 nonisolated enum VideoScanner {
-    static let allowedExtensions: Set<String> = ["mp4", "m4v", "mov"]
+    static let allowedExtensions: Set<String> = VideoFormats.scannedExtensions
     static let maxConcurrentLoads = 8
 
     static func scan(folderURL: URL) async -> [VideoItem] {
@@ -106,9 +106,10 @@ nonisolated enum VideoScanner {
     // Files with no video track (an .mp4 holding only audio) are skipped so they don't show up
     // as videos that cannot display anything.
     static func load(_ url: URL, added: Date) async -> VideoItem? {
+        if VideoFormats.needsMPV(url) { return await loadWithMPV(url, added: added) }
         let asset = AVURLAsset(url: url)
         guard let tracks = try? await asset.loadTracks(withMediaType: .video), let track = tracks.first,
-              let duration = try? await asset.load(.duration) else { return nil }
+              let duration = try? await asset.load(.duration) else { return await loadWithMPV(url, added: added) }
         let natural = (try? await track.load(.naturalSize)) ?? .zero
         let transform = (try? await track.load(.preferredTransform)) ?? .identity
         let oriented = natural.applying(transform)
@@ -157,6 +158,22 @@ nonisolated enum VideoScanner {
             height: Int(abs(oriented.height).rounded()),
             dateAdded: added
         )
+    }
+
+    // libmpv carries no iTunes tags, so the title and episode come from the file name.
+    private static func loadWithMPV(_ url: URL, added: Date) async -> VideoItem? {
+        #if canImport(Libmpv)
+        guard let info = await MPVPlayer.probe(url) else { return nil }
+        let stem = url.deletingPathExtension().lastPathComponent
+        let parsed = parseEpisode(stem)
+        return VideoItem(
+            url: url, title: stem, kind: parsed == nil ? .movie : .tvShow,
+            showName: parsed?.show, season: parsed?.season, episode: parsed?.episode, year: nil,
+            duration: info.duration, width: info.width, height: info.height, dateAdded: added
+        )
+        #else
+        return nil
+        #endif
     }
 
     static func parseEpisode(_ name: String) -> (show: String, season: Int, episode: Int)? {

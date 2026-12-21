@@ -46,6 +46,9 @@ final class VideoThumbnails {
 
     // A frame a tenth of the way in, because the first seconds are often a black title card.
     private nonisolated static func renderFrame(url: URL, duration: Double) async -> CGImage? {
+        #if canImport(Libmpv)
+        if VideoFormats.needsMPV(url) { return await MPVPlayer.thumbnail(url, duration: duration) }
+        #endif
         let generator = AVAssetImageGenerator(asset: AVURLAsset(url: url))
         generator.appliesPreferredTrackTransform = true
         generator.maximumSize = CGSize(width: 640, height: 640)

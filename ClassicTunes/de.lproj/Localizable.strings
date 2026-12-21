@@ -489,6 +489,10 @@
 "No TV Shows" = "Keine TV-Sendungen";
 "No Video Folder" = "Kein Videoordner";
 "Play" = "Wiedergabe";
+"Pause" = "Pause";
+"Audio Track" = "Tonspur";
+"Subtitles" = "Untertitel";
+"Volume" = "Lautstärke";
 "Rescan" = "Neu einlesen";
 "Rescan Videos Now" = "Videos jetzt neu einlesen";
 "Season" = "Staffel";

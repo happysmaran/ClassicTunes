@@ -12,10 +12,16 @@ struct VideoPlayerView: View {
     @State private var timeObserver: Any?
     @State private var videoSize: CGSize = .zero
     @State private var window: NSWindow?
+    // Files AVFoundation cannot open, and mp4s whose codecs it rejects, go to libmpv.
+    @State private var usesMPV = false
 
     var body: some View {
         Group {
-            if let player {
+            if usesMPV {
+                #if canImport(Libmpv)
+                MPVPlayerContainer(request: request, videoSize: $videoSize)
+                #endif
+            } else if let player {
                 VideoSurface(player: player)
             } else {
                 Color.black
@@ -32,11 +38,19 @@ struct VideoPlayerView: View {
 
     private func start() async {
         stop()
+        let url = URL(fileURLWithPath: request.path)
+        if VideoFormats.isMPVAvailable, VideoFormats.needsMPV(url) {
+            usesMPV = true
+            return
+        }
         // Music keeps its own player and position; only its audio output must stop.
         PlayerEngine.shared.pause()
 
-        let url = URL(fileURLWithPath: request.path)
         let asset = AVURLAsset(url: url)
+        if VideoFormats.isMPVAvailable, (try? await asset.load(.isPlayable)) == false {
+            usesMPV = true
+            return
+        }
         let item = AVPlayerItem(asset: asset)
         let newPlayer = AVPlayer(playerItem: item)
 

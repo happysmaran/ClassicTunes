@@ -489,6 +489,10 @@
 "No TV Shows" = "没有电视节目";
 "No Video Folder" = "没有视频文件夹";
 "Play" = "播放";
+"Pause" = "暂停";
+"Audio Track" = "音频轨道";
+"Subtitles" = "字幕";
+"Volume" = "音量";
 "Rescan" = "重新扫描";
 "Rescan Videos Now" = "立即重新扫描视频";
 "Season" = "季";

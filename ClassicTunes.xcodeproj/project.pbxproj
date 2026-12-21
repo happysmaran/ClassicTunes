@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		B10DF0682FBC7144003940BF /* DiskArbitration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B10DF0672FBC7144003940BF /* DiskArbitration.framework */; };
 		B11D2A682F7F2493009400B5 /* icon.icon in Resources */ = {isa = PBXBuildFile; fileRef = B11D2A622F7F2493009400B5 /* icon.icon */; };
+		B1C4672A30D8B9900056C4D9 /* MPVKit-GPL in Frameworks */ = {isa = PBXBuildFile; productRef = B1C4672930D8B9900056C4D9 /* MPVKit-GPL */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -60,6 +61,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B10DF0682FBC7144003940BF /* DiskArbitration.framework in Frameworks */,
+				B1C4672A30D8B9900056C4D9 /* MPVKit-GPL in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -121,6 +123,7 @@
 			);
 			name = ClassicTunes;
 			packageProductDependencies = (
+				B1C4672930D8B9900056C4D9 /* MPVKit-GPL */,
 			);
 			productName = ClassicTunes;
 			productReference = B1A393782EB2C50B00E816E5 /* ClassicTunes.app */;
@@ -186,6 +189,9 @@
 			);
 			mainGroup = B1A3936F2EB2C50B00E816E5;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				B1C4672830D8B9900056C4D9 /* XCRemoteSwiftPackageReference "MPVKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = B1A393792EB2C50B00E816E5 /* Products */;
 			projectDirPath = "";
@@ -578,6 +584,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		B1C4672830D8B9900056C4D9 /* XCRemoteSwiftPackageReference "MPVKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/mpvkit/MPVKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.1.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		B1C4672930D8B9900056C4D9 /* MPVKit-GPL */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B1C4672830D8B9900056C4D9 /* XCRemoteSwiftPackageReference "MPVKit" */;
+			productName = "MPVKit-GPL";
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = B1A393702EB2C50B00E816E5 /* Project object */;
 }
