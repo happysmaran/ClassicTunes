@@ -511,7 +511,12 @@
 "Grant Access…" = "Grant Access…";
 "On this iPod" = "On this iPod";
 "Remove…" = "Remove…";
-"This iPod has no game authorization file, so games copied to it won't launch. ClassicTunes can't create one." = "This iPod has no game authorization file, so games copied to it won't launch. ClassicTunes can't create one.";
+"This iPod has no game authorization file, so games copied to it won't launch until one is installed." = "This iPod has no game authorization file, so games copied to it won't launch until one is installed.";
+"Choose Authorization File…" = "Choose Authorization File…";
+"Choose a game authorization file (IC-Info.sidb)." = "Choose a game authorization file (IC-Info.sidb).";
+"The selected game authorization file has an invalid size." = "The selected game authorization file has an invalid size.";
+"The selected game authorization file failed verification." = "The selected game authorization file failed verification.";
+"The source game authorization GUID is invalid." = "The source game authorization GUID is invalid.";
 "No games are installed." = "No games are installed.";
 "Available games" = "Available games";
 "Search" = "Search";

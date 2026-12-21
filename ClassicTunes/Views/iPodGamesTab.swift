@@ -17,13 +17,16 @@ final class IPodGamesModel: ObservableObject {
     @Published var errorMessage: String?
     @Published var collectionPhase: GameCollection.Phase?
     @Published var hasDownloadedCollection = GameCollection.isDownloaded
+    @Published var authorizationSourceName: String?
 
     private var sourceURL: URL?
+    private var authorizationSourceURL: URL?
     private var downloadTask: Task<Void, Never>?
     private let bookmarkKey = "gamesSourceBookmark"
 
     init() {
         restoreSource()
+        restoreAuthorizationSource()
         if sourceURL == nil, hasDownloadedCollection {
             useSource(GameCollection.filesFolder, name: String(localized: "Downloaded collection"))
         }
@@ -70,6 +73,31 @@ final class IPodGamesModel: ObservableObject {
         useSource(url)
     }
 
+    func chooseAuthorizationSource(installingTo base: URL? = nil) {
+        let panel = NSOpenPanel()
+        panel.message = String(localized: "Choose a game authorization file (IC-Info.sidb).")
+        panel.canChooseFiles = true
+        panel.canChooseDirectories = false
+        panel.allowsMultipleSelection = false
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        if let data = try? url.bookmarkData(options: .withSecurityScope) {
+            UserDefaults.standard.set(data, forKey: GameAuthorization.sourceBookmarkDefaultsKey)
+        }
+        useAuthorizationSource(url)
+        if let base {
+            Task {
+                do {
+                    try await Task.detached {
+                        try GameAuthorization.installAuthorization(from: url, to: base)
+                    }.value
+                } catch {
+                    errorMessage = error.localizedDescription
+                }
+                hasAuthorization = await Task.detached { GameStore.hasAuthorization(base: base) }.value
+            }
+        }
+    }
+
     func refreshInstalled(base: URL) {
         Task {
             installed = await Task.detached { GameStore.installed(base: base) }.value
@@ -77,16 +105,27 @@ final class IPodGamesModel: ObservableObject {
         }
     }
 
-    func install(_ games: [IPodGame], to base: URL) {
+    func install(_ games: [IPodGame], to base: URL, bsdName: String = "") {
         guard !games.isEmpty, !isWorking else { return }
         operation = .installing
         errorMessage = nil
         completed = 0
         total = games.count
+        let authSource = authorizationSourceURL
+        let sourceGUIDHex = authSource.flatMap(GameAuthorization.readSourceGUID(nextTo:))
+        let destGUID = iPodUSBIdentity.serialNumber(bsdName: bsdName).flatMap(GameAuthorization.parseGUID)
+        let destFamily = iPodUSBIdentity.gameAuthorizationFamily(bsdName: bsdName)
         Task {
             do {
                 try await Task.detached {
-                    try GameStore.install(games, to: base) { done in
+                    try GameStore.install(
+                        games,
+                        to: base,
+                        authorizationSource: authSource,
+                        sourceGUIDHex: sourceGUIDHex,
+                        destinationGUID: destGUID,
+                        destinationFamily: destFamily
+                    ) { done in
                         Task { @MainActor in self.completed = done }
                     }
                 }.value
@@ -94,6 +133,7 @@ final class IPodGamesModel: ObservableObject {
                 errorMessage = error.localizedDescription
             }
             installed = await Task.detached { GameStore.installed(base: base) }.value
+            hasAuthorization = await Task.detached { GameStore.hasAuthorization(base: base) }.value
             operation = nil
         }
     }
@@ -117,6 +157,23 @@ final class IPodGamesModel: ObservableObject {
             installed = await Task.detached { GameStore.installed(base: base) }.value
             operation = nil
         }
+    }
+
+    private func restoreAuthorizationSource() {
+        guard let data = UserDefaults.standard.data(forKey: GameAuthorization.sourceBookmarkDefaultsKey) else { return }
+        var stale = false
+        guard let url = try? URL(resolvingBookmarkData: data, options: .withSecurityScope, relativeTo: nil, bookmarkDataIsStale: &stale) else { return }
+        if stale, let fresh = try? url.bookmarkData(options: .withSecurityScope) {
+            UserDefaults.standard.set(fresh, forKey: GameAuthorization.sourceBookmarkDefaultsKey)
+        }
+        useAuthorizationSource(url)
+    }
+
+    private func useAuthorizationSource(_ url: URL) {
+        authorizationSourceURL?.stopAccessingSecurityScopedResource()
+        _ = url.startAccessingSecurityScopedResource()
+        authorizationSourceURL = url
+        authorizationSourceName = url.lastPathComponent
     }
 
     private func restoreSource() {
@@ -234,10 +291,16 @@ struct iPodGamesTab: View {
                     .disabled(selectedInstalled.isEmpty || busy)
             }
             if !model.hasAuthorization {
-                Label("This iPod has no game authorization file, so games copied to it won't launch. ClassicTunes can't create one.",
-                      systemImage: "exclamationmark.triangle.fill")
-                    .font(.caption)
-                    .foregroundColor(.orange)
+                HStack(spacing: 8) {
+                    Label("This iPod has no game authorization file, so games copied to it won't launch until one is installed.",
+                          systemImage: "exclamationmark.triangle.fill")
+                        .font(.caption)
+                        .foregroundColor(.orange)
+                    Button("Choose Authorization File…") {
+                        model.chooseAuthorizationSource(installingTo: base)
+                    }
+                    .controlSize(.small)
+                }
             }
             if model.operation == .removing {
                 ProgressView(value: Double(model.completed), total: Double(max(model.total, 1)))
@@ -282,7 +345,7 @@ struct iPodGamesTab: View {
                     }
                     Button("Add to iPod") {
                         guard let base else { return }
-                        model.install(candidates.filter { selectedAvailable.contains($0.id) }, to: base)
+                        model.install(candidates.filter { selectedAvailable.contains($0.id) }, to: base, bsdName: device.bsdName)
                         selectedAvailable = []
                     }
                     .disabled(selectedAvailable.isEmpty || busy)

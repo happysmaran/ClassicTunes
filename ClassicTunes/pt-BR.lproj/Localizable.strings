@@ -514,6 +514,12 @@
 "On this iPod" = "Neste iPod";
 "Remove…" = "Remover…";
 "This iPod has no game authorization file, so games copied to it won't launch. ClassicTunes can't create one." = "Este iPod não tem arquivo de autorização de jogos, então os jogos copiados não vão iniciar. O ClassicTunes não pode criar um.";
+"This iPod has no game authorization file, so games copied to it won't launch until one is installed." = "Este iPod não possui um arquivo de autorização para jogos; portanto, os jogos copiados para ele não serão executados até que um seja instalado.";
+"Choose Authorization File…" = "Escolher arquivo de autorização…";
+"Choose a game authorization file (IC-Info.sidb)." = "Escolha um arquivo de autorização do jogo (IC-Info.sidb).";
+"The selected game authorization file has an invalid size." = "O arquivo de autorização do jogo selecionado possui um tamanho inválido.";
+"The selected game authorization file failed verification." = "O arquivo de autorização do jogo selecionado não passou na verificação.";
+"The source game authorization GUID is invalid." = "O GUID de autorização do jogo de origem é inválido.";
 "No games are installed." = "Nenhum jogo instalado.";
 "Available games" = "Jogos disponíveis";
 "Search" = "Buscar";

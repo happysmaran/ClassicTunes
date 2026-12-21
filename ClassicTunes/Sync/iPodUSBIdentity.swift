@@ -103,6 +103,11 @@ enum iPodUSBIdentity {
         return [0x1209, 0x1261, 0x1262, 0x1263, 0x1265].contains(ids.product)
     }
 
+    static func gameAuthorizationFamily(bsdName: String) -> Int? {
+        guard let ids = usbIDs(bsdName: bsdName), ids.vendor == appleVendorID else { return nil }
+        return GameAuthorizationFamily.forUSBProductID(ids.product)
+    }
+
     static func modelName(bsdName: String) -> String? {
         guard let ids = usbIDs(bsdName: bsdName), ids.vendor == appleVendorID else { return nil }
         return modelNames[ids.product]

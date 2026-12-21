@@ -514,6 +514,12 @@
 "On this iPod" = "此 iPod 上";
 "Remove…" = "移除…";
 "This iPod has no game authorization file, so games copied to it won't launch. ClassicTunes can't create one." = "此 iPod 上没有游戏授权文件，因此复制过去的游戏无法启动。ClassicTunes 无法创建该文件。";
+"This iPod has no game authorization file, so games copied to it won't launch until one is installed." = "这款iPod没有游戏授权文件，因此，在安装该文件之前，复制到该设备上的游戏无法运行。";
+"Choose Authorization File…" = "选择授权文件…";
+"Choose a game authorization file (IC-Info.sidb)." = "选择一个游戏授权文件（IC-Info.sidb）。";
+"The selected game authorization file has an invalid size." = "所选游戏的授权文件大小无效。";
+"The selected game authorization file failed verification." = "所选游戏的授权文件验证失败。";
+"The source game authorization GUID is invalid." = "源游戏的授权 GUID 无效。";
 "No games are installed." = "未安装任何游戏。";
 "Available games" = "可用游戏";
 "Search" = "搜索";

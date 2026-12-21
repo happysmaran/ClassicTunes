@@ -514,6 +514,12 @@
 "On this iPod" = "ఈ iPodలో";
 "Remove…" = "తీసివేయి…";
 "This iPod has no game authorization file, so games copied to it won't launch. ClassicTunes can't create one." = "ఈ iPodలో గేమ్ ఆథరైజేషన్ ఫైల్ లేదు, కాబట్టి కాపీ చేసిన గేమ్‌లు ప్రారంభం కావు. ClassicTunes ఆ ఫైల్‌ను సృష్టించడం సాధ్యం కాదు.";
+"This iPod has no game authorization file, so games copied to it won't launch until one is installed." = "ఈ ఐపాడ్‌లో గేమ్ అధికార ఫైల్ లేదు, కాబట్టి దీనికి కాపీ చేసిన గేమ్‌లు, ఒకటి ఇన్‌స్టాల్ చేసే వరకు ప్రారంభం కావు.";
+"Choose Authorization File…" = "అధికార ఫైల్‌ను ఎంచుకోండి…";
+"Choose a game authorization file (IC-Info.sidb)." = "గేమ్ అధికార ఫైల్‌ను (IC-Info.sidb) ఎంచుకోండి.";
+"The selected game authorization file has an invalid size." = "ఎంచుకున్న గేమ్ అధికార ఫైల్ పరిమాణం చెల్లనిదిగా ఉంది.";
+"The selected game authorization file failed verification." = "ఎంచుకున్న గేమ్ అధికార ఫైల్ ధ్రువీకరణలో విఫలమైంది.";
+"The source game authorization GUID is invalid." = "మూల గేమ్ అధికార GUID చెల్లదు.";
 "No games are installed." = "ఏ గేమ్‌లూ ఇన్‌స్టాల్ చేయలేదు.";
 "Available games" = "అందుబాటులో ఉన్న గేమ్‌లు";
 "Search" = "వెతకండి";

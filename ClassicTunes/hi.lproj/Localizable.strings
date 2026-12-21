@@ -514,6 +514,12 @@
 "On this iPod" = "इस iPod पर";
 "Remove…" = "हटाएँ…";
 "This iPod has no game authorization file, so games copied to it won't launch. ClassicTunes can't create one." = "इस iPod में गेम ऑथराइज़ेशन फ़ाइल नहीं है, इसलिए कॉपी किए गए गेम नहीं चलेंगे। ClassicTunes यह फ़ाइल नहीं बना सकता।";
+"This iPod has no game authorization file, so games copied to it won't launch until one is installed." = "इस iPod में कोई गेम प्राधिकरण फ़ाइल नहीं है, इसलिए इसमें कॉपी किए गए गेम तब तक लॉन्च नहीं होंगे जब तक कि एक स्थापित न हो जाए।";
+"Choose Authorization File…" = "प्राधिकरण फ़ाइल चुनें…";
+"Choose a game authorization file (IC-Info.sidb)." = "एक गेम प्राधिकरण फ़ाइल (IC-Info.sidb) चुनें।";
+"The selected game authorization file has an invalid size." = "चुनी गई गेम प्राधिकरण फ़ाइल का आकार अमान्य है।";
+"The selected game authorization file failed verification." = "चयनित गेम प्राधिकरण फ़ाइल सत्यापन में असफल रही।";
+"The source game authorization GUID is invalid." = "स्रोत गेम प्राधिकरण GUID अमान्य है।";
 "No games are installed." = "कोई गेम इंस्टॉल नहीं है।";
 "Available games" = "उपलब्ध गेम";
 "Search" = "खोजें";

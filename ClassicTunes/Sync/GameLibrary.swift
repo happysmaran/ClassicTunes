@@ -62,9 +62,9 @@ nonisolated enum GameStore {
         return sorted(found.filter { seen.insert($0.identifier.lowercased()).inserted })
     }
 
-    // Games only launch with an authorization file on the iPod, which ClassicTunes can read but not create.
+    // Games only launch with an IC-Info.sidb authorization file on the iPod.
     static func hasAuthorization(base: URL) -> Bool {
-        FileManager.default.fileExists(atPath: base.appendingPathComponent("iPod_Control/iTunes/IC-Info.sidb").path)
+        GameAuthorization.hasAuthorization(base: base)
     }
 
     static func freeBytes(base: URL) -> Int64? {
@@ -94,7 +94,15 @@ nonisolated enum GameStore {
     }
 
     // The manifest is copied last so an interrupted copy never looks like a complete game.
-    static func install(_ games: [IPodGame], to base: URL, progress: @Sendable (Int) -> Void) throws {
+    static func install(
+        _ games: [IPodGame],
+        to base: URL,
+        authorizationSource: URL? = nil,
+        sourceGUIDHex: String? = nil,
+        destinationGUID: Data? = nil,
+        destinationFamily: Int? = nil,
+        progress: @Sendable (Int) -> Void
+    ) throws {
         let fm = FileManager.default
         let root = base.appendingPathComponent(gamesFolder, isDirectory: true)
         try fm.createDirectory(at: root, withIntermediateDirectories: true)
@@ -130,6 +138,20 @@ nonisolated enum GameStore {
                 throw error
             }
             progress(index + 1)
+        }
+
+        if let authorizationSource, !hasAuthorization(base: base) {
+            if let sourceGUIDHex, let destinationGUID, let destinationFamily {
+                _ = try GameAuthorization.authorizeIPod(
+                    from: authorizationSource,
+                    sourceGUIDHex: sourceGUIDHex,
+                    to: base,
+                    destinationGUID: destinationGUID,
+                    destinationFamily: destinationFamily
+                )
+            } else {
+                try GameAuthorization.installAuthorization(from: authorizationSource, to: base)
+            }
         }
     }
 

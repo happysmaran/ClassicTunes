@@ -223,6 +223,69 @@ struct GameStoreTests {
         #expect(GameStore.totalBytes(base: base) >= 1500)
         #expect(GameStore.totalBytes(base: try makeScratchDirectory("Empty")) == 0)
     }
+
+    @Test func authorizationGUIDParsingAndFamilyMapping() {
+        #expect(GameAuthorization.parseGUID("000A2700138A422D")?.count == 8)
+        #expect(GameAuthorization.parseGUID("0x000A2700138A422D")?.count == 8)
+        #expect(GameAuthorization.parseGUID("invalid") == nil)
+        #expect(GameAuthorizationFamily.forUSBProductID(0x1209) == 13)
+        #expect(GameAuthorizationFamily.forUSBProductID(0x1261) == 33)
+        #expect(GameAuthorizationFamily.forUSBProductID(0x1262) == 26)
+        #expect(GameAuthorizationFamily.forUSBProductID(0x1263) == 31)
+        #expect(GameAuthorizationFamily.forUSBProductID(0x1265) == 34)
+        #expect(GameAuthorizationFamily.forUSBProductID(0x1300) == nil)
+    }
+
+    @Test func installWritesAuthorizationSourceWhenMissing() throws {
+        let source = try makeScratchDirectory("Collection")
+        let base = try makeScratchDirectory("iPod")
+        let authSource = try makeScratchDirectory("Auth").appendingPathComponent("IC-Info.sidb")
+        try Data("auth-bytes".utf8).write(to: authSource)
+        try writeGame(in: source, guid: "14020", title: "PAC-MAN")
+
+        try GameStore.install(GameStore.available(in: source), to: base, authorizationSource: authSource) { _ in }
+
+        #expect(GameStore.hasAuthorization(base: base))
+        let installedAuth = GameAuthorization.authorizationURL(base: base)
+        #expect(try Data(contentsOf: installedAuth) == Data("auth-bytes".utf8))
+    }
+
+    @Test func icInfoRecordRoundTripsLosslessly() throws {
+        let guid = try #require(GameAuthorization.parseGUID("000A2700138A422D"))
+        let guidRecord = ICInfoRecord(tag: Data("guid".utf8), identifier: 1, reserved: 0, payload: guid, children: [])
+        let head = ICInfoRecord(tag: Data("head".utf8), identifier: 0, reserved: 0, payload: Data(), children: [guidRecord])
+        let group = ICInfoRecord(tag: Data("grup".utf8), identifier: 0, reserved: 0, payload: Data(), children: [head])
+        let root = ICInfoRecord(tag: Data("sean".utf8), identifier: 0, reserved: 0, payload: Data(), children: [group])
+
+        let encoded = try root.serialized()
+        let decoded = try ICInfoRecord.parse(encoded)
+        #expect(decoded == root)
+        #expect(try decoded.child(tag: "grup").child(tag: "head").child(tag: "guid").payload == guid)
+    }
+
+    @Test func icInfoEnvelopeAndSessionRoundTrip() throws {
+        let tables = try ICInfoTables.loadFromBundle()
+        let sessions = try ICInfoSessions.loadFromBundle()
+        let guid = try #require(GameAuthorization.parseGUID("000A2700138A422D"))
+
+        let guidRecord = ICInfoRecord(tag: Data("guid".utf8), identifier: 1, reserved: 0, payload: guid, children: [])
+        let head = ICInfoRecord(tag: Data("head".utf8), identifier: 0, reserved: 0, payload: Data(), children: [guidRecord])
+        let group = ICInfoRecord(tag: Data("grup".utf8), identifier: 0, reserved: 0, payload: Data(), children: [head])
+        let root = ICInfoRecord(tag: Data("sean".utf8), identifier: 0, reserved: 0, payload: Data(), children: [group])
+        let backing = try root.serialized()
+
+        let envelope = try ICInfoEnvelope.encode(backing, guid: guid, version: 0x00060002, tables: tables)
+        let (version, decodedBacking) = try ICInfoEnvelope.decode(envelope, guid: guid, tables: tables)
+        #expect(version == 0x00060002)
+        #expect(decodedBacking == backing)
+
+        let session = Data(0..<16)
+        for family in [13, 24, 26, 34] {
+            let wrapped = try sessions.encodeSession(session, family: family)
+            let unwrapped = try sessions.decodeSession(wrapped, family: family)
+            #expect(unwrapped == session)
+        }
+    }
 }
 
 // The progress callback is @Sendable, so the log guards its storage.

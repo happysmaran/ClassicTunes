@@ -514,6 +514,12 @@
 "On this iPod" = "이 iPod에 있음";
 "Remove…" = "제거…";
 "This iPod has no game authorization file, so games copied to it won't launch. ClassicTunes can't create one." = "이 iPod에는 게임 인증 파일이 없어서 복사한 게임이 실행되지 않습니다. ClassicTunes는 인증 파일을 만들 수 없습니다.";
+"This iPod has no game authorization file, so games copied to it won't launch until one is installed." = "이 iPod에는 게임 인증 파일이 없으므로, 해당 파일이 설치되기 전까지는 이 기기에 복사된 게임이 실행되지 않습니다.";
+"Choose Authorization File…" = "인증 파일 선택…";
+"Choose a game authorization file (IC-Info.sidb)." = "게임 인증 파일(IC-Info.sidb)을 선택하십시오.";
+"The selected game authorization file has an invalid size." = "선택한 게임 인증 파일의 크기가 유효하지 않습니다.";
+"The selected game authorization file failed verification." = "선택한 게임 인증 파일이 검증에 실패했습니다.";
+"The source game authorization GUID is invalid." = "소스 게임 인증 GUID가 유효하지 않습니다.";
 "No games are installed." = "설치된 게임이 없습니다.";
 "Available games" = "사용 가능한 게임";
 "Search" = "검색";
