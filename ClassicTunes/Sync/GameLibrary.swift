@@ -120,8 +120,7 @@ nonisolated enum GameStore {
         }
 
         let needed = games.reduce(Int64(0)) { $0 + size(of: $1) }
-        let free = (try? base.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]))?
-            .volumeAvailableCapacityForImportantUsage
+        let free = freeBytes(base: base)
         if let free, needed > free {
             throw GameFailure(message: String(localized: "These games need \(ByteCountFormatter.string(fromByteCount: needed, countStyle: .file)) but the iPod has \(ByteCountFormatter.string(fromByteCount: free, countStyle: .file)) free."))
         }
