@@ -443,6 +443,8 @@
 "device.col.time" = "时长";
 "device.capacity" = "容量";
 "device.audio" = "音频";
+"device.video" = "视频";
+"device.info.videos" = "视频：";
 "device.other" = "其他";
 "device.free" = "可用";
 "sync.syncing" = "正在同步…";

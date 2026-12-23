@@ -443,6 +443,8 @@
 "device.col.time" = "సమయం";
 "device.capacity" = "సామర్థ్యం";
 "device.audio" = "ఆడియో";
+"device.video" = "వీడియో";
+"device.info.videos" = "వీడియోలు:";
 "device.other" = "ఇతరాలు";
 "device.free" = "ఖాళీ";
 "sync.syncing" = "సింక్ అవుతోంది…";

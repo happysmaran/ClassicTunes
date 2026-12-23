@@ -27,7 +27,7 @@ final class ClassicLibrary: DeviceLibrary {
             print("ClassicLibrary: replacing empty database v0x\(String(document.version, radix: 16)) with v0x\(String(supported, radix: 16)) to match the iPod")
             document = try ITunesDBTemplate.emptyDatabase(version: supported)
         }
-        knownEntries = document.tracks().map { track in
+        knownEntries = document.tracks().filter { !$0.isVideo }.map { track in
             DeviceEntry(
                 id: String(track.id),
                 path: track.devicePath,

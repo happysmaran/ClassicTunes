@@ -79,6 +79,12 @@ struct ClassicDeviceTrack: Identifiable, Hashable {
     var location: String
     var sizeBytes: UInt32
     var durationMS: UInt32
+    // The mhit media-type bit field; 0 appears on old databases and means plain audio.
+    var mediaType: UInt32 = 1
+
+    // Movies, music videos and TV episodes are the types the iPod plays on screen.
+    var isVideo: Bool { mediaType & Self.videoMask != 0 }
+    private static let videoMask: UInt32 = 0x02 | 0x20 | 0x40
 
     // Path relative to the volume root, usable with URL.appendingPathComponent.
     var devicePath: String { location.replacingOccurrences(of: ":", with: "/") }
@@ -256,7 +262,8 @@ final class ITunesDBDocument {
             genre: strings[5] ?? "",
             location: strings[2] ?? "",
             sizeBytes: mhit.header.readLE(UInt32.self, at: 0x24) ?? 0,
-            durationMS: mhit.header.readLE(UInt32.self, at: 0x28) ?? 0
+            durationMS: mhit.header.readLE(UInt32.self, at: 0x28) ?? 0,
+            mediaType: mhit.header.readLE(UInt32.self, at: 0xD0) ?? 1
         )
     }
 

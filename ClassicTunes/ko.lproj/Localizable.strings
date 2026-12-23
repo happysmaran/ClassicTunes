@@ -443,6 +443,8 @@
 "device.col.time" = "시간";
 "device.capacity" = "용량";
 "device.audio" = "오디오";
+"device.video" = "비디오";
+"device.info.videos" = "비디오:";
 "device.other" = "기타";
 "device.free" = "남은 공간";
 "sync.syncing" = "동기화 중…";

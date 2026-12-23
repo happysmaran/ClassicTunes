@@ -443,6 +443,8 @@
 "device.col.time" = "時間";
 "device.capacity" = "容量";
 "device.audio" = "オーディオ";
+"device.video" = "ビデオ";
+"device.info.videos" = "ビデオ:";
 "device.other" = "その他";
 "device.free" = "空き";
 "sync.syncing" = "同期中…";

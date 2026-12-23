@@ -443,6 +443,8 @@
 "device.col.time" = "Durée";
 "device.capacity" = "Capacité";
 "device.audio" = "Audio";
+"device.video" = "Vidéo";
+"device.info.videos" = "Vidéos :";
 "device.other" = "Autre";
 "device.free" = "Libre";
 "sync.syncing" = "Synchronisation…";

@@ -34,6 +34,8 @@ struct iPodDeviceView: View {
     @State private var audioBytes: Int64 = 0
     @State private var freeBytes: Int64?
     @State private var gamesBytes: Int64 = 0
+    @State private var videoBytes: Int64 = 0
+    @State private var videoCount = 0
     @State private var loadError: String?
     @State private var isLoadingTracks = false
 
@@ -76,8 +78,9 @@ struct iPodDeviceView: View {
     private var free: Int64 { min(freeBytes ?? device.freeSpace, capacity) }
     private var used: Int64 { max(capacity - free, 0) }
     private var audio: Int64 { min(audioBytes, used) }
-    private var games: Int64 { min(gamesBytes, max(used - audio, 0)) }
-    private var other: Int64 { max(used - audio - games, 0) }
+    private var video: Int64 { min(videoBytes, max(used - audio, 0)) }
+    private var games: Int64 { min(gamesBytes, max(used - audio - video, 0)) }
+    private var other: Int64 { max(used - audio - video - games, 0) }
     private var isBusy: Bool { syncEngine.progress.isActive }
 
     // MARK: Body
@@ -257,6 +260,8 @@ struct iPodDeviceView: View {
             (loc("device.info.model", "Model:"), model),
             (loc("device.info.capacity", "Capacity:"), formatBytes(capacity)),
             (loc("device.info.songs", "Songs:"), isLoadingTracks ? nil : "\(deviceTracks.count)"),
+            // Empty values are hidden, so iPods without videos show no row.
+            (loc("device.info.videos", "Videos:"), videoCount > 0 ? "\(videoCount)" : nil),
             (loc("device.info.software", "Software Version:"), info.softwareVersion),
             (loc("device.info.serial", "Serial Number:"), info.serialNumber),
         ]
@@ -530,6 +535,8 @@ struct iPodDeviceView: View {
                     HStack(spacing: 0) {
                         segment(width: geo.size.width * CGFloat(Double(audio) / total),
                                 colors: [themeColor.shaded(0.35), themeColor])
+                        segment(width: geo.size.width * CGFloat(Double(video) / total),
+                                colors: [Color(red: 0.95, green: 0.55, blue: 0.5), Color(red: 0.8, green: 0.3, blue: 0.28)])
                         segment(width: geo.size.width * CGFloat(Double(games) / total),
                                 colors: [Color(red: 0.72, green: 0.55, blue: 0.95), Color(red: 0.5, green: 0.3, blue: 0.82)])
                         segment(width: geo.size.width * CGFloat(Double(other) / total),
@@ -547,6 +554,9 @@ struct iPodDeviceView: View {
 
                 HStack(spacing: 18) {
                     legend(color: themeColor, title: loc("device.audio", "Audio"), bytes: audio)
+                    if videoCount > 0 {
+                        legend(color: Color(red: 0.8, green: 0.3, blue: 0.28), title: loc("device.video", "Video"), bytes: video)
+                    }
                     if device.supportsGames {
                         legend(color: Color(red: 0.5, green: 0.3, blue: 0.82), title: loc("device.games", "Games"), bytes: games)
                     }
@@ -689,13 +699,16 @@ struct iPodDeviceView: View {
         defer { if accessGranted { baseURL.stopAccessingSecurityScopedResource() } }
 
         var tracks: [iTunesSD_BETrack] = []
+        var videos: [ClassicDeviceTrack] = []
         var storedName: String?
         do {
             if device.generation == .classic {
                 do {
                     let document = try ClassicBackend.loadDocument(base: baseURL)
                     storedName = document.deviceName()
-                    tracks = document.tracks().map { track in
+                    let all = document.tracks()
+                    videos = all.filter(\.isVideo)
+                    tracks = all.filter { !$0.isVideo }.map { track in
                         var entry = iTunesSD_BETrack()
                         entry.filePath = track.devicePath
                         entry.displayName = track.displayName
@@ -720,6 +733,10 @@ struct iPodDeviceView: View {
         let audioSize = tracks.reduce(Int64(0)) {
             $0 + DeviceFiles.fileSize(DeviceFiles.url(base: baseURL, devicePath: $1.filePath))
         }
+        let videoSize = videos.reduce(Int64(0)) {
+            $0 + DeviceFiles.fileSize(DeviceFiles.url(base: baseURL, devicePath: $1.devicePath))
+        }
+        let foundVideos = videos.count
         let freeSpace = DeviceFiles.availableBytes(at: baseURL)
         let gameSize = device.supportsGames ? GameStore.totalBytes(base: baseURL) : 0
         let deviceInfo = iPodDeviceInfo.read(base: baseURL)
@@ -727,6 +744,8 @@ struct iPodDeviceView: View {
             deviceTracks = tracks
             audioBytes = audioSize
             gamesBytes = gameSize
+            videoBytes = videoSize
+            videoCount = foundVideos
             freeBytes = freeSpace
             info = deviceInfo
             podName = storedName

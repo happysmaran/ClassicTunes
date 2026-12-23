@@ -443,6 +443,8 @@
 "device.col.time" = "Время";
 "device.capacity" = "Ёмкость";
 "device.audio" = "Аудио";
+"device.video" = "Видео";
+"device.info.videos" = "Видео:";
 "device.other" = "Другое";
 "device.free" = "Свободно";
 "sync.syncing" = "Синхронизация…";
