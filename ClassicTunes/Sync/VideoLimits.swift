@@ -13,7 +13,7 @@ nonisolated struct VideoLimits: Equatable {
     static let qvga = VideoLimits(maxWidth: 320, maxHeight: 240, maxVideoKbps: 768, maxLevelIDC: 13, maxFPS: 30)
     static let vga = VideoLimits(maxWidth: 640, maxHeight: 480, maxVideoKbps: 2500, maxLevelIDC: 30, maxFPS: 30)
 
-    static let audioKbps = 128
+    static let audioKbps = 96
 
     // Models are told apart by the family and generation text in SysInfo, because the USB product ID
     // does not separate every video-capable model from those without video.

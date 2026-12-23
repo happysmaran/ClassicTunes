@@ -241,9 +241,12 @@ extension ITunesDBDocument {
         h.writeLE(nextID, at: 0x10)
         h.writeLE(nextSQL, at: 0x14)
         h.writeLE(UInt16(2), at: 0x1C)   // content type: audio
-        list.children.append(DBChunk(magic: "mhia", header: h, children: [
-            Self.stringMHOD(type: 200, title), Self.stringMHOD(type: 201, artist),
-        ]))
+        // Movies have no show, and the reference implementation's rows for them carry no text
+        // records at all; an empty-string pair there is not something its firmware tests covered.
+        let texts = title.isEmpty && artist.isEmpty
+            ? []
+            : [Self.stringMHOD(type: 200, title), Self.stringMHOD(type: 201, artist)]
+        list.children.append(DBChunk(magic: "mhia", header: h, children: texts))
         return nextID
     }
 

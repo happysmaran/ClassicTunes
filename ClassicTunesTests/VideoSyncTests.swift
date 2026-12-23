@@ -66,11 +66,27 @@ struct VideoPreparerTests {
         #expect(!VideoPreparer.isCompatible(facts, limits: .qvga))
     }
 
+    // Regression: a 320×180 file passed through and showed a black screen on a Nano 3G.
+    @Test func sizesThatAreNotWholeMacroblocksAreConverted() {
+        var facts = compatible()
+        facts.height = 180
+        #expect(!VideoPreparer.isCompatible(facts, limits: .qvga))
+    }
+
     @Test func largerModelsAcceptWhatSmallerOnesRefuse() {
         var facts = compatible()
         facts.levelIDC = 30; facts.width = 640; facts.height = 480; facts.videoKbps = 2000
         #expect(!VideoPreparer.isCompatible(facts, limits: .qvga))
         #expect(VideoPreparer.isCompatible(facts, limits: .vga))
+    }
+
+    // Regression: filling the model's bitrate limit turned a 70 MB video into 220 MB.
+    @Test func conversionDoesNotInflateALowBitrateSource() {
+        let low = VideoPreparer.targetVideoBitsPerSecond(limits: .qvga, sourceBitsPerSecond: 175_000)
+        #expect(low == 175_000)
+        let high = VideoPreparer.targetVideoBitsPerSecond(limits: .qvga, sourceBitsPerSecond: 8_000_000)
+        #expect(high < VideoLimits.qvga.maxVideoKbps * 1000)
+        #expect(high > low)
     }
 
     @Test func estimatedSizeGrowsWithDuration() {

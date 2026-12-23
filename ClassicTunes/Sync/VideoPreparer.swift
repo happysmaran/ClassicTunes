@@ -38,12 +38,27 @@ nonisolated enum VideoPreparer {
             && facts.levelIDC > 0 && facts.levelIDC <= limits.maxLevelIDC
             && facts.width > 0 && facts.width <= limits.maxWidth
             && facts.height > 0 && facts.height <= limits.maxHeight
+            // A Nano 3G showed a black screen and exited on a 320×180 file, while the same picture
+            // letterboxed to 320×240 played. Heights that are not whole macroblocks need cropping
+            // in the decoder, which that firmware does not handle.
+            && facts.width % 16 == 0 && facts.height % 16 == 0
             && facts.fps > 0 && facts.fps <= limits.maxFPS + 0.01
             && facts.videoKbps > 0 && facts.videoKbps <= limits.maxVideoKbps
     }
 
-    // The re-encode targets 90% of the limit so rate-control overshoot stays inside it.
-    static func targetVideoBitsPerSecond(limits: VideoLimits) -> Int { limits.maxVideoKbps * 900 }
+    // Filling the model's bitrate limit made a 70 MB video 220 MB with no visible gain, because the
+    // small screen needs far fewer bits. The output keeps the source's bitrate so file size stays
+    // close to the original, capped at the quality-adequate rate for the frame size and always
+    // below the model's limit so rate-control overshoot stays inside it.
+    static func targetVideoBitsPerSecond(limits: VideoLimits, sourceBitsPerSecond: Double? = nil) -> Int {
+        let hardCap = limits.maxVideoKbps * 900
+        let adequate = Int(0.15 * Double(limits.maxWidth * limits.maxHeight) * limits.maxFPS)
+        var target = min(hardCap, adequate)
+        if let source = sourceBitsPerSecond, source > 0 {
+            target = min(target, max(100_000, Int(source)))
+        }
+        return target
+    }
 
     static func estimatedBytes(durationSeconds: Double, limits: VideoLimits) -> Int64 {
         let bitsPerSecond = Double(targetVideoBitsPerSecond(limits: limits) + VideoLimits.audioKbps * 1000)
@@ -85,7 +100,8 @@ nonisolated enum VideoPreparer {
             if let description = descriptions.first,
                CMFormatDescriptionGetMediaSubType(description) == kAudioFormatMPEG4AAC,
                let basic = CMAudioFormatDescriptionGetStreamBasicDescription(description)?.pointee {
-                facts.audioIsPlayable = basic.mChannelsPerFrame <= 2 && basic.mSampleRate <= 48_000
+                // Mono is converted too: only stereo AAC has been seen to play on the Nano 3G.
+                facts.audioIsPlayable = basic.mChannelsPerFrame == 2 && basic.mSampleRate <= 48_000
             } else {
                 facts.audioIsPlayable = false
             }
@@ -100,6 +116,14 @@ nonisolated enum VideoPreparer {
         let facts = try await inspect(url)
         if isCompatible(facts, limits: limits) { return Prepared(url: url, isTemporary: false) }
         let output = try await transcode(url, limits: limits, progress: progress)
+        // AVFoundation may ignore the requested profile level; a file above the model's level
+        // copies without error and then fails to play, so it is caught here instead.
+        let result = try await inspect(output)
+        guard result.isH264Baseline, result.levelIDC > 0, result.levelIDC <= limits.maxLevelIDC,
+              result.width % 16 == 0, result.height % 16 == 0 else {
+            try? FileManager.default.removeItem(at: output)
+            throw Failure(message: "The converted video does not meet this iPod's playback limits (H.264 Baseline level \(limits.maxLevelIDC), size \(limits.maxWidth)×\(limits.maxHeight)).")
+        }
         return Prepared(url: output, isTemporary: true)
     }
 
@@ -111,6 +135,7 @@ nonisolated enum VideoPreparer {
         let natural = try await video.load(.naturalSize)
         let transform = try await video.load(.preferredTransform)
         let sourceFPS = Double(try await video.load(.nominalFrameRate))
+        let sourceRate = Double(try await video.load(.estimatedDataRate))
         let duration = try await asset.load(.duration)
 
         let shown = CGRect(origin: .zero, size: natural).applying(transform)
@@ -124,12 +149,19 @@ nonisolated enum VideoPreparer {
             scaleX: CGFloat(target.width) / abs(shown.width),
             y: CGFloat(target.height) / abs(shown.height)
         ))
-        layer.setTransform(fitted, at: .zero)
+        // Letterbox onto the full canvas the model allows: the screen is 4:3 either way, and the
+        // canvas size is always a whole number of macroblocks.
+        let canvas = CGSize(width: limits.maxWidth, height: limits.maxHeight)
+        let centred = fitted.concatenating(CGAffineTransform(
+            translationX: (canvas.width - CGFloat(target.width)) / 2,
+            y: (canvas.height - CGFloat(target.height)) / 2
+        ))
+        layer.setTransform(centred, at: .zero)
         let instruction = AVMutableVideoCompositionInstruction()
         instruction.timeRange = CMTimeRange(start: .zero, duration: duration)
         instruction.layerInstructions = [layer]
         let composition = AVMutableVideoComposition()
-        composition.renderSize = CGSize(width: target.width, height: target.height)
+        composition.renderSize = canvas
         composition.frameDuration = CMTime(value: 1, timescale: CMTimeScale(fps))
         composition.instructions = [instruction]
 
@@ -151,11 +183,11 @@ nonisolated enum VideoPreparer {
             : AVVideoProfileLevelH264Baseline30
         let videoInput = AVAssetWriterInput(mediaType: .video, outputSettings: [
             AVVideoCodecKey: AVVideoCodecType.h264,
-            AVVideoWidthKey: target.width,
-            AVVideoHeightKey: target.height,
+            AVVideoWidthKey: Int(canvas.width),
+            AVVideoHeightKey: Int(canvas.height),
             AVVideoCompressionPropertiesKey: [
                 AVVideoProfileLevelKey: profileLevel,
-                AVVideoAverageBitRateKey: targetVideoBitsPerSecond(limits: limits),
+                AVVideoAverageBitRateKey: targetVideoBitsPerSecond(limits: limits, sourceBitsPerSecond: sourceRate),
                 AVVideoAllowFrameReorderingKey: false,
                 AVVideoMaxKeyFrameIntervalKey: Int(fps) * 2,
                 AVVideoExpectedSourceFrameRateKey: Int(fps),
