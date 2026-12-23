@@ -270,6 +270,8 @@ final class iPodSyncEngine: ObservableObject {
         var completedTracks: Int = 0
         var totalTracks: Int = 0
         var bytesWritten: Int64 = 0
+        // Progress inside the current item, so a long video re-encode moves the bar.
+        var itemFraction: Double = 0
 
         enum Phase: Equatable {
             case idle
@@ -290,7 +292,7 @@ final class iPodSyncEngine: ObservableObject {
 
         var fractionComplete: Double {
             guard totalTracks > 0 else { return 0 }
-            return Double(completedTracks) / Double(totalTracks)
+            return (Double(completedTracks) + itemFraction) / Double(totalTracks)
         }
     }
 

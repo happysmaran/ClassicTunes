@@ -490,6 +490,15 @@
 "No TV Shows" = "テレビ番組がありません";
 "No Video Folder" = "ビデオフォルダがありません";
 "Play" = "再生";
+"device.tab.videos" = "ビデオ";
+"Add Videos…" = "ビデオを追加…";
+"Remove the selected videos?" = "選択したビデオを削除しますか？";
+"The videos are deleted from the iPod. Your copies on this Mac are not touched." = "ビデオはiPodから削除されます。このMac上のコピーには影響しません。";
+"This iPod plays video up to %lld×%lld. Videos that don't fit are converted while they are copied, which can take a while." = "このiPodは最大%lld×%lldのビデオを再生できます。収まらないビデオは、コピー中に変換されるため、時間がかかることがあります。";
+"No videos are on this iPod." = "このiPodにビデオはありません。";
+"Add Videos to iPod" = "iPodにビデオを追加";
+"Your video library is empty. Choose a video folder first." = "ビデオライブラリが空です。先にビデオフォルダを選択してください。";
+"video.sync.unsupported" = "このiPodはビデオを再生できません。";
 "Remove Download" = "ダウンロードを削除";
 "The download failed" = "ダウンロードに失敗しました";
 "Mark as Played" = "再生済みにする";

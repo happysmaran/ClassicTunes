@@ -17,6 +17,7 @@ After the UI overhaul of the Music app in macOS 26 diverged from the long-standi
 - Books: EPUB and PDF library with a built-in reader (chapters, contents, text size, themes) and remembered reading position
 - Internet radio: save stream URLs one at a time or import a text, M3U or PLS list; plays through the main player with track titles when the station sends them
 - Podcasts: search or paste an RSS feed URL, browse episodes, stream or download them
+- iPod video: detects videos on the iPod and copies videos from the Mac library to iPods that play them, converting to fit the model when needed
 - FLAC, Ogg Vorbis and Opus playback
 - Duplicate finder, metadata editor and equalizer
 - Discord Rich Presence (with MusicPresence)

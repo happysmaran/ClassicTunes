@@ -202,7 +202,7 @@ extension iPodSyncEngine {
             await pipeline?.discardPending()
             copied.removeAll()
             for entry in plan.remove { try? fm.removeItem(at: DeviceFiles.url(base: base, devicePath: entry.path)) }
-            let orphans = removeOrphanedFiles(base: base, keeping: library.entries)
+            let orphans = removeOrphanedFiles(base: base, keeping: library.entries, alsoKeeping: library.unmanagedPaths)
             if orphans > 0 { SyncLog.record("removed \(orphans) unreferenced music files") }
 
             if plan.addIndices.isEmpty, plan.alreadyPresent == 0, plan.remove.isEmpty, let first = skipped.first {
@@ -237,10 +237,10 @@ extension iPodSyncEngine {
     // failed, leaves copies like this, and they take space without ever being playable. Only run
     // after the new database is written and never against an empty one, so a database that failed
     // to load can't be mistaken for "nothing is referenced".
-    private func removeOrphanedFiles(base: URL, keeping entries: [DeviceEntry]) -> Int {
+    private func removeOrphanedFiles(base: URL, keeping entries: [DeviceEntry], alsoKeeping extra: [String] = []) -> Int {
         guard !entries.isEmpty else { return 0 }
         let fm = FileManager.default
-        let kept = Set(entries.map { $0.path.lowercased() })
+        let kept = Set((entries.map(\.path) + extra).map { $0.lowercased() })
         let music = base.appendingPathComponent("iPod_Control/Music", isDirectory: true)
         var removed = 0
         for folder in (try? fm.contentsOfDirectory(atPath: music.path)) ?? [] where folder.hasPrefix("F") {
@@ -276,17 +276,21 @@ extension iPodSyncEngine {
 
             // Files go only after the empty database is safely written, so a failure leaves
             // songs that still play rather than records pointing at nothing.
+            // Videos are not cleared, so their files and posters must stay.
+            let keep = Set(library.unmanagedPaths.map { $0.lowercased() })
             let music = base.appendingPathComponent("iPod_Control/Music", isDirectory: true)
             for folder in (try? fm.contentsOfDirectory(atPath: music.path)) ?? [] where folder.hasPrefix("F") {
                 let folderURL = music.appendingPathComponent(folder, isDirectory: true)
-                for name in (try? fm.contentsOfDirectory(atPath: folderURL.path)) ?? [] {
+                for name in (try? fm.contentsOfDirectory(atPath: folderURL.path)) ?? []
+                where !keep.contains("/iPod_Control/Music/\(folder)/\(name)".lowercased()) {
                     try? fm.removeItem(at: folderURL.appendingPathComponent(name))
                 }
             }
             // The next sync builds a fresh ArtworkDB; keeping the old one would hold covers
             // for songs that no longer exist.
             let artwork = base.appendingPathComponent("iPod_Control/Artwork", isDirectory: true)
-            for name in (try? fm.contentsOfDirectory(atPath: artwork.path)) ?? [] where name == "ArtworkDB" || name.hasSuffix(".ithmb") {
+            for name in (try? fm.contentsOfDirectory(atPath: artwork.path)) ?? []
+            where keep.isEmpty && (name == "ArtworkDB" || name.hasSuffix(".ithmb")) {
                 try? fm.removeItem(at: artwork.appendingPathComponent(name))
             }
 
@@ -314,5 +318,115 @@ extension iPodSyncEngine {
         try library.commit()
         // After the commit, so a failure leaves an orphaned file rather than a dangling record.
         try? FileManager.default.removeItem(at: DeviceFiles.url(base: base, devicePath: entries[trackIndex].path))
+    }
+}
+
+// MARK: - Video
+
+extension iPodSyncEngine {
+    // Videos are added by hand from the Mac's video library and never mirrored, so this only ever adds.
+    func syncVideos(_ items: [VideoItem], to device: iPodDevice) async {
+        guard let base = resolveAccess(for: device) else {
+            await setPhase(.failed(NSLocalizedString("sync.access.denied", comment: "")))
+            return
+        }
+        await MainActor.run { progress = SyncProgress(phase: .reading, totalTracks: 0) }
+        SyncLog.beginSession("video sync \(device.volumeName) [\(device.generation.rawValue)] videos=\(items.count)")
+        let fm = FileManager.default
+        var copied: [URL] = []
+        do {
+            guard device.generation == .classic, let limits = VideoLimits.read(base: base) else {
+                throw SyncFailure(NSLocalizedString("video.sync.unsupported", comment: ""))
+            }
+            try DeviceFiles.preflight(base: base)
+            guard let library = try openLibrary(for: device, base: base) as? ClassicLibrary else {
+                throw SyncFailure(NSLocalizedString("video.sync.unsupported", comment: ""))
+            }
+            try library.prepareForWrite()
+
+            let onDevice = Set(library.videos.map { ClassicLibrary.videoIdentity(title: $0.title, durationMS: $0.durationMS) })
+            var seen = Set<String>()
+            let pending = items.filter {
+                let identity = ClassicLibrary.videoIdentity(title: $0.title, durationMS: UInt32(clamping: Int($0.duration * 1000)))
+                return !onDevice.contains(identity) && seen.insert(identity).inserted
+            }
+            SyncLog.record("plan: add \(pending.count) videos, already present \(items.count - pending.count)")
+
+            // Checked before the slow re-encode so a full iPod fails at once.
+            let needed = pending.reduce(Int64(0)) { total, item in
+                let source = DeviceFiles.fileSize(item.url)
+                return total + min(source, VideoPreparer.estimatedBytes(durationSeconds: item.duration, limits: limits))
+            }
+            if let free = DeviceFiles.availableBytes(at: base), needed > free {
+                let fmt = ByteCountFormatter()
+                throw SyncFailure("Not enough space on the iPod: \(fmt.string(fromByteCount: needed)) needed, \(fmt.string(fromByteCount: free)) available.")
+            }
+
+            try DatabaseBackups.save(library.databaseFiles, key: backupKey(for: device))
+            await MainActor.run {
+                progress.phase = .copying
+                progress.totalTracks = pending.count
+            }
+
+            for (position, item) in pending.enumerated() {
+                await MainActor.run {
+                    progress.currentTrack = item.title
+                    progress.completedTracks = position
+                    progress.itemFraction = 0
+                }
+                let prepared = try await VideoPreparer.prepare(item.url, limits: limits) { [weak self] fraction in
+                    Task { @MainActor in self?.progress.itemFraction = fraction }
+                }
+                defer { if prepared.isTemporary { try? fm.removeItem(at: prepared.url) } }
+
+                let stand = Song(url: item.url, title: item.title, artist: "", album: "", genre: "")
+                let placed = try DeviceFiles.place(stand, base: base, source: prepared.url, fileExtension: "m4v")
+                copied.append(placed.url)
+                SyncLog.record("copied \(item.title) -> \(placed.devicePath) (\(placed.sizeBytes) bytes, re-encoded: \(prepared.isTemporary))")
+
+                let durationMS = UInt32(clamping: Int(item.duration * 1000))
+                let kbps = item.duration > 0 ? UInt32(clamping: Int(Double(placed.sizeBytes) * 8 / 1000 / item.duration)) : 0
+                let poster = await Self.posterJPEG(for: item)
+                try library.addVideo(item, placed: placed, durationMS: durationMS, bitrateKbps: kbps, poster: poster)
+                await MainActor.run { progress.bytesWritten += Int64(placed.sizeBytes) }
+            }
+
+            await setPhase(.writing)
+            try library.commit()
+            SyncLog.record("database written and verified")
+            copied.removeAll()
+            await setPhase(.ejecting)
+            syncFilesystem(at: device.volumeURL)
+            SyncLog.record("done")
+            SyncLog.flush(deviceBase: base)
+            await MainActor.run {
+                progress.itemFraction = 0
+                progress.completedTracks = progress.totalTracks
+                progress.phase = .done
+            }
+        } catch {
+            for url in copied { try? fm.removeItem(at: url) }
+            SyncLog.record("FAILED: \(error.localizedDescription) [\(error)]")
+            SyncLog.flush(deviceBase: grantedVolumeURL)
+            await setPhase(.failed(error.localizedDescription))
+        }
+    }
+
+    func removeVideo(id: UInt32, from device: iPodDevice) async throws {
+        let base = grantedVolumeURL ?? device.volumeURL
+        guard let library = try openLibrary(for: device, base: base) as? ClassicLibrary else { return }
+        try library.prepareForWrite()
+        try DatabaseBackups.save(library.databaseFiles, key: backupKey(for: device))
+        guard let path = try library.removeVideo(id: id) else { return }
+        try library.commit()
+        // After the commit, so a failure leaves an orphaned file rather than a dangling record.
+        try? FileManager.default.removeItem(at: DeviceFiles.url(base: base, devicePath: path))
+    }
+
+    @MainActor
+    private static func posterJPEG(for item: VideoItem) async -> Data? {
+        guard let image = await VideoThumbnails.shared.image(for: item),
+              let tiff = image.tiffRepresentation else { return nil }
+        return NSBitmapImageRep(data: tiff)?.representation(using: .jpeg, properties: [.compressionFactor: 0.85])
     }
 }

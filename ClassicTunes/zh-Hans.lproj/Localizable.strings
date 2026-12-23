@@ -490,6 +490,15 @@
 "No TV Shows" = "没有电视节目";
 "No Video Folder" = "没有视频文件夹";
 "Play" = "播放";
+"device.tab.videos" = "视频";
+"Add Videos…" = "添加视频…";
+"Remove the selected videos?" = "要移除所选视频吗？";
+"The videos are deleted from the iPod. Your copies on this Mac are not touched." = "视频将从 iPod 中删除。此 Mac 上的副本不受影响。";
+"This iPod plays video up to %lld×%lld. Videos that don't fit are converted while they are copied, which can take a while." = "此 iPod 可播放最高 %lld×%lld 的视频。不符合要求的视频会在拷贝时进行转换，可能需要一些时间。";
+"No videos are on this iPod." = "此 iPod 上没有视频。";
+"Add Videos to iPod" = "将视频添加到 iPod";
+"Your video library is empty. Choose a video folder first." = "视频资料库为空。请先选择一个视频文件夹。";
+"video.sync.unsupported" = "此 iPod 无法播放视频。";
 "Remove Download" = "移除下载";
 "The download failed" = "下载失败";
 "Mark as Played" = "标记为已播放";

@@ -490,6 +490,15 @@
 "No TV Shows" = "Keine TV-Sendungen";
 "No Video Folder" = "Kein Videoordner";
 "Play" = "Wiedergabe";
+"device.tab.videos" = "Videos";
+"Add Videos…" = "Videos hinzufügen…";
+"Remove the selected videos?" = "Die ausgewählten Videos entfernen?";
+"The videos are deleted from the iPod. Your copies on this Mac are not touched." = "Die Videos werden vom iPod gelöscht. Die Kopien auf diesem Mac bleiben unberührt.";
+"This iPod plays video up to %lld×%lld. Videos that don't fit are converted while they are copied, which can take a while." = "Dieser iPod gibt Videos bis zu %lld×%lld wieder. Videos, die nicht passen, werden beim Kopieren umgewandelt, was eine Weile dauern kann.";
+"No videos are on this iPod." = "Auf diesem iPod sind keine Videos.";
+"Add Videos to iPod" = "Videos zum iPod hinzufügen";
+"Your video library is empty. Choose a video folder first." = "Die Videomediathek ist leer. Es muss zuerst ein Videoordner gewählt werden.";
+"video.sync.unsupported" = "Dieser iPod kann keine Videos wiedergeben.";
 "Remove Download" = "Download entfernen";
 "The download failed" = "Der Download ist fehlgeschlagen";
 "Mark as Played" = "Als gespielt markieren";

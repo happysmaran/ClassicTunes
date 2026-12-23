@@ -490,6 +490,15 @@
 "No TV Shows" = "कोई टीवी शो नहीं";
 "No Video Folder" = "कोई वीडियो फ़ोल्डर नहीं";
 "Play" = "बजाएँ";
+"device.tab.videos" = "वीडियो";
+"Add Videos…" = "वीडियो जोड़ें…";
+"Remove the selected videos?" = "चुने गए वीडियो हटाएँ?";
+"The videos are deleted from the iPod. Your copies on this Mac are not touched." = "वीडियो iPod से हटा दिए जाएँगे। इस Mac पर मौजूद प्रतियाँ अछूती रहेंगी।";
+"This iPod plays video up to %lld×%lld. Videos that don't fit are converted while they are copied, which can take a while." = "यह iPod %lld×%lld तक का वीडियो चलाता है। जो वीडियो फ़िट नहीं होते, उन्हें कॉपी करते समय बदला जाता है, जिसमें कुछ समय लग सकता है।";
+"No videos are on this iPod." = "इस iPod में कोई वीडियो नहीं है।";
+"Add Videos to iPod" = "iPod में वीडियो जोड़ें";
+"Your video library is empty. Choose a video folder first." = "वीडियो लाइब्रेरी खाली है। पहले एक वीडियो फ़ोल्डर चुनें।";
+"video.sync.unsupported" = "यह iPod वीडियो नहीं चला सकता।";
 "Remove Download" = "डाउनलोड हटाएँ";
 "The download failed" = "डाउनलोड विफल रहा";
 "Mark as Played" = "चलाया हुआ चिह्नित करें";

@@ -490,6 +490,15 @@
 "No TV Shows" = "టీవీ షోలు లేవు";
 "No Video Folder" = "వీడియో ఫోల్డర్ లేదు";
 "Play" = "ప్లే చేయండి";
+"device.tab.videos" = "వీడియోలు";
+"Add Videos…" = "వీడియోలను జోడించండి…";
+"Remove the selected videos?" = "ఎంచుకున్న వీడియోలను తీసివేయాలా?";
+"The videos are deleted from the iPod. Your copies on this Mac are not touched." = "వీడియోలు iPod నుండి తొలగించబడతాయి. ఈ Macలోని కాపీలు మారవు.";
+"This iPod plays video up to %lld×%lld. Videos that don't fit are converted while they are copied, which can take a while." = "ఈ iPod %lld×%lld వరకు వీడియోను ప్లే చేస్తుంది. సరిపోని వీడియోలు కాపీ చేసేటప్పుడు మార్చబడతాయి, దీనికి కొంత సమయం పట్టవచ్చు.";
+"No videos are on this iPod." = "ఈ iPodలో వీడియోలు లేవు.";
+"Add Videos to iPod" = "iPodకు వీడియోలను జోడించండి";
+"Your video library is empty. Choose a video folder first." = "వీడియో లైబ్రరీ ఖాళీగా ఉంది. ముందుగా వీడియో ఫోల్డర్‌ను ఎంచుకోండి.";
+"video.sync.unsupported" = "ఈ iPod వీడియోను ప్లే చేయలేదు.";
 "Remove Download" = "డౌన్‌లోడ్‌ను తీసివేయండి";
 "The download failed" = "డౌన్‌లోడ్ విఫలమైంది";
 "Mark as Played" = "ప్లే చేసినట్లు గుర్తించండి";

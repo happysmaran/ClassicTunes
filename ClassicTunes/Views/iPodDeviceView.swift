@@ -22,8 +22,10 @@ struct iPodDeviceView: View {
     var allLibrarySongs: [Song]
     // User playlists written to iTunesDB iPods; Shuffles have no playlist support.
     var playlists: [Playlist] = []
+    // The Mac's videos, offered for copying to iPods that can play video.
+    var videoLibrary: VideoLibrary? = nil
 
-    private enum Tab: Hashable { case summary, music, games }
+    private enum Tab: Hashable { case summary, music, games, videos }
 
     @State private var tab: Tab = .summary
     @State private var deviceTracks: [iTunesSD_BETrack] = []
@@ -36,6 +38,9 @@ struct iPodDeviceView: View {
     @State private var gamesBytes: Int64 = 0
     @State private var videoBytes: Int64 = 0
     @State private var videoCount = 0
+    @State private var deviceVideos: [ClassicDeviceTrack] = []
+    // nil for models without video playback, which also hides the Videos tab.
+    @State private var videoLimits: VideoLimits?
     @State private var loadError: String?
     @State private var isLoadingTracks = false
 
@@ -92,6 +97,17 @@ struct iPodDeviceView: View {
                 switch tab {
                 case .summary: summaryTab
                 case .music: musicTab
+                case .videos:
+                    if let videoLibrary, let videoLimits {
+                        iPodVideosTab(
+                            device: device,
+                            syncEngine: syncEngine,
+                            videoLibrary: videoLibrary,
+                            videos: deviceVideos,
+                            limits: videoLimits,
+                            onChanged: { loadDeviceTracks() }
+                        )
+                    }
                 case .games:
                     iPodGamesTab(device: device, syncEngine: syncEngine) { gameBytes, freeSpace in
                         gamesBytes = gameBytes
@@ -167,6 +183,9 @@ struct iPodDeviceView: View {
         HStack(spacing: 2) {
             tabButton(.summary, title: loc("device.tab.summary", "Summary"))
             tabButton(.music, title: loc("device.tab.music", "Music"))
+            if videoLibrary != nil, videoLimits != nil {
+                tabButton(.videos, title: loc("device.tab.videos", "Videos"))
+            }
             if device.supportsGames {
                 tabButton(.games, title: loc("device.tab.games", "Games"))
             }
@@ -737,6 +756,8 @@ struct iPodDeviceView: View {
             $0 + DeviceFiles.fileSize(DeviceFiles.url(base: baseURL, devicePath: $1.devicePath))
         }
         let foundVideos = videos.count
+        let foundVideoTracks = videos
+        let limits = device.generation == .classic ? VideoLimits.read(base: baseURL) : nil
         let freeSpace = DeviceFiles.availableBytes(at: baseURL)
         let gameSize = device.supportsGames ? GameStore.totalBytes(base: baseURL) : 0
         let deviceInfo = iPodDeviceInfo.read(base: baseURL)
@@ -746,6 +767,8 @@ struct iPodDeviceView: View {
             gamesBytes = gameSize
             videoBytes = videoSize
             videoCount = foundVideos
+            deviceVideos = foundVideoTracks
+            videoLimits = limits
             freeBytes = freeSpace
             info = deviceInfo
             podName = storedName

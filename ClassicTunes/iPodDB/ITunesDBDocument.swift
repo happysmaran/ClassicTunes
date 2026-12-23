@@ -41,6 +41,16 @@ enum ClassicAudioEncoding {
     }
 }
 
+// The mhit media-type values the firmware sorts into its Music, Movies and TV Shows menus.
+enum ClassicMediaKind: UInt32 {
+    case audio = 0x01
+    case movie = 0x02
+    case musicVideo = 0x20
+    case tvShow = 0x40
+
+    var isVideo: Bool { self != .audio }
+}
+
 struct ClassicTrackInput {
     var title: String
     var artist: String = ""
@@ -56,6 +66,13 @@ struct ClassicTrackInput {
     var bitrateKbps: UInt32 = 0
     var sampleRateHz: UInt32 = 44100
     var encoding: ClassicAudioEncoding = .mp3
+    // Video records ignore `encoding`: the iPod identifies every video by the same container code.
+    var mediaKind: ClassicMediaKind = .audio
+    // TV episodes: the show is also the album record, so the firmware groups episodes by show.
+    var show: String = ""
+    var episodeID: String = ""
+    var season: UInt32 = 0
+    var episodeNumber: UInt32 = 0
     var albumArtist: String = ""
     var grouping: String = ""
     var compilation = false
@@ -289,7 +306,9 @@ final class ITunesDBDocument {
         }
         let nextID = (list.children.compactMap { $0.header.readLE(UInt32.self, at: 0x10) }.max() ?? 0) + 1
         let persistentID = UInt64.random(in: 1...UInt64.max)
-        let albumRecordID = try albumID(title: input.album, artist: input.albumArtist.isEmpty ? input.artist : input.albumArtist)
+        let albumRecordID = input.mediaKind.isVideo
+            ? try albumID(title: input.show, artist: "")
+            : try albumID(title: input.album, artist: input.albumArtist.isEmpty ? input.artist : input.albumArtist)
         list.children.append(makeTrack(input, id: nextID, persistentID: persistentID, albumID: albumRecordID, list: list, now: now))
         for each in masterPlaylists() {
             appendItem(to: each, trackID: nextID, persistentID: persistentID)
@@ -398,6 +417,10 @@ final class ITunesDBDocument {
         }
     }
 
+    private static func fourCC(_ text: String) -> UInt32 {
+        text.utf8.reduce(0) { ($0 << 8) | UInt32($1) }
+    }
+
     private func makeTrack(_ t: ClassicTrackInput, id: UInt32, persistentID: UInt64, albumID: UInt32, list: DBChunk, now: Date) -> DBChunk {
         let size = trackHeaderSize(list: list)
         var h = Data(count: size)
@@ -413,8 +436,10 @@ final class ITunesDBDocument {
         let modifiedStamp = t.modified.map(macTime) ?? stamp
         put(id, 0x10)
         put(UInt32(1), 0x14)                       // record class: ordinary file track
-        put(t.encoding.filetypeCode, 0x18)
-        put(t.encoding.mp3Flag, 0x1D)
+        let isVideo = t.mediaKind.isVideo
+        // "M4V " is what the firmware keys its video decoder on; the iPod reads the codec from the file.
+        put(isVideo ? Self.fourCC("M4V ") : t.encoding.filetypeCode, 0x18)
+        put(isVideo ? UInt8(0) : t.encoding.mp3Flag, 0x1D)
         put(UInt8(t.compilation ? 1 : 0), 0x1E)
         put(modifiedStamp, 0x20)
         put(t.sizeBytes, 0x24)
@@ -430,11 +455,19 @@ final class ITunesDBDocument {
         put(UInt8(t.hasLyrics ? 1 : 0), 0xB0)
         put(t.sizeBytes, 0x12C)                    // second copy of the file size, as the reference writer emits
         put(persistentID, 0x70)
-        put(t.encoding.avFlag, 0x7E)
+        put(isVideo ? UInt16(0xFFFF) : t.encoding.avFlag, 0x7E)
         put(Float(t.sampleRateHz).bitPattern, 0x88)
-        put(t.encoding.mpegAudioType, 0x90)
+        put(isVideo ? UInt16(51) : t.encoding.mpegAudioType, 0x90)
         put(UInt8(2), 0xB2)                        // "not played yet"
-        put(UInt32(1), 0xD0)                       // media type: audio
+        put(t.mediaKind.rawValue, 0xD0)            // media type: selects Music, Movies or TV Shows
+        if isVideo {
+            put(UInt8(1), 0xB1)                    // video flag, mirrored at 0x194
+            put(UInt8(1), 0x194)
+            put(UInt8(1), 0xA5)                    // skip when shuffling
+            put(UInt8(1), 0xA6)                    // remember playback position
+            put(t.season, 0xD4)
+            put(t.episodeNumber, 0xD8)
+        }
         put(albumID, 0x120)                        // album record this track belongs to (dataset 4)
         put(persistentID, 0xA8)                    // second copy of the track id, as iTunes writes it
         put(databaseID2, 0x124)
@@ -450,7 +483,7 @@ final class ITunesDBDocument {
         ]
         let optional: [(UInt32, String)] = [
             (3, t.album), (4, t.artist), (5, t.genre),
-            (6, t.encoding.kindDescription), (8, t.comment), (12, t.composer),
+            (6, isVideo ? "MPEG-4 video file" : t.encoding.kindDescription), (8, t.comment), (12, t.composer),
             (13, t.grouping), (22, t.albumArtist),
         ]
         for (type, value) in optional where !value.isEmpty {
@@ -458,7 +491,8 @@ final class ITunesDBDocument {
         }
         // TV show, episode and album-artist strings are present but empty on tracks written by
         // the reference implementation, so firmware that expects the slots finds them.
-        for type: UInt32 in [19, 20] { mhods.append(Self.stringMHOD(type: type, "")) }
+        mhods.append(Self.stringMHOD(type: 19, t.show))
+        mhods.append(Self.stringMHOD(type: 20, t.episodeID))
         if t.albumArtist.isEmpty { mhods.append(Self.stringMHOD(type: 22, "")) }
         return DBChunk(magic: "mhit", header: h, children: mhods)
     }

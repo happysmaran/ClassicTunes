@@ -7,6 +7,7 @@ final class ClassicLibrary: DeviceLibrary {
     private var document: ITunesDBDocument
     private var idByIdentity: [String: UInt32] = [:]
     private var knownEntries: [DeviceEntry]
+    private let unmanaged: [String]
     // nil when the iPod has no ArtworkDB we can extend; songs then sync without covers.
     private let artwork: ArtworkDatabase?
 
@@ -27,7 +28,11 @@ final class ClassicLibrary: DeviceLibrary {
             print("ClassicLibrary: replacing empty database v0x\(String(document.version, radix: 16)) with v0x\(String(supported, radix: 16)) to match the iPod")
             document = try ITunesDBTemplate.emptyDatabase(version: supported)
         }
-        knownEntries = document.tracks().filter { !$0.isVideo }.map { track in
+        let deviceTracks = document.tracks()
+        // Videos stay out of the matching list so a mirror sync can't remove them, but their files must
+        // survive the unreferenced-file cleanup.
+        unmanaged = deviceTracks.filter(\.isVideo).map(\.devicePath)
+        knownEntries = deviceTracks.filter { !$0.isVideo }.map { track in
             DeviceEntry(
                 id: String(track.id),
                 path: track.devicePath,
@@ -51,6 +56,7 @@ final class ClassicLibrary: DeviceLibrary {
     }
 
     var entries: [DeviceEntry] { knownEntries }
+    var unmanagedPaths: [String] { unmanaged }
     var databaseFiles: [URL] { [ClassicBackend.databaseURL(base: base)] + (artwork?.databaseFiles ?? []) }
     var supportsPlaylists: Bool { true }
 
@@ -112,6 +118,50 @@ final class ClassicLibrary: DeviceLibrary {
         let entry = DeviceEntry(id: String(id), path: placed.devicePath, identity: identity)
         knownEntries.append(entry)
         return entry
+    }
+
+    // MARK: Video
+
+    // Videos are kept out of `entries`, so everything about them goes through these.
+    var videos: [ClassicDeviceTrack] { document.tracks().filter(\.isVideo) }
+
+    static func videoIdentity(title: String, durationMS: UInt32) -> String {
+        SyncIdentity.make(title: title, artist: "", album: "", durationMS: durationMS)
+    }
+
+    @discardableResult
+    func addVideo(_ item: VideoItem, placed: PlacedFile, durationMS: UInt32, bitrateKbps: UInt32, poster: Data?) throws -> UInt32 {
+        var input = ClassicTrackInput(title: item.title, location: placed.devicePath.replacingOccurrences(of: "/", with: ":"))
+        input.mediaKind = item.kind == .tvShow ? .tvShow : .movie
+        input.durationMS = durationMS
+        input.sizeBytes = UInt32(clamping: placed.sizeBytes)
+        input.bitrateKbps = bitrateKbps
+        input.year = UInt32(clamping: item.year ?? 0)
+        input.dateAdded = item.dateAdded
+        if item.kind == .tvShow {
+            input.show = item.showName ?? ""
+            input.season = UInt32(clamping: item.season ?? 0)
+            input.episodeNumber = UInt32(clamping: item.episode ?? 0)
+            // iTunes writes the episode as season and number run together, e.g. "101".
+            input.episodeID = "\(item.season ?? 0)" + String(format: "%02d", item.episode ?? 0)
+        }
+        let id = try document.addTrack(input)
+        if let artwork, let poster, let trackKey = document.databaseTrackID(of: id) {
+            do {
+                if let size = try artwork.add(poster, databaseTrackID: trackKey) {
+                    document.attachArtwork(trackID: id, sourceSize: size)
+                }
+            } catch {
+                print("ClassicLibrary: poster skipped for \(item.title): \(error.localizedDescription)")
+            }
+        }
+        return id
+    }
+
+    // The removed track's device path, so the caller can delete the file after the database is saved.
+    func removeVideo(id: UInt32) throws -> String? {
+        guard videos.contains(where: { $0.id == id }) else { return nil }
+        return try document.removeTrack(id: id)?.devicePath
     }
 
     func needsRefresh(_ entry: DeviceEntry, for song: Song) -> Bool {

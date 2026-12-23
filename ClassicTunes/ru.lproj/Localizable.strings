@@ -490,6 +490,15 @@
 "No TV Shows" = "Нет ТВ-программ";
 "No Video Folder" = "Нет папки с видео";
 "Play" = "Воспроизвести";
+"device.tab.videos" = "Видео";
+"Add Videos…" = "Добавить видео…";
+"Remove the selected videos?" = "Удалить выбранные видео?";
+"The videos are deleted from the iPod. Your copies on this Mac are not touched." = "Видео будут удалены с iPod. Копии на этом Mac не изменятся.";
+"This iPod plays video up to %lld×%lld. Videos that don't fit are converted while they are copied, which can take a while." = "Этот iPod воспроизводит видео до %lld×%lld. Видео, которые не подходят, преобразуются при копировании, что может занять некоторое время.";
+"No videos are on this iPod." = "На этом iPod нет видео.";
+"Add Videos to iPod" = "Добавить видео на iPod";
+"Your video library is empty. Choose a video folder first." = "Видеотека пуста. Сначала выберите папку с видео.";
+"video.sync.unsupported" = "Этот iPod не может воспроизводить видео.";
 "Remove Download" = "Удалить загрузку";
 "The download failed" = "Не удалось загрузить";
 "Mark as Played" = "Отметить как прослушанное";

@@ -25,6 +25,9 @@ struct PlaylistRequest {
 // space checks, backups and rollback are written once.
 protocol DeviceLibrary: AnyObject {
     var entries: [DeviceEntry] { get }
+    // Device paths of tracks this app does not manage (videos added by other software) but must never
+    // delete as unreferenced files.
+    var unmanagedPaths: [String] { get }
     // Database files that are copied to the Mac before the first write.
     var databaseFiles: [URL] { get }
     var supportsPlaylists: Bool { get }
@@ -55,7 +58,7 @@ enum DeviceFiles {
     // iPods spread music over F00...Fnn so no directory grows past what the firmware can list;
     // reusing the folders already present keeps the layout iTunes or the device created.
     // `source` is a converted copy to place instead of the song's own file.
-    static func place(_ song: Song, base: URL, source: URL? = nil) throws -> PlacedFile {
+    static func place(_ song: Song, base: URL, source: URL? = nil, fileExtension: String? = nil) throws -> PlacedFile {
         let origin = source ?? song.url
         let fm = FileManager.default
         let musicBase = base.appendingPathComponent("iPod_Control/Music", isDirectory: true)
@@ -66,7 +69,7 @@ enum DeviceFiles {
         let folder = musicBase.appendingPathComponent(folderName, isDirectory: true)
         try fm.createDirectory(at: folder, withIntermediateDirectories: true)
 
-        let ext = origin.pathExtension.lowercased()
+        let ext = (fileExtension ?? origin.pathExtension).lowercased()
         let letters = Array("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
         var fileName: String
         repeat {
@@ -151,4 +154,8 @@ enum DatabaseBackups {
             .sorted { $0.lastPathComponent > $1.lastPathComponent }
         for stale in sessions.dropFirst(sessionsToKeep) { try? fm.removeItem(at: stale) }
     }
+}
+
+extension DeviceLibrary {
+    var unmanagedPaths: [String] { [] }
 }
