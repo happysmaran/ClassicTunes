@@ -333,13 +333,33 @@ final class ITunesDBDocument {
 
     // Marks a track as having cover art; the art itself lives in the ArtworkDB and .ithmb files.
     // Headers too short to hold the fields (very old databases) are left alone.
-    func attachArtwork(trackID: UInt32, sourceSize: Int) {
+    func attachArtwork(trackID: UInt32, sourceSize: Int, imageID: UInt32) {
         guard let mhit = trackRecord(trackID),
               mhit.header.hasField(at: 0xA4, size: 1) else { return }
         mhit.header.writeLE(UInt16(1), at: 0x7C)
         mhit.header.writeLE(UInt32(clamping: sourceSize), at: 0x80)
         mhit.header.writeLE(UInt8(1), at: 0xA4)
+        if mhit.header.hasField(at: Self.artworkIDOffset, size: 4) {
+            mhit.header.writeLE(imageID, at: Self.artworkIDOffset)
+        }
     }
+
+    @discardableResult
+    func linkArtwork(imageIDs: [UInt64: UInt32]) -> Int {
+        guard let tracks = dataset(1)?.children else { return 0 }
+        var linked = 0
+        for mhit in tracks where mhit.header.hasField(at: Self.artworkIDOffset, size: 4) {
+            guard (mhit.header.readLE(UInt8.self, at: 0xA4) ?? 0) != 0,
+                  (mhit.header.readLE(UInt32.self, at: Self.artworkIDOffset) ?? 0) == 0,
+                  let key = mhit.header.readLE(UInt64.self, at: 0x70),
+                  let id = imageIDs[key] else { continue }
+            mhit.header.writeLE(id, at: Self.artworkIDOffset)
+            linked += 1
+        }
+        return linked
+    }
+
+    private static let artworkIDOffset = 0x160
 
     @discardableResult
     func removeTrack(id: UInt32) throws -> ClassicDeviceTrack? {

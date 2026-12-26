@@ -179,9 +179,9 @@ final class ArtworkDatabase {
 
     // MARK: Adding
 
-    // Queues `artwork` for a track and returns the source size the track record should carry,
-    // or nil when the image cannot be decoded (the song just has no cover then).
-    func add(_ artwork: Data, databaseTrackID: UInt64) throws -> Int? {
+    // Queues `artwork` for a track and returns what its track record must carry: the source size and
+    // the id of the image record. nil when the image cannot be decoded (the song just has no cover then).
+    func add(_ artwork: Data, databaseTrackID: UInt64) throws -> (size: Int, imageID: UInt32)? {
         guard let image = Self.decode(artwork) else { return nil }
         var offsets = offsetsByArtwork[artwork]
         if offsets == nil {
@@ -206,10 +206,26 @@ final class ArtworkDatabase {
             offsets = fresh
         }
         guard let offsets else { return nil }
-        pendingImages.append(imageRecord(id: nextImageID, trackID: databaseTrackID, sourceSize: artwork.count, offsets: offsets))
+        let imageID = nextImageID
+        pendingImages.append(imageRecord(id: imageID, trackID: databaseTrackID, sourceSize: artwork.count, offsets: offsets))
         nextImageID += 1
         pendingCount += 1
-        return artwork.count
+        return (artwork.count, imageID)
+    }
+
+    func imageIDsByTrack() -> [UInt64: UInt32] {
+        guard let layout = try? Self.imageDataset(in: bytes) else { return [:] }
+        var ids: [UInt64: UInt32] = [:]
+        var item = layout.offset + 96 + 92
+        let end = layout.offset + layout.length
+        while item + 24 <= end, let length = bytes.readLE(UInt32.self, at: item + 8), length >= 152 {
+            if let id = bytes.readLE(UInt32.self, at: item + 0x10),
+               let track = bytes.readLE(UInt64.self, at: item + 0x14) {
+                ids[track] = id
+            }
+            item += Int(length)
+        }
+        return ids
     }
 
     private func imageRecord(id: UInt32, trackID: UInt64, sourceSize: Int, offsets: [UInt32: UInt32]) -> Data {

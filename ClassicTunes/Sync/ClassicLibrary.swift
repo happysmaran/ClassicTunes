@@ -108,8 +108,8 @@ final class ClassicLibrary: DeviceLibrary {
         // A cover that fails to convert must not fail the song; it just has no artwork.
         if let artwork, let cover = song.artworkData, let trackKey = document.databaseTrackID(of: id) {
             do {
-                if let size = try artwork.add(cover, databaseTrackID: trackKey) {
-                    document.attachArtwork(trackID: id, sourceSize: size)
+                if let added = try artwork.add(cover, databaseTrackID: trackKey) {
+                    document.attachArtwork(trackID: id, sourceSize: added.size, imageID: added.imageID)
                 }
             } catch {
                 print("ClassicLibrary: artwork skipped for \(song.title): \(error.localizedDescription)")
@@ -148,8 +148,8 @@ final class ClassicLibrary: DeviceLibrary {
         let id = try document.addTrack(input)
         if let artwork, let poster, let trackKey = document.databaseTrackID(of: id) {
             do {
-                if let size = try artwork.add(poster, databaseTrackID: trackKey) {
-                    document.attachArtwork(trackID: id, sourceSize: size)
+                if let added = try artwork.add(poster, databaseTrackID: trackKey) {
+                    document.attachArtwork(trackID: id, sourceSize: added.size, imageID: added.imageID)
                 }
             } catch {
                 print("ClassicLibrary: poster skipped for \(item.title): \(error.localizedDescription)")
@@ -193,6 +193,7 @@ final class ClassicLibrary: DeviceLibrary {
         // Covers first: a failure after this point leaves unreferenced pixels, never a song that
         // claims art the device cannot find.
         try artwork?.commit()
+        if let artwork { document.linkArtwork(imageIDs: artwork.imageIDsByTrack()) }
         try document.finalizeForWrite()
         var data = document.serialized()
         if document.hashingScheme == 1, let guid = firewireGUID {

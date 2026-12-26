@@ -44,6 +44,20 @@ nonisolated struct VideoLimits: Equatable {
         return parse(sysInfo: text)
     }
 
+    static func resolve(base: URL, modelName: String?) -> VideoLimits? {
+        read(base: base) ?? modelName.flatMap(forUSBModelName)
+    }
+
+    // Names are the ones iPodUSBIdentity gives, such as "iPod nano (3rd generation)" or "iPod Classic".
+    static func forUSBModelName(_ name: String) -> VideoLimits? {
+        guard let open = name.firstIndex(of: "("), let close = name.lastIndex(of: ")"), open < close else {
+            return forModel(family: name, generation: "")
+        }
+        let family = name[..<open].trimmingCharacters(in: .whitespaces)
+        let generation = String(name[name.index(after: open)..<close])
+        return forModel(family: family, generation: generation)
+    }
+
     static func parse(sysInfo text: String) -> VideoLimits? {
         var values: [String: String] = [:]
         for line in text.split(whereSeparator: \.isNewline) {

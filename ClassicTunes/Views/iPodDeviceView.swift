@@ -757,7 +757,7 @@ struct iPodDeviceView: View {
         }
         let foundVideos = videos.count
         let foundVideoTracks = videos
-        let limits = device.generation == .classic ? VideoLimits.read(base: baseURL) : nil
+        let limits = device.generation == .classic ? VideoLimits.resolve(base: baseURL, modelName: device.modelName) : nil
         let freeSpace = DeviceFiles.availableBytes(at: baseURL)
         let gameSize = device.supportsGames ? GameStore.totalBytes(base: baseURL) : 0
         let deviceInfo = iPodDeviceInfo.read(base: baseURL)

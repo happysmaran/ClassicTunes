@@ -335,7 +335,7 @@ extension iPodSyncEngine {
         let fm = FileManager.default
         var copied: [URL] = []
         do {
-            guard device.generation == .classic, let limits = VideoLimits.read(base: base) else {
+            guard device.generation == .classic, let limits = VideoLimits.resolve(base: base, modelName: device.modelName) else {
                 throw SyncFailure(NSLocalizedString("video.sync.unsupported", comment: ""))
             }
             try DeviceFiles.preflight(base: base)

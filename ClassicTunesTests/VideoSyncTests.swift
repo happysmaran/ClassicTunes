@@ -12,6 +12,15 @@ struct VideoLimitsTests {
         #expect(VideoLimits.forModel(family: "iPod", generation: "5th Gen") == .qvga)
     }
 
+    @Test func usbModelNamesResolveWhenSysInfoIsMissing() {
+        #expect(VideoLimits.forUSBModelName("iPod nano (3rd generation)") == .qvga)
+        #expect(VideoLimits.forUSBModelName("iPod nano (5th generation)") == .vga)
+        #expect(VideoLimits.forUSBModelName("iPod Classic") == .vga)
+        #expect(VideoLimits.forUSBModelName("iPod Video (5th/5.5th generation)") == .qvga)
+        #expect(VideoLimits.forUSBModelName("iPod nano (2nd generation)") == nil)
+        #expect(VideoLimits.forUSBModelName("iPod shuffle (2nd generation)") == nil)
+    }
+
     @Test func modelsWithoutVideoAreRefused() {
         #expect(VideoLimits.forModel(family: "iPod Nano", generation: "2nd Gen") == nil)
         #expect(VideoLimits.forModel(family: "iPod Nano", generation: "6th Gen") == nil)
