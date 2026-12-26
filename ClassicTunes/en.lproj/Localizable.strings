@@ -627,3 +627,11 @@
 "The download server returned an error." = "The download server returned an error.";
 "device.tab.games" = "Games";
 "device.games" = "Games";
+"device.tab.playlists" = "Playlists";
+"Songs" = "Songs";
+"No playlists are on this iPod." = "No playlists are on this iPod.";
+"Mac Playlists" = "Mac Playlists";
+"Checked playlists are copied to this iPod when you sync. A playlist you remove from the iPod is unchecked here, so the next sync does not bring it back." = "Checked playlists are copied to this iPod when you sync. A playlist you remove from the iPod is unchecked here, so the next sync does not bring it back.";
+"You have no playlists on this Mac." = "You have no playlists on this Mac.";
+"Remove the selected playlists?" = "Remove the selected playlists?";
+"The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched.";

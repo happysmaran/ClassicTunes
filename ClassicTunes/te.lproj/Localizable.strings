@@ -630,3 +630,11 @@
 "The download server returned an error." = "డౌన్‌లోడ్ సర్వర్ లోపాన్ని చూపింది.";
 "device.tab.games" = "గేమ్‌లు";
 "device.games" = "గేమ్‌లు";
+"device.tab.playlists" = "ప్లేలిస్ట్‌లు";
+"Songs" = "పాటలు";
+"No playlists are on this iPod." = "ఈ iPodలో ప్లేలిస్ట్‌లు ఏవీ లేవు.";
+"Mac Playlists" = "Mac ప్లేలిస్ట్‌లు";
+"Checked playlists are copied to this iPod when you sync. A playlist you remove from the iPod is unchecked here, so the next sync does not bring it back." = "సింక్ చేసినప్పుడు ఎంచుకున్న ప్లేలిస్ట్‌లు ఈ iPodకు కాపీ అవుతాయి. iPod నుండి మీరు తొలగించిన ప్లేలిస్ట్ ఇక్కడ ఎంపిక తీసివేయబడుతుంది, కాబట్టి తదుపరి సింక్ దాన్ని తిరిగి తీసుకురాదు.";
+"You have no playlists on this Mac." = "ఈ Macలో మీకు ప్లేలిస్ట్‌లు లేవు.";
+"Remove the selected playlists?" = "ఎంచుకున్న ప్లేలిస్ట్‌లను తొలగించాలా?";
+"The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "ప్లేలిస్ట్‌లు iPod నుండి తొలగించబడతాయి. పాటలు iPodలోనే ఉంటాయి, మరియు ఈ Macలోని మీ ప్లేలిస్ట్‌లు మారవు.";

@@ -630,3 +630,11 @@
 "The download server returned an error." = "다운로드 서버에서 오류가 반환되었습니다.";
 "device.tab.games" = "게임";
 "device.games" = "게임";
+"device.tab.playlists" = "플레이리스트";
+"Songs" = "노래";
+"No playlists are on this iPod." = "이 iPod에는 플레이리스트가 하나도 없습니다.";
+"Mac Playlists" = "Mac 플레이리스트";
+"Checked playlists are copied to this iPod when you sync. A playlist you remove from the iPod is unchecked here, so the next sync does not bring it back." = "동기화할 때 선택된 플레이리스트는 이 iPod으로 복사됩니다. iPod에서 삭제한 플레이리스트는 여기에서 선택이 해제되므로, 다음 동기화 시 해당 플레이리스트가 다시 추가되지 않습니다.";
+"You have no playlists on this Mac." = "이 Mac에는 플레이리스트가 없습니다.";
+"Remove the selected playlists?" = "선택한 플레이리스트를 삭제하시겠습니까?";
+"The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "플레이리스트가 iPod에서 삭제됩니다. 노래는 iPod에 그대로 남아 있으며, 이 Mac에 있는 플레이리스트는 변경되지 않습니다.";

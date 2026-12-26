@@ -630,3 +630,11 @@
 "The download server returned an error." = "ダウンロードサーバがエラーを返しました。";
 "device.tab.games" = "ゲーム";
 "device.games" = "ゲーム";
+"device.tab.playlists" = "プレイリスト";
+"Songs" = "曲";
+"No playlists are on this iPod." = "このiPodにはプレイリストが登録されていません。";
+"Mac Playlists" = "Macのプレイリスト";
+"Checked playlists are copied to this iPod when you sync. A playlist you remove from the iPod is unchecked here, so the next sync does not bring it back." = "同期を行うと、チェックマークが付いているプレイリストがこのiPodにコピーされます。iPodから削除したプレイリストは、ここではチェックが外されるため、次回の同期では復元されません。";
+"You have no playlists on this Mac." = "このMacにはプレイリストがありません。";
+"Remove the selected playlists?" = "選択したプレイリストを削除しますか？";
+"The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "プレイリストはiPodから削除されます。曲はiPodに残り、このMac上のプレイリストには影響はありません。";

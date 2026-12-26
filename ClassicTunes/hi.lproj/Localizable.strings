@@ -630,3 +630,11 @@
 "The download server returned an error." = "डाउनलोड सर्वर ने त्रुटि लौटाई।";
 "device.tab.games" = "गेम";
 "device.games" = "गेम";
+"device.tab.playlists" = "प्लेलिस्ट";
+"Songs" = "गाने";
+"No playlists are on this iPod." = "इस iPod पर कोई प्लेलिस्ट नहीं है।";
+"Mac Playlists" = "Mac की प्लेलिस्ट";
+"Checked playlists are copied to this iPod when you sync. A playlist you remove from the iPod is unchecked here, so the next sync does not bring it back." = "सिंक करने पर चुनी हुई प्लेलिस्ट इस iPod पर कॉपी की जाती हैं। iPod से हटाई गई प्लेलिस्ट यहाँ अचयनित हो जाती है, ताकि अगला सिंक उसे वापस न लाए।";
+"You have no playlists on this Mac." = "इस Mac पर आपकी कोई प्लेलिस्ट नहीं है।";
+"Remove the selected playlists?" = "चुनी हुई प्लेलिस्ट हटाएँ?";
+"The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "प्लेलिस्ट iPod से हटा दी जाती हैं। गाने iPod पर बने रहते हैं, और इस Mac की आपकी प्लेलिस्ट में कोई बदलाव नहीं होता।";

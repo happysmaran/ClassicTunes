@@ -630,3 +630,11 @@
 "The download server returned an error." = "Сервер загрузки вернул ошибку.";
 "device.tab.games" = "Игры";
 "device.games" = "Игры";
+"device.tab.playlists" = "Плейлисты";
+"Songs" = "Песни";
+"No playlists are on this iPod." = "На этом iPod нет плейлистов.";
+"Mac Playlists" = "Плейлисты на Mac";
+"Checked playlists are copied to this iPod when you sync. A playlist you remove from the iPod is unchecked here, so the next sync does not bring it back." = "При синхронизации отмеченные плейлисты копируются на этот iPod. Плейлист, удаленный с iPod, здесь снимается с отметки, поэтому при следующей синхронизации он не будет восстановлен.";
+"You have no playlists on this Mac." = "На этом Mac у вас нет плейлистов.";
+"Remove the selected playlists?" = "Удалить выбранные плейлисты?";
+"The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "Плейлисты удаляются с iPod. Песни остаются на iPod, а ваши плейлисты на этом Mac остаются без изменений.";

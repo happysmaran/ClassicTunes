@@ -419,6 +419,25 @@ final class ITunesDBDocument {
         }
     }
 
+    // Deletes the playlist and nothing it points at: its songs stay on the iPod and in the master
+    // playlist. The master is refused because the firmware lists no song at all without it. Both
+    // playlist datasets hold a copy of every playlist, so both are edited or the firmware would
+    // keep showing whichever copy was left.
+    @discardableResult
+    func removePlaylist(id: UInt64) throws -> Bool {
+        try assertWritable()
+        var removed = false
+        for datasetType: UInt32 in [2, 3] {
+            guard let container = dataset(datasetType) else { continue }
+            let before = container.children.count
+            container.children.removeAll {
+                $0.magic == "mhyp" && !Self.isMaster($0) && ($0.header.readLE(UInt64.self, at: 0x1C) ?? 0) == id
+            }
+            if container.children.count != before { removed = true }
+        }
+        return removed
+    }
+
     // MARK: Builders
 
     private func macTime(_ date: Date) -> UInt32 {

@@ -25,7 +25,7 @@ struct iPodDeviceView: View {
     // The Mac's videos, offered for copying to iPods that can play video.
     var videoLibrary: VideoLibrary? = nil
 
-    private enum Tab: Hashable { case summary, music, games, videos }
+    private enum Tab: Hashable { case summary, music, games, videos, playlists }
 
     @State private var tab: Tab = .summary
     @State private var deviceTracks: [iTunesSD_BETrack] = []
@@ -39,6 +39,9 @@ struct iPodDeviceView: View {
     @State private var videoBytes: Int64 = 0
     @State private var videoCount = 0
     @State private var deviceVideos: [ClassicDeviceTrack] = []
+    @State private var devicePlaylists: [ClassicDevicePlaylist] = []
+    // Mac playlists the user chose not to copy to this iPod.
+    @State private var excludedPlaylists: Set<UUID> = []
     // nil for models without video playback, which also hides the Videos tab.
     @State private var videoLimits: VideoLimits?
     @State private var loadError: String?
@@ -108,6 +111,15 @@ struct iPodDeviceView: View {
                             onChanged: { loadDeviceTracks() }
                         )
                     }
+                case .playlists:
+                    iPodPlaylistsTab(
+                        device: device,
+                        syncEngine: syncEngine,
+                        devicePlaylists: devicePlaylists,
+                        macPlaylists: playlists,
+                        excluded: $excludedPlaylists,
+                        onChanged: { loadDeviceTracks() }
+                    )
                 case .games:
                     iPodGamesTab(device: device, syncEngine: syncEngine) { gameBytes, freeSpace in
                         gamesBytes = gameBytes
@@ -122,7 +134,11 @@ struct iPodDeviceView: View {
         .onAppear {
             autoSync = UserDefaults.standard.bool(forKey: autoSyncKey)
             maxBitrate = UserDefaults.standard.integer(forKey: bitrateKey)
+            excludedPlaylists = PlaylistSyncSettings.excluded(for: device.volumeName)
             loadDeviceTracks()
+        }
+        .onChange(of: excludedPlaylists) { _, value in
+            PlaylistSyncSettings.setExcluded(value, for: device.volumeName)
         }
         .onChange(of: maxBitrate) { _, value in
             UserDefaults.standard.set(value, forKey: bitrateKey)
@@ -183,6 +199,9 @@ struct iPodDeviceView: View {
         HStack(spacing: 2) {
             tabButton(.summary, title: loc("device.tab.summary", "Summary"))
             tabButton(.music, title: loc("device.tab.music", "Music"))
+            if device.generation == .classic {
+                tabButton(.playlists, title: loc("device.tab.playlists", "Playlists"))
+            }
             if videoLibrary != nil, videoLimits != nil {
                 tabButton(.videos, title: loc("device.tab.videos", "Videos"))
             }
@@ -719,6 +738,7 @@ struct iPodDeviceView: View {
 
         var tracks: [iTunesSD_BETrack] = []
         var videos: [ClassicDeviceTrack] = []
+        var foundPlaylists: [ClassicDevicePlaylist] = []
         var storedName: String?
         do {
             if device.generation == .classic {
@@ -726,6 +746,7 @@ struct iPodDeviceView: View {
                     let document = try ClassicBackend.loadDocument(base: baseURL)
                     storedName = document.deviceName()
                     let all = document.tracks()
+                    foundPlaylists = document.playlists().filter { !$0.isMaster }
                     videos = all.filter(\.isVideo)
                     tracks = all.filter { !$0.isVideo }.map { track in
                         var entry = iTunesSD_BETrack()
@@ -744,6 +765,7 @@ struct iPodDeviceView: View {
             await MainActor.run {
                 loadError = error.localizedDescription
                 deviceTracks = []
+                devicePlaylists = []
                 isLoadingTracks = false
             }
             return
@@ -768,6 +790,7 @@ struct iPodDeviceView: View {
             videoBytes = videoSize
             videoCount = foundVideos
             deviceVideos = foundVideoTracks
+            devicePlaylists = foundPlaylists
             videoLimits = limits
             freeBytes = freeSpace
             info = deviceInfo
@@ -833,6 +856,7 @@ struct iPodDeviceView: View {
     }
 
     private func doSync(recordingDigest digest: String? = nil) {
+        let syncedPlaylists = PlaylistSyncSettings.syncable(playlists, excluded: excludedPlaylists)
         let mode = effectiveMode
         let songs = songsToSync
         let rate = maxBitrate
@@ -840,7 +864,7 @@ struct iPodDeviceView: View {
         // The songs on the iPod were copied at whatever setting the last successful sync used.
         let replace = UserDefaults.standard.integer(forKey: syncedBitrateKey) != rate
         Task {
-            await syncEngine.sync(songs: songs, playlists: playlists, to: device, mode: mode, maxBitrateKbps: bitrate, replaceExisting: replace)
+            await syncEngine.sync(songs: songs, playlists: syncedPlaylists, to: device, mode: mode, maxBitrateKbps: bitrate, replaceExisting: replace)
             if case .done = syncEngine.progress.phase {
                 UserDefaults.standard.set(rate, forKey: syncedBitrateKey)
                 if let digest { UserDefaults.standard.set(digest, forKey: syncedDigestKey) }

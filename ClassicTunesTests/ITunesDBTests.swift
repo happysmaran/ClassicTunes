@@ -201,6 +201,35 @@ struct ITunesDBTests {
         #expect(items == [1, 1])
     }
 
+    @Test func removingAPlaylistKeepsItsSongsAndOtherPlaylists() throws {
+        let document = try ITunesDBTemplate.emptyDatabase(version: 0x13)
+        let a = try document.addTrack(sampleTrack("Alpha"))
+        let b = try document.addTrack(sampleTrack("Beta", number: 2))
+        try document.upsertPlaylist(named: "K-Pop", trackIDs: [a])
+        try document.upsertPlaylist(named: "K-Pop Mania", trackIDs: [a, b])
+        let doomed = try #require(document.playlists().first { $0.name == "K-Pop" })
+
+        #expect(try document.removePlaylist(id: doomed.id))
+        try document.finalizeForWrite()
+
+        let reparsed = try ITunesDBDocument(data: document.serialized())
+        try reparsed.validate()
+        #expect(reparsed.playlists().filter { !$0.isMaster }.map(\.name) == ["K-Pop Mania"])
+        #expect(reparsed.tracks().map(\.id) == [a, b])
+        for type: UInt32 in [2, 3] {
+            let names = (reparsed.dataset(type)?.children ?? []).filter { $0.magic == "mhyp" && ($0.header.readLE(UInt8.self, at: 0x14) ?? 1) == 0 }
+            #expect(names.count == 1)
+        }
+    }
+
+    @Test func theMasterPlaylistCannotBeRemoved() throws {
+        let document = try ITunesDBTemplate.emptyDatabase(version: 0x13)
+        _ = try document.addTrack(sampleTrack("Alpha"))
+        let master = try #require(document.playlists().first(where: \.isMaster))
+        #expect(try document.removePlaylist(id: master.id) == false)
+        #expect(document.masterPlaylists().count == 2)
+    }
+
     @Test func playlistsAreWrittenToBothDatasets() throws {
         let document = try ITunesDBTemplate.emptyDatabase(version: 0x13)
         let id = try document.addTrack(sampleTrack("First"))

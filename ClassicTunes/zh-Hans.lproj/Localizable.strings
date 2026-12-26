@@ -630,3 +630,11 @@
 "The download server returned an error." = "下载服务器返回了错误。";
 "device.tab.games" = "游戏";
 "device.games" = "游戏";
+"device.tab.playlists" = "播放列表";
+"Songs" = "歌曲";
+"No playlists are on this iPod." = "此iPod上没有播放列表。";
+"Mac Playlists" = "Mac 播放列表";
+"Checked playlists are copied to this iPod when you sync. A playlist you remove from the iPod is unchecked here, so the next sync does not bring it back." = "同步时，已勾选的播放列表会被复制到此 iPod 上。从 iPod 中删除的播放列表在此处将取消勾选，因此下次同步时不会将其恢复。";
+"You have no playlists on this Mac." = "您在这台 Mac 上没有播放列表。";
+"Remove the selected playlists?" = "删除所选播放列表吗？";
+"The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "播放列表已从 iPod 中删除。歌曲仍保留在 iPod 中，且您在这台 Mac 上的播放列表不会受到影响。";

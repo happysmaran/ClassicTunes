@@ -189,6 +189,15 @@ final class ClassicLibrary: DeviceLibrary {
         return written
     }
 
+    // Playlists the user removed from the iPod's side; the songs in them are untouched.
+    func removePlaylists(ids: [UInt64]) throws -> Int {
+        var removed = 0
+        for id in ids {
+            if try document.removePlaylist(id: id) { removed += 1 }
+        }
+        return removed
+    }
+
     func commit() throws {
         // Covers first: a failure after this point leaves unreferenced pixels, never a song that
         // claims art the device cannot find.

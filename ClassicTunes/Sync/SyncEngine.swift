@@ -423,6 +423,15 @@ extension iPodSyncEngine {
         try? FileManager.default.removeItem(at: DeviceFiles.url(base: base, devicePath: path))
     }
 
+    func removePlaylists(ids: [UInt64], from device: iPodDevice) async throws {
+        let base = grantedVolumeURL ?? device.volumeURL
+        guard let library = try openLibrary(for: device, base: base) as? ClassicLibrary else { return }
+        try library.prepareForWrite()
+        try DatabaseBackups.save(library.databaseFiles, key: backupKey(for: device))
+        guard try library.removePlaylists(ids: ids) > 0 else { return }
+        try library.commit()
+    }
+
     @MainActor
     private static func posterJPEG(for item: VideoItem) async -> Data? {
         guard let image = await VideoThumbnails.shared.image(for: item),

@@ -630,3 +630,11 @@
 "The download server returned an error." = "Der Download-Server hat einen Fehler gemeldet.";
 "device.tab.games" = "Spiele";
 "device.games" = "Spiele";
+"device.tab.playlists" = "Wiedergabelisten";
+"Songs" = "Titel";
+"No playlists are on this iPod." = "Auf diesem iPod sind keine Wiedergabelisten gespeichert.";
+"Mac Playlists" = "Mac-Wiedergabelisten";
+"Checked playlists are copied to this iPod when you sync. A playlist you remove from the iPod is unchecked here, so the next sync does not bring it back." = "Markierte Wiedergabelisten werden bei der Synchronisierung auf diesen iPod kopiert. Eine Wiedergabeliste, die Sie vom iPod entfernen, wird hier demarkiert, sodass sie bei der nächsten Synchronisierung nicht wieder übernommen wird.";
+"You have no playlists on this Mac." = "Auf diesem Mac befinden sich keine Wiedergabelisten.";
+"Remove the selected playlists?" = "Die ausgewählten Wiedergabelisten löschen?";
+"The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "Die Wiedergabelisten werden vom iPod gelöscht. Die Titel bleiben auf dem iPod erhalten, und Ihre Wiedergabelisten auf diesem Mac bleiben davon unberührt.";
