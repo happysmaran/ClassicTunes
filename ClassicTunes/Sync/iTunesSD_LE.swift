@@ -204,7 +204,7 @@ struct iTunesSD_LEDatabase {
             lists.insert(iTunesSD_LEPlaylist(type: iTunesSD_LEPlaylist.masterType, trackIndexes: Array(tracks.indices)), at: 0)
         }
 
-        let trackRecords = tracks.map(Self.serialiseTrack)
+        let trackRecords = tracks.map { Self.serialiseTrack($0) }
         let trackTableSize = Self.tracksHeaderSize + 4 * trackRecords.count
         let tracksOffset = Self.headerSize
         let playlistsOffset = tracksOffset + trackTableSize + trackRecords.reduce(0) { $0 + $1.count }
@@ -221,7 +221,7 @@ struct iTunesSD_LEDatabase {
         }
         for record in trackRecords { tracksChunk.append(record) }
 
-        let playlistRecords = lists.map(Self.serialisePlaylist)
+        let playlistRecords = lists.map { Self.serialisePlaylist($0) }
         let types = lists.map(\.type)
         let normal = types.filter { $0 == iTunesSD_LEPlaylist.normalType }.count
         let podcast = types.filter { $0 == iTunesSD_LEPlaylist.podcastType }.count
@@ -272,7 +272,7 @@ struct iTunesSD_LEDatabase {
         return header
     }
 
-    private nonisolated static func serialiseTrack(_ track: iTunesSD_LETrack) -> Data {
+    private static func serialiseTrack(_ track: iTunesSD_LETrack) -> Data {
         var record = track.raw ?? Data(count: iTunesSD_LETrack.recordSize)
         record.replaceSubrange(0..<4, with: Data("rths".utf8))
         record.writeLE(UInt32(iTunesSD_LETrack.recordSize), at: 4)
@@ -298,7 +298,7 @@ struct iTunesSD_LEDatabase {
         return record
     }
 
-    private nonisolated static func serialisePlaylist(_ playlist: iTunesSD_LEPlaylist) -> Data {
+    private static func serialisePlaylist(_ playlist: iTunesSD_LEPlaylist) -> Data {
         var record = playlist.raw ?? Data(count: playlistRecordHeaderSize)
         let isMusic = playlist.type == iTunesSD_LEPlaylist.masterType || playlist.type == iTunesSD_LEPlaylist.normalType
         record.replaceSubrange(0..<4, with: Data("lphs".utf8))

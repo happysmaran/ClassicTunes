@@ -368,14 +368,15 @@ extension iPodSyncEngine {
                 progress.totalTracks = pending.count
             }
 
+            let engine = self
             for (position, item) in pending.enumerated() {
                 await MainActor.run {
                     progress.currentTrack = item.title
                     progress.completedTracks = position
                     progress.itemFraction = 0
                 }
-                let prepared = try await VideoPreparer.prepare(item.url, limits: limits) { [weak self] fraction in
-                    Task { @MainActor in self?.progress.itemFraction = fraction }
+                let prepared = try await VideoPreparer.prepare(item.url, limits: limits) { fraction in
+                    Task { @MainActor in engine.progress.itemFraction = fraction }
                 }
                 defer { if prepared.isTemporary { try? fm.removeItem(at: prepared.url) } }
 

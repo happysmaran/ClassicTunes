@@ -202,7 +202,7 @@ final class ITunesDBDocument {
     // MARK: Reading
 
     func tracks() -> [ClassicDeviceTrack] {
-        (dataset(1)?.children ?? []).compactMap(Self.readTrack)
+        (dataset(1)?.children ?? []).compactMap { Self.readTrack($0) }
     }
 
     func playlists() -> [ClassicDevicePlaylist] {
@@ -262,7 +262,7 @@ final class ITunesDBDocument {
 
     private static let readableStringTypes: Set<UInt32> = [1, 2, 3, 4, 5]
 
-    private nonisolated static func readTrack(_ mhit: DBChunk) -> ClassicDeviceTrack? {
+    private static func readTrack(_ mhit: DBChunk) -> ClassicDeviceTrack? {
         guard mhit.magic == "mhit", let id = mhit.header.readLE(UInt32.self, at: 0x10) else { return nil }
         var strings: [UInt32: String] = [:]
         for mhod in mhit.children where mhod.magic == "mhod" {
