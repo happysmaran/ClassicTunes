@@ -73,22 +73,38 @@ final class IPodGamesModel: ObservableObject {
         useSource(url)
     }
 
-    func chooseAuthorizationSource(installingTo base: URL? = nil) {
+    func chooseAuthorizationSource(installingTo base: URL? = nil, bsdName: String = "") {
         let panel = NSOpenPanel()
         panel.message = String(localized: "device.games.chooseAGameAuthorizationFile")
         panel.canChooseFiles = true
         panel.canChooseDirectories = false
-        panel.allowsMultipleSelection = false
-        guard panel.runModal() == .OK, let url = panel.url else { return }
+        panel.allowsMultipleSelection = true
+        guard panel.runModal() == .OK else { return }
+        let picked = panel.urls
+        guard let url = picked.first(where: { $0.pathExtension.lowercased() != "json" }) ?? picked.first else { return }
         if let data = try? url.bookmarkData(options: .withSecurityScope) {
             UserDefaults.standard.set(data, forKey: GameAuthorization.sourceBookmarkDefaultsKey)
         }
+        // A new file invalidates the GUID that belonged to the previous one.
+        let pickedGUID = picked.first(where: { $0.pathExtension.lowercased() == "json" })
+            .flatMap(GameAuthorization.readSourceGUID(fromMetadata:))
+        UserDefaults.standard.set(pickedGUID, forKey: GameAuthorization.sourceGUIDDefaultsKey)
         useAuthorizationSource(url)
         if let base {
+            // A source.json next to the file means it was made for another iPod, so it has to be rebound to this one.
+            let sourceGUIDHex = pickedGUID ?? GameAuthorization.readSourceGUID(nextTo: url)
+            let destGUID = iPodUSBIdentity.serialNumber(bsdName: bsdName).flatMap(GameAuthorization.parseGUID)
+            let destFamily = iPodUSBIdentity.gameAuthorizationFamily(bsdName: bsdName)
             Task {
                 do {
                     try await Task.detached {
-                        try GameAuthorization.installAuthorization(from: url, to: base)
+                        if let sourceGUIDHex, let destGUID, let destFamily {
+                            _ = try GameAuthorization.authorizeIPod(
+                                from: url, sourceGUIDHex: sourceGUIDHex, to: base,
+                                destinationGUID: destGUID, destinationFamily: destFamily)
+                        } else {
+                            try GameAuthorization.installAuthorization(from: url, to: base)
+                        }
                     }.value
                 } catch {
                     errorMessage = error.localizedDescription
@@ -112,7 +128,8 @@ final class IPodGamesModel: ObservableObject {
         completed = 0
         total = games.count
         let authSource = authorizationSourceURL
-        let sourceGUIDHex = authSource.flatMap(GameAuthorization.readSourceGUID(nextTo:))
+        let sourceGUIDHex = UserDefaults.standard.string(forKey: GameAuthorization.sourceGUIDDefaultsKey)
+            ?? authSource.flatMap(GameAuthorization.readSourceGUID(nextTo:))
         let destGUID = iPodUSBIdentity.serialNumber(bsdName: bsdName).flatMap(GameAuthorization.parseGUID)
         let destFamily = iPodUSBIdentity.gameAuthorizationFamily(bsdName: bsdName)
         Task {
@@ -297,7 +314,7 @@ struct iPodGamesTab: View {
                         .font(.caption)
                         .foregroundColor(.orange)
                     Button("device.games.chooseAuthorizationFile") {
-                        model.chooseAuthorizationSource(installingTo: base)
+                        model.chooseAuthorizationSource(installingTo: base, bsdName: device.bsdName)
                     }
                     .controlSize(.small)
                 }

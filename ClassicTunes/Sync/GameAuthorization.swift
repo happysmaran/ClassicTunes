@@ -224,8 +224,13 @@ nonisolated enum GameAuthorization {
     }
 
     // Reads the "guid" field from a companion source.json in the same folder as the chosen IC-Info.sidb, if present.
+    static let sourceGUIDDefaultsKey = "gameAuthorizationSourceGUID"
+
     static func readSourceGUID(nextTo sourceURL: URL) -> String? {
-        let metadataURL = sourceURL.deletingLastPathComponent().appendingPathComponent("source.json")
+        readSourceGUID(fromMetadata: sourceURL.deletingLastPathComponent().appendingPathComponent("source.json"))
+    }
+
+    static func readSourceGUID(fromMetadata metadataURL: URL) -> String? {
         guard let data = try? Data(contentsOf: metadataURL),
               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let guid = json["guid"] as? String,
