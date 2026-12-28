@@ -1764,25 +1764,31 @@ struct UpNextView: View {
                     .foregroundColor(.secondary)
                     .padding(.horizontal)
                     .padding(.top, 12)
-                    .padding(.bottom, 4)
+                    .padding(.bottom, 6)
 
                 ScrollView {
                     LazyVStack(spacing: 0) {
-                        dropZone(at: 0)
-
                         ForEach(Array(upcomingSongs.enumerated()), id: \.element.id) { index, song in
                             UpNextSongBlock(song: song, index: index, isDragging: draggingIndex == index)
+                                .overlay(alignment: .top) { insertionMarker(show: insertionIndex == index) }
+                                .overlay(alignment: .bottom) {
+                                    insertionMarker(show: index == upcomingSongs.count - 1 && insertionIndex == index + 1)
+                                }
                                 .onTapGesture { onSongSelect(song) }
                                 .onDrag {
                                     draggingIndex = index
                                     let data = "\(index)".data(using: .utf8) ?? Data()
                                     return NSItemProvider(item: data as NSData, typeIdentifier: UTType.plainText.identifier)
                                 }
-                            dropZone(at: index + 1)
+                                .onDrop(of: [UTType.plainText], delegate: UpNextRowDropDelegate(
+                                    index: index,
+                                    insertionIndex: $insertionIndex,
+                                    perform: { providers, target in handleReorderDrop(providers: providers, targetIndex: target) }
+                                ))
                         }
                     }
                     .padding(.horizontal, 8)
-                    .padding(.bottom, 16)
+                    .padding(.bottom, 8)
                 }
                 .onDrop(of: [UTType.json], isTargeted: $externalDropHovering) { providers in
                     handleExternalDrop(providers: providers)
@@ -1832,38 +1838,19 @@ struct UpNextView: View {
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(AquaSidebarBackground())
+        .background(Color(nsColor: .windowBackgroundColor))
     }
 
-    // MARK: - Drop zone strip between rows
+    // MARK: - Insertion marker
 
     @ViewBuilder
-    private func dropZone(at index: Int) -> some View {
-        let isActive = insertionIndex == index
-        ZStack {
-            Rectangle()
-                .fill(Color.clear)
-                .frame(height: 12)
-            if isActive {
-                Capsule()
-                    .fill(.tint)
-                    .frame(height: 3)
-                    .padding(.horizontal, 4)
-            }
-        }
-        .frame(maxWidth: .infinity)
-        .contentShape(Rectangle())
-        .onDrop(
-            of: [UTType.plainText],
-            isTargeted: Binding(
-                get: { insertionIndex == index },
-                set: { active in
-                    if active { insertionIndex = index }
-                    else if insertionIndex == index { insertionIndex = nil }
-                }
-            )
-        ) { providers in
-            handleReorderDrop(providers: providers, targetIndex: index)
+    private func insertionMarker(show: Bool) -> some View {
+        if show {
+            Capsule()
+                .fill(.tint)
+                .frame(height: 3)
+                .padding(.horizontal, 4)
+                .allowsHitTesting(false)
         }
     }
 
@@ -1900,18 +1887,13 @@ struct UpNextView: View {
             DispatchQueue.main.async {
                 draggingIndex = -1
                 insertionIndex = nil
-                let dest: Int
-                if src < targetIndex {
-                    dest = targetIndex - 1
-                } else if src == targetIndex || src == targetIndex - 1 {
-                    return
-                } else {
-                    dest = targetIndex
-                }
+                // move(fromOffsets:toOffset:) takes the gap in the array as it is before the move,
+                // so the drop gap index is passed through unchanged; dropping next to itself does nothing.
+                guard src != targetIndex, src != targetIndex - 1 else { return }
                 var arr = upcomingSongs
-                arr.move(fromOffsets: IndexSet(integer: src), toOffset: dest)
+                arr.move(fromOffsets: IndexSet(integer: src), toOffset: targetIndex)
                 upcomingSongs = arr
-                onMove(IndexSet(integer: src), dest)
+                onMove(IndexSet(integer: src), targetIndex)
             }
         }
         return true
@@ -1941,6 +1923,34 @@ struct UpNextView: View {
             onDropSongs(collected)
         }
         return true
+    }
+}
+
+private struct UpNextRowDropDelegate: DropDelegate {
+    let index: Int
+    @Binding var insertionIndex: Int?
+    let perform: ([NSItemProvider], Int) -> Bool
+
+    // Matches the fixed row height of UpNextSongBlock.
+    private let rowHeight: CGFloat = 44
+
+    private func gap(for info: DropInfo) -> Int { info.location.y < rowHeight / 2 ? index : index + 1 }
+
+    func dropEntered(info: DropInfo) { insertionIndex = gap(for: info) }
+
+    func dropUpdated(info: DropInfo) -> DropProposal? {
+        insertionIndex = gap(for: info)
+        return DropProposal(operation: .move)
+    }
+
+    func dropExited(info: DropInfo) {
+        if insertionIndex == index || insertionIndex == index + 1 { insertionIndex = nil }
+    }
+
+    func performDrop(info: DropInfo) -> Bool {
+        let target = gap(for: info)
+        insertionIndex = nil
+        return perform(info.itemProviders(for: [UTType.plainText]), target)
     }
 }
 
@@ -1974,21 +1984,17 @@ private struct UpNextSongBlock: View {
             Spacer(minLength: 0)
             Image(systemName: "line.3.horizontal").font(.caption).foregroundColor(.secondary).opacity(0.5)
         }
-        .padding(.vertical, 6)
         .padding(.horizontal, 8)
+        .frame(height: 44)
         .background(
-            RoundedRectangle(cornerRadius: 8)
+            RoundedRectangle(cornerRadius: 6)
                 .fill(isDragging
-                    ? AnyShapeStyle(.tint.opacity(0.12))
-                    : AnyShapeStyle(Color(nsColor: .controlBackgroundColor).opacity(colorScheme == .dark ? 1 : 0.7)))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 8)
-                .stroke(isDragging ? AnyShapeStyle(.tint.opacity(0.6)) : AnyShapeStyle(Color.clear), lineWidth: 1.5)
+                    ? AnyShapeStyle(.tint.opacity(0.18))
+                    : AnyShapeStyle(index % 2 == 1 ? Color.primary.opacity(0.05) : Color.clear))
         )
         .opacity(isDragging ? 0.45 : 1)
         .animation(.easeInOut(duration: 0.12), value: isDragging)
-        .contentShape(RoundedRectangle(cornerRadius: 8))
+        .contentShape(Rectangle())
     }
 }
 
@@ -2057,7 +2063,7 @@ struct LyricsView: View {
             Spacer()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(AquaSidebarBackground())
+        .background(Color(nsColor: .windowBackgroundColor))
     }
 }
 
