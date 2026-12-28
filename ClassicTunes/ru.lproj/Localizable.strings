@@ -473,6 +473,7 @@
 "settings.playback.resumeLast" = "Продолжить последний трек при запуске";
 "settings.playback.stableVolume" = "Стабильная громкость";
 "settings.playback.stableVolumeProgress" = "Анализ песен… %d из %d";
+"settings.playback.stableVolumeReanalyze" = "Проанализировать медиатеку заново";
 "settings.playback.stableVolumeSummary" = "Скорректировано песен: %d";
 "settings.songList" = "Список песен";
 "settings.system" = "Системный";

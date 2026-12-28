@@ -473,6 +473,7 @@
 "settings.playback.resumeLast" = "起動時に最後の曲を再開";
 "settings.playback.stableVolume" = "安定した音量";
 "settings.playback.stableVolumeProgress" = "曲を分析中… %d / %d";
+"settings.playback.stableVolumeReanalyze" = "ライブラリを再分析";
 "settings.playback.stableVolumeSummary" = "%d曲を調整済み";
 "settings.songList" = "曲リスト";
 "settings.system" = "システム";

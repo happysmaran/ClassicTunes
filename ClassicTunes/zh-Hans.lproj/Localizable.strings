@@ -473,6 +473,7 @@
 "settings.playback.resumeLast" = "启动时继续播放上次的歌曲";
 "settings.playback.stableVolume" = "稳定音量";
 "settings.playback.stableVolumeProgress" = "正在分析歌曲… %d / %d";
+"settings.playback.stableVolumeReanalyze" = "重新分析资料库";
 "settings.playback.stableVolumeSummary" = "已调整 %d 首歌曲";
 "settings.songList" = "歌曲列表";
 "settings.system" = "跟随系统";

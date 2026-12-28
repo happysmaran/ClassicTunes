@@ -308,9 +308,14 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
             }
         } else {
-            Text(String(format: NSLocalizedString("settings.playback.stableVolumeSummary", comment: ""), stableVolumeIndex.adjustedCount))
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+            HStack {
+                Text(String(format: NSLocalizedString("settings.playback.stableVolumeSummary", comment: ""), stableVolumeIndex.adjustedCount))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Button("settings.playback.stableVolumeReanalyze") { stableVolumeIndex.reanalyzeAll() }
+                    .controlSize(.small)
+            }
         }
     }
 

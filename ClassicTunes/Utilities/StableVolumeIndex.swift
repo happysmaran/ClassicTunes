@@ -51,6 +51,14 @@ final class StableVolumeIndex: ObservableObject {
         resync()
     }
 
+    func reanalyzeAll() {
+        task?.cancel()
+        task = nil
+        entries = [:]
+        saveToDisk()
+        resync()
+    }
+
     func resync() {
         guard UserDefaults.standard.bool(forKey: "isStableVolumeEnabled") else {
             task?.cancel()

@@ -473,6 +473,7 @@
 "settings.playback.resumeLast" = "Beim Start letzten Titel fortsetzen";
 "settings.playback.stableVolume" = "Konstante Lautstärke";
 "settings.playback.stableVolumeProgress" = "Titel werden analysiert … %d von %d";
+"settings.playback.stableVolumeReanalyze" = "Mediathek neu analysieren";
 "settings.playback.stableVolumeSummary" = "%d Titel angepasst";
 "settings.songList" = "Titelliste";
 "settings.system" = "System";

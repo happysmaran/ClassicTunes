@@ -473,6 +473,7 @@
 "settings.playback.resumeLast" = "लॉन्च पर आख़िरी गीत फिर शुरू करें";
 "settings.playback.stableVolume" = "स्थिर वॉल्यूम";
 "settings.playback.stableVolumeProgress" = "गाने विश्लेषित हो रहे हैं… %d में से %d";
+"settings.playback.stableVolumeReanalyze" = "लाइब्रेरी का दोबारा विश्लेषण करें";
 "settings.playback.stableVolumeSummary" = "%d गाने समायोजित";
 "settings.songList" = "गीत सूची";
 "settings.system" = "सिस्टम";

@@ -473,6 +473,7 @@
 "settings.playback.resumeLast" = "ప్రారంభంలో చివరి పాటను కొనసాగించు";
 "settings.playback.stableVolume" = "స్థిర వాల్యూమ్";
 "settings.playback.stableVolumeProgress" = "పాటలను విశ్లేషిస్తున్నాం… %d / %d";
+"settings.playback.stableVolumeReanalyze" = "లైబ్రరీని మళ్లీ విశ్లేషించండి";
 "settings.playback.stableVolumeSummary" = "%d పాటలు సర్దుబాటు చేయబడ్డాయి";
 "settings.songList" = "పాటల జాబితా";
 "settings.system" = "సిస్టమ్";

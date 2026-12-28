@@ -473,6 +473,7 @@
 "settings.playback.resumeLast" = "Reanudar la última canción al iniciar";
 "settings.playback.stableVolume" = "Volumen estable";
 "settings.playback.stableVolumeProgress" = "Analizando canciones… %d de %d";
+"settings.playback.stableVolumeReanalyze" = "Volver a analizar la biblioteca";
 "settings.playback.stableVolumeSummary" = "%d canciones ajustadas";
 "settings.songList" = "Lista de canciones";
 "settings.system" = "Sistema";
