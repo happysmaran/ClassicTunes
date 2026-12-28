@@ -278,9 +278,6 @@ struct SongListView: View {
                 onSongSelect(song)
             }
         }
-        .onChange(of: selection) { _, ids in
-            if let song = ids.first.flatMap(song(for:)) { selectedSong = song }
-        }
         .onAppear {
             if let selectedSong { selection = [selectedSong.id] }
         }
