@@ -267,6 +267,8 @@ struct TopToolbarView: View {
 // Volume slider modelled on iTunes 8: a thin recessed groove with a round, glossy silver knob.
 struct ClassicVolumeSlider: View {
     @Binding var value: Double
+    // Spoken by VoiceOver; the slider is also used for settings other than volume.
+    var accessibilityName = "Volume"
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
@@ -330,7 +332,7 @@ struct ClassicVolumeSlider: View {
         }
         .frame(height: 18)
         .accessibilityElement()
-        .accessibilityLabel("Volume")
+        .accessibilityLabel(accessibilityName)
         .accessibilityValue("\(Int(value * 100)) percent")
         .accessibilityAdjustableAction { direction in
             switch direction {

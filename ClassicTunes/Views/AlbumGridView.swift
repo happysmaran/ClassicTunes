@@ -87,35 +87,24 @@ struct AlbumGridView: View {
         .environment(\.colorScheme, gridColorScheme)
     }
     
+    // Cover size is stored in points, the slider works in 0...1.
     private var sizeSlider: some View {
         HStack {
             Spacer()
-            GeometryReader { geometry in
-                ZStack(alignment: .leading) {
-                    Capsule()
-                        .fill(Color(nsColor: .separatorColor).opacity(0.3))
-                        .frame(height: 4)
-
-                    Capsule()
-                        .fill(.tint)
-                        .frame(width: CGFloat((coverSize - 60) / 140) * geometry.size.width, height: 4)
-                }
-                .frame(height: 10)
-                .contentShape(Rectangle())
-                .gesture(
-                    DragGesture(minimumDistance: 0).onChanged { value in
-                        let percent = min(max(0, value.location.x / geometry.size.width), 1)
-                        coverSize = 60 + percent * 140
-                    }
-                )
-            }
-            .frame(width: 160, height: 10)
+            ClassicVolumeSlider(
+                value: Binding(
+                    get: { Double((coverSize - 60) / 140) },
+                    set: { coverSize = 60 + CGFloat($0) * 140 }
+                ),
+                accessibilityName: "Cover size"
+            )
+            .frame(width: 160)
         }
         .frame(height: 26)
         .padding(.horizontal)
         .padding(.top, 8)
     }
-    
+
     private var albumGrid: some View {
         let groupedAlbums = Dictionary(grouping: songs) { $0.album }
         let sortedAlbums = groupedAlbums.keys.sorted { lhs, rhs in
