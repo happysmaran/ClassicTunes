@@ -52,7 +52,7 @@ struct RadioView: View {
 
     private var table: some View {
         Table(visible, selection: $selection, sortOrder: $sortOrder) {
-            TableColumn("") { station in
+            TableColumn(Text(Image(systemName: "play.fill"))) { station in
                 if engine.previewKey == station.playbackKey {
                     Image(systemName: "speaker.wave.2.fill").foregroundStyle(.tint)
                 }

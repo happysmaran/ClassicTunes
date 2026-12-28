@@ -114,7 +114,7 @@ struct PodcastsView: View {
 
     private func episodeTable(_ show: PodcastShow) -> some View {
         Table(visibleEpisodes, selection: $episodeSelection, sortOrder: $sortOrder) {
-            TableColumn("") { episode in
+            TableColumn(Text(Image(systemName: "play.fill"))) { episode in
                 if engine.previewKey == episode.playbackKey {
                     Image(systemName: "speaker.wave.2.fill").foregroundStyle(.tint)
                 } else if !progress.isPlayed(episode.id) {
@@ -122,7 +122,7 @@ struct PodcastsView: View {
                 }
             }
             .width(24)
-            TableColumn("") { episode in downloadIcon(episode) }
+            TableColumn(Text(Image(systemName: "arrow.down.circle"))) { episode in downloadIcon(episode) }
                 .width(24)
             TableColumn(String(localized: "Title", defaultValue: "Title"), value: \.title)
             TableColumn(String(localized: "Date", defaultValue: "Date"), value: \.sortDate) { episode in

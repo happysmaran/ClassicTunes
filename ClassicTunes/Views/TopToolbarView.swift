@@ -16,6 +16,8 @@ struct TopToolbarView: View {
     // Observed here (not by the parent) so the per-second position ticks only redraw this bar.
     @ObservedObject var clock: PlaybackClock
     @Binding var playbackDuration: Double
+    // A live radio stream has no length, so there is nothing to scrub or count down.
+    var isLiveStream = false
     
     var onSeek: (Double) -> Void
     @Binding var isSeeking: Bool
@@ -143,6 +145,7 @@ struct TopToolbarView: View {
                 .lineLimit(1)
                 .truncationMode(.tail)
 
+            if !isLiveStream {
             HStack(spacing: 6) {
                 Text(formatPlaybackTime(clock.position * playbackDuration))
                 ThemedScrubBar(
@@ -158,6 +161,7 @@ struct TopToolbarView: View {
             .shadow(color: Color.black.opacity(colorScheme == .dark ? 0.4 : 0.1), radius: 0.5, x: 0, y: 1)
             .frame(width: 280)
             .padding(.top, 2)
+            }
         }
         .padding(.horizontal)
     }

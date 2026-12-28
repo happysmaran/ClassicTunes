@@ -323,6 +323,7 @@ struct ContentView: View {
             volume: $engine.volume,
             clock: engine.clock,
             playbackDuration: $engine.playbackDuration,
+            isLiveStream: engine.isLiveStream,
             onSeek: engine.handleSeek,
             isSeeking: $engine.isSeeking,
             isShuffleEnabled: $engine.isShuffleEnabled,
