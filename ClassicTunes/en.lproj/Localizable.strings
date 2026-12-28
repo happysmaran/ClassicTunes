@@ -635,3 +635,12 @@
 "You have no playlists on this Mac." = "You have no playlists on this Mac.";
 "Remove the selected playlists?" = "Remove the selected playlists?";
 "The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched.";
+"The episode was unable to play" = "The episode was unable to play";
+
+"device.tab.podcasts" = "Podcasts";
+"Add Episodes…" = "Add Episodes…";
+"No podcast episodes are on this iPod." = "No podcast episodes are on this iPod.";
+"Remove the selected episodes?" = "Remove the selected episodes?";
+"The episodes are deleted from the iPod. Your downloads on this Mac are not touched." = "The episodes are deleted from the iPod. Your downloads on this Mac are not touched.";
+"Add Episodes to iPod" = "Add Episodes to iPod";
+"No downloaded episodes are waiting. Download episodes in Podcasts first." = "No downloaded episodes are waiting. Download episodes in Podcasts first.";

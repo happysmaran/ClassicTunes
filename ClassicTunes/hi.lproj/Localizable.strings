@@ -638,3 +638,12 @@
 "You have no playlists on this Mac." = "इस Mac पर आपकी कोई प्लेलिस्ट नहीं है।";
 "Remove the selected playlists?" = "चुनी हुई प्लेलिस्ट हटाएँ?";
 "The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "प्लेलिस्ट iPod से हटा दी जाती हैं। गाने iPod पर बने रहते हैं, और इस Mac की आपकी प्लेलिस्ट में कोई बदलाव नहीं होता।";
+"The episode was unable to play" = "एपिसोड चला नहीं सका";
+
+"device.tab.podcasts" = "पॉडकास्ट";
+"Add Episodes…" = "एपिसोड जोड़ें…";
+"No podcast episodes are on this iPod." = "इस iPod पर कोई पॉडकास्ट एपिसोड नहीं है।";
+"Remove the selected episodes?" = "चुने हुए एपिसोड हटाएँ?";
+"The episodes are deleted from the iPod. Your downloads on this Mac are not touched." = "एपिसोड iPod से हटा दिए जाएँगे। इस Mac पर आपके डाउनलोड सुरक्षित रहेंगे।";
+"Add Episodes to iPod" = "iPod में एपिसोड जोड़ें";
+"No downloaded episodes are waiting. Download episodes in Podcasts first." = "कोई डाउनलोड किया हुआ एपिसोड नहीं है। पहले पॉडकास्ट में एपिसोड डाउनलोड करें।";

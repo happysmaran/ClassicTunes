@@ -24,8 +24,10 @@ struct iPodDeviceView: View {
     var playlists: [Playlist] = []
     // The Mac's videos, offered for copying to iPods that can play video.
     var videoLibrary: VideoLibrary? = nil
+    // The Mac's subscribed podcasts, whose downloaded episodes can be copied to the iPod.
+    var podcastStore: PodcastStore? = nil
 
-    private enum Tab: Hashable { case summary, music, games, videos, playlists }
+    private enum Tab: Hashable { case summary, music, games, videos, playlists, podcasts }
 
     @State private var tab: Tab = .summary
     @State private var deviceTracks: [iTunesSD_BETrack] = []
@@ -39,6 +41,7 @@ struct iPodDeviceView: View {
     @State private var videoBytes: Int64 = 0
     @State private var videoCount = 0
     @State private var deviceVideos: [ClassicDeviceTrack] = []
+    @State private var devicePodcasts: [ClassicDeviceTrack] = []
     @State private var devicePlaylists: [ClassicDevicePlaylist] = []
     // Mac playlists the user chose not to copy to this iPod.
     @State private var excludedPlaylists: Set<UUID> = []
@@ -108,6 +111,16 @@ struct iPodDeviceView: View {
                             videoLibrary: videoLibrary,
                             videos: deviceVideos,
                             limits: videoLimits,
+                            onChanged: { loadDeviceTracks() }
+                        )
+                    }
+                case .podcasts:
+                    if let podcastStore {
+                        iPodPodcastsTab(
+                            device: device,
+                            syncEngine: syncEngine,
+                            store: podcastStore,
+                            episodes: devicePodcasts,
                             onChanged: { loadDeviceTracks() }
                         )
                     }
@@ -204,6 +217,9 @@ struct iPodDeviceView: View {
             }
             if videoLibrary != nil, videoLimits != nil {
                 tabButton(.videos, title: loc("device.tab.videos", "Videos"))
+            }
+            if device.generation == .classic, podcastStore != nil {
+                tabButton(.podcasts, title: loc("device.tab.podcasts", "Podcasts"))
             }
             if device.supportsGames {
                 tabButton(.games, title: loc("device.tab.games", "Games"))
@@ -738,6 +754,7 @@ struct iPodDeviceView: View {
 
         var tracks: [iTunesSD_BETrack] = []
         var videos: [ClassicDeviceTrack] = []
+        var podcasts: [ClassicDeviceTrack] = []
         var foundPlaylists: [ClassicDevicePlaylist] = []
         var storedName: String?
         do {
@@ -746,9 +763,10 @@ struct iPodDeviceView: View {
                     let document = try ClassicBackend.loadDocument(base: baseURL)
                     storedName = document.deviceName()
                     let all = document.tracks()
-                    foundPlaylists = document.playlists().filter { !$0.isMaster }
+                    foundPlaylists = document.playlists().filter { !$0.isMaster && !$0.isPodcast }
                     videos = all.filter(\.isVideo)
-                    tracks = all.filter { !$0.isVideo }.map { track in
+                    podcasts = all.filter(\.isPodcast)
+                    tracks = all.filter { !$0.isVideo && !$0.isPodcast }.map { track in
                         var entry = iTunesSD_BETrack()
                         entry.filePath = track.devicePath
                         entry.displayName = track.displayName
@@ -766,14 +784,19 @@ struct iPodDeviceView: View {
                 loadError = error.localizedDescription
                 deviceTracks = []
                 devicePlaylists = []
+                devicePodcasts = []
                 isLoadingTracks = false
             }
             return
         }
 
+        // Episodes are audio, so the capacity bar counts them with the music.
         let audioSize = tracks.reduce(Int64(0)) {
             $0 + DeviceFiles.fileSize(DeviceFiles.url(base: baseURL, devicePath: $1.filePath))
+        } + podcasts.reduce(Int64(0)) {
+            $0 + DeviceFiles.fileSize(DeviceFiles.url(base: baseURL, devicePath: $1.devicePath))
         }
+        let foundPodcasts = podcasts
         let videoSize = videos.reduce(Int64(0)) {
             $0 + DeviceFiles.fileSize(DeviceFiles.url(base: baseURL, devicePath: $1.devicePath))
         }
@@ -791,6 +814,7 @@ struct iPodDeviceView: View {
             videoCount = foundVideos
             deviceVideos = foundVideoTracks
             devicePlaylists = foundPlaylists
+            devicePodcasts = foundPodcasts
             videoLimits = limits
             freeBytes = freeSpace
             info = deviceInfo

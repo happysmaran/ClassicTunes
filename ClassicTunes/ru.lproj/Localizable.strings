@@ -638,3 +638,12 @@
 "You have no playlists on this Mac." = "На этом Mac у вас нет плейлистов.";
 "Remove the selected playlists?" = "Удалить выбранные плейлисты?";
 "The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "Плейлисты удаляются с iPod. Песни остаются на iPod, а ваши плейлисты на этом Mac остаются без изменений.";
+"The episode was unable to play" = "Не удалось воспроизвести выпуск";
+
+"device.tab.podcasts" = "Подкасты";
+"Add Episodes…" = "Добавить эпизоды…";
+"No podcast episodes are on this iPod." = "На этом iPod нет ни одного эпизода подкаста.";
+"Remove the selected episodes?" = "Удалить выбранные эпизоды?";
+"The episodes are deleted from the iPod. Your downloads on this Mac are not touched." = "Эпизоды удаляются с iPod. Ваши загруженные файлы на этом Mac остаются нетронутыми.";
+"Add Episodes to iPod" = "Добавить эпизоды на iPod";
+"No downloaded episodes are waiting. Download episodes in Podcasts first." = "Скачанных эпизодов нет. Сначала загрузите эпизоды в «Подкастах».";

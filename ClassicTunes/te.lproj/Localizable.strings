@@ -638,3 +638,12 @@
 "You have no playlists on this Mac." = "ఈ Macలో మీకు ప్లేలిస్ట్‌లు లేవు.";
 "Remove the selected playlists?" = "ఎంచుకున్న ప్లేలిస్ట్‌లను తొలగించాలా?";
 "The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "ప్లేలిస్ట్‌లు iPod నుండి తొలగించబడతాయి. పాటలు iPodలోనే ఉంటాయి, మరియు ఈ Macలోని మీ ప్లేలిస్ట్‌లు మారవు.";
+"The episode was unable to play" = "ఎపిసోడ్ ప్లే చేయబడలేదు";
+
+"device.tab.podcasts" = "పాడ్‌కాస్ట్‌లు";
+"Add Episodes…" = "ఎపిసోడ్‌లను జోడించండి…";
+"No podcast episodes are on this iPod." = "ఈ iPodలో పాడ్‌కాస్ట్ ఎపిసోడ్‌లు లేవు.";
+"Remove the selected episodes?" = "ఎంచుకున్న ఎపిసోడ్‌లను తొలగించాలా?";
+"The episodes are deleted from the iPod. Your downloads on this Mac are not touched." = "ఎపిసోడ్‌లు iPod నుండి తొలగించబడతాయి. ఈ Macలోని మీ డౌన్‌లోడ్‌లు మారవు.";
+"Add Episodes to iPod" = "iPodకు ఎపిసోడ్‌లను జోడించండి";
+"No downloaded episodes are waiting. Download episodes in Podcasts first." = "డౌన్‌లోడ్ చేసిన ఎపిసోడ్‌లు లేవు. ముందుగా పాడ్‌కాస్ట్‌లలో ఎపిసోడ్‌లను డౌన్‌లోడ్ చేయండి.";

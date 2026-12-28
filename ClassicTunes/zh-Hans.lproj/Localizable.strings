@@ -638,3 +638,12 @@
 "You have no playlists on this Mac." = "您在这台 Mac 上没有播放列表。";
 "Remove the selected playlists?" = "删除所选播放列表吗？";
 "The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "播放列表已从 iPod 中删除。歌曲仍保留在 iPod 中，且您在这台 Mac 上的播放列表不会受到影响。";
+"The episode was unable to play" = "无法播放该单集";
+
+"device.tab.podcasts" = "播客";
+"Add Episodes…" = "添加剧集…";
+"No podcast episodes are on this iPod." = "此 iPod 中没有播客节目。";
+"Remove the selected episodes?" = "要删除所选剧集吗？";
+"The episodes are deleted from the iPod. Your downloads on this Mac are not touched." = "这些剧集已从 iPod 中删除。您在这台 Mac 上下载的内容不会受到影响。";
+"Add Episodes to iPod" = "将剧集添加到 iPod";
+"No downloaded episodes are waiting. Download episodes in Podcasts first." = "没有已下载的剧集待处理。请先在“播客”中下载剧集。";

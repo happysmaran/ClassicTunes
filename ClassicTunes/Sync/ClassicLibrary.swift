@@ -29,10 +29,10 @@ final class ClassicLibrary: DeviceLibrary {
             document = try ITunesDBTemplate.emptyDatabase(version: supported)
         }
         let deviceTracks = document.tracks()
-        // Videos stay out of the matching list so a mirror sync can't remove them, but their files must
-        // survive the unreferenced-file cleanup.
-        unmanaged = deviceTracks.filter(\.isVideo).map(\.devicePath)
-        knownEntries = deviceTracks.filter { !$0.isVideo }.map { track in
+        // Videos and podcast episodes stay out of the matching list so a mirror sync can't remove them,
+        // but their files must survive the unreferenced-file cleanup.
+        unmanaged = deviceTracks.filter { $0.isVideo || $0.isPodcast }.map(\.devicePath)
+        knownEntries = deviceTracks.filter { !$0.isVideo && !$0.isPodcast }.map { track in
             DeviceEntry(
                 id: String(track.id),
                 path: track.devicePath,
@@ -161,6 +161,53 @@ final class ClassicLibrary: DeviceLibrary {
     // The removed track's device path, so the caller can delete the file after the database is saved.
     func removeVideo(id: UInt32) throws -> String? {
         guard videos.contains(where: { $0.id == id }) else { return nil }
+        return try document.removeTrack(id: id)?.devicePath
+    }
+
+    // MARK: Podcasts
+
+    // Episodes are added by hand from the downloaded ones on the Mac and are never mirrored, so they
+    // are kept out of `entries` like videos.
+    var podcasts: [ClassicDeviceTrack] { document.tracks().filter(\.isPodcast) }
+
+    @discardableResult
+    func addPodcast(_ episode: PodcastEpisode, show: PodcastShow, placed: PlacedFile, cover: Data?) async throws -> UInt32 {
+        guard let encoding = await ClassicBackend.encoding(for: placed.url) else {
+            throw SyncFailure("\(placed.url.pathExtension.uppercased()) files can't be played by this iPod")
+        }
+        let properties = await ClassicBackend.audioProperties(for: placed.url)
+        let stand = Song(url: placed.url, title: episode.title, artist: show.author, album: show.title, genre: "Podcast", duration: episode.duration)
+        var input = ClassicTrackInput(title: episode.title, location: placed.devicePath.replacingOccurrences(of: "/", with: ":"))
+        input.mediaKind = .podcast
+        input.artist = show.author.isEmpty ? show.title : show.author
+        input.album = show.title
+        input.genre = "Podcast"
+        input.durationMS = await ClassicBackend.durationMS(of: stand)
+        input.sizeBytes = UInt32(clamping: placed.sizeBytes)
+        input.bitrateKbps = properties.bitrateKbps
+        input.sampleRateHz = properties.sampleRateHz
+        input.encoding = encoding
+        input.podcastGUID = episode.id
+        input.podcastFeedURL = show.feedURL
+        input.episodeDescription = String(episode.summary.prefix(2000))
+        input.releaseDate = episode.published
+        input.dateAdded = Date()
+        let id = try document.addTrack(input)
+        if let artwork, let cover, let trackKey = document.databaseTrackID(of: id) {
+            do {
+                if let added = try artwork.add(cover, databaseTrackID: trackKey) {
+                    document.attachArtwork(trackID: id, sourceSize: added.size, imageID: added.imageID)
+                }
+            } catch {
+                print("ClassicLibrary: cover skipped for \(episode.title): \(error.localizedDescription)")
+            }
+        }
+        return id
+    }
+
+    // The removed episode's device path, so the caller can delete the file after the database is saved.
+    func removePodcast(id: UInt32) throws -> String? {
+        guard podcasts.contains(where: { $0.id == id }) else { return nil }
         return try document.removeTrack(id: id)?.devicePath
     }
 

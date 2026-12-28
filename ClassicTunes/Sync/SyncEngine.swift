@@ -321,6 +321,143 @@ extension iPodSyncEngine {
     }
 }
 
+// MARK: - Podcasts
+
+// A downloaded episode ready to be copied, with the show it belongs to.
+struct PodcastSyncItem {
+    let episode: PodcastEpisode
+    let show: PodcastShow
+    let file: URL
+}
+
+extension iPodSyncEngine {
+    // Speech needs far less than music, so an episode that has to be converted gets a low ceiling.
+    private static let podcastConversionKbps = 96
+
+    // Episodes are added by hand from the downloaded ones and never mirrored, so this only ever adds.
+    func syncPodcasts(_ items: [PodcastSyncItem], to device: iPodDevice) async {
+        guard let base = resolveAccess(for: device) else {
+            await setPhase(.failed(NSLocalizedString("sync.access.denied", comment: "")))
+            return
+        }
+        await MainActor.run { progress = SyncProgress(phase: .reading, totalTracks: 0) }
+        SyncLog.beginSession("podcast sync \(device.volumeName) [\(device.generation.rawValue)] episodes=\(items.count)")
+        let fm = FileManager.default
+        var copied: [URL] = []
+        var pipeline: ConversionPipeline?
+        do {
+            try DeviceFiles.preflight(base: base)
+            guard device.generation == .classic, let library = try openLibrary(for: device, base: base) as? ClassicLibrary else {
+                throw SyncFailure("Podcasts can't be added to this iPod.")
+            }
+            try library.prepareForWrite()
+
+            let onDevice = Set(library.podcasts.map(\.podcastGUID))
+            var seen = Set<String>()
+            var pending: [PodcastSyncItem] = []
+            var skipped: [(title: String, reason: String)] = []
+            for item in items where !onDevice.contains(item.episode.id) && seen.insert(item.episode.id).inserted {
+                let stand = Song(url: item.file, title: item.episode.title, artist: item.show.author, album: item.show.title, genre: "Podcast")
+                if !ConversionPipeline.mustConvert(item.file), let reason = await library.rejectionReason(for: stand) {
+                    skipped.append((item.episode.title, reason))
+                } else {
+                    pending.append(item)
+                }
+            }
+            SyncLog.record("plan: add \(pending.count) episodes, already present \(items.count - pending.count - skipped.count), skipped \(skipped.count)")
+
+            // Checked before copying so a full iPod fails at once.
+            var needed: Int64 = 0
+            for item in pending {
+                let milliseconds = UInt32(clamping: Int((item.episode.duration ?? 0) * 1000))
+                needed += await ConversionPipeline.estimatedSize(url: item.file, durationMS: milliseconds, limitKbps: Self.podcastConversionKbps)
+            }
+            if let free = DeviceFiles.availableBytes(at: base), needed > free {
+                let fmt = ByteCountFormatter()
+                throw SyncFailure("Not enough space on the iPod: \(fmt.string(fromByteCount: needed)) needed, \(fmt.string(fromByteCount: free)) available.")
+            }
+
+            try DatabaseBackups.save(library.databaseFiles, key: backupKey(for: device))
+            await MainActor.run {
+                progress.phase = .copying
+                progress.totalTracks = pending.count
+            }
+
+            // One cover per show, fetched once; a show without a reachable cover simply has none.
+            var covers: [UUID: Data] = [:]
+            for item in pending where covers[item.show.id] == nil {
+                guard let url = item.show.artworkURL.flatMap(URL.init(string:)),
+                      let (data, _) = try? await URLSession.shared.data(from: url) else { continue }
+                covers[item.show.id] = data
+            }
+
+            let conversions = ConversionPipeline(
+                items: pending.enumerated().map { .init(index: $0.offset, url: $0.element.file, title: $0.element.episode.title) },
+                limitKbps: Self.podcastConversionKbps
+            )
+            pipeline = conversions
+            var added = 0
+            for (position, item) in pending.enumerated() {
+                await MainActor.run {
+                    progress.currentTrack = item.episode.title
+                    progress.completedTracks = position
+                }
+                var converted: URL?
+                switch await conversions.outcome(at: position) {
+                case .original: converted = nil
+                case .converted(let url): converted = url
+                case .unusable(let reason):
+                    skipped.append((item.episode.title, reason))
+                    SyncLog.record("skipped \(item.episode.title): \(reason)")
+                    continue
+                }
+                defer { if let converted { try? fm.removeItem(at: converted) } }
+                let stand = Song(url: item.file, title: item.episode.title, artist: item.show.author, album: item.show.title, genre: "Podcast")
+                let placed = try DeviceFiles.place(stand, base: base, source: converted)
+                copied.append(placed.url)
+                SyncLog.record("copied \(item.episode.title) -> \(placed.devicePath) (\(placed.sizeBytes) bytes)")
+                try await library.addPodcast(item.episode, show: item.show, placed: placed, cover: covers[item.show.id])
+                added += 1
+                await MainActor.run { progress.bytesWritten += Int64(placed.sizeBytes) }
+            }
+
+            if added == 0, let first = skipped.first {
+                throw SyncFailure("No episodes could be added. \(first.title): \(first.reason)")
+            }
+            await setPhase(.writing)
+            try library.commit()
+            SyncLog.record("database written and verified")
+            await pipeline?.discardPending()
+            copied.removeAll()
+            await setPhase(.ejecting)
+            syncFilesystem(at: device.volumeURL)
+            SyncLog.record("done")
+            SyncLog.flush(deviceBase: base)
+            await MainActor.run {
+                progress.completedTracks = progress.totalTracks
+                progress.phase = .done
+            }
+        } catch {
+            for url in copied { try? fm.removeItem(at: url) }
+            await pipeline?.discardPending()
+            SyncLog.record("FAILED: \(error.localizedDescription) [\(error)]")
+            SyncLog.flush(deviceBase: grantedVolumeURL)
+            await setPhase(.failed(error.localizedDescription))
+        }
+    }
+
+    func removePodcast(id: UInt32, from device: iPodDevice) async throws {
+        let base = grantedVolumeURL ?? device.volumeURL
+        guard let library = try openLibrary(for: device, base: base) as? ClassicLibrary else { return }
+        try library.prepareForWrite()
+        try DatabaseBackups.save(library.databaseFiles, key: backupKey(for: device))
+        guard let path = try library.removePodcast(id: id) else { return }
+        try library.commit()
+        // After the commit, so a failure leaves an orphaned file rather than a dangling record.
+        try? FileManager.default.removeItem(at: DeviceFiles.url(base: base, devicePath: path))
+    }
+}
+
 // MARK: - Video
 
 extension iPodSyncEngine {

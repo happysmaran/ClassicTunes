@@ -638,3 +638,12 @@
 "You have no playlists on this Mac." = "이 Mac에는 플레이리스트가 없습니다.";
 "Remove the selected playlists?" = "선택한 플레이리스트를 삭제하시겠습니까?";
 "The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "플레이리스트가 iPod에서 삭제됩니다. 노래는 iPod에 그대로 남아 있으며, 이 Mac에 있는 플레이리스트는 변경되지 않습니다.";
+"The episode was unable to play" = "에피소드를 재생할 수 없습니다";
+
+"device.tab.podcasts" = "팟캐스트";
+"Add Episodes…" = "에피소드 추가…";
+"No podcast episodes are on this iPod." = "이 iPod에는 팟캐스트 에피소드가 없습니다.";
+"Remove the selected episodes?" = "선택한 에피소드를 삭제하시겠습니까?";
+"The episodes are deleted from the iPod. Your downloads on this Mac are not touched." = "에피소드가 iPod에서 삭제됩니다. 이 Mac에 다운로드한 파일은 그대로 유지됩니다.";
+"Add Episodes to iPod" = "iPod에 에피소드 추가하기";
+"No downloaded episodes are waiting. Download episodes in Podcasts first." = "다운로드된 에피소드가 없습니다. 먼저 ‘팟캐스트’에서 에피소드를 다운로드하세요.";

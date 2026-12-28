@@ -1,7 +1,7 @@
 import Foundation
 
-// Reads podcast RSS feeds. Feeds in the wild are inconsistent, so every field is optional except
-// the audio address, without which an item is not an episode.
+// Reads podcast RSS and Atom feeds. Feeds in the wild are inconsistent, so every field is optional
+// except the audio address, without which an item is not an episode.
 nonisolated enum PodcastFeed {
     struct Parsed {
         var title = ""
@@ -41,6 +41,12 @@ nonisolated enum PodcastFeed {
             formatter.dateFormat = format
             if let date = formatter.date(from: trimmed) { return date }
         }
+        // Atom dates are ISO 8601, and many carry fractional seconds the fixed formats above reject.
+        let iso = ISO8601DateFormatter()
+        for options: ISO8601DateFormatter.Options in [[.withInternetDateTime, .withFractionalSeconds], [.withInternetDateTime]] {
+            iso.formatOptions = options
+            if let date = iso.date(from: trimmed) { return date }
+        }
         return nil
     }
 
@@ -77,10 +83,15 @@ private nonisolated final class FeedParserDelegate: NSObject, XMLParserDelegate 
         path.append(elementName)
         text = ""
         switch elementName {
-        case "item":
+        case "item", "entry":
             item = Item()
         case "enclosure":
             if item != nil, let url = attributeDict["url"] { item?.audio = url }
+        case "link":
+            // Atom carries the audio as a link, where RSS uses an enclosure element.
+            if item != nil, attributeDict["rel"] == "enclosure", let href = attributeDict["href"], item?.audio.isEmpty == true {
+                item?.audio = href
+            }
         case "itunes:image":
             if item == nil, let href = attributeDict["href"], !href.isEmpty { result.artworkURL = href }
         default:
@@ -98,7 +109,7 @@ private nonisolated final class FeedParserDelegate: NSObject, XMLParserDelegate 
         let value = text.trimmingCharacters(in: .whitespacesAndNewlines)
         defer { path.removeLast(); text = "" }
 
-        if elementName == "item" {
+        if elementName == "item" || elementName == "entry" {
             if let finished = item, !finished.audio.isEmpty {
                 let notes = finished.summary.isEmpty ? finished.description : finished.summary
                 result.episodes.append(PodcastEpisode(
@@ -117,10 +128,13 @@ private nonisolated final class FeedParserDelegate: NSObject, XMLParserDelegate 
         if item != nil {
             switch elementName {
             case "title": if item?.title.isEmpty == true { item?.title = value }
-            case "guid": item?.guid = value
+            case "guid", "id": item?.guid = value
             case "description": item?.description = value
             case "itunes:summary": item?.summary = value
-            case "pubDate": item?.date = value
+            // Atom's summary and content play the part of RSS's description.
+            case "summary", "content": if item?.description.isEmpty == true { item?.description = value }
+            case "pubDate", "published": item?.date = value
+            case "updated": if item?.date.isEmpty == true { item?.date = value }
             case "itunes:duration": item?.duration = value
             default: break
             }
@@ -131,6 +145,9 @@ private nonisolated final class FeedParserDelegate: NSObject, XMLParserDelegate 
         case ["rss", "channel", "title"]: result.title = value
         case ["rss", "channel", "itunes:author"]: result.author = value
         case ["rss", "channel", "image", "url"]: if result.artworkURL == nil, !value.isEmpty { result.artworkURL = value }
+        case ["feed", "title"]: result.title = value
+        case ["feed", "author", "name"]: result.author = value
+        case ["feed", "logo"], ["feed", "icon"]: if result.artworkURL == nil, !value.isEmpty { result.artworkURL = value }
         default: break
         }
     }

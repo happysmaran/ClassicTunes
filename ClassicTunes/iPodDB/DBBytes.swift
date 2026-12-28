@@ -37,4 +37,8 @@ extension Data {
     func hasField(at offset: Int, size: Int) -> Bool {
         offset + size <= count
     }
+
+    mutating func putField<T: FixedWidthInteger>(_ value: T, at offset: Int) {
+        if hasField(at: offset, size: MemoryLayout<T>.size) { writeLE(value, at: offset) }
+    }
 }

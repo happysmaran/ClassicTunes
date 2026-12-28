@@ -11,6 +11,7 @@ struct BookLibraryView: View {
 
     @State private var selection: Set<String> = []
     @State private var sortOrder = [KeyPathComparator(\BookItem.title)]
+    @State private var infoItem: BookItem?
 
     private var visible: [BookItem] {
         let query = searchText.trimmingCharacters(in: .whitespaces)
@@ -43,6 +44,13 @@ struct BookLibraryView: View {
             }
             Divider()
             footer
+        }
+        .sheet(item: $infoItem) { item in
+            BookInfoSheet(
+                item: item,
+                onSave: { library.update(item, with: $0) },
+                onRevert: { library.revert(item) }
+            )
         }
     }
 
@@ -80,6 +88,7 @@ struct BookLibraryView: View {
     private func menu(for ids: Set<String>) -> some View {
         if let item = library.items.first(where: { ids.contains($0.id) }) {
             Button(String(localized: "Open", defaultValue: "Open")) { onOpen(item) }
+            Button(String(localized: "Get Info…", defaultValue: "Get Info…")) { infoItem = item }
             Button(String(localized: "Show in Finder", defaultValue: "Show in Finder")) {
                 NSWorkspace.shared.activateFileViewerSelecting([item.url])
             }

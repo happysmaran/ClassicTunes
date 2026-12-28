@@ -343,12 +343,14 @@ extension ITunesDBDocument {
 
     // Must run once after the last edit and before serializing: the indexes are derived data, so
     // they are rebuilt from the master playlist rather than patched per edit.
-    // Movie (0x02), music video (0x20) and TV episode (0x40) bits.
-    private static let videoMediaMask: UInt32 = 0x62
+    // Movie (0x02), podcast (0x04), music video (0x20) and TV episode (0x40) bits: the media types
+    // that are indexed exactly like audio.
+    private static let indexedMediaMask: UInt32 = 0x66
 
     func finalizeForWrite() throws {
         try assertWritable()
         alignMasters()
+        try rebuildPodcastPlaylists()
         let tracks = try indexTracks()
         let indexes = indexMHODs()
         let hasAlbums = dataset(4) != nil
@@ -356,8 +358,8 @@ extension ITunesDBDocument {
 
         // iPods carry video in every index and the master playlist exactly like audio (checked against a
         // database iOpenPod wrote), so only the types whose index placement is still unknown are refused.
-        for t in tracks where t.mediaType > 1 && t.mediaType & Self.videoMediaMask == 0 {
-            throw ITunesDBError.unsupported("track \"\(t.title)\" is not plain audio or video; indexes for podcasts and audiobooks are not supported")
+        for t in tracks where t.mediaType > 1 && t.mediaType & Self.indexedMediaMask == 0 {
+            throw ITunesDBError.unsupported("track \"\(t.title)\" is not audio, video or a podcast; indexes for audiobooks are not supported")
         }
         if hasAlbums {
             for t in tracks where t.albumID == 0 {

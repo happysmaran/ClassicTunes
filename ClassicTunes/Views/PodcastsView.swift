@@ -43,6 +43,12 @@ struct PodcastsView: View {
             footer
         }
         .sheet(isPresented: $showAddSheet) { AddPodcastSheet(store: store) { selectedShowID = $0 } }
+        .alert(String(localized: "The episode was unable to play", defaultValue: "The episode was unable to play"),
+               isPresented: Binding(get: { engine.episodeError != nil }, set: { if !$0 { engine.episodeError = nil } })) {
+            Button(String(localized: "OK", defaultValue: "OK")) { engine.episodeError = nil }
+        } message: {
+            Text(engine.episodeError ?? "")
+        }
         .task {
             await store.refreshStale()
             if selectedShowID == nil { selectedShowID = store.shows.first?.id }

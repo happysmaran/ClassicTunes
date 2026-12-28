@@ -638,3 +638,12 @@
 "You have no playlists on this Mac." = "このMacにはプレイリストがありません。";
 "Remove the selected playlists?" = "選択したプレイリストを削除しますか？";
 "The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "プレイリストはiPodから削除されます。曲はiPodに残り、このMac上のプレイリストには影響はありません。";
+"The episode was unable to play" = "エピソードを再生できませんでした";
+
+"device.tab.podcasts" = "ポッドキャスト";
+"Add Episodes…" = "エピソードを追加…";
+"No podcast episodes are on this iPod." = "このiPodにはポッドキャストのエピソードが入っていません。";
+"Remove the selected episodes?" = "選択したエピソードを削除しますか？";
+"The episodes are deleted from the iPod. Your downloads on this Mac are not touched." = "iPodからエピソードが削除されます。このMacにダウンロードしたファイルには影響ありません。";
+"Add Episodes to iPod" = "iPodにエピソードを追加する";
+"No downloaded episodes are waiting. Download episodes in Podcasts first." = "ダウンロード済みのエピソードはありません。まず「Podcasts」でエピソードをダウンロードしてください。";

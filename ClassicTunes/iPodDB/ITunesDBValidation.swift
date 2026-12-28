@@ -29,7 +29,8 @@ extension ITunesDBDocument {
         }
         for datasetType: UInt32 in [2, 3] {
             for playlist in dataset(datasetType)?.children ?? [] where playlist.magic == "mhyp" {
-                for item in playlist.children where item.magic == "mhip" {
+                // Group rows only name a show and point at no track.
+                for item in playlist.children where item.magic == "mhip" && (item.header.readLE(UInt8.self, at: 0x11) ?? 0) == 0 {
                     guard let id = item.header.readLE(UInt32.self, at: 0x18), known.contains(id) else {
                         throw ITunesDBError.malformed("a playlist points at a track that is not in the library")
                     }

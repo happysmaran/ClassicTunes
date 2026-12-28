@@ -52,6 +52,39 @@ struct PodcastTests {
         #expect(feed.episodes[1].published != nil)
     }
 
+    @Test func atomFeedsAreRead() throws {
+        let atom = """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <feed xmlns="http://www.w3.org/2005/Atom">
+          <title>Atom Show</title>
+          <author><name>B. Host</name></author>
+          <logo>https://example.com/logo.png</logo>
+          <entry>
+            <title>First</title>
+            <id>tag:example.com,2024:1</id>
+            <published>2024-01-02T10:00:00.250Z</published>
+            <updated>2024-01-03T10:00:00Z</updated>
+            <summary>Short notes</summary>
+            <link rel="alternate" href="https://example.com/1"/>
+            <link rel="enclosure" type="audio/mpeg" href="https://example.com/1.mp3"/>
+          </entry>
+          <entry><title>No audio</title><id>2</id></entry>
+        </feed>
+        """
+        let feed = try #require(PodcastFeed.parse(Data(atom.utf8)))
+        #expect(feed.title == "Atom Show")
+        #expect(feed.author == "B. Host")
+        #expect(feed.artworkURL == "https://example.com/logo.png")
+        let episode = try #require(feed.episodes.first)
+        #expect(feed.episodes.count == 1)
+        #expect(episode.id == "tag:example.com,2024:1")
+        #expect(episode.audioURL == "https://example.com/1.mp3")
+        #expect(episode.summary == "Short notes")
+        // The publication date wins over the later update date.
+        #expect(episode.published == PodcastFeed.parseDate("2024-01-02T10:00:00.250Z"))
+        #expect(episode.published != nil)
+    }
+
     @Test func nonFeedDataIsRejected() {
         #expect(PodcastFeed.parse(Data("<html><body>hi</body></html>".utf8)) == nil)
         #expect(PodcastFeed.parse(Data("not xml".utf8)) == nil)

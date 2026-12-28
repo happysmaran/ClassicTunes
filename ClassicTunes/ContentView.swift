@@ -374,7 +374,8 @@ struct ContentView: View {
                         syncEngine: syncEngine,
                         allLibrarySongs: songs,
                         playlists: playlists.filter { !$0.isSystem }.map { $0.resolved(against: songs) },
-                        videoLibrary: videoLibrary
+                        videoLibrary: videoLibrary,
+                        podcastStore: podcastStore
                     )
                 } else if let kind = selectedVideoKind {
                     VideoLibraryView(

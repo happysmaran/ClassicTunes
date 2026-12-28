@@ -14,6 +14,7 @@ final class BookLibrary: ObservableObject {
 
     static let bookmarkKey = "bookFolderBookmark"
     private var access: URL?
+    private var edits = BookMetadataStore.load()
 
     init() { restore() }
 
@@ -37,9 +38,28 @@ final class BookLibrary: ObservableObject {
         guard let folder = access, !isScanning else { return }
         isScanning = true
         Task {
-            items = await BookScanner.scan(folderURL: folder)
+            let found = await BookScanner.scan(folderURL: folder)
+            items = found.map { item in edits[item.id].map(item.applying) ?? item }
             isScanning = false
         }
+    }
+
+    // Edits are layered over the scanned values so a rescan never loses them.
+    func update(_ item: BookItem, with edit: BookMetadataEdit) {
+        var combined = edits[item.id] ?? BookMetadataEdit()
+        if let value = edit.title { combined.title = value }
+        if let value = edit.author { combined.author = value }
+        if let value = edit.year { combined.year = value }
+        edits[item.id] = combined.isEmpty ? nil : combined
+        BookMetadataStore.save(edits)
+        rescan()
+    }
+
+    func revert(_ item: BookItem) {
+        guard edits[item.id] != nil else { return }
+        edits[item.id] = nil
+        BookMetadataStore.save(edits)
+        rescan()
     }
 
     private func restore() {

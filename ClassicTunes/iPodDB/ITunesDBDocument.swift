@@ -47,8 +47,10 @@ enum ClassicMediaKind: UInt32 {
     case movie = 0x02
     case musicVideo = 0x20
     case tvShow = 0x40
+    case podcast = 0x04
 
-    var isVideo: Bool { self != .audio }
+    // Podcasts are audio files that live in their own menu, so they are not video.
+    var isVideo: Bool { self == .movie || self == .musicVideo || self == .tvShow }
 }
 
 struct ClassicTrackInput {
@@ -73,6 +75,12 @@ struct ClassicTrackInput {
     var episodeID: String = ""
     var season: UInt32 = 0
     var episodeNumber: UInt32 = 0
+    // Podcast episodes: the feed's guid tells episodes apart, and the feed address and show notes
+    // are what the iPod's Podcasts menu shows.
+    var podcastGUID: String = ""
+    var podcastFeedURL: String = ""
+    var episodeDescription: String = ""
+    var releaseDate: Date? = nil
     var albumArtist: String = ""
     var grouping: String = ""
     var compilation = false
@@ -98,10 +106,15 @@ struct ClassicDeviceTrack: Identifiable, Hashable {
     var durationMS: UInt32
     // The mhit media-type bit field; 0 appears on old databases and means plain audio.
     var mediaType: UInt32 = 1
+    // Empty for anything but podcast episodes.
+    var podcastGUID: String = ""
 
     // Movies, music videos and TV episodes are the types the iPod plays on screen.
     var isVideo: Bool { mediaType & Self.videoMask != 0 }
     private static let videoMask: UInt32 = 0x02 | 0x20 | 0x40
+
+    // Audio podcasts only: a video podcast is also a video, and the Videos tab owns those.
+    var isPodcast: Bool { mediaType & 0x04 != 0 && !isVideo }
 
     // Path relative to the volume root, usable with URL.appendingPathComponent.
     var devicePath: String { location.replacingOccurrences(of: ":", with: "/") }
@@ -119,6 +132,8 @@ struct ClassicDevicePlaylist: Identifiable {
     var isMaster: Bool
     // Folders and smart playlists are carried through untouched; ClassicTunes only edits plain ones.
     var isPlain: Bool
+    // The firmware's own Podcasts list, which follows the episodes on the iPod and is not edited by hand.
+    var isPodcast: Bool = false
 }
 
 // MARK: - Document
@@ -215,7 +230,8 @@ final class ITunesDBDocument {
                 name: name,
                 trackIDs: items.compactMap { $0.header.readLE(UInt32.self, at: 0x18) },
                 isMaster: Self.isMaster(pl),
-                isPlain: Self.isPlain(pl)
+                isPlain: Self.isPlain(pl),
+                isPodcast: Self.isPodcastPlaylist(pl)
             )
         }
     }
@@ -229,6 +245,12 @@ final class ITunesDBDocument {
 
     private static func isMaster(_ playlist: DBChunk) -> Bool {
         (playlist.header.readLE(UInt8.self, at: 0x14) ?? 0) != 0
+    }
+
+    // Kind flag bit 0 marks a playlist the firmware manages itself; bit 8 marks a folder.
+    private static func isPodcastPlaylist(_ playlist: DBChunk) -> Bool {
+        let flags = playlist.header.readLE(UInt16.self, at: 0x2A) ?? 0
+        return !isMaster(playlist) && flags & 0x1 != 0 && flags & 0x100 == 0
     }
 
     // Smart rules live in MHOD 50/51 and folders in the kind flags; both are firmware-interpreted
@@ -262,6 +284,12 @@ final class ITunesDBDocument {
 
     private static let readableStringTypes: Set<UInt32> = [1, 2, 3, 4, 5]
 
+    // MHOD 15 and 16 carry their text as bare UTF-8, unlike the length-prefixed string MHODs.
+    private static func decodeURL(_ mhod: DBChunk) -> String {
+        let bytes = mhod.body.prefix { $0 != 0 }
+        return String(decoding: bytes, as: UTF8.self)
+    }
+
     private static func readTrack(_ mhit: DBChunk) -> ClassicDeviceTrack? {
         guard mhit.magic == "mhit", let id = mhit.header.readLE(UInt32.self, at: 0x10) else { return nil }
         var strings: [UInt32: String] = [:]
@@ -280,7 +308,9 @@ final class ITunesDBDocument {
             location: strings[2] ?? "",
             sizeBytes: mhit.header.readLE(UInt32.self, at: 0x24) ?? 0,
             durationMS: mhit.header.readLE(UInt32.self, at: 0x28) ?? 0,
-            mediaType: mhit.header.readLE(UInt32.self, at: 0xD0) ?? 1
+            mediaType: mhit.header.readLE(UInt32.self, at: 0xD0) ?? 1,
+            podcastGUID: mhit.children.first { $0.magic == "mhod" && $0.header.readLE(UInt32.self, at: 0x0C) == 15 }
+                .map(decodeURL) ?? ""
         )
     }
 
@@ -431,11 +461,125 @@ final class ITunesDBDocument {
             guard let container = dataset(datasetType) else { continue }
             let before = container.children.count
             container.children.removeAll {
-                $0.magic == "mhyp" && !Self.isMaster($0) && ($0.header.readLE(UInt64.self, at: 0x1C) ?? 0) == id
+                $0.magic == "mhyp" && !Self.isMaster($0) && !Self.isPodcastPlaylist($0)
+                    && ($0.header.readLE(UInt64.self, at: 0x1C) ?? 0) == id
             }
             if container.children.count != before { removed = true }
         }
         return removed
+    }
+
+    // MARK: Podcasts
+
+    // The Podcasts menu reads a dedicated playlist: dataset 3 lists one group row per show, each
+    // followed by that show's episodes, and dataset 2 holds the same episodes flat under the same
+    // item ids. It is derived from the episode tracks, so it is rebuilt from them instead of being
+    // patched per edit, which keeps removals and additions from drifting apart.
+    func rebuildPodcastPlaylists(now: Date = Date()) throws {
+        let episodes = tracks().filter(\.isPodcast)
+        let existingGrouped = dataset(3)?.children.first { $0.magic == "mhyp" && Self.isPodcastPlaylist($0) }
+        let existingFlat = dataset(2)?.children.first { $0.magic == "mhyp" && Self.isPodcastPlaylist($0) }
+        if episodes.isEmpty && existingGrouped == nil && existingFlat == nil { return }
+        guard let groupedSet = dataset(3), let flatSet = dataset(2) else {
+            throw ITunesDBError.unsupported("This iPod's database has no podcast playlist list, so ClassicTunes cannot add podcasts to it.")
+        }
+        let sharedID = existingGrouped?.header.readLE(UInt64.self, at: 0x1C)
+            ?? existingFlat?.header.readLE(UInt64.self, at: 0x1C)
+            ?? UInt64.random(in: 1...UInt64.max)
+        let grouped = existingGrouped ?? makePodcastPlaylist(id: sharedID, template: groupedSet, now: now)
+        let flat = existingFlat ?? makePodcastPlaylist(id: sharedID, template: flatSet, now: now)
+        if existingGrouped == nil { groupedSet.children.append(grouped) }
+        if existingFlat == nil { flatSet.children.append(flat) }
+
+        func isGroupRow(_ item: DBChunk) -> Bool { (item.header.readLE(UInt8.self, at: 0x11) ?? 0) != 0 }
+        func rowTitle(_ item: DBChunk) -> String? {
+            item.children.first { $0.header.readLE(UInt32.self, at: 0x0C) == 1 }.flatMap(Self.decodeString)
+        }
+        // Ids already in use are kept so an episode's row survives a rebuild; the firmware needs
+        // them to rise down the list, so a retained id that would break that order is replaced.
+        var groupIDs: [String: UInt32] = [:]
+        var episodeIDs: [UInt32: UInt32] = [:]
+        var rowPersistentIDs: [UInt32: UInt64] = [:]
+        for item in grouped.children where item.magic == "mhip" {
+            let id = item.header.readLE(UInt32.self, at: 0x14) ?? 0
+            if isGroupRow(item) {
+                if let title = rowTitle(item) { groupIDs[title] = id }
+            } else if let track = item.header.readLE(UInt32.self, at: 0x18) {
+                episodeIDs[track] = id
+                rowPersistentIDs[track] = item.header.readLE(UInt64.self, at: 0x3C)
+            }
+        }
+        var cursor = nextItemID()
+        var previous: UInt32 = 0
+        func identity(retained: UInt32?) -> UInt32 {
+            if let retained, retained > previous {
+                previous = retained
+                return retained
+            }
+            let value = cursor
+            cursor += 1
+            previous = value
+            return value
+        }
+
+        func releaseStamp(_ track: ClassicDeviceTrack) -> UInt32 {
+            trackRecord(track.id)?.header.readLE(UInt32.self, at: 0x8C) ?? 0
+        }
+        let byShow = Dictionary(grouping: episodes, by: \.album)
+        let shows = byShow.keys.sorted { $0.localizedCaseInsensitiveCompare($1) == .orderedAscending }
+
+        var groupedItems: [DBChunk] = []
+        var flatItems: [DBChunk] = []
+        for show in shows {
+            let groupID = identity(retained: groupIDs[show])
+            var groupHeader = newItemHeader()
+            groupHeader.putField(UInt8(1), at: 0x11)         // marks a show row rather than an episode
+            groupHeader.putField(groupID, at: 0x14)
+            groupedItems.append(DBChunk(magic: "mhip", header: groupHeader, children: [Self.stringMHOD(type: 1, show)]))
+
+            let members = (byShow[show] ?? []).sorted {
+                (releaseStamp($0), $0.id) < (releaseStamp($1), $1.id)
+            }
+            for episode in members {
+                let itemID = identity(retained: episodeIDs[episode.id])
+                for isGrouped in [true, false] {
+                    var header = newItemHeader()
+                    header.putField(itemID, at: 0x14)
+                    header.putField(episode.id, at: 0x18)
+                    if isGrouped { header.putField(groupID, at: 0x20) }
+                    header.putField(episode.persistentID, at: 0x2C)
+                    header.putField(rowPersistentIDs[episode.id].flatMap { $0 == 0 ? nil : $0 } ?? UInt64.random(in: 1...UInt64.max), at: 0x3C)
+                    let item = DBChunk(magic: "mhip", header: header, children: [Self.positionMHOD(Int(itemID))])
+                    if isGrouped { groupedItems.append(item) } else { flatItems.append(item) }
+                }
+            }
+        }
+        grouped.children = grouped.children.filter { $0.magic == "mhod" } + groupedItems
+        flat.children = flat.children.filter { $0.magic == "mhod" } + flatItems
+    }
+
+    // Older firmware generations use shorter item headers, so fields past the end are skipped.
+    private func newItemHeader() -> Data {
+        var header = Data(count: itemHeaderSize())
+        header.replaceSubrange(0..<4, with: Array("mhip".utf8))
+        header.writeLE(UInt32(header.count), at: 4)
+        return header
+    }
+
+    private func makePodcastPlaylist(id playlistID: UInt64, template: DBChunk, now: Date) -> DBChunk {
+        let playlist = makePlaylist(named: "Podcasts", template: template, id: playlistID, now: now)
+        func put<T: FixedWidthInteger>(_ value: T, _ offset: Int) {
+            if playlist.header.hasField(at: offset, size: MemoryLayout<T>.size) { playlist.header.writeLE(value, at: offset) }
+        }
+        put(UInt16(1), 0x2A)                       // kind flag: firmware-managed list
+        put(UInt32(3), 0x2C)                       // sorted by title
+        put(UInt16(11), 0x52)                      // marks the Podcasts list among the special playlists
+        // Opaque 332-byte settings block; the four words below are the only nonzero ones in
+        // playlists the reference software writes.
+        var settings = Data(count: 332)
+        for (offset, value) in [(0, UInt32(1)), (8, 1), (76, 4), (140, 120)] { settings.writeLE(value, at: offset) }
+        playlist.children = [playlist.children[0], DBChunk(magic: "mhod", header: Self.mhodHeader(type: 102), body: settings)]
+        return playlist
     }
 
     // MARK: Builders
@@ -498,7 +642,13 @@ final class ITunesDBDocument {
         put(Float(t.sampleRateHz).bitPattern, 0x88)
         put(isVideo ? UInt16(51) : t.encoding.mpegAudioType, 0x90)
         put(UInt8(2), 0xB2)                        // "not played yet"
-        put(t.mediaKind.rawValue, 0xD0)            // media type: selects Music, Movies or TV Shows
+        put(t.mediaKind.rawValue, 0xD0)            // media type: selects Music, Movies, TV Shows or Podcasts
+        if t.mediaKind == .podcast {
+            put(UInt8(1), 0xA5)                    // skip when shuffling
+            put(UInt8(1), 0xA6)                    // remember playback position
+            put(UInt8(1), 0xA7)                    // podcast flag
+            put(t.releaseDate.map(macTime) ?? addedStamp, 0x8C)
+        }
         if isVideo {
             put(UInt8(1), 0xB1)                    // video flag, mirrored at 0x194
             put(UInt8(1), 0x194)
@@ -523,13 +673,17 @@ final class ITunesDBDocument {
         let optional: [(UInt32, String)] = [
             (3, t.album), (4, t.artist), (5, t.genre),
             (6, isVideo ? "MPEG-4 video file" : t.encoding.kindDescription), (8, t.comment), (12, t.composer),
-            (13, t.grouping), (22, t.albumArtist),
+            (13, t.grouping), (14, t.episodeDescription), (22, t.albumArtist),
         ]
         for (type, value) in optional where !value.isEmpty {
             mhods.append(Self.stringMHOD(type: type, value))
         }
         // TV show, episode and album-artist strings are present but empty on tracks written by
         // the reference implementation, so firmware that expects the slots finds them.
+        if t.mediaKind == .podcast {
+            if !t.podcastGUID.isEmpty { mhods.append(Self.urlMHOD(type: 15, t.podcastGUID)) }
+            if !t.podcastFeedURL.isEmpty { mhods.append(Self.urlMHOD(type: 16, t.podcastFeedURL)) }
+        }
         mhods.append(Self.stringMHOD(type: 19, t.show))
         mhods.append(Self.stringMHOD(type: 20, t.episodeID))
         if t.albumArtist.isEmpty { mhods.append(Self.stringMHOD(type: 22, "")) }
@@ -626,6 +780,13 @@ final class ITunesDBDocument {
         body.appendLE(UInt32(1))                   // pair-composition bypass, as iTunes writes it
         body.appendLE(UInt32(0))
         body.append(text)
+        return DBChunk(magic: "mhod", header: mhodHeader(type: type), body: body)
+    }
+
+    // Podcast GUID and feed address: bare UTF-8 padded to a 4-byte boundary.
+    static func urlMHOD(type: UInt32, _ value: String) -> DBChunk {
+        var body = Data(value.utf8)
+        body.append(Data(count: (4 - body.count % 4) % 4))
         return DBChunk(magic: "mhod", header: mhodHeader(type: type), body: body)
     }
 

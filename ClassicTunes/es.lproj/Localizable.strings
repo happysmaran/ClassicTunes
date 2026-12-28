@@ -638,3 +638,12 @@
 "You have no playlists on this Mac." = "No tienes ninguna lista de reproducción en este Mac.";
 "Remove the selected playlists?" = "¿Deseas eliminar las listas de reproducción seleccionadas?";
 "The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "Las listas de reproducción se eliminan del iPod. Las canciones permanecen en el iPod y las listas de reproducción que tienes en este Mac no se ven afectadas.";
+"The episode was unable to play" = "No se ha podido reproducir el episodio";
+
+"device.tab.podcasts" = "Podcasts";
+"Add Episodes…" = "Añadir episodios…";
+"No podcast episodes are on this iPod." = "Este iPod no contiene ningún episodio de podcast.";
+"Remove the selected episodes?" = "¿Quieres eliminar los episodios seleccionados?";
+"The episodes are deleted from the iPod. Your downloads on this Mac are not touched." = "Los episodios se borran del iPod. Las descargas que tengas en este Mac no se ven afectadas.";
+"Add Episodes to iPod" = "Añadir episodios al iPod";
+"No downloaded episodes are waiting. Download episodes in Podcasts first." = "No hay ningún episodio descargado pendiente. Descarga primero los episodios en «Podcasts».";

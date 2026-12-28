@@ -231,6 +231,17 @@ final class PlayerEngine: ObservableObject {
         let resume = PodcastProgressStore.shared.resumePosition(for: episode.id) ?? 0
         setupNewPlayback(for: song, startAt: resume, previewKey: key)
 
+        // A dead link or unsupported file would otherwise leave the player silent with no explanation.
+        itemStatusObservation = playerItem?.observe(\.status, options: [.new]) { [weak self] item, _ in
+            guard item.status == .failed else { return }
+            let detail = item.error?.localizedDescription ?? ""
+            Task { @MainActor [weak self] in
+                guard let self, self.previewKey == key else { return }
+                self.stop()
+                self.episodeError = detail
+            }
+        }
+
         guard let artworkURL = show.artworkURL.flatMap(URL.init(string:)) else { return }
         Task { @MainActor [weak self] in
             guard let (data, _) = try? await URLSession.shared.data(from: artworkURL),
@@ -251,6 +262,9 @@ final class PlayerEngine: ObservableObject {
 
     /// Set when a radio stream cannot be played; the radio view shows it as an alert.
     @Published var streamError: String?
+
+    /// Set when a podcast episode cannot be played; the podcasts view shows it as an alert.
+    @Published var episodeError: String?
 
     private func failStream(key: String, detail: String) {
         guard previewKey == key else { return }
