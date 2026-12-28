@@ -43,9 +43,9 @@ struct PodcastsView: View {
             footer
         }
         .sheet(isPresented: $showAddSheet) { AddPodcastSheet(store: store) { selectedShowID = $0 } }
-        .alert(String(localized: "The episode was unable to play", defaultValue: "The episode was unable to play"),
+        .alert(String(localized: "podcasts.episodeFailed", defaultValue: "The episode was unable to play"),
                isPresented: Binding(get: { engine.episodeError != nil }, set: { if !$0 { engine.episodeError = nil } })) {
-            Button(String(localized: "OK", defaultValue: "OK")) { engine.episodeError = nil }
+            Button(String(localized: "common.ok", defaultValue: "OK")) { engine.episodeError = nil }
         } message: {
             Text(engine.episodeError ?? "")
         }
@@ -75,13 +75,13 @@ struct PodcastsView: View {
             }
             .tag(show.id)
             .contextMenu {
-                Button(String(localized: "Refresh", defaultValue: "Refresh")) { Task { await store.refresh(show.id) } }
-                Button(String(localized: "Copy Feed URL", defaultValue: "Copy Feed URL")) {
+                Button(String(localized: "common.refresh", defaultValue: "Refresh")) { Task { await store.refresh(show.id) } }
+                Button(String(localized: "podcasts.copyFeedUrl", defaultValue: "Copy Feed URL")) {
                     NSPasteboard.general.clearContents()
                     NSPasteboard.general.setString(show.feedURL, forType: .string)
                 }
                 Divider()
-                Button(String(localized: "Unsubscribe", defaultValue: "Unsubscribe"), role: .destructive) { unsubscribe(show) }
+                Button(String(localized: "common.unsubscribe", defaultValue: "Unsubscribe"), role: .destructive) { unsubscribe(show) }
             }
         }
         .onDeleteCommand { if let show = selectedShow { unsubscribe(show) } }
@@ -94,7 +94,7 @@ struct PodcastsView: View {
                 HStack {
                     VStack(alignment: .leading) {
                         Text(show.title).font(.headline).lineLimit(1)
-                        Text(String(localized: "\((store.episodes[show.id] ?? []).count) episodes"))
+                        Text(String(localized: "videos.episodeCount \((store.episodes[show.id] ?? []).count)"))
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     Spacer()
@@ -102,13 +102,13 @@ struct PodcastsView: View {
                 .padding(10)
                 Divider()
                 if (store.episodes[show.id] ?? []).isEmpty {
-                    centered(String(localized: "No Episodes", defaultValue: "No Episodes"))
+                    centered(String(localized: "podcasts.noEpisodes", defaultValue: "No Episodes"))
                 } else {
                     episodeTable(show)
                 }
             }
         } else {
-            centered(String(localized: "Select a podcast to see its episodes.", defaultValue: "Select a podcast to see its episodes."))
+            centered(String(localized: "podcasts.selectAPodcastToSee", defaultValue: "Select a podcast to see its episodes."))
         }
     }
 
@@ -117,19 +117,21 @@ struct PodcastsView: View {
             TableColumn(Text(Image(systemName: "play.fill"))) { episode in
                 if engine.previewKey == episode.playbackKey {
                     Image(systemName: "speaker.wave.2.fill").foregroundStyle(.tint)
+                        .accessibilityLabel(Text("a11y.nowPlaying"))
                 } else if !progress.isPlayed(episode.id) {
                     Circle().fill(.tint).frame(width: 8, height: 8)
+                        .accessibilityLabel(Text("a11y.unplayed"))
                 }
             }
             .width(24)
             TableColumn(Text(Image(systemName: "arrow.down.circle"))) { episode in downloadIcon(episode) }
                 .width(24)
-            TableColumn(String(localized: "Title", defaultValue: "Title"), value: \.title)
-            TableColumn(String(localized: "Date", defaultValue: "Date"), value: \.sortDate) { episode in
+            TableColumn(String(localized: "common.title", defaultValue: "Title"), value: \.title)
+            TableColumn(String(localized: "common.date", defaultValue: "Date"), value: \.sortDate) { episode in
                 Text(episode.published?.formatted(date: .abbreviated, time: .omitted) ?? "")
             }
             .width(min: 90, ideal: 110)
-            TableColumn(String(localized: "Time", defaultValue: "Time"), value: \.sortDuration) { episode in
+            TableColumn(String(localized: "common.time", defaultValue: "Time"), value: \.sortDuration) { episode in
                 Text(Self.durationText(episode.duration))
             }
             .width(min: 60, ideal: 70)
@@ -138,23 +140,23 @@ struct PodcastsView: View {
             let chosen = visibleEpisodes.filter { ids.contains($0.id) }
             let downloaded = chosen.filter { downloads.isDownloaded($0) }
             if let first = chosen.first {
-                Button(String(localized: "Play", defaultValue: "Play")) { play(first, in: show) }
+                Button(String(localized: "common.play", defaultValue: "Play")) { play(first, in: show) }
                 Divider()
                 if downloaded.count < chosen.count {
-                    Button(String(localized: "Download", defaultValue: "Download")) {
+                    Button(String(localized: "common.download", defaultValue: "Download")) {
                         chosen.forEach { downloads.download($0) }
                     }
                 }
                 if !downloaded.isEmpty {
-                    Button(String(localized: "Remove Download", defaultValue: "Remove Download")) { downloads.remove(downloaded) }
+                    Button(String(localized: "podcasts.removeDownload", defaultValue: "Remove Download")) { downloads.remove(downloaded) }
                 }
                 Divider()
                 if progress.isPlayed(first.id) {
-                    Button(String(localized: "Mark as Unplayed", defaultValue: "Mark as Unplayed")) { progress.setPlayed(first.id, false) }
+                    Button(String(localized: "podcasts.markAsUnplayed", defaultValue: "Mark as Unplayed")) { progress.setPlayed(first.id, false) }
                 } else {
-                    Button(String(localized: "Mark as Played", defaultValue: "Mark as Played")) { progress.setPlayed(first.id, true) }
+                    Button(String(localized: "podcasts.markAsPlayed", defaultValue: "Mark as Played")) { progress.setPlayed(first.id, true) }
                 }
-                Button(String(localized: "Copy URL", defaultValue: "Copy URL")) {
+                Button(String(localized: "common.copyUrl", defaultValue: "Copy URL")) {
                     NSPasteboard.general.clearContents()
                     NSPasteboard.general.setString(first.audioURL, forType: .string)
                 }
@@ -175,13 +177,16 @@ struct PodcastsView: View {
         switch downloads.states[episode.id] {
         case .downloading:
             ProgressView().controlSize(.mini)
+                .accessibilityLabel(Text("a11y.downloading"))
         case .failed(let reason):
             Image(systemName: "exclamationmark.triangle.fill")
                 .foregroundStyle(.orange)
-                .help(Text(String(localized: "The download failed", defaultValue: "The download failed") + ": " + reason))
+                .help(Text(String(localized: "podcasts.downloadFailed", defaultValue: "The download failed") + ": " + reason))
+                .accessibilityLabel(Text(String(localized: "podcasts.downloadFailed", defaultValue: "The download failed") + ": " + reason))
         case nil:
             if downloads.isDownloaded(episode) {
                 Image(systemName: "arrow.down.circle.fill").foregroundStyle(.secondary)
+                    .accessibilityLabel(Text("a11y.downloaded"))
             }
         }
     }
@@ -189,8 +194,8 @@ struct PodcastsView: View {
     private var emptyState: some View {
         VStack(spacing: 10) {
             Image(systemName: "mic").font(.system(size: 40)).foregroundStyle(.secondary)
-            Text(String(localized: "No Podcasts", defaultValue: "No Podcasts")).font(.title3)
-            Text(String(localized: "Search for a podcast, or paste its feed URL.", defaultValue: "Search for a podcast, or paste its feed URL."))
+            Text(String(localized: "podcasts.noPodcasts", defaultValue: "No Podcasts")).font(.title3)
+            Text(String(localized: "podcasts.searchForAPodcastOr", defaultValue: "Search for a podcast, or paste its feed URL."))
                 .foregroundStyle(.secondary)
         }
         .padding()
@@ -203,12 +208,12 @@ struct PodcastsView: View {
 
     private var footer: some View {
         HStack {
-            Button(String(localized: "Add Podcast…", defaultValue: "Add Podcast…")) { showAddSheet = true }
-            Button(String(localized: "Refresh", defaultValue: "Refresh")) { Task { await store.refreshAll() } }
+            Button(String(localized: "podcasts.addPodcast", defaultValue: "Add Podcast…")) { showAddSheet = true }
+            Button(String(localized: "common.refresh", defaultValue: "Refresh")) { Task { await store.refreshAll() } }
                 .disabled(store.isRefreshing || store.shows.isEmpty)
             if store.isRefreshing { ProgressView().controlSize(.small) }
             Spacer()
-            Text(String(localized: "\(store.shows.count) podcasts")).foregroundStyle(.secondary)
+            Text(String(localized: "podcasts.count \(store.shows.count)")).foregroundStyle(.secondary)
         }
         .padding(8)
     }
@@ -244,12 +249,12 @@ private struct AddPodcastSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(String(localized: "Add Podcast", defaultValue: "Add Podcast")).font(.headline)
+            Text(String(localized: "podcasts.addPodcast2", defaultValue: "Add Podcast")).font(.headline)
             HStack {
-                TextField(String(localized: "Search or Feed URL", defaultValue: "Search or Feed URL"), text: $query)
+                TextField(String(localized: "podcasts.searchOrFeedUrl", defaultValue: "Search or Feed URL"), text: $query)
                     .textFieldStyle(.roundedBorder)
                     .onSubmit { submit() }
-                Button(String(localized: "Search", defaultValue: "Search")) { submit() }
+                Button(String(localized: "common.search", defaultValue: "Search")) { submit() }
                     .disabled(isWorking || query.trimmingCharacters(in: .whitespaces).isEmpty)
             }
             if let message {
@@ -270,9 +275,9 @@ private struct AddPodcastSheet: View {
                     }
                     Spacer()
                     if store.isSubscribed(feedURL: result.feedURL) {
-                        Text(String(localized: "Subscribed", defaultValue: "Subscribed")).foregroundStyle(.secondary)
+                        Text(String(localized: "common.subscribed", defaultValue: "Subscribed")).foregroundStyle(.secondary)
                     } else {
-                        Button(String(localized: "Subscribe", defaultValue: "Subscribe")) { subscribe(result.feedURL) }
+                        Button(String(localized: "common.subscribe", defaultValue: "Subscribe")) { subscribe(result.feedURL) }
                             .disabled(isWorking)
                     }
                 }
@@ -281,7 +286,7 @@ private struct AddPodcastSheet: View {
             HStack {
                 if isWorking { ProgressView().controlSize(.small) }
                 Spacer()
-                Button(String(localized: "Done", defaultValue: "Done")) { dismiss() }
+                Button(String(localized: "common.done", defaultValue: "Done")) { dismiss() }
                     .keyboardShortcut(.defaultAction)
             }
         }
@@ -321,7 +326,7 @@ private struct AddPodcastSheet: View {
             let data = try? await URLSession.shared.data(from: url).0
             results = data.map(PodcastSearch.parse) ?? []
             if results.isEmpty {
-                message = String(localized: "No podcasts were found.", defaultValue: "No podcasts were found.")
+                message = String(localized: "podcasts.noPodcastsWereFound", defaultValue: "No podcasts were found.")
             }
             isWorking = false
         }

@@ -44,24 +44,31 @@ struct MPVPlayerContainer: View {
                         scrubPosition = nil
                     }
                 }
+                .accessibilityLabel(Text("a11y.position"))
                 Text(timeLabel(state.duration)).monospacedDigit()
             }
             HStack(spacing: 18) {
                 Button { player?.seek(by: -10) } label: { Image(systemName: "gobackward.10") }
+                    .accessibilityLabel(Text("a11y.back10"))
                 Button { player?.togglePause() } label: {
                     Image(systemName: state.isPaused ? "play.fill" : "pause.fill")
                 }
-                .help(state.isPaused ? Text("Play") : Text("Pause"))
+                .help(state.isPaused ? Text("common.play") : Text("common.pause"))
+                .accessibilityLabel(state.isPaused ? Text("common.play") : Text("common.pause"))
                 Button { player?.seek(by: 10) } label: { Image(systemName: "goforward.10") }
+                    .accessibilityLabel(Text("a11y.forward10"))
                 Spacer()
                 Button { player?.cycleAudio() } label: { Image(systemName: "waveform") }
-                    .help(Text("Audio Track"))
+                    .help(Text("common.audioTrack"))
+                    .accessibilityLabel(Text("common.audioTrack"))
                 Button { player?.cycleSubtitles() } label: { Image(systemName: "captions.bubble") }
-                    .help(Text("Subtitles"))
+                    .help(Text("common.subtitles"))
+                    .accessibilityLabel(Text("common.subtitles"))
                 Image(systemName: "speaker.wave.2.fill")
                 Slider(value: Binding(get: { state.volume }, set: { player?.setVolume($0) }), in: 0...100)
                     .frame(width: 90)
-                    .help(Text("Volume"))
+                    .help(Text("common.volume"))
+                    .accessibilityLabel(Text("common.volume"))
             }
             .buttonStyle(.plain)
             .font(.title3)

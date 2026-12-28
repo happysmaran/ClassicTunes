@@ -1,649 +1,697 @@
 // ClassicTunes – Localizable.strings  (Russian – Русский)
 
-// MARK: - Sidebar sections
-"sidebar.library"             = "МЕДИАТЕКА";
-"sidebar.store"               = "МАГАЗИН";
-"sidebar.playlists"           = "ПЛЕЙЛИСТЫ";
-"sidebar.devices"             = "УСТРОЙСТВА";
+// MARK: - a11y
+"a11y.albumPosition" = "Положение альбома";
+"a11y.back10" = "Назад на 10 секунд";
+"a11y.close" = "Закрыть";
+"a11y.collapsed" = "Свёрнуто";
+"a11y.downloaded" = "Загружено";
+"a11y.downloading" = "Загрузка";
+"a11y.expanded" = "Развёрнуто";
+"a11y.forward10" = "Вперёд на 10 секунд";
+"a11y.hideArtwork" = "Скрыть обложку альбома";
+"a11y.moveDown" = "Переместить вниз";
+"a11y.moveUp" = "Переместить вверх";
+"a11y.next" = "Следующий";
+"a11y.nowPlaying" = "Сейчас играет";
+"a11y.pause" = "Пауза";
+"a11y.percent %lld" = "%lld процентов";
+"a11y.play" = "Воспроизвести";
+"a11y.position" = "Положение воспроизведения";
+"a11y.positionOf %lld %lld" = "%lld из %lld";
+"a11y.previous" = "Предыдущий";
+"a11y.removeFromIPod" = "Удалить с iPod";
+"a11y.removeFromList" = "Удалить из списка";
+"a11y.removeRule" = "Удалить правило";
+"a11y.repeat" = "Повтор";
+"a11y.repeat.all" = "Все";
+"a11y.repeat.off" = "Выкл.";
+"a11y.repeat.one" = "Один трек";
+"a11y.seconds %lld" = "%lld сек.";
+"a11y.showArtwork" = "Показать обложку альбома";
+"a11y.shuffle" = "Перемешать";
+"a11y.stop" = "Стоп";
+"a11y.unplayed" = "Не прослушано";
+"a11y.view.coverflow" = "Cover Flow";
+"a11y.view.grid" = "Сетка альбомов";
+"a11y.view.list" = "Просмотр списком";
 
-// MARK: - Sidebar items
-"sidebar.music"               = "Музыка";
-"sidebar.movies"              = "Фильмы";
-"sidebar.tvShows"             = "ТВ-программы";
-"sidebar.podcasts"            = "Подкасты";
-"sidebar.books"               = "Книги";
-"sidebar.radio"               = "Радио";
-"sidebar.iTunesStore"         = "Tunes Store";
-"sidebar.newPlaylist"         = "Новый плейлист";
+// MARK: - albumDetail
+"albumDetail.songs" = "%lld песен";
 
-// MARK: - Unavailable alert
-"alert.comingSoon.title"      = "Недоступно";
-"alert.comingSoon.message"    = "%@ недоступно.";
-"alert.ok"                    = "OK";
+// MARK: - alert
+"alert.comingSoon.message" = "%@ недоступно.";
+"alert.comingSoon.title" = "Недоступно";
+"alert.ok" = "OK";
 
-// MARK: - Top toolbar
-"toolbar.importMusic"         = "Импортировать музыку";
-"toolbar.search"              = "Поиск";
+// MARK: - app
+"app.theDownloadedGameArchiveFailed" = "Загруженный архив игр не прошёл проверку.";
+"app.theDownloadServerReturnedAn" = "Сервер загрузки вернул ошибку.";
+"app.theGameArchiveDidnT" = "В архиве игр нет ожидаемых папок.";
+"app.theSelectedGameAuthorizationFile" = "Размер выбранного файла авторизации игры не соответствует требованиям.";
+"app.theSelectedGameAuthorizationFile2" = "Файл авторизации выбранной игры не прошел проверку.";
+"app.theSourceGameAuthorizationGuid" = "GUID авторизации исходной игры неверный.";
+"app.untrustedGameDownloadAddress" = "Ненадёжный адрес загрузки игр.";
 
-// MARK: - Bottom bar
-"bottomBar.lyrics"            = "Текст песни";
-"bottomBar.upNext"            = "Далее";
-"bottomBar.importM3U"         = "Импорт M3U";
-"bottomBar.exportM3U"         = "Экспорт M3U";
+// MARK: - artwork
+"artwork.changePhoto" = "Изменить фото…";
+"artwork.help" = "Нажмите, чтобы задать пользовательское фото плейлиста";
+"artwork.removeCustomPhoto" = "Удалить пользовательское фото";
 
-// MARK: - Song list column headers
-"column.title"                = "Название";
-"column.artist"               = "Исполнитель";
-"column.album"                = "Альбом";
-"column.genre"                = "Жанр";
-"column.time"                 = "Время";
-"column.track"                = "Номер трека";
-"column.disc"                 = "Номер диска";
-"column.year"                 = "Год";
-"column.composer"             = "Композитор";
-"column.plays"                = "Воспроизведения";
-"column.comment"              = "Комментарий";
+// MARK: - books
+"books.chooseFolder.hint" = "Выберите папку, в которой находятся ваши книги.";
+"books.classictunesOpensEpubAndPdf" = "ClassicTunes открывает книги в форматах EPUB и PDF.";
+"books.count %lld" = "%lld книг";
+"books.editsNotSaved" = "Изменения не сохраняются в файле из-за особенностей его формата.";
+"books.folder" = "Папка с книгами";
+"books.largerText" = "Увеличить размер текста";
+"books.nextChapter" = "Следующая глава";
+"books.noBookFolder" = "Папка с книгами не выбрана";
+"books.noBooks" = "Книг нет";
+"books.previousChapter" = "Предыдущая глава";
+"books.readingTheme" = "Тема чтения";
+"books.rescanNow" = "Повторно отсканировать книги сейчас";
+"books.smallerText" = "Уменьшить размер текста";
+"books.tableOfContents" = "Содержание";
+"books.thisBookCanTBe" = "Эту книгу нельзя открыть.";
 
-// MARK: - Song row context menu
-"contextMenu.playNext"        = "Воспроизвести следующим";
-"contextMenu.addToPlaylist"   = "Добавить в плейлист";
-"contextMenu.findMusicVideo"  = "Найти музыкальный клип";
-"contextMenu.resetColumns"    = "Сбросить столбцы";
-"contextMenu.songInfo"        = "Информация о песне…";
+// MARK: - bottomBar
+"bottomBar.artworkToggle.help" = "Показать или скрыть обложку альбома";
+"bottomBar.exportM3U" = "Экспорт M3U";
+"bottomBar.importM3U" = "Импорт M3U";
+"bottomBar.lyrics" = "Текст песни";
+"bottomBar.upNext" = "Далее";
+"bottomBar.visualizer" = "Визуализатор";
 
-// MARK: - Song Info sheet
-"songInfo.tab.summary"        = "Обзор";
-"songInfo.tab.info"           = "Инфо";
-"songInfo.tab.lyrics"         = "Текст песни";
-"songInfo.tab.artwork"        = "Обложка";
-"songInfo.name"               = "Название";
-"songInfo.artist"             = "Исполнитель";
-"songInfo.album"              = "Альбом";
-"songInfo.year"               = "Год";
-"songInfo.trackNumber"        = "Номер трека";
-"songInfo.discNumber"         = "Номер диска";
-"songInfo.composer"           = "Композитор";
-"songInfo.comments"           = "Комментарии";
-"songInfo.genre"              = "Жанр";
-"songInfo.albumArtist"        = "Исполнитель альбома";
-"songInfo.grouping"           = "Группировка";
-"songInfo.bpm"                = "BPM";
-"songInfo.compilation"        = "Часть сборника";
-"songInfo.kind"               = "Тип";
-"songInfo.size"               = "Размер";
-"songInfo.bitRate"            = "Битрейт";
-"songInfo.sampleRate"         = "Частота дискретизации";
-"songInfo.channels"           = "Каналы";
-"songInfo.dateModified"       = "Дата изменения";
-"songInfo.plays"              = "Воспроизведения";
-"songInfo.lastPlayed"         = "Последнее воспроизведение";
-"songInfo.where"              = "Расположение";
-"songInfo.cancel"             = "Отмена";
-"songInfo.save"               = "ОК";
-"songInfo.saveFailed"         = "Не удалось сохранить изменения";
-"songInfo.unsupportedFormat"  = "Изменения тегов для этого формата файла сохраняются в ClassicTunes, но не записываются обратно в файл.";
-"songInfo.artwork.choose"     = "Выбрать обложку…";
-"songInfo.artwork.remove"     = "Удалить обложку";
-"songInfo.artwork.empty"      = "Перетащите изображение сюда или выберите файл";
-"songInfo.mono"               = "Моно";
-"songInfo.stereo"             = "Стерео";
-"songInfo.channelCount"       = "Каналов: %d";
-"songInfo.kind.aac"           = "Аудиофайл AAC";
-"songInfo.kind.mp3"           = "Аудиофайл MPEG";
-"songInfo.kind.wav"           = "Аудиофайл WAV";
-"songInfo.kind.flac"          = "Аудиофайл FLAC";
-"songInfo.kind.other"         = "Аудиофайл";
+// MARK: - column
+"column.album" = "Альбом";
+"column.artist" = "Исполнитель";
+"column.comment" = "Комментарий";
+"column.composer" = "Композитор";
+"column.disc" = "Номер диска";
+"column.genre" = "Жанр";
+"column.plays" = "Воспроизведения";
+"column.time" = "Время";
+"column.title" = "Название";
+"column.track" = "Номер трека";
+"column.year" = "Год";
 
-// MARK: - Playlist header
-"playlistHeader.play"         = "Воспроизвести";
-"playlistHeader.shuffle"      = "Перемешать";
-"playlistHeader.songCount"    = "%lld песня";
-"playlistHeader.songCountPlural" = "%lld песен";
+// MARK: - common
+"common.addToIpod" = "Добавить на iPod";
+"common.audioTrack" = "Звуковая дорожка";
+"common.author" = "Автор";
+"common.cancel" = "Отменить";
+"common.change" = "Изменить…";
+"common.choose" = "Выбрать";
+"common.chooseFolder" = "Выбрать папку…";
+"common.copyUrl" = "Скопировать URL";
+"common.dark" = "Тёмная";
+"common.date" = "Дата";
+"common.dateAdded" = "Дата добавления";
+"common.done" = "Готово";
+"common.download" = "Загрузить";
+"common.edit" = "Редактировать…";
+"common.episode" = "Серия";
+"common.fileFormat" = "Формат файла";
+"common.getInfo" = "Посмотреть информацию…";
+"common.light" = "Светлая";
+"common.movie" = "Фильм";
+"common.name" = "Название";
+"common.ok" = "OK";
+"common.onThisIpod" = "На этом iPod";
+"common.open" = "Открыть";
+"common.pause" = "Пауза";
+"common.play" = "Воспроизвести";
+"common.refresh" = "Обновить";
+"common.remove" = "Удалить";
+"common.removeEllipsis" = "Удалить…";
+"common.rescan" = "Пересканировать";
+"common.revert" = "Вернуть";
+"common.save" = "Сохранить";
+"common.search" = "Поиск";
+"common.season" = "Сезон";
+"common.selectAll" = "Выбрать все";
+"common.selectNone" = "Снять выбор";
+"common.sepia" = "Сепия";
+"common.show" = "Программа";
+"common.showInFinder" = "Показать в Finder";
+"common.size" = "Размер";
+"common.songs" = "Песни";
+"common.streamUrl" = "URL потока";
+"common.subscribe" = "Подписаться";
+"common.subscribed" = "Подписано";
+"common.subtitles" = "Субтитры";
+"common.time" = "Время";
+"common.title" = "Название";
+"common.tvShow" = "Телепередача";
+"common.type" = "Тип";
+"common.unsubscribe" = "Отписаться";
+"common.volume" = "Громкость";
+"common.year" = "Год";
+
+// MARK: - contextMenu
+"contextMenu.addToPlaylist" = "Добавить в плейлист";
+"contextMenu.findMusicVideo" = "Найти музыкальный клип";
+"contextMenu.playNext" = "Воспроизвести следующим";
+"contextMenu.resetColumns" = "Сбросить столбцы";
+"contextMenu.songInfo" = "Информация о песне…";
+
+// MARK: - coverFlow
+"coverFlow.albumSongs" = "Песни альбома";
+"coverFlow.allSongs" = "Все песни";
+
+// MARK: - device
+"device.addAll" = "Добавить все";
+"device.audio" = "Аудио";
+"device.autoActive" = "Вся медиатека (песен: %d) хранится на этом iPod.";
+"device.available" = "%@ свободно";
+"device.bitrate.help" = "Песни, закодированные с битрейтом выше указанного, при передаче на iPod перекодируются в формат AAC для экономии места.";
+"device.bitrate.off" = "Не конвертировать";
+"device.capacity" = "Ёмкость";
+"device.clear" = "Очистить";
+"device.clear.button" = "Очистить iPod…";
+"device.clear.confirm" = "Очистить iPod";
+"device.clear.help" = "Удаляет все песни с iPod.";
+"device.clear.message" = "Все песни и обложки альбомов будут удалены с iPod, а автоматическая синхронизация будет отключена.";
+"device.clear.title" = "Очистить этот iPod?";
+"device.col.artist" = "Исполнитель";
+"device.col.name" = "Название";
+"device.col.time" = "Время";
+"device.eject" = "Извлечь iPod";
+"device.empty" = "На этом iPod нет песен.";
+"device.free" = "Свободно";
+"device.games" = "Игры";
+"device.games.about18GbIs" = "Будет загружено и распаковано около 1,8 ГБ. Требуется около 6 ГБ свободного места.";
+"device.games.alreadyOnIpod %@" = "«%@» уже есть на этом iPod.";
+"device.games.availableGames" = "Доступные игры";
+"device.games.chooseAGameAuthorizationFile" = "Выберите файл авторизации игры (IC-Info.sidb).";
+"device.games.chooseAuthorizationFile" = "Выбрать файл авторизации…";
+"device.games.chooseFolder.hint" = "Выберите папку с играми для Click Wheel.";
+"device.games.classictunesNeedsAccessToThe" = "ClassicTunes нужен доступ к iPod, чтобы управлять его играми.";
+"device.games.downloadCollection" = "Загрузить коллекцию…";
+"device.games.downloadedCollection" = "Загруженная коллекция";
+"device.games.downloading %lld" = "Загрузка %lld%%";
+"device.games.downloadTheGameCollection" = "Загрузить коллекцию игр?";
+"device.games.downloadTheGameCollectionOr" = "Загрузите коллекцию игр или выберите папку, в которой она уже есть.";
+"device.games.folderExists %@" = "Папка «%@» уже существует на этом iPod.";
+"device.games.fromSource %@" = "Из «%@»";
+"device.games.grantAccess" = "Предоставить доступ…";
+"device.games.incompleteCopy %@" = "Копия «%@» неполная.";
+"device.games.invalidFolderName %@" = "У «%@» недопустимое имя папки.";
+"device.games.needSpace %@" = "Для коллекции игр нужно около %@ свободного места на этом Mac.";
+"device.games.noGamesAreInstalled" = "Игры не установлены.";
+"device.games.noGamesToAddFrom" = "В этой папке нет игр для добавления.";
+"device.games.notEnoughSpace %@ %@" = "Этим играм нужно %@, но на iPod свободно %@.";
+"device.games.removeTheSelectedGames" = "Удалить выбранные игры?";
+"device.games.savedProgressAndHighScores" = "Также будут удалены сохранённые данные о прогрессе и рекорды в этих играх.";
+"device.games.thisIpodHasNoGame" = "На этом iPod отсутствует файл авторизации игр, который необходимо установить для запуска игр.";
+"device.games.unpackFailed %@" = "Не удалось распаковать архив игр. %@";
+"device.games.unpacking" = "Распаковка…";
+"device.games.verifying" = "Проверка…";
+"device.info.capacity" = "Ёмкость:";
+"device.info.model" = "Модель:";
+"device.info.name" = "Имя:";
+"device.info.serial" = "Серийный номер:";
+"device.info.software" = "Версия ПО:";
+"device.info.songs" = "Песни:";
+"device.info.videos" = "Видео:";
+"device.loading" = "Загрузка песен…";
+"device.mode.add" = "Добавить выбранные песни";
+"device.mode.add.help" = "Песни, уже находящиеся на iPod, сохраняются.";
+"device.mode.mirror" = "Привести iPod в соответствие с выбранными песнями";
+"device.mode.mirror.help" = "Песни, которых нет в списке «Музыка», удаляются.";
+"device.onIPod" = "На iPod";
+"device.options.auto" = "Автоматически синхронизировать всю музыкальную медиатеку";
+"device.options.auto.help" = "Сохраняет все песни из библиотеки на iPod и обновляет их при добавлении, изменении или удалении песен.";
+"device.options.bitrate" = "Конвертировать песни с более высоким битрейтом в:";
+"device.options.syncMode" = "При синхронизации:";
+"device.other" = "Другое";
+"device.playlists.checkedPlaylistsAreCopiedTo" = "Выбранные плейлисты будут синхронизированы с iPod.";
+"device.playlists.macPlaylists" = "Плейлисты на Mac";
+"device.playlists.noPlaylistsAreOnThis" = "На этом iPod нет плейлистов.";
+"device.playlists.removeTheSelectedPlaylists" = "Удалить выбранные плейлисты?";
+"device.playlists.thePlaylistsAreDeletedFrom" = "Плейлисты удаляются с iPod. Песни остаются на iPod, а ваши плейлисты на этом Mac остаются без изменений.";
+"device.playlists.youHaveNoPlaylistsOn" = "На этом Mac у вас нет плейлистов.";
+"device.podcasts.addEpisodes" = "Добавить эпизоды…";
+"device.podcasts.addEpisodesToIpod" = "Добавить эпизоды на iPod";
+"device.podcasts.noDownloadedEpisodesAreWaiting" = "Загруженных эпизодов нет. Сначала загрузите эпизоды в приложении «Подкасты».";
+"device.podcasts.noPodcastEpisodesAreOn" = "На этом iPod нет ни одного эпизода подкаста.";
+"device.podcasts.removeTheSelectedEpisodes" = "Удалить выбранные эпизоды?";
+"device.podcasts.theEpisodesAreDeletedFrom" = "Эти эпизоды будут удалены с iPod.";
+"device.section.ipod" = "iPod";
+"device.section.options" = "Параметры";
+"device.tab.games" = "Игры";
+"device.tab.music" = "Музыка";
+"device.tab.playlists" = "Плейлисты";
+"device.tab.podcasts" = "Подкасты";
+"device.tab.summary" = "Обзор";
+"device.tab.videos" = "Видео";
+"device.toSync" = "Песни для синхронизации";
+"device.trackCount" = "Песен на iPod: %d";
+"device.video" = "Видео";
+"device.videos.addVideos" = "Добавить видео…";
+"device.videos.addVideosToIpod" = "Добавить видео на iPod";
+"device.videos.limitsNote %lld %lld" = "Этот iPod воспроизводит видео до %lld×%lld. Видео, которые не подходят, преобразуются при копировании, что может занять некоторое время.";
+"device.videos.noVideosAreOnThis" = "На этом iPod нет видео.";
+"device.videos.removeTheSelectedVideos" = "Удалить выбранные видео?";
+"device.videos.theVideosAreDeletedFrom" = "Видео будут удалены с iPod. Копии на этом Mac не изменятся.";
+"device.videos.yourVideoLibraryIsEmpty" = "Видеотека пуста. Сначала выберите папку с видео.";
+
+// MARK: - duplicates
+"duplicates.cancel" = "Отменить";
+"duplicates.confirmMessage" = "Этот файл будет перемещён в корзину. Остальные копии сохранятся.";
+"duplicates.confirmTitle" = "Переместить «%@» в Корзину?";
+"duplicates.done" = "Готово";
+"duplicates.failed" = "Не удалось переместить файл в Корзину.";
+"duplicates.finding" = "Поиск дубликатов…";
+"duplicates.found" = "Групп дубликатов: %d";
+"duplicates.moveToTrash" = "Переместить в Корзину";
+"duplicates.none" = "Дубликаты не найдены.";
+"duplicates.showInFinder" = "Показать в Finder";
+"duplicates.title" = "Повторяющиеся песни";
+
+// MARK: - eject
+"eject.cancel" = "Отмена";
+"eject.confirm.message" = "Перед извлечением убедитесь, что синхронизация завершена.";
+"eject.confirm.title" = "Извлечь iPod?";
+"eject.eject" = "Извлечь";
+
+// MARK: - equalizer
+"equalizer.custom" = "Свой";
+"equalizer.enable" = "Включить эквалайзер";
+"equalizer.hint" = "Перетащите ползунок, чтобы настроить уровень (от -12 до +12 дБ).";
+"equalizer.preset" = "Пресет";
+"equalizer.preset.bassBooster" = "Усиление баса";
+"equalizer.preset.bassReducer" = "Ослабление баса";
+"equalizer.preset.classical" = "Классика";
+"equalizer.preset.electronic" = "Электронная";
+"equalizer.preset.flat" = "Плоский";
+"equalizer.preset.pop" = "Поп";
+"equalizer.preset.rock" = "Рок";
+"equalizer.preset.trebleBooster" = "Усиление верхов";
+"equalizer.preset.vocalBooster" = "Усиление вокала";
+"equalizer.reset" = "Сбросить";
+
+// MARK: - library
+"library.stats.one" = "%d композиция, %.1f ч, %.2f ГБ";
+"library.stats.other" = "%d композиций, %.1f ч, %.2f ГБ";
+
+// MARK: - lyrics
+"lyrics.errorMetadata" = "Ошибка загрузки метаданных.";
+"lyrics.lrcUnreadable" = "Файл .lrc найден, но прочитать его не удалось.";
+"lyrics.noOnline" = "В интернете текст не найден.";
+"lyrics.title" = "Текст песни";
+"lyrics.tryingOnline" = "Текст не найден. Поиск в интернете…";
+
+// MARK: - menu
+"menu.controls" = "Управление";
+"menu.decreaseVolume" = "Уменьшить громкость";
+"menu.deletePlaylist" = "Удалить плейлист";
+"menu.exportPlaylist" = "Экспортировать плейлист (M3U)…";
+"menu.find" = "Найти";
+"menu.getInfo" = "Информация о песне…";
+"menu.hideLyrics" = "Скрыть текст песни";
+"menu.hideUpNext" = "Скрыть «Далее»";
+"menu.hideVisualizer" = "Скрыть визуализатор";
+"menu.importMusic" = "Импортировать папку с музыкой…";
+"menu.importPlaylist" = "Импортировать плейлист (M3U)…";
+"menu.increaseVolume" = "Увеличить громкость";
+"menu.keyboardShortcuts" = "Сочетания клавиш…";
+"menu.mute" = "Выключить звук";
+"menu.newPlaylist" = "Новый плейлист…";
+"menu.newSmartPlaylist" = "Новый смарт-плейлист…";
+"menu.nextSong" = "Следующая песня";
+"menu.pause" = "Пауза";
+"menu.play" = "Воспроизвести";
+"menu.playPause" = "Воспроизведение / Пауза";
+"menu.previousSong" = "Предыдущая песня";
+"menu.repeat" = "Переключить режим повтора";
+"menu.repeatAll" = "Повторять все";
+"menu.repeatOff" = "Выключить повторение";
+"menu.repeatOne" = "Повторять одну";
+"menu.showAsAlbums" = "альбомами";
+"menu.showAsCoverFlow" = "в виде Cover Flow";
+"menu.showAsList" = "списком";
+"menu.showDuplicates" = "Показать дубликаты…";
+"menu.showEqualizer" = "Показать эквалайзер";
+"menu.showLyrics" = "Показать текст песни";
+"menu.showUpNext" = "Показать «Далее»";
+"menu.showVisualizer" = "Показать визуализатор";
+"menu.shuffle" = "Перемешать";
+"menu.switchToMiniPlayer" = "Перейти в MiniPlayer";
+"menu.toggleLyrics" = "Показать/скрыть текст песни";
+"menu.toggleMute" = "Включить/выключить звук";
+"menu.toggleUpNext" = "Показать/скрыть «Далее»";
+"menu.toggleVisualizer" = "Показать/скрыть визуализатор";
+"menu.unmute" = "Включить звук";
+"menu.visualizerStyle" = "Стиль визуализатора";
+
+// MARK: - miniPlayer
+"miniPlayer.nothingQueued" = "Очередь пуста";
+"miniPlayer.openIn" = "Открыть в мини-плеере";
+"miniPlayer.upNext" = "Далее";
+
+// MARK: - newPlaylist
+"newPlaylist.cancel" = "Отмена";
+"newPlaylist.create" = "Создать";
+"newPlaylist.nameLabel" = "Название";
+"newPlaylist.namePlaceholder" = "Название плейлиста";
+"newPlaylist.title" = "Новый плейлист";
+"newPlaylist.type.regular" = "Плейлист";
+"newPlaylist.type.smart" = "Смарт-плейлист";
+
+// MARK: - panel
+"panel.choose" = "Выбрать";
+
+// MARK: - picker
+"picker.cancel" = "Отмена";
+"picker.done" = "Добавить в список синхронизации";
+"picker.queued" = "В очереди";
+"picker.selectAll" = "Выбрать все";
+"picker.selected" = "Выбрано: %d";
+
+// MARK: - playlist
+"playlist.system.classicalMusic" = "Классическая музыка";
+"playlist.system.nineties" = "Музыка 90-х";
+"playlist.system.recentlyAdded" = "Недавно добавленные";
+"playlist.system.recentlyPlayed" = "Недавно воспроизведённые";
+"playlist.system.top25" = "Топ-25";
+
+// MARK: - playlistHeader
 "playlistHeader.durationHours" = "%lld час";
 "playlistHeader.durationHoursPlural" = "%lld часов";
 "playlistHeader.durationMinutes" = "%lld минута";
 "playlistHeader.durationMinutesPlural" = "%lld минут";
+"playlistHeader.play" = "Воспроизвести";
+"playlistHeader.shuffle" = "Перемешать";
+"playlistHeader.songCount" = "%lld песня";
+"playlistHeader.songCountPlural" = "%lld песен";
 
-// MARK: - System playlists
-"playlist.system.recentlyPlayed"= "Недавно воспроизведённые";
-"playlist.system.top25"       = "Топ-25";
-"playlist.system.recentlyAdded"= "Недавно добавленные";
-"playlist.system.classicalMusic"= "Классическая музыка";
-"playlist.system.nineties"    = "Музыка 90-х";
-
-// MARK: - Playlist artwork
-"artwork.changePhoto"         = "Изменить фото…";
-"artwork.removeCustomPhoto"   = "Удалить пользовательское фото";
-"artwork.help"                = "Нажмите, чтобы задать пользовательское фото плейлиста";
-
-// MARK: - New playlist sheet
-"newPlaylist.title"           = "Новый плейлист";
-"newPlaylist.namePlaceholder" = "Название плейлиста";
-"newPlaylist.nameLabel"       = "Название";
-"newPlaylist.cancel"          = "Отмена";
-"newPlaylist.create"          = "Создать";
-
-// MARK: - Playlist selection sheet
-"playlistSelection.title"     = "Добавить в плейлист";
-"playlistSelection.message"   = "Выберите плейлист для «%@»:";
-"playlistSelection.empty"     = "Нет доступных плейлистов";
-"playlistSelection.cancel"    = "Отмена";
+// MARK: - playlistSelection
+"playlistSelection.cancel" = "Отмена";
+"playlistSelection.empty" = "Нет доступных плейлистов";
+"playlistSelection.message" = "Выберите плейлист для «%@»:";
 "playlistSelection.songCount" = "%lld песен";
+"playlistSelection.title" = "Добавить в плейлист";
 
-// MARK: - Settings
-"settings.appearance"         = "Внешний вид";
-"settings.appAppearance"      = "Вид приложения";
-"settings.system"             = "Системный";
-"settings.light"              = "Светлый";
-"settings.dark"               = "Тёмный";
-"settings.appearanceHelp.system" = "Следует системному виду.";
-"settings.appearanceHelp.light"  = "Приложение всегда использует светлый вид.";
-"settings.appearanceHelp.dark"   = "Приложение всегда использует тёмный вид.";
-"settings.themeColor"         = "Цвет темы";
-"settings.themeColor.system"  = "Системный акцентный цвет";
-"settings.themeColor.blue"    = "Синий";
-"settings.themeColor.graphite" = "Графитовый";
-"settings.themeColor.red"     = "Красный";
-"settings.themeColor.orange"  = "Оранжевый";
-"settings.themeColor.yellow"  = "Жёлтый";
-"settings.themeColor.green"   = "Зелёный";
-"settings.themeColor.purple"  = "Фиолетовый";
-"settings.themeColor.pink"    = "Розовый";
-"settings.albumGrid"          = "Сетка альбомов";
+// MARK: - podcasts
+"podcasts.addPodcast" = "Добавить подкаст…";
+"podcasts.addPodcast2" = "Добавить подкаст";
+"podcasts.copyFeedUrl" = "Скопировать URL-адрес ленты";
+"podcasts.count %lld" = "Подкастов: %lld";
+"podcasts.downloadFailed" = "Не удалось загрузить";
+"podcasts.enterAnHttpOrHttps" = "Введите адрес http или https.";
+"podcasts.episodeFailed" = "Не удалось воспроизвести выпуск";
+"podcasts.markAsPlayed" = "Отметить как прослушанное";
+"podcasts.markAsUnplayed" = "Отметить как непрослушанное";
+"podcasts.noEpisodes" = "Нет выпусков";
+"podcasts.noPodcasts" = "Подкастов нет";
+"podcasts.noPodcastsWereFound" = "Подкастов не найдено.";
+"podcasts.removeDownload" = "Удалить загрузку";
+"podcasts.searchForAPodcastOr" = "Найдите подкаст или вставьте URL его ленты.";
+"podcasts.searchOrFeedUrl" = "Поиск или URL ленты";
+"podcasts.selectAPodcastToSee" = "Выберите подкаст, чтобы просмотреть его выпуски.";
+"podcasts.theFeedCouldnTBe" = "Не удалось загрузить ленту.";
+
+// MARK: - queue
+"queue.dragHere" = "Перетащите песни сюда, чтобы добавить их в очередь";
+"queue.nextUp" = "Далее";
+"queue.noSong" = "Ничего не воспроизводится";
+"queue.noUpcoming" = "Нет следующих песен";
+"queue.nowPlaying" = "Сейчас играет";
+
+// MARK: - radio
+"radio.addAStreamUrlOr" = "Добавьте URL-адрес потока или импортируйте текстовый файл, в котором каждый URL-адрес указан в отдельной строке.";
+"radio.addStation" = "Добавить станцию…";
+"radio.addStation2" = "Добавить станцию";
+"radio.count %lld" = "%lld станций";
+"radio.editStation" = "Изменить станцию";
+"radio.enterAnHttpOrHttps" = "Введите адрес http или https, который ещё не сохранён.";
+"radio.imported %lld" = "Импортировано %lld станций.";
+"radio.importFromFile" = "Импорт из файла…";
+"radio.noNewStationsWereFound" = "В этом файле не было найдено ни одной новой станции.";
+"radio.noRadioStations" = "Нет радиостанций";
+"radio.stationName" = "Название станции";
+"radio.streamFailed" = "Не удалось воспроизвести трансляцию";
+"radio.thatFileCanTBe" = "Этот файл не удается прочитать.";
+
+// MARK: - settings
+"settings.albumGrid" = "Сетка альбомов";
 "settings.albumGrid.background" = "Фон";
-"settings.albumGrid.note"     = "Когда приложение использует тёмный вид, сетка альбомов также будет тёмной независимо от этой настройки.";
-
-// MARK: - Settings tabs
-"settings.tab.general"        = "Основные";
-"settings.tab.equalizer"      = "Эквалайзер";
-"settings.tab.shortcuts"      = "Сочетания клавиш";
-
-// MARK: - Equalizer
-"equalizer.enable"            = "Включить эквалайзер";
-"equalizer.preset"            = "Пресет";
-"equalizer.custom"            = "Свой";
-"equalizer.hint"              = "Перетащите ползунок, чтобы настроить полосу частот (от −12 до +12 дБ).";
-"equalizer.reset"             = "Сбросить";
-"equalizer.preset.flat"       = "Плоский";
-"equalizer.preset.bassBooster"= "Усиление баса";
-"equalizer.preset.bassReducer"= "Ослабление баса";
-"equalizer.preset.trebleBooster"= "Усиление верхов";
-"equalizer.preset.vocalBooster"= "Усиление вокала";
-"equalizer.preset.rock"       = "Рок";
-"equalizer.preset.pop"        = "Поп";
-"equalizer.preset.classical"  = "Классика";
-"equalizer.preset.electronic" = "Электронная";
-
-// MARK: - Tunes Store
-"store.title"                 = "Tunes Store";
-"store.searchPlaceholder"     = "Поиск песен, альбомов, исполнителей, фильмов…";
-"store.searching"             = "Поиск в Tunes Store…";
-"store.noResults.title"       = "Ничего не найдено";
-"store.noResults.subtitle"    = "Попробуйте другие ключевые слова или тип медиа";
-"store.welcome.title"         = "Добро пожаловать в Tunes Store";
-"store.welcome.subtitle"      = "Ищите музыку, альбомы, фильмы и ТВ-программы";
-"store.media.music"           = "Музыка";
-"store.media.movies"          = "Фильмы";
-"store.media.tvShows"         = "ТВ-программы";
-"store.media.books"          = "Книги";
-"store.media.all"             = "Все";
-"store.free"                  = "Бесплатно";
-"store.preview"               = "Предпросмотр";
-"store.stop"                  = "Стоп";
-"store.viewInStore"           = "Открыть в магазине";
-"store.media.label"           = "Медиа";
-"store.unknown"               = "Неизвестно";
-
-// MARK: - Lyrics view
-"lyrics.title"                = "Текст песни";
-"lyrics.tryingOnline"         = "Текст не найден. Поиск в интернете…";
-"lyrics.noOnline"             = "В интернете текст не найден.";
-"lyrics.errorMetadata"        = "Ошибка загрузки метаданных.";
-"lyrics.lrcUnreadable"        = "Файл .lrc найден, но прочитать его не удалось.";
-
-// MARK: - Album grid / detail
-"albumDetail.songs"           = "%lld песен";
-
-// MARK: - Cover Flow
-"coverFlow.allSongs"          = "Все песни";
-"coverFlow.albumSongs"        = "Песни альбома";
-
-// MARK: - Mini player
-"miniPlayer.openIn"           = "Открыть в мини-плеере";
-"miniPlayer.upNext"           = "Далее";
-"miniPlayer.nothingQueued"    = "Очередь пуста";
-
-// MARK: - Menu commands
-"menu.deletePlaylist"         = "Удалить плейлист";
-"menu.newPlaylist"            = "Новый плейлист…";
-"menu.importMusic"            = "Импортировать папку с музыкой…";
-"menu.importPlaylist"         = "Импортировать плейлист (M3U)…";
-"menu.exportPlaylist"         = "Экспортировать плейлист (M3U)…";
-"menu.getInfo"                = "Информация о песне…";
-"menu.find"                   = "Найти";
-"menu.showAsList"             = "списком";
-"menu.showAsAlbums"           = "альбомами";
-"menu.showAsCoverFlow"        = "в виде Cover Flow";
-"menu.showUpNext"             = "Показать «Далее»";
-"menu.hideUpNext"             = "Скрыть «Далее»";
-"menu.showLyrics"             = "Показать текст песни";
-"menu.hideLyrics"             = "Скрыть текст песни";
-"menu.switchToMiniPlayer"     = "Перейти в MiniPlayer";
-"menu.showEqualizer"          = "Показать эквалайзер";
-"menu.controls"               = "Управление";
-"menu.play"                   = "Воспроизвести";
-"menu.pause"                  = "Пауза";
-"menu.nextSong"                = "Следующая песня";
-"menu.previousSong"           = "Предыдущая песня";
-"menu.increaseVolume"         = "Увеличить громкость";
-"menu.decreaseVolume"         = "Уменьшить громкость";
-"menu.mute"                   = "Выключить звук";
-"menu.unmute"                 = "Включить звук";
-"menu.shuffle"                = "Перемешать";
-"menu.repeatAll"              = "Повторять все";
-"menu.repeatOne"              = "Повторять одну";
-"menu.repeatOff"              = "Выключить повторение";
-"menu.keyboardShortcuts"      = "Сочетания клавиш…";
-
-// MARK: - Keyboard shortcuts sheet
-"shortcuts.title"             = "Сочетания клавиш";
-"shortcuts.close"             = "Закрыть";
-"shortcuts.group.file"        = "Файл";
-"shortcuts.group.edit"        = "Правка";
-"shortcuts.group.view"        = "Вид";
-"shortcuts.group.controls"    = "Управление";
-"shortcuts.resetHint"         = "Измените настройки выше или вернитесь к стандартным сочетаниям.";
-"shortcuts.resetDefaults"     = "Сбросить по умолчанию";
-"shortcuts.pressKeys"         = "Нажмите клавиши…";
-"menu.playPause"              = "Воспроизведение / Пауза";
-"menu.toggleUpNext"           = "Показать/скрыть «Далее»";
-"menu.toggleLyrics"           = "Показать/скрыть текст песни";
-"menu.toggleMute"             = "Включить/выключить звук";
-"menu.repeat"                 = "Переключить режим повтора";
-
-// MARK: - Up Next queue
-"queue.nowPlaying"            = "Сейчас играет";
-"queue.nextUp"                = "Далее";
-"queue.noUpcoming"            = "Нет следующих песен";
-"queue.dragHere"              = "Перетащите песни сюда, чтобы добавить их в очередь";
-"queue.noSong"                = "Ничего не воспроизводится";
-
-// MARK: - iPod Syncing Details
-"device.eject"              = "Извлечь iPod";
-"device.trackCount"         = "Песен на iPod: %d";
-"device.empty"              = "На этом iPod нет песен.";
-"sync.addSongs"             = "Добавить песни…";
-"sync.dragHere"             = "Добавьте песни из медиатеки,\nчтобы синхронизировать их с этим iPod.";
-"sync.syncNow"              = "Синхронизировать";
-"sync.sync"                   = "Синхронизировать";
-"sync.cancel"               = "Отмена";
-"sync.writing"              = "Запись базы данных…";
-"sync.ejecting"             = "Завершение…";
-"sync.done"                 = "Синхронизация завершена";
-"sync.failed"               = "Сбой синхронизации";
-"sync.chooseSongs"          = "Выберите песни для синхронизации";
-"sync.confirm.title"        = "Синхронизировать iPod?";
-"sync.confirm.message"      = "Это действие заменит все песни (%d) на iPod. Продолжить?";
-"eject.confirm.title"       = "Извлечь iPod?";
-"eject.confirm.message"     = "Перед извлечением убедитесь, что синхронизация завершена.";
-"eject.eject"               = "Извлечь";
-"eject.cancel"              = "Отмена";
-"picker.done"               = "Добавить в список синхронизации";
-"picker.cancel"             = "Отмена";
-"picker.queued"             = "В очереди";
-"device.available"            = "%@ свободно";
-"device.loading"              = "Загрузка песен…";
-"sync.progress"               = "%d из %d";
-"picker.selected"             = "Выбрано: %d";
-"storage.music"               = "Музыка: %@";
-"storage.free"                = "Свободно: %@";
-"storage.total"               = "Всего: %@";
-"sync.access.message"         = "Выберите iPod, чтобы разрешить ClassicTunes синхронизировать на него музыку.";
-"sync.access.messageSync"     = "ClassicTunes нужен доступ к iPod для синхронизации музыки.";
-"sync.access.prompt"          = "Разрешить доступ";
-"sync.access.denied"          = "Доступ к iPod запрещён.";
-
-"settings.songList" = "Список песен";
-"settings.background.custom" = "Свой";
-"settings.background.color" = "Свой цвет";
+"settings.albumGrid.note" = "В тёмном режиме всегда используется тёмная сетка альбомов.";
+"settings.appAppearance" = "Вид приложения";
+"settings.appearance" = "Внешний вид";
+"settings.appearanceHelp.dark" = "Приложение всегда использует тёмный вид.";
+"settings.appearanceHelp.light" = "Приложение всегда использует светлый вид.";
+"settings.appearanceHelp.system" = "Следует системному виду.";
 "settings.background.chooseImage" = "Выбрать изображение…";
+"settings.background.color" = "Свой цвет";
+"settings.background.custom" = "Свой";
 "settings.background.removeImage" = "Удалить изображение";
 "settings.background.reset" = "Сбросить";
 "settings.backgrounds" = "Фоны";
-"settings.library" = "Медиатека";
-"settings.library.folder" = "Папка с музыкой";
-"settings.library.noFolder" = "Папка не выбрана";
-"settings.library.change" = "Изменить…";
-"settings.library.rescan" = "Пересканировать медиатеку";
-"settings.playback" = "Воспроизведение";
-"settings.playback.resumeLast" = "Продолжить последний трек при запуске";
-"settings.playback.pauseOnOutputChange" = "Приостанавливать при смене устройства вывода звука";
-"settings.playback.crossfade" = "Плавный переход между песнями";
-"settings.playback.stableVolume" = "Стабильная громкость";
-"settings.playback.stableVolumeProgress" = "Анализ песен… %d из %d";
-"settings.playback.stableVolumeSummary" = "Скорректировано песен: %d";
-"settings.playback.crossfadeHelp" = "Песни накладываются друг на друга на %d с при переходе.";
+"settings.dark" = "Тёмный";
 "settings.data" = "Данные и сброс";
-"settings.data.revealPlaylists" = "Показать плейлисты в Finder";
+"settings.data.clear" = "Очистить";
 "settings.data.clearHistory" = "Очистить историю прослушивания…";
 "settings.data.clearHistoryConfirm" = "Очистить всю историю прослушивания?";
 "settings.data.clearHistoryMessage" = "Счётчики, «Недавно воспроизведённые» и «Топ-25» будут очищены. Это действие нельзя отменить.";
-"settings.data.clear" = "Очистить";
 "settings.data.resetAppearance" = "Сбросить весь внешний вид…";
 "settings.data.resetAppearanceConfirm" = "Сбросить внешний вид?";
 "settings.data.resetAppearanceMessage" = "Режим оформления, цвет темы и оба фона вернутся к значениям по умолчанию.";
-"bottomBar.visualizer"        = "Визуализатор";
-"menu.showVisualizer" = "Показать визуализатор";
-"menu.hideVisualizer" = "Скрыть визуализатор";
-"menu.visualizerStyle" = "Стиль визуализатора";
-"menu.toggleVisualizer" = "Показать/скрыть визуализатор";
-"visualizer.style.classic" = "Классический";
-"visualizer.style.spectrum" = "Спектр";
-"visualizer.style.jelly" = "Желе";
-"visualizer.style.particles" = "Частицы";
-"visualizer.style.analyzerBars" = "Столбцы анализатора";
-"visualizer.style.oscilloscope" = "Осциллограф";
-"visualizer.style.kaleidoscope" = "Калейдоскоп";
-"visualizer.style.tunnel" = "Туннель";
-"visualizer.style.rhythmPulse" = "Ритмический пульс";
-"visualizer.style.frequencyMeters" = "Бас / Середина / Верхи";
-"visualizer.style.spectrogram" = "Спектрограмма";
-"visualizer.label.bass" = "Бас";
-"visualizer.label.mid" = "Середина";
-"visualizer.label.treble" = "Верхи";
-"visualizer.hint.bass" = "Ударные и бас";
-"visualizer.hint.mid" = "Вокал и гитары";
-"visualizer.hint.treble" = "Тарелки и хай-хэт";
-"visualizer.label.beat" = "БИТ";
-"visualizer.label.highPitch" = "Высокие звуки";
-"visualizer.label.lowPitch" = "Низкие звуки";
-"visualizer.label.now" = "Сейчас";
-"visualizer.accessibility.label" = "Аудиовизуализатор";
+"settings.data.revealPlaylists" = "Показать плейлисты в Finder";
+"settings.library" = "Медиатека";
+"settings.library.change" = "Изменить…";
+"settings.library.folder" = "Папка с музыкой";
+"settings.library.noFolder" = "Папка не выбрана";
+"settings.library.rescan" = "Пересканировать медиатеку";
+"settings.light" = "Светлый";
+"settings.playback" = "Воспроизведение";
+"settings.playback.crossfade" = "Плавный переход между песнями";
+"settings.playback.crossfadeHelp" = "Песни накладываются друг на друга на %d с при переходе.";
+"settings.playback.pauseOnOutputChange" = "Приостанавливать при смене устройства вывода звука";
+"settings.playback.resumeLast" = "Продолжить последний трек при запуске";
+"settings.playback.stableVolume" = "Стабильная громкость";
+"settings.playback.stableVolumeProgress" = "Анализ песен… %d из %d";
+"settings.playback.stableVolumeSummary" = "Скорректировано песен: %d";
+"settings.songList" = "Список песен";
+"settings.system" = "Системный";
+"settings.tab.equalizer" = "Эквалайзер";
+"settings.tab.general" = "Основные";
+"settings.tab.shortcuts" = "Сочетания клавиш";
+"settings.themeColor" = "Цвет темы";
+"settings.themeColor.blue" = "Синий";
+"settings.themeColor.graphite" = "Графитовый";
+"settings.themeColor.green" = "Зелёный";
+"settings.themeColor.orange" = "Оранжевый";
+"settings.themeColor.pink" = "Розовый";
+"settings.themeColor.purple" = "Фиолетовый";
+"settings.themeColor.red" = "Красный";
+"settings.themeColor.system" = "Системный акцентный цвет";
+"settings.themeColor.yellow" = "Жёлтый";
 
-// Smart Playlists
+// MARK: - shortcuts
+"shortcuts.close" = "Закрыть";
+"shortcuts.group.controls" = "Управление";
+"shortcuts.group.edit" = "Правка";
+"shortcuts.group.file" = "Файл";
+"shortcuts.group.view" = "Вид";
+"shortcuts.pressKeys" = "Нажмите клавиши…";
+"shortcuts.resetDefaults" = "Сбросить по умолчанию";
+"shortcuts.resetHint" = "Вернуть стандартные сочетания клавиш.";
+"shortcuts.title" = "Сочетания клавиш";
+
+// MARK: - sidebar
+"sidebar.books" = "Книги";
+"sidebar.devices" = "УСТРОЙСТВА";
+"sidebar.iTunesStore" = "Tunes Store";
+"sidebar.library" = "МЕДИАТЕКА";
+"sidebar.movies" = "Фильмы";
+"sidebar.music" = "Музыка";
+"sidebar.newPlaylist" = "Новый плейлист";
 "sidebar.newSmartPlaylist" = "Новый смарт-плейлист";
+"sidebar.playlists" = "ПЛЕЙЛИСТЫ";
+"sidebar.podcasts" = "Подкасты";
+"sidebar.radio" = "Радио";
+"sidebar.store" = "МАГАЗИН";
+"sidebar.tvShows" = "ТВ-программы";
+
+// MARK: - smartPlaylist
+"smartPlaylist.addRule" = "Добавить правило";
 "smartPlaylist.edit" = "Изменить смарт-плейлист…";
-"smartPlaylist.title.new" = "Новый смарт-плейлист";
-"smartPlaylist.title.edit" = "Изменить смарт-плейлист";
-"smartPlaylist.save" = "Сохранить";
+"smartPlaylist.field.album" = "Альбом";
+"smartPlaylist.field.albumArtist" = "Исполнитель альбома";
+"smartPlaylist.field.artist" = "Исполнитель";
+"smartPlaylist.field.bpm" = "BPM";
+"smartPlaylist.field.comment" = "Комментарий";
+"smartPlaylist.field.composer" = "Композитор";
+"smartPlaylist.field.discNumber" = "Номер диска";
+"smartPlaylist.field.duration" = "Длительность (секунды)";
+"smartPlaylist.field.genre" = "Жанр";
+"smartPlaylist.field.grouping" = "Группировка";
+"smartPlaylist.field.playCount" = "Воспроизведения";
+"smartPlaylist.field.title" = "Название";
+"smartPlaylist.field.trackNumber" = "Номер трека";
+"smartPlaylist.field.year" = "Год";
+"smartPlaylist.limitTo" = "Ограничить";
 "smartPlaylist.match" = "Соответствие";
 "smartPlaylist.match.all" = "всем";
 "smartPlaylist.match.any" = "любому";
 "smartPlaylist.matchRules" = "из следующих правил:";
-"smartPlaylist.addRule" = "Добавить правило";
-"smartPlaylist.valuePlaceholder" = "Значение";
-"smartPlaylist.rangeTo" = "до";
-"smartPlaylist.limitTo" = "Ограничить";
-"smartPlaylist.songsSelectedBy" = "песен, выбранных по";
-"smartPlaylist.field.title" = "Название";
-"smartPlaylist.field.artist" = "Исполнитель";
-"smartPlaylist.field.album" = "Альбом";
-"smartPlaylist.field.albumArtist" = "Исполнитель альбома";
-"smartPlaylist.field.genre" = "Жанр";
-"smartPlaylist.field.composer" = "Композитор";
-"smartPlaylist.field.grouping" = "Группировка";
-"smartPlaylist.field.comment" = "Комментарий";
-"smartPlaylist.field.year" = "Год";
-"smartPlaylist.field.playCount" = "Воспроизведения";
-"smartPlaylist.field.bpm" = "BPM";
-"smartPlaylist.field.trackNumber" = "Номер трека";
-"smartPlaylist.field.discNumber" = "Номер диска";
-"smartPlaylist.field.duration" = "Длительность (секунды)";
 "smartPlaylist.operator.contains" = "содержит";
 "smartPlaylist.operator.doesNotContain" = "не содержит";
-"smartPlaylist.operator.is" = "равно";
-"smartPlaylist.operator.isNot" = "не равно";
-"smartPlaylist.operator.startsWith" = "начинается с";
 "smartPlaylist.operator.endsWith" = "заканчивается на";
 "smartPlaylist.operator.equals" = "равно";
-"smartPlaylist.operator.notEquals" = "не равно";
 "smartPlaylist.operator.greaterThan" = "больше чем";
-"smartPlaylist.operator.lessThan" = "меньше чем";
 "smartPlaylist.operator.inRange" = "в диапазоне";
-"smartPlaylist.selection.random" = "случайно";
-"smartPlaylist.selection.mostPlayed" = "самые прослушиваемые";
-"smartPlaylist.selection.leastPlayed" = "наименее прослушиваемые";
-"smartPlaylist.selection.title" = "названию";
-"smartPlaylist.selection.artist" = "исполнителю";
+"smartPlaylist.operator.is" = "равно";
+"smartPlaylist.operator.isNot" = "не равно";
+"smartPlaylist.operator.lessThan" = "меньше чем";
+"smartPlaylist.operator.notEquals" = "не равно";
+"smartPlaylist.operator.startsWith" = "начинается с";
+"smartPlaylist.rangeTo" = "до";
+"smartPlaylist.save" = "Сохранить";
 "smartPlaylist.selection.album" = "альбому";
+"smartPlaylist.selection.artist" = "исполнителю";
+"smartPlaylist.selection.leastPlayed" = "наименее прослушиваемые";
+"smartPlaylist.selection.mostPlayed" = "самые прослушиваемые";
 "smartPlaylist.selection.newestYear" = "самый новый год";
 "smartPlaylist.selection.oldestYear" = "самый старый год";
-"menu.newSmartPlaylist" = "Новый смарт-плейлист…";
-"newPlaylist.type.regular" = "Плейлист";
-"newPlaylist.type.smart" = "Смарт-плейлист";
+"smartPlaylist.selection.random" = "случайно";
+"smartPlaylist.selection.title" = "названию";
+"smartPlaylist.songsSelectedBy" = "песен, выбранных по";
+"smartPlaylist.title.edit" = "Изменить смарт-плейлист";
+"smartPlaylist.title.new" = "Новый смарт-плейлист";
+"smartPlaylist.valuePlaceholder" = "Значение";
 
-// MARK: - File choosers
-"panel.choose"                = "Выбрать";
+// MARK: - songInfo
+"songInfo.album" = "Альбом";
+"songInfo.albumArtist" = "Исполнитель альбома";
+"songInfo.artist" = "Исполнитель";
+"songInfo.artwork.choose" = "Выбрать обложку…";
+"songInfo.artwork.empty" = "Перетащите изображение сюда или выберите файл";
+"songInfo.artwork.remove" = "Удалить обложку";
+"songInfo.bitRate" = "Битрейт";
+"songInfo.bpm" = "BPM";
+"songInfo.cancel" = "Отмена";
+"songInfo.channelCount" = "Каналов: %d";
+"songInfo.channels" = "Каналы";
+"songInfo.comments" = "Комментарии";
+"songInfo.compilation" = "Часть сборника";
+"songInfo.composer" = "Композитор";
+"songInfo.dateModified" = "Дата изменения";
+"songInfo.discNumber" = "Номер диска";
+"songInfo.genre" = "Жанр";
+"songInfo.grouping" = "Группировка";
+"songInfo.kind" = "Тип";
+"songInfo.kind.aac" = "Аудиофайл AAC";
+"songInfo.kind.flac" = "Аудиофайл FLAC";
+"songInfo.kind.mp3" = "Аудиофайл MPEG";
+"songInfo.kind.other" = "Аудиофайл";
+"songInfo.kind.wav" = "Аудиофайл WAV";
+"songInfo.lastPlayed" = "Последнее воспроизведение";
+"songInfo.mono" = "Моно";
+"songInfo.name" = "Название";
+"songInfo.plays" = "Воспроизведения";
+"songInfo.sampleRate" = "Частота дискретизации";
+"songInfo.save" = "ОК";
+"songInfo.saveFailed" = "Не удалось сохранить изменения";
+"songInfo.size" = "Размер";
+"songInfo.stereo" = "Стерео";
+"songInfo.tab.artwork" = "Обложка";
+"songInfo.tab.info" = "Инфо";
+"songInfo.tab.lyrics" = "Текст песни";
+"songInfo.tab.summary" = "Обзор";
+"songInfo.trackNumber" = "Номер трека";
+"songInfo.unsupportedFormat" = "Изменения сохраняются в ClassicTunes. Этот формат не поддерживает хранение тегов.";
+"songInfo.where" = "Расположение";
+"songInfo.year" = "Год";
 
-// MARK: - Library stats (bottom bar)
-"library.stats.one"           = "%d композиция, %.1f ч, %.2f ГБ";
-"library.stats.other"         = "%d композиций, %.1f ч, %.2f ГБ";
+// MARK: - storage
+"storage.free" = "Свободно: %@";
+"storage.music" = "Музыка: %@";
+"storage.total" = "Всего: %@";
 
-// MARK: - iPod device page
-"device.tab.summary" = "Обзор";
-"device.tab.music" = "Музыка";
-"device.section.ipod" = "iPod";
-"device.section.options" = "Параметры";
-"device.info.name" = "Имя:";
-"device.info.model" = "Модель:";
-"device.info.capacity" = "Ёмкость:";
-"device.info.songs" = "Песни:";
-"device.info.software" = "Версия ПО:";
-"device.info.serial" = "Серийный номер:";
-"device.options.syncMode" = "При синхронизации:";
-"device.mode.add" = "Добавить выбранные песни";
-"device.mode.mirror" = "Привести iPod в соответствие с выбранными песнями";
-"device.mode.mirror.help" = "Песни на iPod, которых нет в списке музыки, будут удалены.";
-"device.mode.add.help" = "Песни, уже находящиеся на iPod, сохраняются.";
-"device.toSync" = "Песни для синхронизации";
-"device.onIPod" = "На iPod";
-"device.clear" = "Очистить";
-"device.col.name" = "Название";
-"device.col.artist" = "Исполнитель";
-"device.col.time" = "Время";
-"device.capacity" = "Ёмкость";
-"device.audio" = "Аудио";
-"device.video" = "Видео";
-"device.info.videos" = "Видео:";
-"device.other" = "Другое";
-"device.free" = "Свободно";
-"sync.syncing" = "Синхронизация…";
+// MARK: - store
+"store.free" = "Бесплатно";
+"store.media.all" = "Все";
+"store.media.books" = "Книги";
+"store.media.label" = "Медиа";
+"store.media.movies" = "Фильмы";
+"store.media.music" = "Музыка";
+"store.media.tvShows" = "ТВ-программы";
+"store.noResults.subtitle" = "Попробуйте другие ключевые слова или тип медиа";
+"store.noResults.title" = "Ничего не найдено";
+"store.preview" = "Предпросмотр";
+"store.searching" = "Поиск в Tunes Store…";
+"store.searchPlaceholder" = "Поиск песен, альбомов, исполнителей, фильмов…";
+"store.stop" = "Стоп";
+"store.title" = "Tunes Store";
+"store.unknown" = "Неизвестно";
+"store.viewInStore" = "Открыть в магазине";
+"store.welcome.subtitle" = "Ищите музыку, альбомы, фильмы и ТВ-программы";
+"store.welcome.title" = "Добро пожаловать в Tunes Store";
+
+// MARK: - sync
+"sync.access.denied" = "Доступ к iPod запрещён.";
+"sync.access.message" = "Выберите iPod, чтобы разрешить ClassicTunes синхронизировать на него музыку.";
+"sync.access.messageSync" = "ClassicTunes нужен доступ к iPod для синхронизации музыки.";
+"sync.access.prompt" = "Разрешить доступ";
+"sync.addSongs" = "Добавить песни…";
+"sync.cancel" = "Отмена";
+"sync.chooseSongs" = "Выберите песни для синхронизации";
+"sync.confirm.message" = "Это действие заменит все песни (%d) на iPod. Продолжить?";
 "sync.confirm.messageAdd" = "Эти песни (%d) будут добавлены на iPod. Ничего не будет удалено. Продолжить?";
 "sync.confirm.messageMirror" = "На iPod останутся ровно эти песни (%d). Всё остальное будет удалено. Продолжить?";
-"device.addAll" = "Добавить все";
-"device.autoActive" = "Вся медиатека (песен: %d) хранится на этом iPod.";
-"device.options.auto" = "Автоматически синхронизировать всю музыкальную медиатеку";
-"device.options.auto.help" = "Хранит на iPod все песни медиатеки и обновляет их при добавлении, изменении или удалении песен. Остальные песни на iPod удаляются.";
-"picker.selectAll" = "Выбрать все";
-"device.options.bitrate" = "Конвертировать песни с более высоким битрейтом в:";
-"device.bitrate.off" = "Не конвертировать";
-"device.bitrate.help" = "Песни с битрейтом выше этого значения перекодируются в AAC при отправке на iPod, чтобы сэкономить место. Песни с таким или меньшим битрейтом и ваша медиатека на Mac не изменяются. Конвертация занимает больше времени.";
-"device.clear.title" = "Очистить этот iPod?";
-"device.clear.confirm" = "Очистить iPod";
-"device.clear.message" = "С iPod будут удалены все песни и все обложки. Ваша медиатека на Mac не изменится. Автоматическая синхронизация будет отключена.";
-"device.clear.button" = "Очистить iPod…";
-"device.clear.help" = "Удаляет все песни с iPod.";
+"sync.confirm.title" = "Синхронизировать iPod?";
+"sync.done" = "Синхронизация завершена";
+"sync.dragHere" = "Добавьте песни из медиатеки,\nчтобы синхронизировать их с этим iPod.";
+"sync.ejecting" = "Завершение…";
+"sync.failed" = "Сбой синхронизации";
+"sync.progress" = "%d из %d";
+"sync.sync" = "Синхронизировать";
+"sync.syncing" = "Синхронизация…";
+"sync.syncNow" = "Синхронизировать";
+"sync.writing" = "Запись базы данных…";
 
-/* Duplicate finder */
-"menu.showDuplicates" = "Показать дубликаты…";
-"duplicates.title" = "Повторяющиеся песни";
-"duplicates.found" = "Групп дубликатов: %d";
-"duplicates.finding" = "Поиск дубликатов…";
-"duplicates.none" = "Дубликаты не найдены.";
-"duplicates.showInFinder" = "Показать в Finder";
-"duplicates.moveToTrash" = "Переместить в Корзину";
-"duplicates.confirmTitle" = "Переместить «%@» в Корзину?";
-"duplicates.confirmMessage" = "Файл будет перемещён в Корзину. Остальные копии не затрагиваются.";
-"duplicates.failed" = "Не удалось переместить файл в Корзину.";
-"duplicates.done" = "Готово";
-"duplicates.cancel" = "Отменить";
+// MARK: - toolbar
+"toolbar.importMusic" = "Импортировать музыку";
+"toolbar.search" = "Поиск";
 
-/* Video library */
-"Change…" = "Изменить…";
-"Choose" = "Выбрать";
-"Choose Folder…" = "Выбрать папку…";
-"Choose the folder that contains your movies and TV shows." = "Выберите папку с вашими фильмами и ТВ-программами.";
-"Date Added" = "Дата добавления";
-"Episode" = "Серия";
-"Name" = "Название";
-"No Movies" = "Нет фильмов";
-"No TV Shows" = "Нет ТВ-программ";
-"No Video Folder" = "Нет папки с видео";
-"Play" = "Воспроизвести";
-"device.tab.videos" = "Видео";
-"Add Videos…" = "Добавить видео…";
-"Remove the selected videos?" = "Удалить выбранные видео?";
-"The videos are deleted from the iPod. Your copies on this Mac are not touched." = "Видео будут удалены с iPod. Копии на этом Mac не изменятся.";
-"This iPod plays video up to %lld×%lld. Videos that don't fit are converted while they are copied, which can take a while." = "Этот iPod воспроизводит видео до %lld×%lld. Видео, которые не подходят, преобразуются при копировании, что может занять некоторое время.";
-"No videos are on this iPod." = "На этом iPod нет видео.";
-"Add Videos to iPod" = "Добавить видео на iPod";
-"Your video library is empty. Choose a video folder first." = "Видеотека пуста. Сначала выберите папку с видео.";
+// MARK: - video
 "video.sync.unsupported" = "Этот iPod не может воспроизводить видео.";
-"Remove Download" = "Удалить загрузку";
-"The download failed" = "Не удалось загрузить";
-"Mark as Played" = "Отметить как прослушанное";
-"Mark as Unplayed" = "Отметить как непрослушанное";
-"Enter an http or https address." = "Введите адрес http или https.";
-"The feed couldn't be loaded." = "Не удалось загрузить ленту.";
-"Refresh" = "Обновить";
-"Copy Feed URL" = "Скопировать URL-адрес ленты";
-"Unsubscribe" = "Отписаться";
-"No Episodes" = "Нет выпусков";
-"Select a podcast to see its episodes." = "Выберите подкаст, чтобы просмотреть его выпуски.";
-"Title" = "Название";
-"Date" = "Дата";
-"No Podcasts" = "Подкастов нет";
-"Search for a podcast, or paste its feed URL." = "Найдите подкаст или вставьте URL его ленты.";
-"Add Podcast…" = "Добавить подкаст…";
-"%lld podcasts" = "Подкастов: %lld";
-"Add Podcast" = "Добавить подкаст";
-"Search or Feed URL" = "Поиск или URL ленты";
-"Subscribed" = "Подписано";
-"Subscribe" = "Подписаться";
-"Done" = "Готово";
-"No podcasts were found." = "Подкастов не найдено.";
-"The stream was unable to play" = "Не удалось воспроизвести трансляцию";
-"Stream URL" = "URL потока";
-"Edit…" = "Редактировать…";
-"Copy URL" = "Скопировать URL";
-"No Radio Stations" = "Нет радиостанций";
-"Add a stream URL, or import a text file with one URL per line." = "Добавьте URL-адрес потока или импортируйте текстовый файл, в котором каждый URL-адрес указан в отдельной строке.";
-"Add Station…" = "Добавить станцию…";
-"Import from File…" = "Импорт из файла…";
-"%lld stations" = "%lld станций";
-"Imported %lld stations." = "Импортировано %lld станций.";
-"No new stations were found in that file." = "В этом файле не было найдено ни одной новой станции.";
-"That file can't be read." = "Этот файл не удается прочитать.";
-"Add Station" = "Добавить станцию";
-"Edit Station" = "Изменить станцию";
-"Station Name" = "Название станции";
-"Enter an http or https address that isn't already saved." = "Введите адрес http или https, который ещё не сохранён.";
-"OK" = "OK";
-"This book can't be opened." = "Эту книгу нельзя открыть.";
-"Light" = "Светлая";
-"Sepia" = "Сепия";
-"Dark" = "Тёмная";
-"Previous Chapter" = "Предыдущая глава";
-"Next Chapter" = "Следующая глава";
-"Table of Contents" = "Содержание";
-"Smaller Text" = "Уменьшить размер текста";
-"Larger Text" = "Увеличить размер текста";
-"Reading Theme" = "Тема чтения";
-"No Book Folder" = "Папка с книгами не выбрана";
-"Choose the folder that contains your books." = "Выберите папку, в которой находятся ваши книги.";
-"No Books" = "Книг нет";
-"ClassicTunes opens EPUB and PDF books." = "ClassicTunes открывает книги в форматах EPUB и PDF.";
-"Author" = "Автор";
-"File Format" = "Формат файла";
-"Open" = "Открыть";
-"%lld books" = "%lld книг";
-"Book Folder" = "Папка с книгами";
-"Rescan Books Now" = "Повторно отсканировать книги сейчас";
-"Get Info…" = "Посмотреть информацию…";
-"Type" = "Тип";
-"Movie" = "Фильм";
-"TV Show" = "Телепередача";
-"Save" = "Сохранить";
-"Revert" = "Вернуть";
-"Edits are not saved to the file due to file format." = "Изменения не сохраняются в файле из-за особенностей его формата.";
-"ClassicTunes plays MP4, M4V, MOV, MKV, AVI, WebM and other common video formats." = "ClassicTunes поддерживает воспроизведение файлов в форматах MP4, M4V, MOV, MKV, AVI, WebM и других распространенных видеоформатах.";
-"Pause" = "Пауза";
-"Audio Track" = "Звуковая дорожка";
-"Subtitles" = "Субтитры";
-"Volume" = "Громкость";
-"Rescan" = "Пересканировать";
-"Rescan Videos Now" = "Пересканировать видео";
-"Season" = "Сезон";
-"Show" = "Программа";
-"Show in Finder" = "Показать в Finder";
-"Size" = "Размер";
-"Time" = "Время";
-"Video Folder" = "Папка с видео";
-"Year" = "Год";
-"%lld episodes" = "Серий: %lld";
-"%lld movies" = "Фильмов: %lld";
 
-/* Games */
-"Choose the folder that contains the click wheel games." = "Выберите папку с играми для Click Wheel.";
-"Remove the selected games?" = "Удалить выбранные игры?";
-"Remove" = "Удалить";
-"Saved progress and high scores for these games are removed too." = "Сохранённый прогресс и рекорды этих игр тоже будут удалены.";
-"Download the game collection?" = "Загрузить коллекцию игр?";
-"Download" = "Загрузить";
-"About 1.8 GB is downloaded from GitHub and unpacked on this Mac. It needs about 6 GB of free space while it runs." = "С GitHub будет загружено около 1,8 ГБ, и архив будет распакован на этом Mac. Во время работы потребуется около 6 ГБ свободного места.";
-"ClassicTunes needs access to the iPod to manage its games." = "ClassicTunes нужен доступ к iPod, чтобы управлять его играми.";
-"Grant Access…" = "Предоставить доступ…";
-"On this iPod" = "На этом iPod";
-"Remove…" = "Удалить…";
-"This iPod has no game authorization file, so games copied to it won't launch. ClassicTunes can't create one." = "На этом iPod нет файла авторизации игр, поэтому скопированные игры не запустятся. ClassicTunes не может его создать.";
-"This iPod has no game authorization file, so games copied to it won't launch until one is installed." = "На этом iPod отсутствует файл авторизации игр, поэтому скопированные на него игры не запустятся, пока такой файл не будет установлен.";
-"Choose Authorization File…" = "Выбрать файл авторизации…";
-"Choose a game authorization file (IC-Info.sidb)." = "Выберите файл авторизации игры (IC-Info.sidb).";
-"The selected game authorization file has an invalid size." = "Размер выбранного файла авторизации игры не соответствует требованиям.";
-"The selected game authorization file failed verification." = "Файл авторизации выбранной игры не прошел проверку.";
-"The source game authorization GUID is invalid." = "GUID авторизации исходной игры неверный.";
-"No games are installed." = "Игры не установлены.";
-"Available games" = "Доступные игры";
-"Search" = "Поиск";
-"Download Collection…" = "Загрузить коллекцию…";
-"From %@" = "Из «%@»";
-"Select None" = "Снять выбор";
-"Select All" = "Выбрать все";
-"Add to iPod" = "Добавить на iPod";
-"No games to add from this folder." = "В этой папке нет игр для добавления.";
-"Download the game collection, or choose a folder that already contains it." = "Загрузите коллекцию игр или выберите папку, в которой она уже есть.";
-"Downloading %lld%%" = "Загрузка %lld%%";
-"Cancel" = "Отменить";
-"Verifying…" = "Проверка…";
-"Unpacking…" = "Распаковка…";
-"Downloaded collection" = "Загруженная коллекция";
-"%@ is already on this iPod." = "«%@» уже есть на этом iPod.";
-"The folder for %@ already exists on this iPod." = "Папка «%@» уже существует на этом iPod.";
-"%@ has an invalid folder name." = "У «%@» недопустимое имя папки.";
-"The copy of %@ is incomplete." = "Копия «%@» неполная.";
-"These games need %@ but the iPod has %@ free." = "Этим играм нужно %@, но на iPod свободно %@.";
-"The game collection needs about %@ of free space on this Mac." = "Для коллекции игр нужно около %@ свободного места на этом Mac.";
-"The downloaded game archive failed verification." = "Загруженный архив игр не прошёл проверку.";
-"The game archive didn't contain the expected folders." = "В архиве игр нет ожидаемых папок.";
-"Unpacking the game archive failed. %@" = "Не удалось распаковать архив игр. %@";
-"Untrusted game download address." = "Ненадёжный адрес загрузки игр.";
-"The download server returned an error." = "Сервер загрузки вернул ошибку.";
-"device.tab.games" = "Игры";
-"device.games" = "Игры";
-"device.tab.playlists" = "Плейлисты";
-"Songs" = "Песни";
-"No playlists are on this iPod." = "На этом iPod нет плейлистов.";
-"Mac Playlists" = "Плейлисты на Mac";
-"Checked playlists are copied to this iPod when you sync. A playlist you remove from the iPod is unchecked here, so the next sync does not bring it back." = "При синхронизации отмеченные плейлисты копируются на этот iPod. Плейлист, удаленный с iPod, здесь снимается с отметки, поэтому при следующей синхронизации он не будет восстановлен.";
-"You have no playlists on this Mac." = "На этом Mac у вас нет плейлистов.";
-"Remove the selected playlists?" = "Удалить выбранные плейлисты?";
-"The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "Плейлисты удаляются с iPod. Песни остаются на iPod, а ваши плейлисты на этом Mac остаются без изменений.";
-"The episode was unable to play" = "Не удалось воспроизвести выпуск";
+// MARK: - videos
+"videos.chooseFolder.hint" = "Выберите папку с вашими фильмами и ТВ-программами.";
+"videos.episodeCount %lld" = "Серий: %lld";
+"videos.folder" = "Папка с видео";
+"videos.formatsNote" = "ClassicTunes поддерживает воспроизведение файлов в форматах MP4, M4V, MOV, MKV, AVI, WebM и других распространенных видеоформатах.";
+"videos.movieCount %lld" = "Фильмов: %lld";
+"videos.noMovies" = "Нет фильмов";
+"videos.noTvShows" = "Нет ТВ-программ";
+"videos.noVideoFolder" = "Нет папки с видео";
+"videos.rescanNow" = "Пересканировать видео";
 
-"device.tab.podcasts" = "Подкасты";
-"Add Episodes…" = "Добавить эпизоды…";
-"No podcast episodes are on this iPod." = "На этом iPod нет ни одного эпизода подкаста.";
-"Remove the selected episodes?" = "Удалить выбранные эпизоды?";
-"The episodes are deleted from the iPod. Your downloads on this Mac are not touched." = "Эпизоды удаляются с iPod. Ваши загруженные файлы на этом Mac остаются нетронутыми.";
-"Add Episodes to iPod" = "Добавить эпизоды на iPod";
-"No downloaded episodes are waiting. Download episodes in Podcasts first." = "Скачанных эпизодов нет. Сначала загрузите эпизоды в «Подкастах».";
+// MARK: - visualizer
+"visualizer.accessibility.label" = "Аудиовизуализатор";
+"visualizer.hint.bass" = "Ударные и бас";
+"visualizer.hint.mid" = "Вокал и гитары";
+"visualizer.hint.treble" = "Тарелки и хай-хэт";
+"visualizer.label.bass" = "Бас";
+"visualizer.label.beat" = "БИТ";
+"visualizer.label.highPitch" = "Высокие звуки";
+"visualizer.label.lowPitch" = "Низкие звуки";
+"visualizer.label.mid" = "Середина";
+"visualizer.label.now" = "Сейчас";
+"visualizer.label.treble" = "Верхи";
+"visualizer.style.analyzerBars" = "Столбцы анализатора";
+"visualizer.style.classic" = "Классический";
+"visualizer.style.frequencyMeters" = "Бас / Середина / Верхи";
+"visualizer.style.jelly" = "Желе";
+"visualizer.style.kaleidoscope" = "Калейдоскоп";
+"visualizer.style.oscilloscope" = "Осциллограф";
+"visualizer.style.particles" = "Частицы";
+"visualizer.style.rhythmPulse" = "Ритмический пульс";
+"visualizer.style.spectrogram" = "Спектрограмма";
+"visualizer.style.spectrum" = "Спектр";
+"visualizer.style.tunnel" = "Туннель";

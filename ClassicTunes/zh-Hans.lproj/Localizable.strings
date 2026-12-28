@@ -1,649 +1,697 @@
 // ClassicTunes – Localizable.strings  (Chinese Simplified – 简体中文)
 
-// MARK: - Sidebar sections
-"sidebar.library"             = "媒体库";
-"sidebar.store"               = "商店";
-"sidebar.playlists"           = "播放列表";
-"sidebar.devices"             = "设备";
+// MARK: - a11y
+"a11y.albumPosition" = "专辑位置";
+"a11y.back10" = "后退 10 秒";
+"a11y.close" = "关闭";
+"a11y.collapsed" = "已折叠";
+"a11y.downloaded" = "已下载";
+"a11y.downloading" = "正在下载";
+"a11y.expanded" = "已展开";
+"a11y.forward10" = "快进 10 秒";
+"a11y.hideArtwork" = "隐藏专辑封面";
+"a11y.moveDown" = "下移";
+"a11y.moveUp" = "上移";
+"a11y.next" = "下一首";
+"a11y.nowPlaying" = "正在播放";
+"a11y.pause" = "暂停";
+"a11y.percent %lld" = "百分之 %lld";
+"a11y.play" = "播放";
+"a11y.position" = "播放位置";
+"a11y.positionOf %lld %lld" = "第 %lld 个，共 %lld 个";
+"a11y.previous" = "上一首";
+"a11y.removeFromIPod" = "从 iPod 中删除";
+"a11y.removeFromList" = "从列表中移除";
+"a11y.removeRule" = "删除规则";
+"a11y.repeat" = "重复";
+"a11y.repeat.all" = "全部";
+"a11y.repeat.off" = "关闭";
+"a11y.repeat.one" = "单曲";
+"a11y.seconds %lld" = "%lld 秒";
+"a11y.showArtwork" = "显示专辑封面";
+"a11y.shuffle" = "随机播放";
+"a11y.stop" = "停止";
+"a11y.unplayed" = "未播放";
+"a11y.view.coverflow" = "封面流";
+"a11y.view.grid" = "专辑网格";
+"a11y.view.list" = "列表视图";
 
-// MARK: - Sidebar items
-"sidebar.music"               = "音乐";
-"sidebar.movies"              = "电影";
-"sidebar.tvShows"             = "电视节目";
-"sidebar.podcasts"            = "播客";
-"sidebar.books"               = "图书";
-"sidebar.radio"               = "广播";
-"sidebar.iTunesStore"         = "Tunes Store";
-"sidebar.newPlaylist"         = "新建播放列表";
+// MARK: - albumDetail
+"albumDetail.songs" = "%lld 首歌曲";
 
-// MARK: - Unavailable alert
-"alert.comingSoon.title"      = "不可用";
-"alert.comingSoon.message"    = "%@不可用。";
-"alert.ok"                    = "确定";
+// MARK: - alert
+"alert.comingSoon.message" = "%@不可用。";
+"alert.comingSoon.title" = "不可用";
+"alert.ok" = "确定";
 
-// MARK: - Top toolbar
-"toolbar.importMusic"         = "导入音乐";
-"toolbar.search"              = "搜索";
+// MARK: - app
+"app.theDownloadedGameArchiveFailed" = "下载的游戏压缩包未通过验证。";
+"app.theDownloadServerReturnedAn" = "下载服务器返回了错误。";
+"app.theGameArchiveDidnT" = "游戏压缩包中没有预期的文件夹。";
+"app.theSelectedGameAuthorizationFile" = "所选游戏的授权文件大小无效。";
+"app.theSelectedGameAuthorizationFile2" = "所选游戏的授权文件验证失败。";
+"app.theSourceGameAuthorizationGuid" = "源游戏的授权 GUID 无效。";
+"app.untrustedGameDownloadAddress" = "游戏下载地址不可信。";
 
-// MARK: - Bottom bar
-"bottomBar.lyrics"            = "歌词";
-"bottomBar.upNext"            = "即将播放";
-"bottomBar.importM3U"         = "导入 M3U";
-"bottomBar.exportM3U"         = "导出 M3U";
+// MARK: - artwork
+"artwork.changePhoto" = "更改照片…";
+"artwork.help" = "点按以设置自定义播放列表封面";
+"artwork.removeCustomPhoto" = "移除自定义照片";
 
-// MARK: - Song list column headers
-"column.title"                = "标题";
-"column.artist"               = "艺人";
-"column.album"                = "专辑";
-"column.genre"                = "风格";
-"column.time"                 = "时间";
-"column.track"                = "音轨号";
-"column.disc"                 = "光盘号";
-"column.year"                 = "年份";
-"column.composer"             = "作曲者";
-"column.plays"                = "播放次数";
-"column.comment"              = "注释";
+// MARK: - books
+"books.chooseFolder.hint" = "请选择包含您书籍的文件夹。";
+"books.classictunesOpensEpubAndPdf" = "ClassicTunes 支持打开 EPUB 和 PDF 格式的电子书。";
+"books.count %lld" = "%lld 本书";
+"books.editsNotSaved" = "由于文件格式的限制，所做的修改不会保存到文件中。";
+"books.folder" = "图书文件夹";
+"books.largerText" = "放大文字";
+"books.nextChapter" = "下一章";
+"books.noBookFolder" = "没有图书文件夹";
+"books.noBooks" = "没有书";
+"books.previousChapter" = "上一章";
+"books.readingTheme" = "阅读主题";
+"books.rescanNow" = "立即重新扫描书籍";
+"books.smallerText" = "缩小文字";
+"books.tableOfContents" = "目录";
+"books.thisBookCanTBe" = "这本书打不开。";
 
-// MARK: - Song row context menu
-"contextMenu.playNext"        = "下一首播放";
-"contextMenu.addToPlaylist"   = "添加到播放列表";
-"contextMenu.findMusicVideo"  = "查找音乐视频";
-"contextMenu.resetColumns"    = "重置列";
-"contextMenu.songInfo"        = "歌曲信息…";
+// MARK: - bottomBar
+"bottomBar.artworkToggle.help" = "显示或隐藏专辑封面";
+"bottomBar.exportM3U" = "导出 M3U";
+"bottomBar.importM3U" = "导入 M3U";
+"bottomBar.lyrics" = "歌词";
+"bottomBar.upNext" = "即将播放";
+"bottomBar.visualizer" = "可视化效果";
 
-// MARK: - Song Info sheet
-"songInfo.tab.summary"        = "摘要";
-"songInfo.tab.info"           = "信息";
-"songInfo.tab.lyrics"         = "歌词";
-"songInfo.tab.artwork"        = "插图";
-"songInfo.name"               = "名称";
-"songInfo.artist"             = "艺人";
-"songInfo.album"              = "专辑";
-"songInfo.year"               = "年份";
-"songInfo.trackNumber"        = "音轨号";
-"songInfo.discNumber"         = "光盘号";
-"songInfo.composer"           = "作曲者";
-"songInfo.comments"           = "注释";
-"songInfo.genre"              = "风格";
-"songInfo.albumArtist"        = "专辑艺人";
-"songInfo.grouping"           = "分组";
-"songInfo.bpm"                = "BPM";
-"songInfo.compilation"        = "合辑的一部分";
-"songInfo.kind"               = "种类";
-"songInfo.size"               = "大小";
-"songInfo.bitRate"            = "比特率";
-"songInfo.sampleRate"         = "采样率";
-"songInfo.channels"           = "声道";
-"songInfo.dateModified"       = "修改日期";
-"songInfo.plays"              = "播放次数";
-"songInfo.lastPlayed"         = "上次播放时间";
-"songInfo.where"              = "位置";
-"songInfo.cancel"             = "取消";
-"songInfo.save"               = "确定";
-"songInfo.saveFailed"         = "无法存储更改";
-"songInfo.unsupportedFormat"  = "此文件格式的标签更改会保存在 ClassicTunes 中，但不会写回文件。";
-"songInfo.artwork.choose"     = "选择插图…";
-"songInfo.artwork.remove"     = "移除插图";
-"songInfo.artwork.empty"      = "将图片拖到此处，或选择文件";
-"songInfo.mono"               = "单声道";
-"songInfo.stereo"             = "立体声";
-"songInfo.channelCount"       = "%d 声道";
-"songInfo.kind.aac"           = "AAC 音频文件";
-"songInfo.kind.mp3"           = "MPEG 音频文件";
-"songInfo.kind.wav"           = "WAV 音频文件";
-"songInfo.kind.flac"          = "FLAC 音频文件";
-"songInfo.kind.other"         = "音频文件";
+// MARK: - column
+"column.album" = "专辑";
+"column.artist" = "艺人";
+"column.comment" = "注释";
+"column.composer" = "作曲者";
+"column.disc" = "光盘号";
+"column.genre" = "风格";
+"column.plays" = "播放次数";
+"column.time" = "时间";
+"column.title" = "标题";
+"column.track" = "音轨号";
+"column.year" = "年份";
 
-// MARK: - Playlist header
-"playlistHeader.play"         = "播放";
-"playlistHeader.shuffle"      = "随机播放";
-"playlistHeader.songCount"    = "%lld 首歌曲";
-"playlistHeader.songCountPlural" = "%lld 首歌曲";
+// MARK: - common
+"common.addToIpod" = "添加到 iPod";
+"common.audioTrack" = "音频轨道";
+"common.author" = "作者";
+"common.cancel" = "取消";
+"common.change" = "更改…";
+"common.choose" = "选取";
+"common.chooseFolder" = "选取文件夹…";
+"common.copyUrl" = "复制网址";
+"common.dark" = "深色";
+"common.date" = "日期";
+"common.dateAdded" = "添加日期";
+"common.done" = "完成";
+"common.download" = "下载";
+"common.edit" = "编辑…";
+"common.episode" = "剧集";
+"common.fileFormat" = "文件格式";
+"common.getInfo" = "查看信息…";
+"common.light" = "浅色";
+"common.movie" = "电影";
+"common.name" = "名称";
+"common.ok" = "好";
+"common.onThisIpod" = "此 iPod 上";
+"common.open" = "打开";
+"common.pause" = "暂停";
+"common.play" = "播放";
+"common.refresh" = "刷新";
+"common.remove" = "移除";
+"common.removeEllipsis" = "移除…";
+"common.rescan" = "重新扫描";
+"common.revert" = "撤销";
+"common.save" = "保存";
+"common.search" = "搜索";
+"common.season" = "季";
+"common.selectAll" = "全选";
+"common.selectNone" = "全部取消选择";
+"common.sepia" = "棕褐色";
+"common.show" = "节目";
+"common.showInFinder" = "在 Finder 中显示";
+"common.size" = "大小";
+"common.songs" = "歌曲";
+"common.streamUrl" = "流媒体网址";
+"common.subscribe" = "订阅";
+"common.subscribed" = "已订阅";
+"common.subtitles" = "字幕";
+"common.time" = "时间";
+"common.title" = "标题";
+"common.tvShow" = "电视节目";
+"common.type" = "类型";
+"common.unsubscribe" = "取消订阅";
+"common.volume" = "音量";
+"common.year" = "年份";
+
+// MARK: - contextMenu
+"contextMenu.addToPlaylist" = "添加到播放列表";
+"contextMenu.findMusicVideo" = "查找音乐视频";
+"contextMenu.playNext" = "下一首播放";
+"contextMenu.resetColumns" = "重置列";
+"contextMenu.songInfo" = "歌曲信息…";
+
+// MARK: - coverFlow
+"coverFlow.albumSongs" = "专辑歌曲";
+"coverFlow.allSongs" = "所有歌曲";
+
+// MARK: - device
+"device.addAll" = "全部添加";
+"device.audio" = "音频";
+"device.autoActive" = "整个资料库（%d 首歌曲）会保留在此 iPod 上。";
+"device.available" = "可用 %@";
+"device.bitrate.help" = "编码速率高于此值的歌曲在传输到 iPod 的过程中会重新编码为 AAC 格式，以节省空间。";
+"device.bitrate.off" = "不转换";
+"device.capacity" = "容量";
+"device.clear" = "清除";
+"device.clear.button" = "清除 iPod…";
+"device.clear.confirm" = "清除 iPod";
+"device.clear.help" = "移除 iPod 上的所有歌曲。";
+"device.clear.message" = "iPod 中的所有歌曲和封面图片都将被移除，并且自动同步将被关闭。";
+"device.clear.title" = "要清除这台 iPod 吗？";
+"device.col.artist" = "艺人";
+"device.col.name" = "名称";
+"device.col.time" = "时长";
+"device.eject" = "弹出 iPod";
+"device.empty" = "此 iPod 上没有歌曲。";
+"device.free" = "可用";
+"device.games" = "游戏";
+"device.games.about18GbIs" = "将下载并解压约 1.8 GB 的文件。需要约 6 GB 的可用空间。";
+"device.games.alreadyOnIpod %@" = "“%@”已在此 iPod 上。";
+"device.games.availableGames" = "可用游戏";
+"device.games.chooseAGameAuthorizationFile" = "选择一个游戏授权文件（IC-Info.sidb）。";
+"device.games.chooseAuthorizationFile" = "选择授权文件…";
+"device.games.chooseFolder.hint" = "请选择包含点按式转盘游戏的文件夹。";
+"device.games.classictunesNeedsAccessToThe" = "ClassicTunes 需要访问 iPod 才能管理其中的游戏。";
+"device.games.downloadCollection" = "下载合集…";
+"device.games.downloadedCollection" = "已下载的合集";
+"device.games.downloading %lld" = "正在下载 %lld%%";
+"device.games.downloadTheGameCollection" = "下载游戏合集？";
+"device.games.downloadTheGameCollectionOr" = "请下载游戏合集，或选择已包含合集的文件夹。";
+"device.games.folderExists %@" = "“%@”的文件夹已存在于此 iPod 上。";
+"device.games.fromSource %@" = "来自“%@”";
+"device.games.grantAccess" = "授予访问权限…";
+"device.games.incompleteCopy %@" = "%@的副本不完整。";
+"device.games.invalidFolderName %@" = "“%@”的文件夹名称无效。";
+"device.games.needSpace %@" = "游戏合集需要此 Mac 上约 %@ 的可用空间。";
+"device.games.noGamesAreInstalled" = "未安装任何游戏。";
+"device.games.noGamesToAddFrom" = "此文件夹中没有可添加的游戏。";
+"device.games.notEnoughSpace %@ %@" = "这些游戏需要 %@，但 iPod 仅有 %@ 可用。";
+"device.games.removeTheSelectedGames" = "移除所选游戏？";
+"device.games.savedProgressAndHighScores" = "这些游戏的存档进度和最高分也将被清除。";
+"device.games.thisIpodHasNoGame" = "此款 iPod 没有游戏授权文件，需要提供该文件才能运行游戏。";
+"device.games.unpackFailed %@" = "解压游戏压缩包失败。%@";
+"device.games.unpacking" = "正在解压…";
+"device.games.verifying" = "正在验证…";
+"device.info.capacity" = "容量：";
+"device.info.model" = "型号：";
+"device.info.name" = "名称：";
+"device.info.serial" = "序列号：";
+"device.info.software" = "软件版本：";
+"device.info.songs" = "歌曲：";
+"device.info.videos" = "视频：";
+"device.loading" = "正在载入歌曲…";
+"device.mode.add" = "添加所选歌曲";
+"device.mode.add.help" = "iPod 上已有的歌曲会保留。";
+"device.mode.mirror" = "使 iPod 与所选歌曲一致";
+"device.mode.mirror.help" = "未列入“音乐”列表的歌曲将被移除。";
+"device.onIPod" = "iPod 上";
+"device.options.auto" = "自动同步整个音乐资料库";
+"device.options.auto.help" = "将资料库中的每首歌曲都保留在 iPod 上，并在添加、修改或删除歌曲时自动更新。";
+"device.options.bitrate" = "将较高比特率的歌曲转换为：";
+"device.options.syncMode" = "同步时：";
+"device.other" = "其他";
+"device.playlists.checkedPlaylistsAreCopiedTo" = "选定的播放列表将同步到 iPod 上。";
+"device.playlists.macPlaylists" = "Mac 播放列表";
+"device.playlists.noPlaylistsAreOnThis" = "此iPod上没有播放列表。";
+"device.playlists.removeTheSelectedPlaylists" = "删除所选播放列表吗？";
+"device.playlists.thePlaylistsAreDeletedFrom" = "播放列表已从 iPod 中删除。歌曲仍保留在 iPod 中，且您在这台 Mac 上的播放列表不会受到影响。";
+"device.playlists.youHaveNoPlaylistsOn" = "您在这台 Mac 上没有播放列表。";
+"device.podcasts.addEpisodes" = "添加剧集…";
+"device.podcasts.addEpisodesToIpod" = "将剧集添加到 iPod";
+"device.podcasts.noDownloadedEpisodesAreWaiting" = "没有已下载的剧集。请先在“播客”应用中下载剧集。";
+"device.podcasts.noPodcastEpisodesAreOn" = "此 iPod 中没有播客节目。";
+"device.podcasts.removeTheSelectedEpisodes" = "要删除所选剧集吗？";
+"device.podcasts.theEpisodesAreDeletedFrom" = "这些剧集将从 iPod 中删除。";
+"device.section.ipod" = "iPod";
+"device.section.options" = "选项";
+"device.tab.games" = "游戏";
+"device.tab.music" = "音乐";
+"device.tab.playlists" = "播放列表";
+"device.tab.podcasts" = "播客";
+"device.tab.summary" = "摘要";
+"device.tab.videos" = "视频";
+"device.toSync" = "待同步歌曲";
+"device.trackCount" = "iPod 上共有 %d 首歌曲";
+"device.video" = "视频";
+"device.videos.addVideos" = "添加视频…";
+"device.videos.addVideosToIpod" = "将视频添加到 iPod";
+"device.videos.limitsNote %lld %lld" = "此 iPod 可播放最高 %lld×%lld 的视频。不符合要求的视频会在拷贝时进行转换，可能需要一些时间。";
+"device.videos.noVideosAreOnThis" = "此 iPod 上没有视频。";
+"device.videos.removeTheSelectedVideos" = "要移除所选视频吗？";
+"device.videos.theVideosAreDeletedFrom" = "视频将从 iPod 中删除。此 Mac 上的副本不受影响。";
+"device.videos.yourVideoLibraryIsEmpty" = "视频资料库为空。请先选择一个视频文件夹。";
+
+// MARK: - duplicates
+"duplicates.cancel" = "取消";
+"duplicates.confirmMessage" = "该文件将被移至“废纸篓”。其他副本将保留。";
+"duplicates.confirmTitle" = "要将“%@”移到废纸篓吗？";
+"duplicates.done" = "完成";
+"duplicates.failed" = "无法将文件移到废纸篓。";
+"duplicates.finding" = "正在查找重复项…";
+"duplicates.found" = "%d 组重复项";
+"duplicates.moveToTrash" = "移到废纸篓";
+"duplicates.none" = "未找到重复项。";
+"duplicates.showInFinder" = "在访达中显示";
+"duplicates.title" = "重复的歌曲";
+
+// MARK: - eject
+"eject.cancel" = "取消";
+"eject.confirm.message" = "弹出前请确保同步已完成。";
+"eject.confirm.title" = "弹出 iPod？";
+"eject.eject" = "弹出";
+
+// MARK: - equalizer
+"equalizer.custom" = "自定";
+"equalizer.enable" = "启用均衡器";
+"equalizer.hint" = "拖动滑块来调节其电平（-12 至 +12 dB）。";
+"equalizer.preset" = "预设";
+"equalizer.preset.bassBooster" = "低音增强";
+"equalizer.preset.bassReducer" = "低音减弱";
+"equalizer.preset.classical" = "古典";
+"equalizer.preset.electronic" = "电子";
+"equalizer.preset.flat" = "平坦";
+"equalizer.preset.pop" = "流行";
+"equalizer.preset.rock" = "摇滚";
+"equalizer.preset.trebleBooster" = "高音增强";
+"equalizer.preset.vocalBooster" = "人声增强";
+"equalizer.reset" = "重置";
+
+// MARK: - library
+"library.stats.one" = "%d 首歌曲，%.1f 小时，%.2f GB";
+"library.stats.other" = "%d 首歌曲，%.1f 小时，%.2f GB";
+
+// MARK: - lyrics
+"lyrics.errorMetadata" = "加载元数据时出错。";
+"lyrics.lrcUnreadable" = "找到了 .lrc 文件，但无法读取。";
+"lyrics.noOnline" = "在线上也未找到歌词。";
+"lyrics.title" = "歌词";
+"lyrics.tryingOnline" = "未找到歌词。正在在线搜索……";
+
+// MARK: - menu
+"menu.controls" = "控制";
+"menu.decreaseVolume" = "调低音量";
+"menu.deletePlaylist" = "删除播放列表";
+"menu.exportPlaylist" = "导出播放列表 (M3U)…";
+"menu.find" = "查找";
+"menu.getInfo" = "歌曲信息…";
+"menu.hideLyrics" = "隐藏歌词";
+"menu.hideUpNext" = "隐藏待播清单";
+"menu.hideVisualizer" = "隐藏可视化效果";
+"menu.importMusic" = "导入音乐文件夹…";
+"menu.importPlaylist" = "导入播放列表 (M3U)…";
+"menu.increaseVolume" = "调高音量";
+"menu.keyboardShortcuts" = "键盘快捷键…";
+"menu.mute" = "静音";
+"menu.newPlaylist" = "新建播放列表…";
+"menu.newSmartPlaylist" = "新建智能播放列表…";
+"menu.nextSong" = "下一首歌曲";
+"menu.pause" = "暂停";
+"menu.play" = "播放";
+"menu.playPause" = "播放 / 暂停";
+"menu.previousSong" = "上一首歌曲";
+"menu.repeat" = "切换重复播放模式";
+"menu.repeatAll" = "重复播放";
+"menu.repeatOff" = "关闭重复播放";
+"menu.repeatOne" = "单曲循环";
+"menu.showAsAlbums" = "以专辑方式";
+"menu.showAsCoverFlow" = "以 Cover Flow 方式";
+"menu.showAsList" = "以列表方式";
+"menu.showDuplicates" = "显示重复项…";
+"menu.showEqualizer" = "显示均衡器";
+"menu.showLyrics" = "显示歌词";
+"menu.showUpNext" = "显示待播清单";
+"menu.showVisualizer" = "显示可视化效果";
+"menu.shuffle" = "随机播放";
+"menu.switchToMiniPlayer" = "切换到迷你播放器";
+"menu.toggleLyrics" = "显示/隐藏歌词";
+"menu.toggleMute" = "静音 / 取消静音";
+"menu.toggleUpNext" = "显示/隐藏待播清单";
+"menu.toggleVisualizer" = "显示/隐藏可视化效果";
+"menu.unmute" = "取消静音";
+"menu.visualizerStyle" = "可视化效果样式";
+
+// MARK: - miniPlayer
+"miniPlayer.nothingQueued" = "队列为空";
+"miniPlayer.openIn" = "在迷你播放器中打开";
+"miniPlayer.upNext" = "即将播放";
+
+// MARK: - newPlaylist
+"newPlaylist.cancel" = "取消";
+"newPlaylist.create" = "创建";
+"newPlaylist.nameLabel" = "名称";
+"newPlaylist.namePlaceholder" = "播放列表名称";
+"newPlaylist.title" = "新建播放列表";
+"newPlaylist.type.regular" = "播放列表";
+"newPlaylist.type.smart" = "智能播放列表";
+
+// MARK: - panel
+"panel.choose" = "选择";
+
+// MARK: - picker
+"picker.cancel" = "取消";
+"picker.done" = "添加到同步列表";
+"picker.queued" = "已排队";
+"picker.selectAll" = "全选";
+"picker.selected" = "已选择 %d 首";
+
+// MARK: - playlist
+"playlist.system.classicalMusic" = "古典音乐";
+"playlist.system.nineties" = "90年代音乐";
+"playlist.system.recentlyAdded" = "最近添加";
+"playlist.system.recentlyPlayed" = "最近播放";
+"playlist.system.top25" = "播放最多的25首";
+
+// MARK: - playlistHeader
 "playlistHeader.durationHours" = "%lld 小时";
 "playlistHeader.durationHoursPlural" = "%lld 小时";
 "playlistHeader.durationMinutes" = "%lld 分钟";
 "playlistHeader.durationMinutesPlural" = "%lld 分钟";
+"playlistHeader.play" = "播放";
+"playlistHeader.shuffle" = "随机播放";
+"playlistHeader.songCount" = "%lld 首歌曲";
+"playlistHeader.songCountPlural" = "%lld 首歌曲";
 
-// MARK: - System playlists
-"playlist.system.recentlyPlayed"= "最近播放";
-"playlist.system.top25"       = "播放最多的25首";
-"playlist.system.recentlyAdded"= "最近添加";
-"playlist.system.classicalMusic"= "古典音乐";
-"playlist.system.nineties"    = "90年代音乐";
-
-// MARK: - Playlist artwork
-"artwork.changePhoto"         = "更改照片…";
-"artwork.removeCustomPhoto"   = "移除自定义照片";
-"artwork.help"                = "点按以设置自定义播放列表封面";
-
-// MARK: - New playlist sheet
-"newPlaylist.title"           = "新建播放列表";
-"newPlaylist.namePlaceholder" = "播放列表名称";
-"newPlaylist.nameLabel"       = "名称";
-"newPlaylist.cancel"          = "取消";
-"newPlaylist.create"          = "创建";
-
-// MARK: - Playlist selection sheet
-"playlistSelection.title"     = "添加到播放列表";
-"playlistSelection.message"   = "选择要将“%@”添加到的播放列表：";
-"playlistSelection.empty"     = "没有可用的播放列表";
-"playlistSelection.cancel"    = "取消";
+// MARK: - playlistSelection
+"playlistSelection.cancel" = "取消";
+"playlistSelection.empty" = "没有可用的播放列表";
+"playlistSelection.message" = "选择要将“%@”添加到的播放列表：";
 "playlistSelection.songCount" = "%lld 首歌曲";
+"playlistSelection.title" = "添加到播放列表";
 
-// MARK: - Settings
-"settings.appearance"         = "外观";
-"settings.appAppearance"      = "应用外观";
-"settings.system"             = "跟随系统";
-"settings.light"              = "浅色";
-"settings.dark"               = "深色";
-"settings.appearanceHelp.system" = "跟随系统外观。";
-"settings.appearanceHelp.light"  = "强制应用始终使用浅色外观。";
-"settings.appearanceHelp.dark"   = "强制应用始终使用深色外观。";
-"settings.themeColor"         = "主题颜色";
-"settings.themeColor.system"  = "系统强调色";
-"settings.themeColor.blue"    = "蓝色";
-"settings.themeColor.graphite" = "石墨色";
-"settings.themeColor.red"     = "红色";
-"settings.themeColor.orange"  = "橙色";
-"settings.themeColor.yellow"  = "黄色";
-"settings.themeColor.green"   = "绿色";
-"settings.themeColor.purple"  = "紫色";
-"settings.themeColor.pink"    = "粉色";
-"settings.albumGrid"          = "专辑网格";
+// MARK: - podcasts
+"podcasts.addPodcast" = "添加播客…";
+"podcasts.addPodcast2" = "添加播客";
+"podcasts.copyFeedUrl" = "复制订阅源网址";
+"podcasts.count %lld" = "%lld 个播客";
+"podcasts.downloadFailed" = "下载失败";
+"podcasts.enterAnHttpOrHttps" = "请输入一个 http 或 https 地址。";
+"podcasts.episodeFailed" = "无法播放该单集";
+"podcasts.markAsPlayed" = "标记为已播放";
+"podcasts.markAsUnplayed" = "标记为未播放";
+"podcasts.noEpisodes" = "暂无单集";
+"podcasts.noPodcasts" = "没有播客";
+"podcasts.noPodcastsWereFound" = "未找到任何播客。";
+"podcasts.removeDownload" = "移除下载";
+"podcasts.searchForAPodcastOr" = "搜索播客，或粘贴其订阅源网址。";
+"podcasts.searchOrFeedUrl" = "搜索或订阅源网址";
+"podcasts.selectAPodcastToSee" = "选择一个播客以查看其单集。";
+"podcasts.theFeedCouldnTBe" = "无法加载该订阅源。";
+
+// MARK: - queue
+"queue.dragHere" = "将歌曲拖到此处以加入队列";
+"queue.nextUp" = "即将播放";
+"queue.noSong" = "没有正在播放的歌曲";
+"queue.noUpcoming" = "没有待播歌曲";
+"queue.nowPlaying" = "正在播放";
+
+// MARK: - radio
+"radio.addAStreamUrlOr" = "添加一个流 URL，或导入一个文本文件（每行一个 URL）。";
+"radio.addStation" = "添加电台…";
+"radio.addStation2" = "添加电台";
+"radio.count %lld" = "%lld 个电台";
+"radio.editStation" = "编辑电台";
+"radio.enterAnHttpOrHttps" = "请输入一个尚未保存的 http 或 https 地址。";
+"radio.imported %lld" = "已导入 %lld 个电台。";
+"radio.importFromFile" = "从文件导入…";
+"radio.noNewStationsWereFound" = "在该文件中未找到新的电台。";
+"radio.noRadioStations" = "没有广播电台";
+"radio.stationName" = "电台名称";
+"radio.streamFailed" = "无法播放该流";
+"radio.thatFileCanTBe" = "无法读取该文件。";
+
+// MARK: - settings
+"settings.albumGrid" = "专辑网格";
 "settings.albumGrid.background" = "背景";
-"settings.albumGrid.note"     = "当应用处于深色外观时，无论此设置如何，专辑网格都将使用深色。";
-
-// MARK: - Settings tabs
-"settings.tab.general"        = "通用";
-"settings.tab.equalizer"      = "均衡器";
-"settings.tab.shortcuts"      = "快捷键";
-
-// MARK: - Equalizer
-"equalizer.enable"            = "启用均衡器";
-"equalizer.preset"            = "预设";
-"equalizer.custom"            = "自定";
-"equalizer.hint"              = "拖动滑块以调整该频段（-12 至 +12 dB）。";
-"equalizer.reset"             = "重置";
-"equalizer.preset.flat"       = "平坦";
-"equalizer.preset.bassBooster"= "低音增强";
-"equalizer.preset.bassReducer"= "低音减弱";
-"equalizer.preset.trebleBooster"= "高音增强";
-"equalizer.preset.vocalBooster"= "人声增强";
-"equalizer.preset.rock"       = "摇滚";
-"equalizer.preset.pop"        = "流行";
-"equalizer.preset.classical"  = "古典";
-"equalizer.preset.electronic" = "电子";
-
-// MARK: - Tunes Store
-"store.title"                 = "Tunes Store";
-"store.searchPlaceholder"     = "搜索歌曲、专辑、艺人、电影……";
-"store.searching"             = "正在搜索 Tunes Store……";
-"store.noResults.title"       = "未找到结果";
-"store.noResults.subtitle"    = "请尝试其他关键词或媒体类型";
-"store.welcome.title"         = "欢迎来到 Tunes Store";
-"store.welcome.subtitle"      = "搜索音乐、专辑、电影和电视节目";
-"store.media.music"           = "音乐";
-"store.media.movies"          = "电影";
-"store.media.tvShows"         = "电视节目";
-"store.media.books"          = "图书";
-"store.media.all"             = "全部";
-"store.free"                  = "免费";
-"store.preview"               = "试听";
-"store.stop"                  = "停止";
-"store.viewInStore"           = "在商店中查看";
-"store.media.label"           = "媒体";
-"store.unknown"               = "未知";
-
-// MARK: - Lyrics view
-"lyrics.title"                = "歌词";
-"lyrics.tryingOnline"         = "未找到歌词。正在在线搜索……";
-"lyrics.noOnline"             = "在线上也未找到歌词。";
-"lyrics.errorMetadata"        = "加载元数据时出错。";
-"lyrics.lrcUnreadable"        = "找到了 .lrc 文件，但无法读取。";
-
-// MARK: - Album grid / detail
-"albumDetail.songs"           = "%lld 首歌曲";
-
-// MARK: - Cover Flow
-"coverFlow.allSongs"          = "所有歌曲";
-"coverFlow.albumSongs"        = "专辑歌曲";
-
-// MARK: - Mini player
-"miniPlayer.openIn"           = "在迷你播放器中打开";
-"miniPlayer.upNext"           = "即将播放";
-"miniPlayer.nothingQueued"    = "队列为空";
-
-// MARK: - Menu commands
-"menu.deletePlaylist"         = "删除播放列表";
-"menu.newPlaylist"            = "新建播放列表…";
-"menu.importMusic"            = "导入音乐文件夹…";
-"menu.importPlaylist"         = "导入播放列表 (M3U)…";
-"menu.exportPlaylist"         = "导出播放列表 (M3U)…";
-"menu.getInfo"                = "歌曲信息…";
-"menu.find"                   = "查找";
-"menu.showAsList"             = "以列表方式";
-"menu.showAsAlbums"           = "以专辑方式";
-"menu.showAsCoverFlow"        = "以 Cover Flow 方式";
-"menu.showUpNext"             = "显示待播清单";
-"menu.hideUpNext"             = "隐藏待播清单";
-"menu.showLyrics"             = "显示歌词";
-"menu.hideLyrics"             = "隐藏歌词";
-"menu.switchToMiniPlayer"     = "切换到迷你播放器";
-"menu.showEqualizer"          = "显示均衡器";
-"menu.controls"               = "控制";
-"menu.play"                   = "播放";
-"menu.pause"                  = "暂停";
-"menu.nextSong"                = "下一首歌曲";
-"menu.previousSong"           = "上一首歌曲";
-"menu.increaseVolume"         = "调高音量";
-"menu.decreaseVolume"         = "调低音量";
-"menu.mute"                   = "静音";
-"menu.unmute"                 = "取消静音";
-"menu.shuffle"                = "随机播放";
-"menu.repeatAll"              = "重复播放";
-"menu.repeatOne"              = "单曲循环";
-"menu.repeatOff"              = "关闭重复播放";
-"menu.keyboardShortcuts"      = "键盘快捷键…";
-
-// MARK: - Keyboard shortcuts sheet
-"shortcuts.title"             = "键盘快捷键";
-"shortcuts.close"             = "关闭";
-"shortcuts.group.file"        = "文件";
-"shortcuts.group.edit"        = "编辑";
-"shortcuts.group.view"        = "显示";
-"shortcuts.group.controls"    = "控制";
-"shortcuts.resetHint"         = "修改上方的控制设置，或恢复为标准布局。";
-"shortcuts.resetDefaults"     = "恢复默认设置";
-"shortcuts.pressKeys"         = "请按下按键…";
-"menu.playPause"              = "播放 / 暂停";
-"menu.toggleUpNext"           = "显示/隐藏待播清单";
-"menu.toggleLyrics"           = "显示/隐藏歌词";
-"menu.toggleMute"             = "静音 / 取消静音";
-"menu.repeat"                 = "切换重复播放模式";
-
-// MARK: - Up Next queue
-"queue.nowPlaying"            = "正在播放";
-"queue.nextUp"                = "即将播放";
-"queue.noUpcoming"            = "没有待播歌曲";
-"queue.dragHere"              = "将歌曲拖到此处以加入队列";
-"queue.noSong"                = "没有正在播放的歌曲";
-
-// MARK: - iPod Syncing Details
-"device.eject"              = "弹出 iPod";
-"device.trackCount"         = "iPod 上共有 %d 首歌曲";
-"device.empty"              = "此 iPod 上没有歌曲。";
-"sync.addSongs"             = "添加歌曲…";
-"sync.dragHere"             = "从您的资料库中添加歌曲\n以同步到此 iPod。";
-"sync.syncNow"              = "同步";
-"sync.sync"                   = "同步";
-"sync.cancel"               = "取消";
-"sync.writing"              = "正在写入数据库…";
-"sync.ejecting"             = "正在完成…";
-"sync.done"                 = "同步完成";
-"sync.failed"               = "同步失败";
-"sync.chooseSongs"          = "选择要同步的歌曲";
-"sync.confirm.title"        = "同步 iPod？";
-"sync.confirm.message"      = "这将替换 iPod 上的所有 %d 首歌曲。是否继续？";
-"eject.confirm.title"       = "弹出 iPod？";
-"eject.confirm.message"     = "弹出前请确保同步已完成。";
-"eject.eject"               = "弹出";
-"eject.cancel"              = "取消";
-"picker.done"               = "添加到同步列表";
-"picker.cancel"             = "取消";
-"picker.queued"             = "已排队";
-"device.available"            = "可用 %@";
-"device.loading"              = "正在载入歌曲…";
-"sync.progress"               = "%d / %d";
-"picker.selected"             = "已选择 %d 首";
-"storage.music"               = "音乐：%@";
-"storage.free"                = "可用：%@";
-"storage.total"               = "总计：%@";
-"sync.access.message"         = "选择你的 iPod，以允许 ClassicTunes 向其同步音乐。";
-"sync.access.messageSync"     = "ClassicTunes 需要访问你的 iPod 才能同步音乐。";
-"sync.access.prompt"          = "授予访问权限";
-"sync.access.denied"          = "访问 iPod 被拒绝。";
-
-"settings.songList" = "歌曲列表";
-"settings.background.custom" = "自定";
-"settings.background.color" = "自定颜色";
+"settings.albumGrid.note" = "深色外观始终使用深色专辑网格。";
+"settings.appAppearance" = "应用外观";
+"settings.appearance" = "外观";
+"settings.appearanceHelp.dark" = "强制应用始终使用深色外观。";
+"settings.appearanceHelp.light" = "强制应用始终使用浅色外观。";
+"settings.appearanceHelp.system" = "跟随系统外观。";
 "settings.background.chooseImage" = "选择图片…";
+"settings.background.color" = "自定颜色";
+"settings.background.custom" = "自定";
 "settings.background.removeImage" = "移除图片";
 "settings.background.reset" = "重置";
 "settings.backgrounds" = "背景";
-"settings.library" = "资料库";
-"settings.library.folder" = "音乐文件夹";
-"settings.library.noFolder" = "未选择文件夹";
-"settings.library.change" = "更改…";
-"settings.library.rescan" = "立即重新扫描资料库";
-"settings.playback" = "播放";
-"settings.playback.resumeLast" = "启动时继续播放上次的歌曲";
-"settings.playback.pauseOnOutputChange" = "音频输出设备变化时暂停";
-"settings.playback.crossfade" = "歌曲淡入淡出";
-"settings.playback.stableVolume" = "稳定音量";
-"settings.playback.stableVolumeProgress" = "正在分析歌曲… %d / %d";
-"settings.playback.stableVolumeSummary" = "已调整 %d 首歌曲";
-"settings.playback.crossfadeHelp" = "切换歌曲时，两首歌会重叠 %d 秒。";
+"settings.dark" = "深色";
 "settings.data" = "数据与重置";
-"settings.data.revealPlaylists" = "在访达中显示播放列表";
+"settings.data.clear" = "清除";
 "settings.data.clearHistory" = "清除播放历史…";
 "settings.data.clearHistoryConfirm" = "清除所有播放历史？";
 "settings.data.clearHistoryMessage" = "播放次数、“最近播放”和“播放最多的25首”将被清空。此操作无法撤销。";
-"settings.data.clear" = "清除";
 "settings.data.resetAppearance" = "重置所有外观…";
 "settings.data.resetAppearanceConfirm" = "重置外观？";
 "settings.data.resetAppearanceMessage" = "外观模式、主题颜色和两个背景将恢复为默认设置。";
-"bottomBar.visualizer"        = "可视化效果";
-"menu.showVisualizer" = "显示可视化效果";
-"menu.hideVisualizer" = "隐藏可视化效果";
-"menu.visualizerStyle" = "可视化效果样式";
-"menu.toggleVisualizer" = "显示/隐藏可视化效果";
-"visualizer.style.classic" = "经典";
-"visualizer.style.spectrum" = "频谱";
-"visualizer.style.jelly" = "果冻";
-"visualizer.style.particles" = "粒子";
-"visualizer.style.analyzerBars" = "分析器条形";
-"visualizer.style.oscilloscope" = "示波器";
-"visualizer.style.kaleidoscope" = "万花筒";
-"visualizer.style.tunnel" = "隧道";
-"visualizer.style.rhythmPulse" = "节奏脉冲";
-"visualizer.style.frequencyMeters" = "低音 / 中音 / 高音";
-"visualizer.style.spectrogram" = "声谱图";
-"visualizer.label.bass" = "低音";
-"visualizer.label.mid" = "中音";
-"visualizer.label.treble" = "高音";
-"visualizer.hint.bass" = "鼓和贝斯";
-"visualizer.hint.mid" = "人声和吉他";
-"visualizer.hint.treble" = "镲片和踩镲";
-"visualizer.label.beat" = "节拍";
-"visualizer.label.highPitch" = "高音调";
-"visualizer.label.lowPitch" = "低音调";
-"visualizer.label.now" = "当前";
-"visualizer.accessibility.label" = "音频可视化效果";
+"settings.data.revealPlaylists" = "在访达中显示播放列表";
+"settings.library" = "资料库";
+"settings.library.change" = "更改…";
+"settings.library.folder" = "音乐文件夹";
+"settings.library.noFolder" = "未选择文件夹";
+"settings.library.rescan" = "立即重新扫描资料库";
+"settings.light" = "浅色";
+"settings.playback" = "播放";
+"settings.playback.crossfade" = "歌曲淡入淡出";
+"settings.playback.crossfadeHelp" = "切换歌曲时，两首歌会重叠 %d 秒。";
+"settings.playback.pauseOnOutputChange" = "音频输出设备变化时暂停";
+"settings.playback.resumeLast" = "启动时继续播放上次的歌曲";
+"settings.playback.stableVolume" = "稳定音量";
+"settings.playback.stableVolumeProgress" = "正在分析歌曲… %d / %d";
+"settings.playback.stableVolumeSummary" = "已调整 %d 首歌曲";
+"settings.songList" = "歌曲列表";
+"settings.system" = "跟随系统";
+"settings.tab.equalizer" = "均衡器";
+"settings.tab.general" = "通用";
+"settings.tab.shortcuts" = "快捷键";
+"settings.themeColor" = "主题颜色";
+"settings.themeColor.blue" = "蓝色";
+"settings.themeColor.graphite" = "石墨色";
+"settings.themeColor.green" = "绿色";
+"settings.themeColor.orange" = "橙色";
+"settings.themeColor.pink" = "粉色";
+"settings.themeColor.purple" = "紫色";
+"settings.themeColor.red" = "红色";
+"settings.themeColor.system" = "系统强调色";
+"settings.themeColor.yellow" = "黄色";
 
-// Smart Playlists
+// MARK: - shortcuts
+"shortcuts.close" = "关闭";
+"shortcuts.group.controls" = "控制";
+"shortcuts.group.edit" = "编辑";
+"shortcuts.group.file" = "文件";
+"shortcuts.group.view" = "显示";
+"shortcuts.pressKeys" = "请按下按键…";
+"shortcuts.resetDefaults" = "恢复默认设置";
+"shortcuts.resetHint" = "恢复为默认快捷键。";
+"shortcuts.title" = "键盘快捷键";
+
+// MARK: - sidebar
+"sidebar.books" = "图书";
+"sidebar.devices" = "设备";
+"sidebar.iTunesStore" = "Tunes Store";
+"sidebar.library" = "媒体库";
+"sidebar.movies" = "电影";
+"sidebar.music" = "音乐";
+"sidebar.newPlaylist" = "新建播放列表";
 "sidebar.newSmartPlaylist" = "新建智能播放列表";
+"sidebar.playlists" = "播放列表";
+"sidebar.podcasts" = "播客";
+"sidebar.radio" = "广播";
+"sidebar.store" = "商店";
+"sidebar.tvShows" = "电视节目";
+
+// MARK: - smartPlaylist
+"smartPlaylist.addRule" = "添加规则";
 "smartPlaylist.edit" = "编辑智能播放列表…";
-"smartPlaylist.title.new" = "新建智能播放列表";
-"smartPlaylist.title.edit" = "编辑智能播放列表";
-"smartPlaylist.save" = "存储";
+"smartPlaylist.field.album" = "专辑";
+"smartPlaylist.field.albumArtist" = "专辑艺人";
+"smartPlaylist.field.artist" = "艺人";
+"smartPlaylist.field.bpm" = "BPM";
+"smartPlaylist.field.comment" = "注释";
+"smartPlaylist.field.composer" = "作曲者";
+"smartPlaylist.field.discNumber" = "光盘编号";
+"smartPlaylist.field.duration" = "时长（秒）";
+"smartPlaylist.field.genre" = "风格";
+"smartPlaylist.field.grouping" = "分组";
+"smartPlaylist.field.playCount" = "播放次数";
+"smartPlaylist.field.title" = "标题";
+"smartPlaylist.field.trackNumber" = "音轨编号";
+"smartPlaylist.field.year" = "年份";
+"smartPlaylist.limitTo" = "限制为";
 "smartPlaylist.match" = "匹配";
 "smartPlaylist.match.all" = "全部";
 "smartPlaylist.match.any" = "任一";
 "smartPlaylist.matchRules" = "以下规则：";
-"smartPlaylist.addRule" = "添加规则";
-"smartPlaylist.valuePlaceholder" = "值";
-"smartPlaylist.rangeTo" = "至";
-"smartPlaylist.limitTo" = "限制为";
-"smartPlaylist.songsSelectedBy" = "首歌曲，选择依据：";
-"smartPlaylist.field.title" = "标题";
-"smartPlaylist.field.artist" = "艺人";
-"smartPlaylist.field.album" = "专辑";
-"smartPlaylist.field.albumArtist" = "专辑艺人";
-"smartPlaylist.field.genre" = "风格";
-"smartPlaylist.field.composer" = "作曲者";
-"smartPlaylist.field.grouping" = "分组";
-"smartPlaylist.field.comment" = "注释";
-"smartPlaylist.field.year" = "年份";
-"smartPlaylist.field.playCount" = "播放次数";
-"smartPlaylist.field.bpm" = "BPM";
-"smartPlaylist.field.trackNumber" = "音轨编号";
-"smartPlaylist.field.discNumber" = "光盘编号";
-"smartPlaylist.field.duration" = "时长（秒）";
 "smartPlaylist.operator.contains" = "包含";
 "smartPlaylist.operator.doesNotContain" = "不包含";
-"smartPlaylist.operator.is" = "是";
-"smartPlaylist.operator.isNot" = "不是";
-"smartPlaylist.operator.startsWith" = "开头为";
 "smartPlaylist.operator.endsWith" = "结尾为";
 "smartPlaylist.operator.equals" = "等于";
-"smartPlaylist.operator.notEquals" = "不等于";
 "smartPlaylist.operator.greaterThan" = "大于";
-"smartPlaylist.operator.lessThan" = "小于";
 "smartPlaylist.operator.inRange" = "在范围内";
-"smartPlaylist.selection.random" = "随机";
-"smartPlaylist.selection.mostPlayed" = "播放次数最多";
-"smartPlaylist.selection.leastPlayed" = "播放次数最少";
-"smartPlaylist.selection.title" = "标题";
-"smartPlaylist.selection.artist" = "艺人";
+"smartPlaylist.operator.is" = "是";
+"smartPlaylist.operator.isNot" = "不是";
+"smartPlaylist.operator.lessThan" = "小于";
+"smartPlaylist.operator.notEquals" = "不等于";
+"smartPlaylist.operator.startsWith" = "开头为";
+"smartPlaylist.rangeTo" = "至";
+"smartPlaylist.save" = "存储";
 "smartPlaylist.selection.album" = "专辑";
+"smartPlaylist.selection.artist" = "艺人";
+"smartPlaylist.selection.leastPlayed" = "播放次数最少";
+"smartPlaylist.selection.mostPlayed" = "播放次数最多";
 "smartPlaylist.selection.newestYear" = "最新年份";
 "smartPlaylist.selection.oldestYear" = "最早年份";
-"menu.newSmartPlaylist" = "新建智能播放列表…";
-"newPlaylist.type.regular" = "播放列表";
-"newPlaylist.type.smart" = "智能播放列表";
+"smartPlaylist.selection.random" = "随机";
+"smartPlaylist.selection.title" = "标题";
+"smartPlaylist.songsSelectedBy" = "首歌曲，选择依据：";
+"smartPlaylist.title.edit" = "编辑智能播放列表";
+"smartPlaylist.title.new" = "新建智能播放列表";
+"smartPlaylist.valuePlaceholder" = "值";
 
-// MARK: - File choosers
-"panel.choose"                = "选择";
+// MARK: - songInfo
+"songInfo.album" = "专辑";
+"songInfo.albumArtist" = "专辑艺人";
+"songInfo.artist" = "艺人";
+"songInfo.artwork.choose" = "选择插图…";
+"songInfo.artwork.empty" = "将图片拖到此处，或选择文件";
+"songInfo.artwork.remove" = "移除插图";
+"songInfo.bitRate" = "比特率";
+"songInfo.bpm" = "BPM";
+"songInfo.cancel" = "取消";
+"songInfo.channelCount" = "%d 声道";
+"songInfo.channels" = "声道";
+"songInfo.comments" = "注释";
+"songInfo.compilation" = "合辑的一部分";
+"songInfo.composer" = "作曲者";
+"songInfo.dateModified" = "修改日期";
+"songInfo.discNumber" = "光盘号";
+"songInfo.genre" = "风格";
+"songInfo.grouping" = "分组";
+"songInfo.kind" = "种类";
+"songInfo.kind.aac" = "AAC 音频文件";
+"songInfo.kind.flac" = "FLAC 音频文件";
+"songInfo.kind.mp3" = "MPEG 音频文件";
+"songInfo.kind.other" = "音频文件";
+"songInfo.kind.wav" = "WAV 音频文件";
+"songInfo.lastPlayed" = "上次播放时间";
+"songInfo.mono" = "单声道";
+"songInfo.name" = "名称";
+"songInfo.plays" = "播放次数";
+"songInfo.sampleRate" = "采样率";
+"songInfo.save" = "确定";
+"songInfo.saveFailed" = "无法存储更改";
+"songInfo.size" = "大小";
+"songInfo.stereo" = "立体声";
+"songInfo.tab.artwork" = "插图";
+"songInfo.tab.info" = "信息";
+"songInfo.tab.lyrics" = "歌词";
+"songInfo.tab.summary" = "摘要";
+"songInfo.trackNumber" = "音轨号";
+"songInfo.unsupportedFormat" = "编辑内容会保留在 ClassicTunes 中。此格式无法存储标签。";
+"songInfo.where" = "位置";
+"songInfo.year" = "年份";
 
-// MARK: - Library stats (bottom bar)
-"library.stats.one"           = "%d 首歌曲，%.1f 小时，%.2f GB";
-"library.stats.other"         = "%d 首歌曲，%.1f 小时，%.2f GB";
+// MARK: - storage
+"storage.free" = "可用：%@";
+"storage.music" = "音乐：%@";
+"storage.total" = "总计：%@";
 
-// MARK: - iPod device page
-"device.tab.summary" = "摘要";
-"device.tab.music" = "音乐";
-"device.section.ipod" = "iPod";
-"device.section.options" = "选项";
-"device.info.name" = "名称：";
-"device.info.model" = "型号：";
-"device.info.capacity" = "容量：";
-"device.info.songs" = "歌曲：";
-"device.info.software" = "软件版本：";
-"device.info.serial" = "序列号：";
-"device.options.syncMode" = "同步时：";
-"device.mode.add" = "添加所选歌曲";
-"device.mode.mirror" = "使 iPod 与所选歌曲一致";
-"device.mode.mirror.help" = "iPod 上不在音乐列表中的歌曲将被移除。";
-"device.mode.add.help" = "iPod 上已有的歌曲会保留。";
-"device.toSync" = "待同步歌曲";
-"device.onIPod" = "iPod 上";
-"device.clear" = "清除";
-"device.col.name" = "名称";
-"device.col.artist" = "艺人";
-"device.col.time" = "时长";
-"device.capacity" = "容量";
-"device.audio" = "音频";
-"device.video" = "视频";
-"device.info.videos" = "视频：";
-"device.other" = "其他";
-"device.free" = "可用";
-"sync.syncing" = "正在同步…";
+// MARK: - store
+"store.free" = "免费";
+"store.media.all" = "全部";
+"store.media.books" = "图书";
+"store.media.label" = "媒体";
+"store.media.movies" = "电影";
+"store.media.music" = "音乐";
+"store.media.tvShows" = "电视节目";
+"store.noResults.subtitle" = "请尝试其他关键词或媒体类型";
+"store.noResults.title" = "未找到结果";
+"store.preview" = "试听";
+"store.searching" = "正在搜索 Tunes Store……";
+"store.searchPlaceholder" = "搜索歌曲、专辑、艺人、电影……";
+"store.stop" = "停止";
+"store.title" = "Tunes Store";
+"store.unknown" = "未知";
+"store.viewInStore" = "在商店中查看";
+"store.welcome.subtitle" = "搜索音乐、专辑、电影和电视节目";
+"store.welcome.title" = "欢迎来到 Tunes Store";
+
+// MARK: - sync
+"sync.access.denied" = "访问 iPod 被拒绝。";
+"sync.access.message" = "选择你的 iPod，以允许 ClassicTunes 向其同步音乐。";
+"sync.access.messageSync" = "ClassicTunes 需要访问你的 iPod 才能同步音乐。";
+"sync.access.prompt" = "授予访问权限";
+"sync.addSongs" = "添加歌曲…";
+"sync.cancel" = "取消";
+"sync.chooseSongs" = "选择要同步的歌曲";
+"sync.confirm.message" = "这将替换 iPod 上的所有 %d 首歌曲。是否继续？";
 "sync.confirm.messageAdd" = "这 %d 首歌曲将添加到 iPod，iPod 上的内容不会被移除。要继续吗？";
 "sync.confirm.messageMirror" = "iPod 上将只保留这 %d 首歌曲，其余内容都会被移除。要继续吗？";
-"device.addAll" = "全部添加";
-"device.autoActive" = "整个资料库（%d 首歌曲）会保留在此 iPod 上。";
-"device.options.auto" = "自动同步整个音乐资料库";
-"device.options.auto.help" = "将资料库中的所有歌曲保留在 iPod 上，并在歌曲被添加、更改或删除时更新。iPod 上的其他歌曲会被移除。";
-"picker.selectAll" = "全选";
-"device.options.bitrate" = "将较高比特率的歌曲转换为：";
-"device.bitrate.off" = "不转换";
-"device.bitrate.help" = "高于此比特率的歌曲会在传到 iPod 的过程中重新编码为 AAC，以节省空间。等于或低于此比特率的歌曲以及你的 Mac 资料库不会改变。转换需要更长时间。";
-"device.clear.title" = "要清除这台 iPod 吗？";
-"device.clear.confirm" = "清除 iPod";
-"device.clear.message" = "iPod 上的所有歌曲和所有封面都将被移除。你的 Mac 资料库不会改变。自动同步将被关闭。";
-"device.clear.button" = "清除 iPod…";
-"device.clear.help" = "移除 iPod 上的所有歌曲。";
+"sync.confirm.title" = "同步 iPod？";
+"sync.done" = "同步完成";
+"sync.dragHere" = "从您的资料库中添加歌曲\n以同步到此 iPod。";
+"sync.ejecting" = "正在完成…";
+"sync.failed" = "同步失败";
+"sync.progress" = "%d / %d";
+"sync.sync" = "同步";
+"sync.syncing" = "正在同步…";
+"sync.syncNow" = "同步";
+"sync.writing" = "正在写入数据库…";
 
-/* Duplicate finder */
-"menu.showDuplicates" = "显示重复项…";
-"duplicates.title" = "重复的歌曲";
-"duplicates.found" = "%d 组重复项";
-"duplicates.finding" = "正在查找重复项…";
-"duplicates.none" = "未找到重复项。";
-"duplicates.showInFinder" = "在访达中显示";
-"duplicates.moveToTrash" = "移到废纸篓";
-"duplicates.confirmTitle" = "要将“%@”移到废纸篓吗？";
-"duplicates.confirmMessage" = "文件将移到废纸篓，其他副本不受影响。";
-"duplicates.failed" = "无法将文件移到废纸篓。";
-"duplicates.done" = "完成";
-"duplicates.cancel" = "取消";
+// MARK: - toolbar
+"toolbar.importMusic" = "导入音乐";
+"toolbar.search" = "搜索";
 
-/* Video library */
-"Change…" = "更改…";
-"Choose" = "选取";
-"Choose Folder…" = "选取文件夹…";
-"Choose the folder that contains your movies and TV shows." = "请选取包含电影和电视节目的文件夹。";
-"Date Added" = "添加日期";
-"Episode" = "剧集";
-"Name" = "名称";
-"No Movies" = "没有电影";
-"No TV Shows" = "没有电视节目";
-"No Video Folder" = "没有视频文件夹";
-"Play" = "播放";
-"device.tab.videos" = "视频";
-"Add Videos…" = "添加视频…";
-"Remove the selected videos?" = "要移除所选视频吗？";
-"The videos are deleted from the iPod. Your copies on this Mac are not touched." = "视频将从 iPod 中删除。此 Mac 上的副本不受影响。";
-"This iPod plays video up to %lld×%lld. Videos that don't fit are converted while they are copied, which can take a while." = "此 iPod 可播放最高 %lld×%lld 的视频。不符合要求的视频会在拷贝时进行转换，可能需要一些时间。";
-"No videos are on this iPod." = "此 iPod 上没有视频。";
-"Add Videos to iPod" = "将视频添加到 iPod";
-"Your video library is empty. Choose a video folder first." = "视频资料库为空。请先选择一个视频文件夹。";
+// MARK: - video
 "video.sync.unsupported" = "此 iPod 无法播放视频。";
-"Remove Download" = "移除下载";
-"The download failed" = "下载失败";
-"Mark as Played" = "标记为已播放";
-"Mark as Unplayed" = "标记为未播放";
-"Enter an http or https address." = "请输入一个 http 或 https 地址。";
-"The feed couldn't be loaded." = "无法加载该订阅源。";
-"Refresh" = "刷新";
-"Copy Feed URL" = "复制订阅源网址";
-"Unsubscribe" = "取消订阅";
-"No Episodes" = "暂无单集";
-"Select a podcast to see its episodes." = "选择一个播客以查看其单集。";
-"Title" = "标题";
-"Date" = "日期";
-"No Podcasts" = "没有播客";
-"Search for a podcast, or paste its feed URL." = "搜索播客，或粘贴其订阅源网址。";
-"Add Podcast…" = "添加播客…";
-"%lld podcasts" = "%lld 个播客";
-"Add Podcast" = "添加播客";
-"Search or Feed URL" = "搜索或订阅源网址";
-"Subscribed" = "已订阅";
-"Subscribe" = "订阅";
-"Done" = "完成";
-"No podcasts were found." = "未找到任何播客。";
-"The stream was unable to play" = "无法播放该流";
-"Stream URL" = "流媒体网址";
-"Edit…" = "编辑…";
-"Copy URL" = "复制网址";
-"No Radio Stations" = "没有广播电台";
-"Add a stream URL, or import a text file with one URL per line." = "添加一个流 URL，或导入一个文本文件（每行一个 URL）。";
-"Add Station…" = "添加电台…";
-"Import from File…" = "从文件导入…";
-"%lld stations" = "%lld 个电台";
-"Imported %lld stations." = "已导入 %lld 个电台。";
-"No new stations were found in that file." = "在该文件中未找到新的电台。";
-"That file can't be read." = "无法读取该文件。";
-"Add Station" = "添加电台";
-"Edit Station" = "编辑电台";
-"Station Name" = "电台名称";
-"Enter an http or https address that isn't already saved." = "请输入一个尚未保存的 http 或 https 地址。";
-"OK" = "好";
-"This book can't be opened." = "这本书打不开。";
-"Light" = "浅色";
-"Sepia" = "棕褐色";
-"Dark" = "深色";
-"Previous Chapter" = "上一章";
-"Next Chapter" = "下一章";
-"Table of Contents" = "目录";
-"Smaller Text" = "缩小文字";
-"Larger Text" = "放大文字";
-"Reading Theme" = "阅读主题";
-"No Book Folder" = "没有图书文件夹";
-"Choose the folder that contains your books." = "请选择包含您书籍的文件夹。";
-"No Books" = "没有书";
-"ClassicTunes opens EPUB and PDF books." = "ClassicTunes 支持打开 EPUB 和 PDF 格式的电子书。";
-"Author" = "作者";
-"File Format" = "文件格式";
-"Open" = "打开";
-"%lld books" = "%lld 本书";
-"Book Folder" = "图书文件夹";
-"Rescan Books Now" = "立即重新扫描书籍";
-"Get Info…" = "查看信息…";
-"Type" = "类型";
-"Movie" = "电影";
-"TV Show" = "电视节目";
-"Save" = "保存";
-"Revert" = "撤销";
-"Edits are not saved to the file due to file format." = "由于文件格式的限制，所做的修改不会保存到文件中。";
-"ClassicTunes plays MP4, M4V, MOV, MKV, AVI, WebM and other common video formats." = "ClassicTunes 支持播放 MP4、M4V、MOV、MKV、AVI、WebM 及其他常见视频格式。";
-"Pause" = "暂停";
-"Audio Track" = "音频轨道";
-"Subtitles" = "字幕";
-"Volume" = "音量";
-"Rescan" = "重新扫描";
-"Rescan Videos Now" = "立即重新扫描视频";
-"Season" = "季";
-"Show" = "节目";
-"Show in Finder" = "在 Finder 中显示";
-"Size" = "大小";
-"Time" = "时间";
-"Video Folder" = "视频文件夹";
-"Year" = "年份";
-"%lld episodes" = "%lld 集";
-"%lld movies" = "%lld 部电影";
 
-/* Games */
-"Choose the folder that contains the click wheel games." = "请选择包含点按式转盘游戏的文件夹。";
-"Remove the selected games?" = "移除所选游戏？";
-"Remove" = "移除";
-"Saved progress and high scores for these games are removed too." = "这些游戏已保存的进度和最高分也会一并删除。";
-"Download the game collection?" = "下载游戏合集？";
-"Download" = "下载";
-"About 1.8 GB is downloaded from GitHub and unpacked on this Mac. It needs about 6 GB of free space while it runs." = "将从 GitHub 下载约 1.8 GB 并在此 Mac 上解压。运行期间需要约 6 GB 可用空间。";
-"ClassicTunes needs access to the iPod to manage its games." = "ClassicTunes 需要访问 iPod 才能管理其中的游戏。";
-"Grant Access…" = "授予访问权限…";
-"On this iPod" = "此 iPod 上";
-"Remove…" = "移除…";
-"This iPod has no game authorization file, so games copied to it won't launch. ClassicTunes can't create one." = "此 iPod 上没有游戏授权文件，因此复制过去的游戏无法启动。ClassicTunes 无法创建该文件。";
-"This iPod has no game authorization file, so games copied to it won't launch until one is installed." = "这款iPod没有游戏授权文件，因此，在安装该文件之前，复制到该设备上的游戏无法运行。";
-"Choose Authorization File…" = "选择授权文件…";
-"Choose a game authorization file (IC-Info.sidb)." = "选择一个游戏授权文件（IC-Info.sidb）。";
-"The selected game authorization file has an invalid size." = "所选游戏的授权文件大小无效。";
-"The selected game authorization file failed verification." = "所选游戏的授权文件验证失败。";
-"The source game authorization GUID is invalid." = "源游戏的授权 GUID 无效。";
-"No games are installed." = "未安装任何游戏。";
-"Available games" = "可用游戏";
-"Search" = "搜索";
-"Download Collection…" = "下载合集…";
-"From %@" = "来自“%@”";
-"Select None" = "全部取消选择";
-"Select All" = "全选";
-"Add to iPod" = "添加到 iPod";
-"No games to add from this folder." = "此文件夹中没有可添加的游戏。";
-"Download the game collection, or choose a folder that already contains it." = "请下载游戏合集，或选择已包含合集的文件夹。";
-"Downloading %lld%%" = "正在下载 %lld%%";
-"Cancel" = "取消";
-"Verifying…" = "正在验证…";
-"Unpacking…" = "正在解压…";
-"Downloaded collection" = "已下载的合集";
-"%@ is already on this iPod." = "“%@”已在此 iPod 上。";
-"The folder for %@ already exists on this iPod." = "“%@”的文件夹已存在于此 iPod 上。";
-"%@ has an invalid folder name." = "“%@”的文件夹名称无效。";
-"The copy of %@ is incomplete." = "%@的副本不完整。";
-"These games need %@ but the iPod has %@ free." = "这些游戏需要 %@，但 iPod 仅有 %@ 可用。";
-"The game collection needs about %@ of free space on this Mac." = "游戏合集需要此 Mac 上约 %@ 的可用空间。";
-"The downloaded game archive failed verification." = "下载的游戏压缩包未通过验证。";
-"The game archive didn't contain the expected folders." = "游戏压缩包中没有预期的文件夹。";
-"Unpacking the game archive failed. %@" = "解压游戏压缩包失败。%@";
-"Untrusted game download address." = "游戏下载地址不可信。";
-"The download server returned an error." = "下载服务器返回了错误。";
-"device.tab.games" = "游戏";
-"device.games" = "游戏";
-"device.tab.playlists" = "播放列表";
-"Songs" = "歌曲";
-"No playlists are on this iPod." = "此iPod上没有播放列表。";
-"Mac Playlists" = "Mac 播放列表";
-"Checked playlists are copied to this iPod when you sync. A playlist you remove from the iPod is unchecked here, so the next sync does not bring it back." = "同步时，已勾选的播放列表会被复制到此 iPod 上。从 iPod 中删除的播放列表在此处将取消勾选，因此下次同步时不会将其恢复。";
-"You have no playlists on this Mac." = "您在这台 Mac 上没有播放列表。";
-"Remove the selected playlists?" = "删除所选播放列表吗？";
-"The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "播放列表已从 iPod 中删除。歌曲仍保留在 iPod 中，且您在这台 Mac 上的播放列表不会受到影响。";
-"The episode was unable to play" = "无法播放该单集";
+// MARK: - videos
+"videos.chooseFolder.hint" = "请选取包含电影和电视节目的文件夹。";
+"videos.episodeCount %lld" = "%lld 集";
+"videos.folder" = "视频文件夹";
+"videos.formatsNote" = "ClassicTunes 支持播放 MP4、M4V、MOV、MKV、AVI、WebM 及其他常见视频格式。";
+"videos.movieCount %lld" = "%lld 部电影";
+"videos.noMovies" = "没有电影";
+"videos.noTvShows" = "没有电视节目";
+"videos.noVideoFolder" = "没有视频文件夹";
+"videos.rescanNow" = "立即重新扫描视频";
 
-"device.tab.podcasts" = "播客";
-"Add Episodes…" = "添加剧集…";
-"No podcast episodes are on this iPod." = "此 iPod 中没有播客节目。";
-"Remove the selected episodes?" = "要删除所选剧集吗？";
-"The episodes are deleted from the iPod. Your downloads on this Mac are not touched." = "这些剧集已从 iPod 中删除。您在这台 Mac 上下载的内容不会受到影响。";
-"Add Episodes to iPod" = "将剧集添加到 iPod";
-"No downloaded episodes are waiting. Download episodes in Podcasts first." = "没有已下载的剧集待处理。请先在“播客”中下载剧集。";
+// MARK: - visualizer
+"visualizer.accessibility.label" = "音频可视化效果";
+"visualizer.hint.bass" = "鼓和贝斯";
+"visualizer.hint.mid" = "人声和吉他";
+"visualizer.hint.treble" = "镲片和踩镲";
+"visualizer.label.bass" = "低音";
+"visualizer.label.beat" = "节拍";
+"visualizer.label.highPitch" = "高音调";
+"visualizer.label.lowPitch" = "低音调";
+"visualizer.label.mid" = "中音";
+"visualizer.label.now" = "当前";
+"visualizer.label.treble" = "高音";
+"visualizer.style.analyzerBars" = "分析器条形";
+"visualizer.style.classic" = "经典";
+"visualizer.style.frequencyMeters" = "低音 / 中音 / 高音";
+"visualizer.style.jelly" = "果冻";
+"visualizer.style.kaleidoscope" = "万花筒";
+"visualizer.style.oscilloscope" = "示波器";
+"visualizer.style.particles" = "粒子";
+"visualizer.style.rhythmPulse" = "节奏脉冲";
+"visualizer.style.spectrogram" = "声谱图";
+"visualizer.style.spectrum" = "频谱";
+"visualizer.style.tunnel" = "隧道";

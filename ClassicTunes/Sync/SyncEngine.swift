@@ -370,7 +370,7 @@ extension iPodSyncEngine {
             var needed: Int64 = 0
             for item in pending {
                 let milliseconds = UInt32(clamping: Int((item.episode.duration ?? 0) * 1000))
-                needed += await ConversionPipeline.estimatedSize(url: item.file, durationMS: milliseconds, limitKbps: Self.podcastConversionKbps)
+                needed += ConversionPipeline.estimatedSize(url: item.file, durationMS: milliseconds, limitKbps: Self.podcastConversionKbps)
             }
             if let free = DeviceFiles.availableBytes(at: base), needed > free {
                 let fmt = ByteCountFormatter()

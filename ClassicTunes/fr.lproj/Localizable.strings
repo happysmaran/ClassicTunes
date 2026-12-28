@@ -1,649 +1,697 @@
 // ClassicTunes – Localizable.strings  (French – Français)
 
-// MARK: - Sidebar sections
-"sidebar.library"             = "MÉDIATHÈQUE";
-"sidebar.store"               = "BOUTIQUE";
-"sidebar.playlists"           = "LISTES DE LECTURE";
-"sidebar.devices"             = "APPAREILS";
+// MARK: - a11y
+"a11y.albumPosition" = "Position de l’album";
+"a11y.back10" = "Reculer de 10 secondes";
+"a11y.close" = "Fermer";
+"a11y.collapsed" = "Réduit";
+"a11y.downloaded" = "Téléchargé";
+"a11y.downloading" = "Téléchargement en cours";
+"a11y.expanded" = "Développé";
+"a11y.forward10" = "Avancer de 10 secondes";
+"a11y.hideArtwork" = "Masquer la pochette de l’album";
+"a11y.moveDown" = "Descendre";
+"a11y.moveUp" = "Monter";
+"a11y.next" = "Suivant";
+"a11y.nowPlaying" = "En cours de lecture";
+"a11y.pause" = "Pause";
+"a11y.percent %lld" = "%lld pour cent";
+"a11y.play" = "Lire";
+"a11y.position" = "Position de lecture";
+"a11y.positionOf %lld %lld" = "%lld sur %lld";
+"a11y.previous" = "Précédent";
+"a11y.removeFromIPod" = "Supprimer de l’iPod";
+"a11y.removeFromList" = "Retirer de la liste";
+"a11y.removeRule" = "Supprimer la règle";
+"a11y.repeat" = "Répéter";
+"a11y.repeat.all" = "Tout";
+"a11y.repeat.off" = "Désactivé";
+"a11y.repeat.one" = "Un titre";
+"a11y.seconds %lld" = "%lld secondes";
+"a11y.showArtwork" = "Afficher la pochette de l’album";
+"a11y.shuffle" = "Lecture aléatoire";
+"a11y.stop" = "Arrêter";
+"a11y.unplayed" = "Non écouté";
+"a11y.view.coverflow" = "Cover Flow";
+"a11y.view.grid" = "Grille d’albums";
+"a11y.view.list" = "Affichage en liste";
 
-// MARK: - Sidebar items
-"sidebar.music"               = "Musique";
-"sidebar.movies"              = "Films";
-"sidebar.tvShows"             = "Séries TV";
-"sidebar.podcasts"            = "Podcasts";
-"sidebar.books"               = "Livres";
-"sidebar.radio"               = "Radio";
-"sidebar.iTunesStore"         = "Tunes Store";
-"sidebar.newPlaylist"         = "Nouvelle liste de lecture";
+// MARK: - albumDetail
+"albumDetail.songs" = "%lld morceaux";
 
-// MARK: - Unavailable alert
-"alert.comingSoon.title"      = "Indisponible";
-"alert.comingSoon.message"    = "%@ est indisponible.";
-"alert.ok"                    = "OK";
+// MARK: - alert
+"alert.comingSoon.message" = "%@ est indisponible.";
+"alert.comingSoon.title" = "Indisponible";
+"alert.ok" = "OK";
 
-// MARK: - Top toolbar
-"toolbar.importMusic"         = "Importer de la musique";
-"toolbar.search"              = "Rechercher";
+// MARK: - app
+"app.theDownloadedGameArchiveFailed" = "L’archive de jeux téléchargée n’a pas passé la vérification.";
+"app.theDownloadServerReturnedAn" = "Le serveur de téléchargement a renvoyé une erreur.";
+"app.theGameArchiveDidnT" = "L’archive de jeux ne contenait pas les dossiers attendus.";
+"app.theSelectedGameAuthorizationFile" = "La taille du fichier d'autorisation du jeu sélectionné n'est pas valide.";
+"app.theSelectedGameAuthorizationFile2" = "La vérification du fichier d'autorisation du jeu sélectionné a échoué.";
+"app.theSourceGameAuthorizationGuid" = "Le GUID d'autorisation du jeu source n'est pas valide.";
+"app.untrustedGameDownloadAddress" = "Adresse de téléchargement de jeux non fiable.";
 
-// MARK: - Bottom bar
-"bottomBar.lyrics"            = "Paroles";
-"bottomBar.upNext"            = "À suivre";
-"bottomBar.importM3U"         = "Importer M3U";
-"bottomBar.exportM3U"         = "Exporter M3U";
+// MARK: - artwork
+"artwork.changePhoto" = "Modifier la photo…";
+"artwork.help" = "Cliquer pour définir une photo personnalisée";
+"artwork.removeCustomPhoto" = "Supprimer la photo personnalisée";
 
-// MARK: - Song list column headers
-"column.title"                = "Titre";
-"column.artist"               = "Artiste";
-"column.album"                = "Album";
-"column.genre"                = "Genre";
-"column.time"                 = "Durée";
-"column.track"                = "Piste";
-"column.disc"                 = "Disque";
-"column.year"                 = "Année";
-"column.composer"             = "Compositeur";
-"column.plays"                = "Lectures";
-"column.comment"              = "Commentaire";
+// MARK: - books
+"books.chooseFolder.hint" = "Sélectionnez le dossier qui contient vos livres.";
+"books.classictunesOpensEpubAndPdf" = "ClassicTunes permet d'ouvrir des livres au format EPUB et PDF.";
+"books.count %lld" = "%lld livres";
+"books.editsNotSaved" = "Les modifications ne sont pas enregistrées dans le fichier en raison du format de celui-ci.";
+"books.folder" = "Dossier de livres";
+"books.largerText" = "Texte plus grand";
+"books.nextChapter" = "Chapitre suivant";
+"books.noBookFolder" = "Aucun dossier de livres";
+"books.noBooks" = "Aucun livre";
+"books.previousChapter" = "Chapitre précédent";
+"books.readingTheme" = "Thème de lecture";
+"books.rescanNow" = "Réanalyser les livres maintenant";
+"books.smallerText" = "Texte plus petit";
+"books.tableOfContents" = "Table des matières";
+"books.thisBookCanTBe" = "Ce livre ne peut pas être ouvert.";
 
-// MARK: - Song row context menu
-"contextMenu.playNext"        = "Lire ensuite";
-"contextMenu.addToPlaylist"   = "Ajouter à une liste de lecture";
-"contextMenu.findMusicVideo"  = "Trouver un clip musical";
-"contextMenu.resetColumns"    = "Réinitialiser les colonnes";
-"contextMenu.songInfo"        = "Informations sur le morceau…";
+// MARK: - bottomBar
+"bottomBar.artworkToggle.help" = "Afficher ou masquer la pochette de l’album";
+"bottomBar.exportM3U" = "Exporter M3U";
+"bottomBar.importM3U" = "Importer M3U";
+"bottomBar.lyrics" = "Paroles";
+"bottomBar.upNext" = "À suivre";
+"bottomBar.visualizer" = "Visualiseur";
 
-// MARK: - Song Info sheet
-"songInfo.tab.summary"        = "Résumé";
-"songInfo.tab.info"           = "Infos";
-"songInfo.tab.lyrics"         = "Paroles";
-"songInfo.tab.artwork"        = "Pochette";
-"songInfo.name"               = "Nom";
-"songInfo.artist"             = "Artiste";
-"songInfo.album"              = "Album";
-"songInfo.year"               = "Année";
-"songInfo.trackNumber"        = "Numéro de piste";
-"songInfo.discNumber"         = "Numéro de disque";
-"songInfo.composer"           = "Compositeur";
-"songInfo.comments"           = "Commentaires";
-"songInfo.genre"              = "Genre";
-"songInfo.albumArtist"        = "Artiste de l'album";
-"songInfo.grouping"           = "Regroupement";
-"songInfo.bpm"                = "BPM";
-"songInfo.compilation"        = "Fait partie d'une compilation";
-"songInfo.kind"               = "Type";
-"songInfo.size"               = "Taille";
-"songInfo.bitRate"            = "Débit binaire";
-"songInfo.sampleRate"         = "Fréquence d'échantillonnage";
-"songInfo.channels"           = "Canaux";
-"songInfo.dateModified"       = "Date de modification";
-"songInfo.plays"              = "Lectures";
-"songInfo.lastPlayed"         = "Dernière lecture";
-"songInfo.where"              = "Emplacement";
-"songInfo.cancel"             = "Annuler";
-"songInfo.save"               = "OK";
-"songInfo.saveFailed"         = "Impossible d’enregistrer les modifications";
-"songInfo.unsupportedFormat"  = "Les modifications de tags pour ce format de fichier sont enregistrées dans ClassicTunes, mais ne sont pas réécrites dans le fichier.";
-"songInfo.artwork.choose"     = "Choisir une pochette…";
-"songInfo.artwork.remove"     = "Supprimer la pochette";
-"songInfo.artwork.empty"      = "Faites glisser une image ici, ou choisissez un fichier";
-"songInfo.mono"               = "Mono";
-"songInfo.stereo"             = "Stéréo";
-"songInfo.channelCount"       = "%d canaux";
-"songInfo.kind.aac"           = "Fichier audio AAC";
-"songInfo.kind.mp3"           = "Fichier audio MPEG";
-"songInfo.kind.wav"           = "Fichier audio WAV";
-"songInfo.kind.flac"          = "Fichier audio FLAC";
-"songInfo.kind.other"         = "Fichier audio";
+// MARK: - column
+"column.album" = "Album";
+"column.artist" = "Artiste";
+"column.comment" = "Commentaire";
+"column.composer" = "Compositeur";
+"column.disc" = "Disque";
+"column.genre" = "Genre";
+"column.plays" = "Lectures";
+"column.time" = "Durée";
+"column.title" = "Titre";
+"column.track" = "Piste";
+"column.year" = "Année";
 
-// MARK: - Playlist header
-"playlistHeader.play"         = "Lire";
-"playlistHeader.shuffle"      = "Aléatoire";
-"playlistHeader.songCount"    = "%lld morceau";
-"playlistHeader.songCountPlural" = "%lld morceaux";
+// MARK: - common
+"common.addToIpod" = "Ajouter à l’iPod";
+"common.audioTrack" = "Piste audio";
+"common.author" = "Auteur";
+"common.cancel" = "Annuler";
+"common.change" = "Modifier…";
+"common.choose" = "Choisir";
+"common.chooseFolder" = "Choisir un dossier…";
+"common.copyUrl" = "Copier l'URL";
+"common.dark" = "Sombre";
+"common.date" = "Date";
+"common.dateAdded" = "Date d’ajout";
+"common.done" = "Terminé";
+"common.download" = "Télécharger";
+"common.edit" = "Modifier…";
+"common.episode" = "Épisode";
+"common.fileFormat" = "Format de fichier";
+"common.getInfo" = "Afficher les informations…";
+"common.light" = "Clair";
+"common.movie" = "Film";
+"common.name" = "Nom";
+"common.ok" = "OK";
+"common.onThisIpod" = "Sur cet iPod";
+"common.open" = "Ouvrir";
+"common.pause" = "Pause";
+"common.play" = "Lire";
+"common.refresh" = "Actualiser";
+"common.remove" = "Retirer";
+"common.removeEllipsis" = "Retirer…";
+"common.rescan" = "Réanalyser";
+"common.revert" = "Rétablir";
+"common.save" = "Enregistrer";
+"common.search" = "Rechercher";
+"common.season" = "Saison";
+"common.selectAll" = "Tout sélectionner";
+"common.selectNone" = "Tout désélectionner";
+"common.sepia" = "Sépia";
+"common.show" = "Série";
+"common.showInFinder" = "Afficher dans le Finder";
+"common.size" = "Taille";
+"common.songs" = "Morceaux";
+"common.streamUrl" = "URL du flux";
+"common.subscribe" = "S'abonner";
+"common.subscribed" = "Abonné";
+"common.subtitles" = "Sous-titres";
+"common.time" = "Durée";
+"common.title" = "Titre";
+"common.tvShow" = "Série télévisée";
+"common.type" = "Type";
+"common.unsubscribe" = "Se désabonner";
+"common.volume" = "Volume";
+"common.year" = "Année";
+
+// MARK: - contextMenu
+"contextMenu.addToPlaylist" = "Ajouter à une liste de lecture";
+"contextMenu.findMusicVideo" = "Trouver un clip musical";
+"contextMenu.playNext" = "Lire ensuite";
+"contextMenu.resetColumns" = "Réinitialiser les colonnes";
+"contextMenu.songInfo" = "Informations sur le morceau…";
+
+// MARK: - coverFlow
+"coverFlow.albumSongs" = "Morceaux de l’album";
+"coverFlow.allSongs" = "Tous les morceaux";
+
+// MARK: - device
+"device.addAll" = "Tout ajouter";
+"device.audio" = "Audio";
+"device.autoActive" = "Toute la bibliothèque (%d morceaux) est conservée sur cet iPod.";
+"device.available" = "%@ disponibles";
+"device.bitrate.help" = "Les morceaux encodés à un débit supérieur à cette valeur sont réencodés au format AAC lors de leur transfert vers l'iPod afin de gagner de la place.";
+"device.bitrate.off" = "Ne pas convertir";
+"device.capacity" = "Capacité";
+"device.clear" = "Effacer";
+"device.clear.button" = "Effacer l’iPod…";
+"device.clear.confirm" = "Effacer l’iPod";
+"device.clear.help" = "Supprime tous les morceaux de l’iPod.";
+"device.clear.message" = "Toutes les chansons et toutes les pochettes d’album seront supprimées de l’iPod, et la synchronisation automatique sera désactivée.";
+"device.clear.title" = "Effacer cet iPod ?";
+"device.col.artist" = "Artiste";
+"device.col.name" = "Nom";
+"device.col.time" = "Durée";
+"device.eject" = "Éjecter l’iPod";
+"device.empty" = "Aucun morceau sur cet iPod.";
+"device.free" = "Libre";
+"device.games" = "Jeux";
+"device.games.about18GbIs" = "Environ 1,8 Go seront téléchargés et décompressés. Il faut disposer d'environ 6 Go d'espace libre.";
+"device.games.alreadyOnIpod %@" = "%@ est déjà sur cet iPod.";
+"device.games.availableGames" = "Jeux disponibles";
+"device.games.chooseAGameAuthorizationFile" = "Sélectionnez un fichier d'autorisation de jeu (IC-Info.sidb).";
+"device.games.chooseAuthorizationFile" = "Sélectionner un fichier d'autorisation…";
+"device.games.chooseFolder.hint" = "Choisissez le dossier contenant les jeux Click Wheel.";
+"device.games.classictunesNeedsAccessToThe" = "ClassicTunes a besoin d’accéder à l’iPod pour gérer ses jeux.";
+"device.games.downloadCollection" = "Télécharger la collection…";
+"device.games.downloadedCollection" = "Collection téléchargée";
+"device.games.downloading %lld" = "Téléchargement %lld %%";
+"device.games.downloadTheGameCollection" = "Télécharger la collection de jeux ?";
+"device.games.downloadTheGameCollectionOr" = "Téléchargez la collection de jeux ou choisissez un dossier qui la contient déjà.";
+"device.games.folderExists %@" = "Le dossier de %@ existe déjà sur cet iPod.";
+"device.games.fromSource %@" = "Depuis %@";
+"device.games.grantAccess" = "Autoriser l’accès…";
+"device.games.incompleteCopy %@" = "La copie de %@ est incomplète.";
+"device.games.invalidFolderName %@" = "%@ a un nom de dossier non valide.";
+"device.games.needSpace %@" = "La collection de jeux nécessite environ %@ d’espace libre sur ce Mac.";
+"device.games.noGamesAreInstalled" = "Aucun jeu n’est installé.";
+"device.games.noGamesToAddFrom" = "Aucun jeu à ajouter depuis ce dossier.";
+"device.games.notEnoughSpace %@ %@" = "Ces jeux nécessitent %@, mais l’iPod dispose de %@ libres.";
+"device.games.removeTheSelectedGames" = "Retirer les jeux sélectionnés ?";
+"device.games.savedProgressAndHighScores" = "Les parties sauvegardées et les meilleurs scores de ces jeux seront également supprimés.";
+"device.games.thisIpodHasNoGame" = "Cet iPod ne dispose pas de fichier d'autorisation pour les jeux ; il faut en installer un pour pouvoir lancer les jeux.";
+"device.games.unpackFailed %@" = "La décompression de l’archive de jeux a échoué. %@";
+"device.games.unpacking" = "Décompression…";
+"device.games.verifying" = "Vérification…";
+"device.info.capacity" = "Capacité :";
+"device.info.model" = "Modèle :";
+"device.info.name" = "Nom :";
+"device.info.serial" = "Numéro de série :";
+"device.info.software" = "Version du logiciel :";
+"device.info.songs" = "Morceaux :";
+"device.info.videos" = "Vidéos :";
+"device.loading" = "Chargement des morceaux…";
+"device.mode.add" = "Ajouter les morceaux sélectionnés";
+"device.mode.add.help" = "Les morceaux déjà présents sur l’iPod sont conservés.";
+"device.mode.mirror" = "Aligner l’iPod sur les morceaux sélectionnés";
+"device.mode.mirror.help" = "Les morceaux qui ne figurent pas dans la liste « Musique » sont supprimés.";
+"device.onIPod" = "Sur l’iPod";
+"device.options.auto" = "Synchroniser automatiquement toute la bibliothèque musicale";
+"device.options.auto.help" = "Conserve toutes les chansons de la bibliothèque sur l’iPod et le met à jour lorsque des chansons sont ajoutées, modifiées ou supprimées.";
+"device.options.bitrate" = "Convertir les morceaux de débit supérieur en :";
+"device.options.syncMode" = "Lors de la synchronisation :";
+"device.other" = "Autre";
+"device.playlists.checkedPlaylistsAreCopiedTo" = "Les listes de lecture sélectionnées seront synchronisées avec l'iPod.";
+"device.playlists.macPlaylists" = "Listes de lecture Mac";
+"device.playlists.noPlaylistsAreOnThis" = "Cet iPod ne contient aucune liste de lecture.";
+"device.playlists.removeTheSelectedPlaylists" = "Supprimer les listes de lecture sélectionnées ?";
+"device.playlists.thePlaylistsAreDeletedFrom" = "Les listes de lecture sont supprimées de l'iPod. Les morceaux restent sur l'iPod, et vos listes de lecture sur ce Mac ne sont pas modifiées.";
+"device.playlists.youHaveNoPlaylistsOn" = "Vous n'avez aucune liste de lecture sur ce Mac.";
+"device.podcasts.addEpisodes" = "Ajouter des épisodes…";
+"device.podcasts.addEpisodesToIpod" = "Ajouter des épisodes à l’iPod";
+"device.podcasts.noDownloadedEpisodesAreWaiting" = "Aucun épisode n'a été téléchargé. Commencez par télécharger les épisodes dans l'application « Podcasts ».";
+"device.podcasts.noPodcastEpisodesAreOn" = "Cet iPod ne contient aucun épisode de podcast.";
+"device.podcasts.removeTheSelectedEpisodes" = "Supprimer les épisodes sélectionnés ?";
+"device.podcasts.theEpisodesAreDeletedFrom" = "Les épisodes seront supprimés de l'iPod.";
+"device.section.ipod" = "iPod";
+"device.section.options" = "Options";
+"device.tab.games" = "Jeux";
+"device.tab.music" = "Musique";
+"device.tab.playlists" = "Listes de lecture";
+"device.tab.podcasts" = "Podcasts";
+"device.tab.summary" = "Résumé";
+"device.tab.videos" = "Vidéos";
+"device.toSync" = "Morceaux à synchroniser";
+"device.trackCount" = "%d morceaux sur l’iPod";
+"device.video" = "Vidéo";
+"device.videos.addVideos" = "Ajouter des vidéos…";
+"device.videos.addVideosToIpod" = "Ajouter des vidéos à l’iPod";
+"device.videos.limitsNote %lld %lld" = "Cet iPod lit les vidéos jusqu’à %lld×%lld. Les vidéos qui ne conviennent pas sont converties pendant la copie, ce qui peut prendre un certain temps.";
+"device.videos.noVideosAreOnThis" = "Aucune vidéo sur cet iPod.";
+"device.videos.removeTheSelectedVideos" = "Supprimer les vidéos sélectionnées ?";
+"device.videos.theVideosAreDeletedFrom" = "Les vidéos sont supprimées de l’iPod. Les copies sur ce Mac ne sont pas modifiées.";
+"device.videos.yourVideoLibraryIsEmpty" = "La vidéothèque est vide. Choisissez d’abord un dossier de vidéos.";
+
+// MARK: - duplicates
+"duplicates.cancel" = "Annuler";
+"duplicates.confirmMessage" = "Ce fichier sera déplacé vers la corbeille. Les autres copies seront conservées.";
+"duplicates.confirmTitle" = "Placer « %@ » dans la corbeille ?";
+"duplicates.done" = "OK";
+"duplicates.failed" = "Le fichier n’a pas pu être placé dans la corbeille.";
+"duplicates.finding" = "Recherche de doublons…";
+"duplicates.found" = "%d groupes de doublons";
+"duplicates.moveToTrash" = "Placer dans la corbeille";
+"duplicates.none" = "Aucun doublon trouvé.";
+"duplicates.showInFinder" = "Afficher dans le Finder";
+"duplicates.title" = "Morceaux en double";
+
+// MARK: - eject
+"eject.cancel" = "Annuler";
+"eject.confirm.message" = "Assurez-vous que la synchronisation est terminée avant d’éjecter.";
+"eject.confirm.title" = "Éjecter l’iPod ?";
+"eject.eject" = "Éjecter";
+
+// MARK: - equalizer
+"equalizer.custom" = "Personnalisé";
+"equalizer.enable" = "Activer l’égaliseur";
+"equalizer.hint" = "Faites glisser le curseur pour régler son niveau (de -12 à +12 dB).";
+"equalizer.preset" = "Préréglage";
+"equalizer.preset.bassBooster" = "Renforcement des basses";
+"equalizer.preset.bassReducer" = "Réduction des basses";
+"equalizer.preset.classical" = "Classique";
+"equalizer.preset.electronic" = "Électronique";
+"equalizer.preset.flat" = "Neutre";
+"equalizer.preset.pop" = "Pop";
+"equalizer.preset.rock" = "Rock";
+"equalizer.preset.trebleBooster" = "Renforcement des aigus";
+"equalizer.preset.vocalBooster" = "Renforcement des voix";
+"equalizer.reset" = "Réinitialiser";
+
+// MARK: - library
+"library.stats.one" = "%d morceau, %.1f heures, %.2f Go";
+"library.stats.other" = "%d morceaux, %.1f heures, %.2f Go";
+
+// MARK: - lyrics
+"lyrics.errorMetadata" = "Erreur de chargement des métadonnées.";
+"lyrics.lrcUnreadable" = "Fichier .lrc trouvé, mais impossible de le lire.";
+"lyrics.noOnline" = "Aucune parole trouvée en ligne.";
+"lyrics.title" = "Paroles";
+"lyrics.tryingOnline" = "Paroles introuvables. Recherche en ligne…";
+
+// MARK: - menu
+"menu.controls" = "Commandes";
+"menu.decreaseVolume" = "Diminuer le volume";
+"menu.deletePlaylist" = "Supprimer la liste de lecture";
+"menu.exportPlaylist" = "Exporter la liste de lecture (M3U)…";
+"menu.find" = "Rechercher";
+"menu.getInfo" = "Informations sur le morceau…";
+"menu.hideLyrics" = "Masquer les paroles";
+"menu.hideUpNext" = "Masquer la file d’attente";
+"menu.hideVisualizer" = "Masquer le visualiseur";
+"menu.importMusic" = "Importer un dossier de musique…";
+"menu.importPlaylist" = "Importer une liste de lecture (M3U)…";
+"menu.increaseVolume" = "Augmenter le volume";
+"menu.keyboardShortcuts" = "Raccourcis clavier…";
+"menu.mute" = "Couper le son";
+"menu.newPlaylist" = "Nouvelle liste de lecture…";
+"menu.newSmartPlaylist" = "Nouvelle liste intelligente…";
+"menu.nextSong" = "Morceau suivant";
+"menu.pause" = "Pause";
+"menu.play" = "Lire";
+"menu.playPause" = "Lecture / Pause";
+"menu.previousSong" = "Morceau précédent";
+"menu.repeat" = "Changer le mode de répétition";
+"menu.repeatAll" = "Tout répéter";
+"menu.repeatOff" = "Désactiver la répétition";
+"menu.repeatOne" = "Répéter le morceau";
+"menu.showAsAlbums" = "par albums";
+"menu.showAsCoverFlow" = "par Cover Flow";
+"menu.showAsList" = "par liste";
+"menu.showDuplicates" = "Afficher les doublons…";
+"menu.showEqualizer" = "Afficher l’égaliseur";
+"menu.showLyrics" = "Afficher les paroles";
+"menu.showUpNext" = "Afficher la file d’attente";
+"menu.showVisualizer" = "Afficher le visualiseur";
+"menu.shuffle" = "Aléatoire";
+"menu.switchToMiniPlayer" = "Basculer vers le MiniPlayer";
+"menu.toggleLyrics" = "Afficher/Masquer les paroles";
+"menu.toggleMute" = "Couper/Activer le son";
+"menu.toggleUpNext" = "Afficher/Masquer la file d’attente";
+"menu.toggleVisualizer" = "Afficher/Masquer le visualiseur";
+"menu.unmute" = "Activer le son";
+"menu.visualizerStyle" = "Style du visualiseur";
+
+// MARK: - miniPlayer
+"miniPlayer.nothingQueued" = "Rien en attente";
+"miniPlayer.openIn" = "Ouvrir dans le mini-lecteur";
+"miniPlayer.upNext" = "À suivre";
+
+// MARK: - newPlaylist
+"newPlaylist.cancel" = "Annuler";
+"newPlaylist.create" = "Créer";
+"newPlaylist.nameLabel" = "Nom";
+"newPlaylist.namePlaceholder" = "Nom de la liste de lecture";
+"newPlaylist.title" = "Nouvelle liste de lecture";
+"newPlaylist.type.regular" = "Liste de lecture";
+"newPlaylist.type.smart" = "Liste intelligente";
+
+// MARK: - panel
+"panel.choose" = "Choisir";
+
+// MARK: - picker
+"picker.cancel" = "Annuler";
+"picker.done" = "Ajouter à la liste de synchro";
+"picker.queued" = "En attente";
+"picker.selectAll" = "Tout sélectionner";
+"picker.selected" = "%d sélectionnés";
+
+// MARK: - playlist
+"playlist.system.classicalMusic" = "Musique classique";
+"playlist.system.nineties" = "Musique des années 90";
+"playlist.system.recentlyAdded" = "Ajoutés récemment";
+"playlist.system.recentlyPlayed" = "Lus récemment";
+"playlist.system.top25" = "Top 25";
+
+// MARK: - playlistHeader
 "playlistHeader.durationHours" = "%lld heure";
 "playlistHeader.durationHoursPlural" = "%lld heures";
 "playlistHeader.durationMinutes" = "%lld minute";
 "playlistHeader.durationMinutesPlural" = "%lld minutes";
+"playlistHeader.play" = "Lire";
+"playlistHeader.shuffle" = "Aléatoire";
+"playlistHeader.songCount" = "%lld morceau";
+"playlistHeader.songCountPlural" = "%lld morceaux";
 
-// MARK: - System playlists
-"playlist.system.recentlyPlayed"= "Lus récemment";
-"playlist.system.top25"       = "Top 25";
-"playlist.system.recentlyAdded"= "Ajoutés récemment";
-"playlist.system.classicalMusic"= "Musique classique";
-"playlist.system.nineties"    = "Musique des années 90";
-
-// MARK: - Playlist artwork
-"artwork.changePhoto"         = "Modifier la photo…";
-"artwork.removeCustomPhoto"   = "Supprimer la photo personnalisée";
-"artwork.help"                = "Cliquer pour définir une photo personnalisée";
-
-// MARK: - New playlist sheet
-"newPlaylist.title"           = "Nouvelle liste de lecture";
-"newPlaylist.namePlaceholder" = "Nom de la liste de lecture";
-"newPlaylist.nameLabel"       = "Nom";
-"newPlaylist.cancel"          = "Annuler";
-"newPlaylist.create"          = "Créer";
-
-// MARK: - Playlist selection sheet
-"playlistSelection.title"     = "Ajouter à une liste de lecture";
-"playlistSelection.message"   = "Choisissez la liste de lecture à laquelle ajouter « %@ » :";
-"playlistSelection.empty"     = "Aucune liste de lecture disponible";
-"playlistSelection.cancel"    = "Annuler";
+// MARK: - playlistSelection
+"playlistSelection.cancel" = "Annuler";
+"playlistSelection.empty" = "Aucune liste de lecture disponible";
+"playlistSelection.message" = "Choisissez la liste de lecture à laquelle ajouter « %@ » :";
 "playlistSelection.songCount" = "%lld morceaux";
+"playlistSelection.title" = "Ajouter à une liste de lecture";
 
-// MARK: - Settings
-"settings.appearance"         = "Apparence";
-"settings.appAppearance"      = "Apparence de l'app";
-"settings.system"             = "Système";
-"settings.light"              = "Clair";
-"settings.dark"               = "Sombre";
-"settings.appearanceHelp.system" = "Suit l'apparence du système.";
-"settings.appearanceHelp.light"  = "Force l'app à toujours utiliser l'apparence claire.";
-"settings.appearanceHelp.dark"   = "Force l'app à toujours utiliser l'apparence sombre.";
-"settings.themeColor"         = "Couleur du thème";
-"settings.themeColor.system"  = "Couleur d'accentuation système";
-"settings.themeColor.blue"    = "Bleu";
-"settings.themeColor.graphite" = "Graphite";
-"settings.themeColor.red"     = "Rouge";
-"settings.themeColor.orange"  = "Orange";
-"settings.themeColor.yellow"  = "Jaune";
-"settings.themeColor.green"   = "Vert";
-"settings.themeColor.purple"  = "Violet";
-"settings.themeColor.pink"    = "Rose";
-"settings.albumGrid"          = "Grille d'albums";
+// MARK: - podcasts
+"podcasts.addPodcast" = "Ajouter un podcast…";
+"podcasts.addPodcast2" = "Ajouter un podcast";
+"podcasts.copyFeedUrl" = "Copier l'URL du flux";
+"podcasts.count %lld" = "%lld podcasts";
+"podcasts.downloadFailed" = "Le téléchargement a échoué";
+"podcasts.enterAnHttpOrHttps" = "Saisissez une adresse http ou https.";
+"podcasts.episodeFailed" = "L'épisode n'a pas pu être lu";
+"podcasts.markAsPlayed" = "Marquer comme lu";
+"podcasts.markAsUnplayed" = "Marquer comme non lu";
+"podcasts.noEpisodes" = "Aucun épisode";
+"podcasts.noPodcasts" = "Aucun podcast";
+"podcasts.noPodcastsWereFound" = "Aucun podcast n'a été trouvé.";
+"podcasts.removeDownload" = "Supprimer le téléchargement";
+"podcasts.searchForAPodcastOr" = "Recherchez un podcast ou collez l'URL de son flux.";
+"podcasts.searchOrFeedUrl" = "Rechercher ou URL du flux";
+"podcasts.selectAPodcastToSee" = "Sélectionnez un podcast pour afficher ses épisodes.";
+"podcasts.theFeedCouldnTBe" = "Le flux n'a pas pu être chargé.";
+
+// MARK: - queue
+"queue.dragHere" = "Faites glisser des morceaux ici pour les mettre en file d’attente";
+"queue.nextUp" = "À suivre";
+"queue.noSong" = "Aucun morceau en cours de lecture";
+"queue.noUpcoming" = "Aucun morceau à suivre";
+"queue.nowPlaying" = "En cours de lecture";
+
+// MARK: - radio
+"radio.addAStreamUrlOr" = "Ajoutez l'URL d'un flux ou importez un fichier texte contenant une URL par ligne.";
+"radio.addStation" = "Ajouter une station…";
+"radio.addStation2" = "Ajouter une station";
+"radio.count %lld" = "%lld stations";
+"radio.editStation" = "Modifier la station";
+"radio.enterAnHttpOrHttps" = "Saisissez une adresse http ou https qui n'est pas encore enregistrée.";
+"radio.imported %lld" = "%lld stations importées.";
+"radio.importFromFile" = "Importer depuis un fichier…";
+"radio.noNewStationsWereFound" = "Aucune nouvelle station n'a été trouvée dans ce fichier.";
+"radio.noRadioStations" = "Aucune station de radio";
+"radio.stationName" = "Nom de la station";
+"radio.streamFailed" = "Le flux n'a pas pu être lu";
+"radio.thatFileCanTBe" = "Ce fichier est illisible.";
+
+// MARK: - settings
+"settings.albumGrid" = "Grille d'albums";
 "settings.albumGrid.background" = "Arrière-plan";
-"settings.albumGrid.note"     = "Lorsque l'app est en apparence sombre, la grille d'albums utilisera le mode sombre quel que soit ce réglage.";
-
-// MARK: - Settings tabs
-"settings.tab.general"        = "Général";
-"settings.tab.equalizer"      = "Égaliseur";
-"settings.tab.shortcuts"      = "Raccourcis";
-
-// MARK: - Equalizer
-"equalizer.enable"            = "Activer l’égaliseur";
-"equalizer.preset"            = "Préréglage";
-"equalizer.custom"            = "Personnalisé";
-"equalizer.hint"              = "Faites glisser un curseur pour ajuster cette bande de fréquences (de −12 à +12 dB).";
-"equalizer.reset"             = "Réinitialiser";
-"equalizer.preset.flat"       = "Neutre";
-"equalizer.preset.bassBooster"= "Renforcement des basses";
-"equalizer.preset.bassReducer"= "Réduction des basses";
-"equalizer.preset.trebleBooster"= "Renforcement des aigus";
-"equalizer.preset.vocalBooster"= "Renforcement des voix";
-"equalizer.preset.rock"       = "Rock";
-"equalizer.preset.pop"        = "Pop";
-"equalizer.preset.classical"  = "Classique";
-"equalizer.preset.electronic" = "Électronique";
-
-// MARK: - Tunes Store
-"store.title"                 = "Tunes Store";
-"store.searchPlaceholder"     = "Rechercher des chansons, albums, artistes, films…";
-"store.searching"             = "Recherche dans le Tunes Store…";
-"store.noResults.title"       = "Aucun résultat";
-"store.noResults.subtitle"    = "Essayez d'autres mots-clés ou un autre type de média";
-"store.welcome.title"         = "Bienvenue sur le Tunes Store";
-"store.welcome.subtitle"      = "Recherchez de la musique, des albums, des films et des séries";
-"store.media.music"           = "Musique";
-"store.media.movies"          = "Films";
-"store.media.tvShows"         = "Séries TV";
-"store.media.books"          = "Livres";
-"store.media.all"             = "Tout";
-"store.free"                  = "Gratuit";
-"store.preview"               = "Aperçu";
-"store.stop"                  = "Arrêter";
-"store.viewInStore"           = "Voir dans la boutique";
-"store.media.label"           = "Média";
-"store.unknown"               = "Inconnu";
-
-// MARK: - Lyrics view
-"lyrics.title"                = "Paroles";
-"lyrics.tryingOnline"         = "Paroles introuvables. Recherche en ligne…";
-"lyrics.noOnline"             = "Aucune parole trouvée en ligne.";
-"lyrics.errorMetadata"        = "Erreur de chargement des métadonnées.";
-"lyrics.lrcUnreadable"        = "Fichier .lrc trouvé, mais impossible de le lire.";
-
-// MARK: - Album grid / detail
-"albumDetail.songs"           = "%lld morceaux";
-
-// MARK: - Cover Flow
-"coverFlow.allSongs"          = "Tous les morceaux";
-"coverFlow.albumSongs"        = "Morceaux de l’album";
-
-// MARK: - Mini player
-"miniPlayer.openIn"           = "Ouvrir dans le mini-lecteur";
-"miniPlayer.upNext"           = "À suivre";
-"miniPlayer.nothingQueued"    = "Rien en attente";
-
-// MARK: - Menu commands
-"menu.deletePlaylist"         = "Supprimer la liste de lecture";
-"menu.newPlaylist"            = "Nouvelle liste de lecture…";
-"menu.importMusic"            = "Importer un dossier de musique…";
-"menu.importPlaylist"         = "Importer une liste de lecture (M3U)…";
-"menu.exportPlaylist"         = "Exporter la liste de lecture (M3U)…";
-"menu.getInfo"                = "Informations sur le morceau…";
-"menu.find"                   = "Rechercher";
-"menu.showAsList"             = "par liste";
-"menu.showAsAlbums"           = "par albums";
-"menu.showAsCoverFlow"        = "par Cover Flow";
-"menu.showUpNext"             = "Afficher la file d’attente";
-"menu.hideUpNext"             = "Masquer la file d’attente";
-"menu.showLyrics"             = "Afficher les paroles";
-"menu.hideLyrics"             = "Masquer les paroles";
-"menu.switchToMiniPlayer"     = "Basculer vers le MiniPlayer";
-"menu.showEqualizer"          = "Afficher l’égaliseur";
-"menu.controls"               = "Commandes";
-"menu.play"                   = "Lire";
-"menu.pause"                  = "Pause";
-"menu.nextSong"                = "Morceau suivant";
-"menu.previousSong"           = "Morceau précédent";
-"menu.increaseVolume"         = "Augmenter le volume";
-"menu.decreaseVolume"         = "Diminuer le volume";
-"menu.mute"                   = "Couper le son";
-"menu.unmute"                 = "Activer le son";
-"menu.shuffle"                = "Aléatoire";
-"menu.repeatAll"              = "Tout répéter";
-"menu.repeatOne"              = "Répéter le morceau";
-"menu.repeatOff"              = "Désactiver la répétition";
-"menu.keyboardShortcuts"      = "Raccourcis clavier…";
-
-// MARK: - Keyboard shortcuts sheet
-"shortcuts.title"             = "Raccourcis clavier";
-"shortcuts.close"             = "Fermer";
-"shortcuts.group.file"        = "Fichier";
-"shortcuts.group.edit"        = "Édition";
-"shortcuts.group.view"        = "Présentation";
-"shortcuts.group.controls"    = "Commandes";
-"shortcuts.resetHint"         = "Modifiez vos commandes ci-dessus ou revenez à la configuration par défaut.";
-"shortcuts.resetDefaults"     = "Rétablir les valeurs par défaut";
-"shortcuts.pressKeys"         = "Appuyez sur les touches…";
-"menu.playPause"              = "Lecture / Pause";
-"menu.toggleUpNext"           = "Afficher/Masquer la file d’attente";
-"menu.toggleLyrics"           = "Afficher/Masquer les paroles";
-"menu.toggleMute"             = "Couper/Activer le son";
-"menu.repeat"                 = "Changer le mode de répétition";
-
-// MARK: - Up Next queue
-"queue.nowPlaying"            = "En cours de lecture";
-"queue.nextUp"                = "À suivre";
-"queue.noUpcoming"            = "Aucun morceau à suivre";
-"queue.dragHere"              = "Faites glisser des morceaux ici pour les mettre en file d’attente";
-"queue.noSong"                = "Aucun morceau en cours de lecture";
-
-// MARK: - iPod Syncing Details
-"device.eject"              = "Éjecter l’iPod";
-"device.trackCount"         = "%d morceaux sur l’iPod";
-"device.empty"              = "Aucun morceau sur cet iPod.";
-"sync.addSongs"             = "Ajouter des morceaux…";
-"sync.dragHere"             = "Ajoutez des morceaux de votre bibliothèque\npour les synchroniser sur cet iPod.";
-"sync.syncNow"              = "Synchroniser";
-"sync.sync"                   = "Synchroniser";
-"sync.cancel"               = "Annuler";
-"sync.writing"              = "Écriture de la base de données…";
-"sync.ejecting"             = "Finalisation…";
-"sync.done"                 = "Synchronisation terminée";
-"sync.failed"               = "Échec de la synchronisation";
-"sync.chooseSongs"          = "Choisir les morceaux à synchroniser";
-"sync.confirm.title"        = "Synchroniser l’iPod ?";
-"sync.confirm.message"      = "Cette action remplacera les %d morceaux de l’iPod. Continuer ?";
-"eject.confirm.title"       = "Éjecter l’iPod ?";
-"eject.confirm.message"     = "Assurez-vous que la synchronisation est terminée avant d’éjecter.";
-"eject.eject"               = "Éjecter";
-"eject.cancel"              = "Annuler";
-"picker.done"               = "Ajouter à la liste de synchro";
-"picker.cancel"             = "Annuler";
-"picker.queued"             = "En attente";
-"device.available"            = "%@ disponibles";
-"device.loading"              = "Chargement des morceaux…";
-"sync.progress"               = "%d sur %d";
-"picker.selected"             = "%d sélectionnés";
-"storage.music"               = "Musique : %@";
-"storage.free"                = "Libre : %@";
-"storage.total"               = "Total : %@";
-"sync.access.message"         = "Sélectionnez votre iPod pour autoriser ClassicTunes à y synchroniser de la musique.";
-"sync.access.messageSync"     = "ClassicTunes a besoin d’accéder à votre iPod pour synchroniser la musique.";
-"sync.access.prompt"          = "Autoriser l’accès";
-"sync.access.denied"          = "L’accès à l’iPod a été refusé.";
-
-"settings.songList" = "Liste des morceaux";
-"settings.background.custom" = "Personnalisé";
-"settings.background.color" = "Couleur personnalisée";
+"settings.albumGrid.note" = "L’apparence sombre utilise toujours une grille d’albums sombre.";
+"settings.appAppearance" = "Apparence de l'app";
+"settings.appearance" = "Apparence";
+"settings.appearanceHelp.dark" = "Force l'app à toujours utiliser l'apparence sombre.";
+"settings.appearanceHelp.light" = "Force l'app à toujours utiliser l'apparence claire.";
+"settings.appearanceHelp.system" = "Suit l'apparence du système.";
 "settings.background.chooseImage" = "Choisir une image…";
+"settings.background.color" = "Couleur personnalisée";
+"settings.background.custom" = "Personnalisé";
 "settings.background.removeImage" = "Supprimer l'image";
 "settings.background.reset" = "Réinitialiser";
 "settings.backgrounds" = "Arrière-plans";
-"settings.library" = "Bibliothèque";
-"settings.library.folder" = "Dossier de musique";
-"settings.library.noFolder" = "Aucun dossier sélectionné";
-"settings.library.change" = "Modifier…";
-"settings.library.rescan" = "Réanalyser la bibliothèque";
-"settings.playback" = "Lecture";
-"settings.playback.resumeLast" = "Reprendre le dernier morceau au lancement";
-"settings.playback.pauseOnOutputChange" = "Mettre en pause quand la sortie audio change";
-"settings.playback.crossfade" = "Enchaîner les morceaux en fondu";
-"settings.playback.stableVolume" = "Volume stable";
-"settings.playback.stableVolumeProgress" = "Analyse des morceaux… %d sur %d";
-"settings.playback.stableVolumeSummary" = "%d morceaux ajustés";
-"settings.playback.crossfadeHelp" = "Les morceaux se chevauchent de %d secondes lors de la transition.";
+"settings.dark" = "Sombre";
 "settings.data" = "Données et réinitialisation";
-"settings.data.revealPlaylists" = "Afficher les listes dans le Finder";
+"settings.data.clear" = "Effacer";
 "settings.data.clearHistory" = "Effacer l'historique de lecture…";
 "settings.data.clearHistoryConfirm" = "Effacer tout l'historique de lecture ?";
 "settings.data.clearHistoryMessage" = "Les compteurs, « Lus récemment » et « Top 25 » seront vidés. Cette action est irréversible.";
-"settings.data.clear" = "Effacer";
 "settings.data.resetAppearance" = "Réinitialiser toute l'apparence…";
 "settings.data.resetAppearanceConfirm" = "Réinitialiser l'apparence ?";
 "settings.data.resetAppearanceMessage" = "Le mode d'apparence, la couleur du thème et les deux arrière-plans reprendront leurs valeurs par défaut.";
-"bottomBar.visualizer"        = "Visualiseur";
-"menu.showVisualizer" = "Afficher le visualiseur";
-"menu.hideVisualizer" = "Masquer le visualiseur";
-"menu.visualizerStyle" = "Style du visualiseur";
-"menu.toggleVisualizer" = "Afficher/Masquer le visualiseur";
-"visualizer.style.classic" = "Classique";
-"visualizer.style.spectrum" = "Spectre";
-"visualizer.style.jelly" = "Gelée";
-"visualizer.style.particles" = "Particules";
-"visualizer.style.analyzerBars" = "Barres d’analyseur";
-"visualizer.style.oscilloscope" = "Oscilloscope";
-"visualizer.style.kaleidoscope" = "Kaléidoscope";
-"visualizer.style.tunnel" = "Tunnel";
-"visualizer.style.rhythmPulse" = "Pulsation rythmique";
-"visualizer.style.frequencyMeters" = "Basses / Médiums / Aigus";
-"visualizer.style.spectrogram" = "Spectrogramme";
-"visualizer.label.bass" = "Basses";
-"visualizer.label.mid" = "Médiums";
-"visualizer.label.treble" = "Aigus";
-"visualizer.hint.bass" = "Batterie et basse";
-"visualizer.hint.mid" = "Voix et guitares";
-"visualizer.hint.treble" = "Cymbales et charleston";
-"visualizer.label.beat" = "TEMPO";
-"visualizer.label.highPitch" = "Sons aigus";
-"visualizer.label.lowPitch" = "Sons graves";
-"visualizer.label.now" = "Maintenant";
-"visualizer.accessibility.label" = "Visualiseur audio";
+"settings.data.revealPlaylists" = "Afficher les listes dans le Finder";
+"settings.library" = "Bibliothèque";
+"settings.library.change" = "Modifier…";
+"settings.library.folder" = "Dossier de musique";
+"settings.library.noFolder" = "Aucun dossier sélectionné";
+"settings.library.rescan" = "Réanalyser la bibliothèque";
+"settings.light" = "Clair";
+"settings.playback" = "Lecture";
+"settings.playback.crossfade" = "Enchaîner les morceaux en fondu";
+"settings.playback.crossfadeHelp" = "Les morceaux se chevauchent de %d secondes lors de la transition.";
+"settings.playback.pauseOnOutputChange" = "Mettre en pause quand la sortie audio change";
+"settings.playback.resumeLast" = "Reprendre le dernier morceau au lancement";
+"settings.playback.stableVolume" = "Volume stable";
+"settings.playback.stableVolumeProgress" = "Analyse des morceaux… %d sur %d";
+"settings.playback.stableVolumeSummary" = "%d morceaux ajustés";
+"settings.songList" = "Liste des morceaux";
+"settings.system" = "Système";
+"settings.tab.equalizer" = "Égaliseur";
+"settings.tab.general" = "Général";
+"settings.tab.shortcuts" = "Raccourcis";
+"settings.themeColor" = "Couleur du thème";
+"settings.themeColor.blue" = "Bleu";
+"settings.themeColor.graphite" = "Graphite";
+"settings.themeColor.green" = "Vert";
+"settings.themeColor.orange" = "Orange";
+"settings.themeColor.pink" = "Rose";
+"settings.themeColor.purple" = "Violet";
+"settings.themeColor.red" = "Rouge";
+"settings.themeColor.system" = "Couleur d'accentuation système";
+"settings.themeColor.yellow" = "Jaune";
 
-// Smart Playlists
+// MARK: - shortcuts
+"shortcuts.close" = "Fermer";
+"shortcuts.group.controls" = "Commandes";
+"shortcuts.group.edit" = "Édition";
+"shortcuts.group.file" = "Fichier";
+"shortcuts.group.view" = "Présentation";
+"shortcuts.pressKeys" = "Appuyez sur les touches…";
+"shortcuts.resetDefaults" = "Rétablir les valeurs par défaut";
+"shortcuts.resetHint" = "Rétablir les raccourcis par défaut.";
+"shortcuts.title" = "Raccourcis clavier";
+
+// MARK: - sidebar
+"sidebar.books" = "Livres";
+"sidebar.devices" = "APPAREILS";
+"sidebar.iTunesStore" = "Tunes Store";
+"sidebar.library" = "MÉDIATHÈQUE";
+"sidebar.movies" = "Films";
+"sidebar.music" = "Musique";
+"sidebar.newPlaylist" = "Nouvelle liste de lecture";
 "sidebar.newSmartPlaylist" = "Nouvelle liste intelligente";
+"sidebar.playlists" = "LISTES DE LECTURE";
+"sidebar.podcasts" = "Podcasts";
+"sidebar.radio" = "Radio";
+"sidebar.store" = "BOUTIQUE";
+"sidebar.tvShows" = "Séries TV";
+
+// MARK: - smartPlaylist
+"smartPlaylist.addRule" = "Ajouter une règle";
 "smartPlaylist.edit" = "Modifier la liste intelligente…";
-"smartPlaylist.title.new" = "Nouvelle liste intelligente";
-"smartPlaylist.title.edit" = "Modifier la liste intelligente";
-"smartPlaylist.save" = "Enregistrer";
+"smartPlaylist.field.album" = "Album";
+"smartPlaylist.field.albumArtist" = "Artiste de l’album";
+"smartPlaylist.field.artist" = "Artiste";
+"smartPlaylist.field.bpm" = "BPM";
+"smartPlaylist.field.comment" = "Commentaire";
+"smartPlaylist.field.composer" = "Compositeur";
+"smartPlaylist.field.discNumber" = "Numéro de disque";
+"smartPlaylist.field.duration" = "Durée (secondes)";
+"smartPlaylist.field.genre" = "Genre";
+"smartPlaylist.field.grouping" = "Regroupement";
+"smartPlaylist.field.playCount" = "Lectures";
+"smartPlaylist.field.title" = "Titre";
+"smartPlaylist.field.trackNumber" = "Numéro de piste";
+"smartPlaylist.field.year" = "Année";
+"smartPlaylist.limitTo" = "Limiter à";
 "smartPlaylist.match" = "Correspondre à";
 "smartPlaylist.match.all" = "toutes";
 "smartPlaylist.match.any" = "au moins une";
 "smartPlaylist.matchRules" = "des règles suivantes :";
-"smartPlaylist.addRule" = "Ajouter une règle";
-"smartPlaylist.valuePlaceholder" = "Valeur";
-"smartPlaylist.rangeTo" = "à";
-"smartPlaylist.limitTo" = "Limiter à";
-"smartPlaylist.songsSelectedBy" = "morceaux sélectionnés par";
-"smartPlaylist.field.title" = "Titre";
-"smartPlaylist.field.artist" = "Artiste";
-"smartPlaylist.field.album" = "Album";
-"smartPlaylist.field.albumArtist" = "Artiste de l’album";
-"smartPlaylist.field.genre" = "Genre";
-"smartPlaylist.field.composer" = "Compositeur";
-"smartPlaylist.field.grouping" = "Regroupement";
-"smartPlaylist.field.comment" = "Commentaire";
-"smartPlaylist.field.year" = "Année";
-"smartPlaylist.field.playCount" = "Lectures";
-"smartPlaylist.field.bpm" = "BPM";
-"smartPlaylist.field.trackNumber" = "Numéro de piste";
-"smartPlaylist.field.discNumber" = "Numéro de disque";
-"smartPlaylist.field.duration" = "Durée (secondes)";
 "smartPlaylist.operator.contains" = "contient";
 "smartPlaylist.operator.doesNotContain" = "ne contient pas";
-"smartPlaylist.operator.is" = "est";
-"smartPlaylist.operator.isNot" = "n’est pas";
-"smartPlaylist.operator.startsWith" = "commence par";
 "smartPlaylist.operator.endsWith" = "se termine par";
 "smartPlaylist.operator.equals" = "est";
-"smartPlaylist.operator.notEquals" = "n’est pas";
 "smartPlaylist.operator.greaterThan" = "est supérieur à";
-"smartPlaylist.operator.lessThan" = "est inférieur à";
 "smartPlaylist.operator.inRange" = "est compris entre";
-"smartPlaylist.selection.random" = "aléatoire";
-"smartPlaylist.selection.mostPlayed" = "les plus écoutés";
-"smartPlaylist.selection.leastPlayed" = "les moins écoutés";
-"smartPlaylist.selection.title" = "titre";
-"smartPlaylist.selection.artist" = "artiste";
+"smartPlaylist.operator.is" = "est";
+"smartPlaylist.operator.isNot" = "n’est pas";
+"smartPlaylist.operator.lessThan" = "est inférieur à";
+"smartPlaylist.operator.notEquals" = "n’est pas";
+"smartPlaylist.operator.startsWith" = "commence par";
+"smartPlaylist.rangeTo" = "à";
+"smartPlaylist.save" = "Enregistrer";
 "smartPlaylist.selection.album" = "album";
+"smartPlaylist.selection.artist" = "artiste";
+"smartPlaylist.selection.leastPlayed" = "les moins écoutés";
+"smartPlaylist.selection.mostPlayed" = "les plus écoutés";
 "smartPlaylist.selection.newestYear" = "année la plus récente";
 "smartPlaylist.selection.oldestYear" = "année la plus ancienne";
-"menu.newSmartPlaylist" = "Nouvelle liste intelligente…";
-"newPlaylist.type.regular" = "Liste de lecture";
-"newPlaylist.type.smart" = "Liste intelligente";
+"smartPlaylist.selection.random" = "aléatoire";
+"smartPlaylist.selection.title" = "titre";
+"smartPlaylist.songsSelectedBy" = "morceaux sélectionnés par";
+"smartPlaylist.title.edit" = "Modifier la liste intelligente";
+"smartPlaylist.title.new" = "Nouvelle liste intelligente";
+"smartPlaylist.valuePlaceholder" = "Valeur";
 
-// MARK: - File choosers
-"panel.choose"                = "Choisir";
+// MARK: - songInfo
+"songInfo.album" = "Album";
+"songInfo.albumArtist" = "Artiste de l'album";
+"songInfo.artist" = "Artiste";
+"songInfo.artwork.choose" = "Choisir une pochette…";
+"songInfo.artwork.empty" = "Faites glisser une image ici, ou choisissez un fichier";
+"songInfo.artwork.remove" = "Supprimer la pochette";
+"songInfo.bitRate" = "Débit binaire";
+"songInfo.bpm" = "BPM";
+"songInfo.cancel" = "Annuler";
+"songInfo.channelCount" = "%d canaux";
+"songInfo.channels" = "Canaux";
+"songInfo.comments" = "Commentaires";
+"songInfo.compilation" = "Fait partie d'une compilation";
+"songInfo.composer" = "Compositeur";
+"songInfo.dateModified" = "Date de modification";
+"songInfo.discNumber" = "Numéro de disque";
+"songInfo.genre" = "Genre";
+"songInfo.grouping" = "Regroupement";
+"songInfo.kind" = "Type";
+"songInfo.kind.aac" = "Fichier audio AAC";
+"songInfo.kind.flac" = "Fichier audio FLAC";
+"songInfo.kind.mp3" = "Fichier audio MPEG";
+"songInfo.kind.other" = "Fichier audio";
+"songInfo.kind.wav" = "Fichier audio WAV";
+"songInfo.lastPlayed" = "Dernière lecture";
+"songInfo.mono" = "Mono";
+"songInfo.name" = "Nom";
+"songInfo.plays" = "Lectures";
+"songInfo.sampleRate" = "Fréquence d'échantillonnage";
+"songInfo.save" = "OK";
+"songInfo.saveFailed" = "Impossible d’enregistrer les modifications";
+"songInfo.size" = "Taille";
+"songInfo.stereo" = "Stéréo";
+"songInfo.tab.artwork" = "Pochette";
+"songInfo.tab.info" = "Infos";
+"songInfo.tab.lyrics" = "Paroles";
+"songInfo.tab.summary" = "Résumé";
+"songInfo.trackNumber" = "Numéro de piste";
+"songInfo.unsupportedFormat" = "Les modifications sont conservées dans ClassicTunes. Ce format ne permet pas de stocker des balises.";
+"songInfo.where" = "Emplacement";
+"songInfo.year" = "Année";
 
-// MARK: - Library stats (bottom bar)
-"library.stats.one"           = "%d morceau, %.1f heures, %.2f Go";
-"library.stats.other"         = "%d morceaux, %.1f heures, %.2f Go";
+// MARK: - storage
+"storage.free" = "Libre : %@";
+"storage.music" = "Musique : %@";
+"storage.total" = "Total : %@";
 
-// MARK: - iPod device page
-"device.tab.summary" = "Résumé";
-"device.tab.music" = "Musique";
-"device.section.ipod" = "iPod";
-"device.section.options" = "Options";
-"device.info.name" = "Nom :";
-"device.info.model" = "Modèle :";
-"device.info.capacity" = "Capacité :";
-"device.info.songs" = "Morceaux :";
-"device.info.software" = "Version du logiciel :";
-"device.info.serial" = "Numéro de série :";
-"device.options.syncMode" = "Lors de la synchronisation :";
-"device.mode.add" = "Ajouter les morceaux sélectionnés";
-"device.mode.mirror" = "Aligner l’iPod sur les morceaux sélectionnés";
-"device.mode.mirror.help" = "Les morceaux de l’iPod qui ne figurent pas dans la liste de musique sont supprimés.";
-"device.mode.add.help" = "Les morceaux déjà présents sur l’iPod sont conservés.";
-"device.toSync" = "Morceaux à synchroniser";
-"device.onIPod" = "Sur l’iPod";
-"device.clear" = "Effacer";
-"device.col.name" = "Nom";
-"device.col.artist" = "Artiste";
-"device.col.time" = "Durée";
-"device.capacity" = "Capacité";
-"device.audio" = "Audio";
-"device.video" = "Vidéo";
-"device.info.videos" = "Vidéos :";
-"device.other" = "Autre";
-"device.free" = "Libre";
-"sync.syncing" = "Synchronisation…";
+// MARK: - store
+"store.free" = "Gratuit";
+"store.media.all" = "Tout";
+"store.media.books" = "Livres";
+"store.media.label" = "Média";
+"store.media.movies" = "Films";
+"store.media.music" = "Musique";
+"store.media.tvShows" = "Séries TV";
+"store.noResults.subtitle" = "Essayez d'autres mots-clés ou un autre type de média";
+"store.noResults.title" = "Aucun résultat";
+"store.preview" = "Aperçu";
+"store.searching" = "Recherche dans le Tunes Store…";
+"store.searchPlaceholder" = "Rechercher des chansons, albums, artistes, films…";
+"store.stop" = "Arrêter";
+"store.title" = "Tunes Store";
+"store.unknown" = "Inconnu";
+"store.viewInStore" = "Voir dans la boutique";
+"store.welcome.subtitle" = "Recherchez de la musique, des albums, des films et des séries";
+"store.welcome.title" = "Bienvenue sur le Tunes Store";
+
+// MARK: - sync
+"sync.access.denied" = "L’accès à l’iPod a été refusé.";
+"sync.access.message" = "Sélectionnez votre iPod pour autoriser ClassicTunes à y synchroniser de la musique.";
+"sync.access.messageSync" = "ClassicTunes a besoin d’accéder à votre iPod pour synchroniser la musique.";
+"sync.access.prompt" = "Autoriser l’accès";
+"sync.addSongs" = "Ajouter des morceaux…";
+"sync.cancel" = "Annuler";
+"sync.chooseSongs" = "Choisir les morceaux à synchroniser";
+"sync.confirm.message" = "Cette action remplacera les %d morceaux de l’iPod. Continuer ?";
 "sync.confirm.messageAdd" = "Ces %d morceaux seront ajoutés à l’iPod. Rien ne sera supprimé. Continuer ?";
 "sync.confirm.messageMirror" = "L’iPod contiendra exactement ces %d morceaux. Tout le reste sera supprimé. Continuer ?";
-"device.addAll" = "Tout ajouter";
-"device.autoActive" = "Toute la bibliothèque (%d morceaux) est conservée sur cet iPod.";
-"device.options.auto" = "Synchroniser automatiquement toute la bibliothèque musicale";
-"device.options.auto.help" = "Conserve tous les morceaux de la bibliothèque sur l’iPod et le met à jour quand des morceaux sont ajoutés, modifiés ou supprimés. Les autres morceaux de l’iPod sont supprimés.";
-"picker.selectAll" = "Tout sélectionner";
-"device.options.bitrate" = "Convertir les morceaux de débit supérieur en :";
-"device.bitrate.off" = "Ne pas convertir";
-"device.bitrate.help" = "Les morceaux encodés au-delà de ce débit sont réencodés en AAC en route vers l’iPod pour économiser de l’espace. Les morceaux à ce débit ou en dessous, ainsi que votre bibliothèque Mac, ne sont pas modifiés. La conversion prend plus de temps.";
-"device.clear.title" = "Effacer cet iPod ?";
-"device.clear.confirm" = "Effacer l’iPod";
-"device.clear.message" = "Tous les morceaux et toutes les pochettes seront supprimés de l’iPod. Votre bibliothèque Mac n’est pas modifiée. La synchronisation automatique sera désactivée.";
-"device.clear.button" = "Effacer l’iPod…";
-"device.clear.help" = "Supprime tous les morceaux de l’iPod.";
+"sync.confirm.title" = "Synchroniser l’iPod ?";
+"sync.done" = "Synchronisation terminée";
+"sync.dragHere" = "Ajoutez des morceaux de votre bibliothèque\npour les synchroniser sur cet iPod.";
+"sync.ejecting" = "Finalisation…";
+"sync.failed" = "Échec de la synchronisation";
+"sync.progress" = "%d sur %d";
+"sync.sync" = "Synchroniser";
+"sync.syncing" = "Synchronisation…";
+"sync.syncNow" = "Synchroniser";
+"sync.writing" = "Écriture de la base de données…";
 
-/* Duplicate finder */
-"menu.showDuplicates" = "Afficher les doublons…";
-"duplicates.title" = "Morceaux en double";
-"duplicates.found" = "%d groupes de doublons";
-"duplicates.finding" = "Recherche de doublons…";
-"duplicates.none" = "Aucun doublon trouvé.";
-"duplicates.showInFinder" = "Afficher dans le Finder";
-"duplicates.moveToTrash" = "Placer dans la corbeille";
-"duplicates.confirmTitle" = "Placer « %@ » dans la corbeille ?";
-"duplicates.confirmMessage" = "Le fichier est placé dans la corbeille. Les autres copies ne sont pas affectées.";
-"duplicates.failed" = "Le fichier n’a pas pu être placé dans la corbeille.";
-"duplicates.done" = "OK";
-"duplicates.cancel" = "Annuler";
+// MARK: - toolbar
+"toolbar.importMusic" = "Importer de la musique";
+"toolbar.search" = "Rechercher";
 
-/* Video library */
-"Change…" = "Modifier…";
-"Choose" = "Choisir";
-"Choose Folder…" = "Choisir un dossier…";
-"Choose the folder that contains your movies and TV shows." = "Choisissez le dossier contenant vos films et séries TV.";
-"Date Added" = "Date d’ajout";
-"Episode" = "Épisode";
-"Name" = "Nom";
-"No Movies" = "Aucun film";
-"No TV Shows" = "Aucune série TV";
-"No Video Folder" = "Aucun dossier vidéo";
-"Play" = "Lire";
-"device.tab.videos" = "Vidéos";
-"Add Videos…" = "Ajouter des vidéos…";
-"Remove the selected videos?" = "Supprimer les vidéos sélectionnées ?";
-"The videos are deleted from the iPod. Your copies on this Mac are not touched." = "Les vidéos sont supprimées de l’iPod. Les copies sur ce Mac ne sont pas modifiées.";
-"This iPod plays video up to %lld×%lld. Videos that don't fit are converted while they are copied, which can take a while." = "Cet iPod lit les vidéos jusqu’à %lld×%lld. Les vidéos qui ne conviennent pas sont converties pendant la copie, ce qui peut prendre un certain temps.";
-"No videos are on this iPod." = "Aucune vidéo sur cet iPod.";
-"Add Videos to iPod" = "Ajouter des vidéos à l’iPod";
-"Your video library is empty. Choose a video folder first." = "La vidéothèque est vide. Choisissez d’abord un dossier de vidéos.";
+// MARK: - video
 "video.sync.unsupported" = "Cet iPod ne peut pas lire de vidéos.";
-"Remove Download" = "Supprimer le téléchargement";
-"The download failed" = "Le téléchargement a échoué";
-"Mark as Played" = "Marquer comme lu";
-"Mark as Unplayed" = "Marquer comme non lu";
-"Enter an http or https address." = "Saisissez une adresse http ou https.";
-"The feed couldn't be loaded." = "Le flux n'a pas pu être chargé.";
-"Refresh" = "Actualiser";
-"Copy Feed URL" = "Copier l'URL du flux";
-"Unsubscribe" = "Se désabonner";
-"No Episodes" = "Aucun épisode";
-"Select a podcast to see its episodes." = "Sélectionnez un podcast pour afficher ses épisodes.";
-"Title" = "Titre";
-"Date" = "Date";
-"No Podcasts" = "Aucun podcast";
-"Search for a podcast, or paste its feed URL." = "Recherchez un podcast ou collez l'URL de son flux.";
-"Add Podcast…" = "Ajouter un podcast…";
-"%lld podcasts" = "%lld podcasts";
-"Add Podcast" = "Ajouter un podcast";
-"Search or Feed URL" = "Rechercher ou URL du flux";
-"Subscribed" = "Abonné";
-"Subscribe" = "S'abonner";
-"Done" = "Terminé";
-"No podcasts were found." = "Aucun podcast n'a été trouvé.";
-"The stream was unable to play" = "Le flux n'a pas pu être lu";
-"Stream URL" = "URL du flux";
-"Edit…" = "Modifier…";
-"Copy URL" = "Copier l'URL";
-"No Radio Stations" = "Aucune station de radio";
-"Add a stream URL, or import a text file with one URL per line." = "Ajoutez l'URL d'un flux ou importez un fichier texte contenant une URL par ligne.";
-"Add Station…" = "Ajouter une station…";
-"Import from File…" = "Importer depuis un fichier…";
-"%lld stations" = "%lld stations";
-"Imported %lld stations." = "%lld stations importées.";
-"No new stations were found in that file." = "Aucune nouvelle station n'a été trouvée dans ce fichier.";
-"That file can't be read." = "Ce fichier est illisible.";
-"Add Station" = "Ajouter une station";
-"Edit Station" = "Modifier la station";
-"Station Name" = "Nom de la station";
-"Enter an http or https address that isn't already saved." = "Saisissez une adresse http ou https qui n'est pas encore enregistrée.";
-"OK" = "OK";
-"This book can't be opened." = "Ce livre ne peut pas être ouvert.";
-"Light" = "Clair";
-"Sepia" = "Sépia";
-"Dark" = "Sombre";
-"Previous Chapter" = "Chapitre précédent";
-"Next Chapter" = "Chapitre suivant";
-"Table of Contents" = "Table des matières";
-"Smaller Text" = "Texte plus petit";
-"Larger Text" = "Texte plus grand";
-"Reading Theme" = "Thème de lecture";
-"No Book Folder" = "Aucun dossier de livres";
-"Choose the folder that contains your books." = "Sélectionnez le dossier qui contient vos livres.";
-"No Books" = "Aucun livre";
-"ClassicTunes opens EPUB and PDF books." = "ClassicTunes permet d'ouvrir des livres au format EPUB et PDF.";
-"Author" = "Auteur";
-"File Format" = "Format de fichier";
-"Open" = "Ouvrir";
-"%lld books" = "%lld livres";
-"Book Folder" = "Dossier de livres";
-"Rescan Books Now" = "Réanalyser les livres maintenant";
-"Get Info…" = "Afficher les informations…";
-"Type" = "Type";
-"Movie" = "Film";
-"TV Show" = "Série télévisée";
-"Save" = "Enregistrer";
-"Revert" = "Rétablir";
-"Edits are not saved to the file due to file format." = "Les modifications ne sont pas enregistrées dans le fichier en raison du format de celui-ci.";
-"ClassicTunes plays MP4, M4V, MOV, MKV, AVI, WebM and other common video formats." = "ClassicTunes prend en charge les formats MP4, M4V, MOV, MKV, AVI, WebM et d'autres formats vidéo courants.";
-"Pause" = "Pause";
-"Audio Track" = "Piste audio";
-"Subtitles" = "Sous-titres";
-"Volume" = "Volume";
-"Rescan" = "Réanalyser";
-"Rescan Videos Now" = "Réanalyser les vidéos";
-"Season" = "Saison";
-"Show" = "Série";
-"Show in Finder" = "Afficher dans le Finder";
-"Size" = "Taille";
-"Time" = "Durée";
-"Video Folder" = "Dossier vidéo";
-"Year" = "Année";
-"%lld episodes" = "%lld épisodes";
-"%lld movies" = "%lld films";
 
-/* Games */
-"Choose the folder that contains the click wheel games." = "Choisissez le dossier contenant les jeux Click Wheel.";
-"Remove the selected games?" = "Retirer les jeux sélectionnés ?";
-"Remove" = "Retirer";
-"Saved progress and high scores for these games are removed too." = "La progression enregistrée et les meilleurs scores de ces jeux sont aussi supprimés.";
-"Download the game collection?" = "Télécharger la collection de jeux ?";
-"Download" = "Télécharger";
-"About 1.8 GB is downloaded from GitHub and unpacked on this Mac. It needs about 6 GB of free space while it runs." = "Environ 1,8 Go sont téléchargés depuis GitHub puis décompressés sur ce Mac. Environ 6 Go d’espace libre sont nécessaires pendant l’opération.";
-"ClassicTunes needs access to the iPod to manage its games." = "ClassicTunes a besoin d’accéder à l’iPod pour gérer ses jeux.";
-"Grant Access…" = "Autoriser l’accès…";
-"On this iPod" = "Sur cet iPod";
-"Remove…" = "Retirer…";
-"This iPod has no game authorization file, so games copied to it won't launch. ClassicTunes can't create one." = "Cet iPod n’a pas de fichier d’autorisation de jeux : les jeux copiés ne se lanceront pas. ClassicTunes ne peut pas en créer.";
-"This iPod has no game authorization file, so games copied to it won't launch until one is installed." = "Cet iPod ne dispose d'aucun fichier d'autorisation de jeu ; par conséquent, les jeux qui y sont copiés ne pourront pas être lancés tant qu'un tel fichier n'aura pas été installé.";
-"Choose Authorization File…" = "Sélectionner un fichier d'autorisation…";
-"Choose a game authorization file (IC-Info.sidb)." = "Sélectionnez un fichier d'autorisation de jeu (IC-Info.sidb).";
-"The selected game authorization file has an invalid size." = "La taille du fichier d'autorisation du jeu sélectionné n'est pas valide.";
-"The selected game authorization file failed verification." = "La vérification du fichier d'autorisation du jeu sélectionné a échoué.";
-"The source game authorization GUID is invalid." = "Le GUID d'autorisation du jeu source n'est pas valide.";
-"No games are installed." = "Aucun jeu n’est installé.";
-"Available games" = "Jeux disponibles";
-"Search" = "Rechercher";
-"Download Collection…" = "Télécharger la collection…";
-"From %@" = "Depuis %@";
-"Select None" = "Tout désélectionner";
-"Select All" = "Tout sélectionner";
-"Add to iPod" = "Ajouter à l’iPod";
-"No games to add from this folder." = "Aucun jeu à ajouter depuis ce dossier.";
-"Download the game collection, or choose a folder that already contains it." = "Téléchargez la collection de jeux ou choisissez un dossier qui la contient déjà.";
-"Downloading %lld%%" = "Téléchargement %lld %%";
-"Cancel" = "Annuler";
-"Verifying…" = "Vérification…";
-"Unpacking…" = "Décompression…";
-"Downloaded collection" = "Collection téléchargée";
-"%@ is already on this iPod." = "%@ est déjà sur cet iPod.";
-"The folder for %@ already exists on this iPod." = "Le dossier de %@ existe déjà sur cet iPod.";
-"%@ has an invalid folder name." = "%@ a un nom de dossier non valide.";
-"The copy of %@ is incomplete." = "La copie de %@ est incomplète.";
-"These games need %@ but the iPod has %@ free." = "Ces jeux nécessitent %@, mais l’iPod dispose de %@ libres.";
-"The game collection needs about %@ of free space on this Mac." = "La collection de jeux nécessite environ %@ d’espace libre sur ce Mac.";
-"The downloaded game archive failed verification." = "L’archive de jeux téléchargée n’a pas passé la vérification.";
-"The game archive didn't contain the expected folders." = "L’archive de jeux ne contenait pas les dossiers attendus.";
-"Unpacking the game archive failed. %@" = "La décompression de l’archive de jeux a échoué. %@";
-"Untrusted game download address." = "Adresse de téléchargement de jeux non fiable.";
-"The download server returned an error." = "Le serveur de téléchargement a renvoyé une erreur.";
-"device.tab.games" = "Jeux";
-"device.games" = "Jeux";
-"device.tab.playlists" = "Listes de lecture";
-"Songs" = "Morceaux";
-"No playlists are on this iPod." = "Cet iPod ne contient aucune liste de lecture.";
-"Mac Playlists" = "Listes de lecture Mac";
-"Checked playlists are copied to this iPod when you sync. A playlist you remove from the iPod is unchecked here, so the next sync does not bring it back." = "Les listes de lecture cochées sont copiées sur cet iPod lors de la synchronisation. Une liste de lecture que vous supprimez de l'iPod est décochée ici, afin qu'elle ne soit pas réintégrée lors de la prochaine synchronisation.";
-"You have no playlists on this Mac." = "Vous n'avez aucune liste de lecture sur ce Mac.";
-"Remove the selected playlists?" = "Supprimer les listes de lecture sélectionnées ?";
-"The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "Les listes de lecture sont supprimées de l'iPod. Les morceaux restent sur l'iPod, et vos listes de lecture sur ce Mac ne sont pas modifiées.";
-"The episode was unable to play" = "L'épisode n'a pas pu être lu";
+// MARK: - videos
+"videos.chooseFolder.hint" = "Choisissez le dossier contenant vos films et séries TV.";
+"videos.episodeCount %lld" = "%lld épisodes";
+"videos.folder" = "Dossier vidéo";
+"videos.formatsNote" = "ClassicTunes prend en charge les formats MP4, M4V, MOV, MKV, AVI, WebM et d'autres formats vidéo courants.";
+"videos.movieCount %lld" = "%lld films";
+"videos.noMovies" = "Aucun film";
+"videos.noTvShows" = "Aucune série TV";
+"videos.noVideoFolder" = "Aucun dossier vidéo";
+"videos.rescanNow" = "Réanalyser les vidéos";
 
-"device.tab.podcasts" = "Podcasts";
-"Add Episodes…" = "Ajouter des épisodes…";
-"No podcast episodes are on this iPod." = "Cet iPod ne contient aucun épisode de podcast.";
-"Remove the selected episodes?" = "Supprimer les épisodes sélectionnés ?";
-"The episodes are deleted from the iPod. Your downloads on this Mac are not touched." = "Les épisodes sont supprimés de l’iPod. Vos téléchargements sur ce Mac ne sont pas affectés.";
-"Add Episodes to iPod" = "Ajouter des épisodes à l’iPod";
-"No downloaded episodes are waiting. Download episodes in Podcasts first." = "Aucun épisode téléchargé n’est en attente. Commencez par télécharger les épisodes dans « Podcasts ».";
+// MARK: - visualizer
+"visualizer.accessibility.label" = "Visualiseur audio";
+"visualizer.hint.bass" = "Batterie et basse";
+"visualizer.hint.mid" = "Voix et guitares";
+"visualizer.hint.treble" = "Cymbales et charleston";
+"visualizer.label.bass" = "Basses";
+"visualizer.label.beat" = "TEMPO";
+"visualizer.label.highPitch" = "Sons aigus";
+"visualizer.label.lowPitch" = "Sons graves";
+"visualizer.label.mid" = "Médiums";
+"visualizer.label.now" = "Maintenant";
+"visualizer.label.treble" = "Aigus";
+"visualizer.style.analyzerBars" = "Barres d’analyseur";
+"visualizer.style.classic" = "Classique";
+"visualizer.style.frequencyMeters" = "Basses / Médiums / Aigus";
+"visualizer.style.jelly" = "Gelée";
+"visualizer.style.kaleidoscope" = "Kaléidoscope";
+"visualizer.style.oscilloscope" = "Oscilloscope";
+"visualizer.style.particles" = "Particules";
+"visualizer.style.rhythmPulse" = "Pulsation rythmique";
+"visualizer.style.spectrogram" = "Spectrogramme";
+"visualizer.style.spectrum" = "Spectre";
+"visualizer.style.tunnel" = "Tunnel";

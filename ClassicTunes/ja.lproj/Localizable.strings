@@ -1,649 +1,697 @@
 // ClassicTunes – Localizable.strings  (Japanese – 日本語)
 
-// MARK: - Sidebar sections
-"sidebar.library"             = "ライブラリ";
-"sidebar.store"               = "ストア";
-"sidebar.playlists"           = "プレイリスト";
-"sidebar.devices"             = "デバイス";
+// MARK: - a11y
+"a11y.albumPosition" = "アルバムの位置";
+"a11y.back10" = "10秒戻る";
+"a11y.close" = "閉じる";
+"a11y.collapsed" = "折りたたみ済み";
+"a11y.downloaded" = "ダウンロード済み";
+"a11y.downloading" = "ダウンロード中";
+"a11y.expanded" = "展開済み";
+"a11y.forward10" = "10秒先へ進む";
+"a11y.hideArtwork" = "アルバムアートワークを非表示";
+"a11y.moveDown" = "下に移動";
+"a11y.moveUp" = "上に移動";
+"a11y.next" = "次へ";
+"a11y.nowPlaying" = "再生中";
+"a11y.pause" = "一時停止";
+"a11y.percent %lld" = "%lld パーセント";
+"a11y.play" = "再生";
+"a11y.position" = "再生位置";
+"a11y.positionOf %lld %lld" = "%lld／%lld";
+"a11y.previous" = "前へ";
+"a11y.removeFromIPod" = "iPodから削除";
+"a11y.removeFromList" = "リストから削除";
+"a11y.removeRule" = "ルールを削除";
+"a11y.repeat" = "繰り返し";
+"a11y.repeat.all" = "すべて";
+"a11y.repeat.off" = "オフ";
+"a11y.repeat.one" = "1曲";
+"a11y.seconds %lld" = "%lld 秒";
+"a11y.showArtwork" = "アルバムアートワークを表示";
+"a11y.shuffle" = "シャッフル";
+"a11y.stop" = "停止";
+"a11y.unplayed" = "未再生";
+"a11y.view.coverflow" = "カバーフロー";
+"a11y.view.grid" = "アルバム一覧";
+"a11y.view.list" = "リスト表示";
 
-// MARK: - Sidebar items
-"sidebar.music"               = "ミュージック";
-"sidebar.movies"              = "映画";
-"sidebar.tvShows"             = "テレビ番組";
-"sidebar.podcasts"            = "ポッドキャスト";
-"sidebar.books"               = "ブック";
-"sidebar.radio"               = "ラジオ";
-"sidebar.iTunesStore"         = "Tunes Store";
-"sidebar.newPlaylist"         = "新規プレイリスト";
+// MARK: - albumDetail
+"albumDetail.songs" = "%lld曲";
 
-// MARK: - Unavailable alert
-"alert.comingSoon.title"      = "利用不可";
-"alert.comingSoon.message"    = "%@は利用できません。";
-"alert.ok"                    = "OK";
+// MARK: - alert
+"alert.comingSoon.message" = "%@は利用できません。";
+"alert.comingSoon.title" = "利用不可";
+"alert.ok" = "OK";
 
-// MARK: - Top toolbar
-"toolbar.importMusic"         = "ミュージックを読み込む";
-"toolbar.search"              = "検索";
+// MARK: - app
+"app.theDownloadedGameArchiveFailed" = "ダウンロードしたゲームアーカイブの検証に失敗しました。";
+"app.theDownloadServerReturnedAn" = "ダウンロードサーバがエラーを返しました。";
+"app.theGameArchiveDidnT" = "ゲームアーカイブに想定されたフォルダが含まれていませんでした。";
+"app.theSelectedGameAuthorizationFile" = "選択されたゲーム認証ファイルのサイズが無効です。";
+"app.theSelectedGameAuthorizationFile2" = "選択されたゲーム認証ファイルの検証に失敗しました。";
+"app.theSourceGameAuthorizationGuid" = "ソースゲームの認証 GUID が無効です。";
+"app.untrustedGameDownloadAddress" = "信頼できないゲームのダウンロード先です。";
 
-// MARK: - Bottom bar
-"bottomBar.lyrics"            = "歌詞";
-"bottomBar.upNext"            = "次に再生";
-"bottomBar.importM3U"         = "M3Uを読み込む";
-"bottomBar.exportM3U"         = "M3Uを書き出す";
+// MARK: - artwork
+"artwork.changePhoto" = "写真を変更…";
+"artwork.help" = "クリックしてプレイリストのカスタム写真を設定";
+"artwork.removeCustomPhoto" = "カスタム写真を削除";
 
-// MARK: - Song list column headers
-"column.title"                = "タイトル";
-"column.artist"               = "アーティスト";
-"column.album"                = "アルバム";
-"column.genre"                = "ジャンル";
-"column.time"                 = "時間";
-"column.track"                = "トラック番号";
-"column.disc"                 = "ディスク番号";
-"column.year"                 = "年";
-"column.composer"             = "作曲者";
-"column.plays"                = "再生回数";
-"column.comment"              = "コメント";
+// MARK: - books
+"books.chooseFolder.hint" = "書籍が入っているフォルダを選択してください。";
+"books.classictunesOpensEpubAndPdf" = "ClassicTunesは、EPUBおよびPDF形式の書籍を開くことができます。";
+"books.count %lld" = "%lld冊";
+"books.editsNotSaved" = "ファイル形式の都合上、編集内容はファイルに保存されません。";
+"books.folder" = "ブックフォルダ";
+"books.largerText" = "文字を大きくする";
+"books.nextChapter" = "次の章";
+"books.noBookFolder" = "ブックフォルダなし";
+"books.noBooks" = "書籍なし";
+"books.previousChapter" = "前の章";
+"books.readingTheme" = "読書テーマ";
+"books.rescanNow" = "今すぐ本を再スキャン";
+"books.smallerText" = "文字を小さくする";
+"books.tableOfContents" = "目次";
+"books.thisBookCanTBe" = "この本は開くことができません。";
 
-// MARK: - Song row context menu
-"contextMenu.playNext"        = "次に再生";
-"contextMenu.addToPlaylist"   = "プレイリストに追加";
-"contextMenu.findMusicVideo"  = "ミュージックビデオを探す";
-"contextMenu.resetColumns"    = "列をリセット";
-"contextMenu.songInfo"        = "曲情報…";
+// MARK: - bottomBar
+"bottomBar.artworkToggle.help" = "アルバムアートワークを表示または非表示にする";
+"bottomBar.exportM3U" = "M3Uを書き出す";
+"bottomBar.importM3U" = "M3Uを読み込む";
+"bottomBar.lyrics" = "歌詞";
+"bottomBar.upNext" = "次に再生";
+"bottomBar.visualizer" = "ビジュアライザ";
 
-// MARK: - Song Info sheet
-"songInfo.tab.summary"        = "概要";
-"songInfo.tab.info"           = "情報";
-"songInfo.tab.lyrics"         = "歌詞";
-"songInfo.tab.artwork"        = "アートワーク";
-"songInfo.name"               = "名前";
-"songInfo.artist"             = "アーティスト";
-"songInfo.album"              = "アルバム";
-"songInfo.year"               = "年";
-"songInfo.trackNumber"        = "トラック番号";
-"songInfo.discNumber"         = "ディスク番号";
-"songInfo.composer"           = "作曲者";
-"songInfo.comments"           = "コメント";
-"songInfo.genre"              = "ジャンル";
-"songInfo.albumArtist"        = "アルバムアーティスト";
-"songInfo.grouping"           = "グループ化";
-"songInfo.bpm"                = "BPM";
-"songInfo.compilation"        = "コンピレーションの一部";
-"songInfo.kind"               = "種類";
-"songInfo.size"               = "サイズ";
-"songInfo.bitRate"            = "ビットレート";
-"songInfo.sampleRate"         = "サンプルレート";
-"songInfo.channels"           = "チャンネル";
-"songInfo.dateModified"       = "変更日";
-"songInfo.plays"              = "再生回数";
-"songInfo.lastPlayed"         = "最終再生日";
-"songInfo.where"              = "場所";
-"songInfo.cancel"             = "キャンセル";
-"songInfo.save"               = "OK";
-"songInfo.saveFailed"         = "変更を保存できませんでした";
-"songInfo.unsupportedFormat"  = "このファイル形式のタグ変更はClassicTunes内には保存されますが、ファイルには書き戻されません。";
-"songInfo.artwork.choose"     = "アートワークを選択…";
-"songInfo.artwork.remove"     = "アートワークを削除";
-"songInfo.artwork.empty"      = "ここに画像をドラッグするか、ファイルを選択してください";
-"songInfo.mono"               = "モノラル";
-"songInfo.stereo"             = "ステレオ";
-"songInfo.channelCount"       = "%dチャンネル";
-"songInfo.kind.aac"           = "AACオーディオファイル";
-"songInfo.kind.mp3"           = "MPEGオーディオファイル";
-"songInfo.kind.wav"           = "WAVオーディオファイル";
-"songInfo.kind.flac"          = "FLACオーディオファイル";
-"songInfo.kind.other"         = "オーディオファイル";
+// MARK: - column
+"column.album" = "アルバム";
+"column.artist" = "アーティスト";
+"column.comment" = "コメント";
+"column.composer" = "作曲者";
+"column.disc" = "ディスク番号";
+"column.genre" = "ジャンル";
+"column.plays" = "再生回数";
+"column.time" = "時間";
+"column.title" = "タイトル";
+"column.track" = "トラック番号";
+"column.year" = "年";
 
-// MARK: - Playlist header
-"playlistHeader.play"         = "再生";
-"playlistHeader.shuffle"      = "シャッフル";
-"playlistHeader.songCount"    = "%lld曲";
-"playlistHeader.songCountPlural" = "%lld曲";
+// MARK: - common
+"common.addToIpod" = "iPodに追加";
+"common.audioTrack" = "オーディオトラック";
+"common.author" = "著者";
+"common.cancel" = "キャンセル";
+"common.change" = "変更…";
+"common.choose" = "選択";
+"common.chooseFolder" = "フォルダを選択…";
+"common.copyUrl" = "URLをコピー";
+"common.dark" = "ダーク";
+"common.date" = "日付";
+"common.dateAdded" = "追加日";
+"common.done" = "完了";
+"common.download" = "ダウンロード";
+"common.edit" = "編集…";
+"common.episode" = "エピソード";
+"common.fileFormat" = "ファイル形式";
+"common.getInfo" = "情報を見る…";
+"common.light" = "ライト";
+"common.movie" = "映画";
+"common.name" = "名前";
+"common.ok" = "OK";
+"common.onThisIpod" = "このiPod内";
+"common.open" = "開く";
+"common.pause" = "一時停止";
+"common.play" = "再生";
+"common.refresh" = "更新";
+"common.remove" = "削除";
+"common.removeEllipsis" = "削除…";
+"common.rescan" = "再スキャン";
+"common.revert" = "元に戻す";
+"common.save" = "保存";
+"common.search" = "検索";
+"common.season" = "シーズン";
+"common.selectAll" = "すべて選択";
+"common.selectNone" = "すべて選択解除";
+"common.sepia" = "セピア";
+"common.show" = "番組";
+"common.showInFinder" = "Finderで表示";
+"common.size" = "サイズ";
+"common.songs" = "曲";
+"common.streamUrl" = "ストリームのURL";
+"common.subscribe" = "購読する";
+"common.subscribed" = "購読中";
+"common.subtitles" = "字幕";
+"common.time" = "時間";
+"common.title" = "タイトル";
+"common.tvShow" = "テレビ番組";
+"common.type" = "種類";
+"common.unsubscribe" = "購読を解除";
+"common.volume" = "音量";
+"common.year" = "年";
+
+// MARK: - contextMenu
+"contextMenu.addToPlaylist" = "プレイリストに追加";
+"contextMenu.findMusicVideo" = "ミュージックビデオを探す";
+"contextMenu.playNext" = "次に再生";
+"contextMenu.resetColumns" = "列をリセット";
+"contextMenu.songInfo" = "曲情報…";
+
+// MARK: - coverFlow
+"coverFlow.albumSongs" = "アルバムの曲";
+"coverFlow.allSongs" = "すべての曲";
+
+// MARK: - device
+"device.addAll" = "すべて追加";
+"device.audio" = "オーディオ";
+"device.autoActive" = "ライブラリ全体(%d曲)をこのiPodに保持します。";
+"device.available" = "%@ 使用可能";
+"device.bitrate.help" = "このレートを超えてエンコードされた楽曲は、iPodへの転送時に容量を節約するため、AAC形式で再エンコードされます。";
+"device.bitrate.off" = "変換しない";
+"device.capacity" = "容量";
+"device.clear" = "クリア";
+"device.clear.button" = "iPodを消去…";
+"device.clear.confirm" = "iPodを消去";
+"device.clear.help" = "iPodからすべての曲を削除します。";
+"device.clear.message" = "iPodからすべての曲とカバーアートが削除され、自動同期がオフになります。";
+"device.clear.title" = "このiPodを消去しますか？";
+"device.col.artist" = "アーティスト";
+"device.col.name" = "名前";
+"device.col.time" = "時間";
+"device.eject" = "iPodを取り出す";
+"device.empty" = "このiPodには曲がありません。";
+"device.free" = "空き";
+"device.games" = "ゲーム";
+"device.games.about18GbIs" = "約1.8 GBのデータがダウンロードされ、解凍されます。約6 GBの空き容量が必要です。";
+"device.games.alreadyOnIpod %@" = "%@はすでにこのiPodにあります。";
+"device.games.availableGames" = "利用可能なゲーム";
+"device.games.chooseAGameAuthorizationFile" = "ゲーム認証ファイル（IC-Info.sidb）を選択してください。";
+"device.games.chooseAuthorizationFile" = "認証ファイルを選択…";
+"device.games.chooseFolder.hint" = "クリックホイールゲームが入っているフォルダを選択してください。";
+"device.games.classictunesNeedsAccessToThe" = "ゲームを管理するには、ClassicTunesがiPodにアクセスできる必要があります。";
+"device.games.downloadCollection" = "コレクションをダウンロード…";
+"device.games.downloadedCollection" = "ダウンロード済みコレクション";
+"device.games.downloading %lld" = "ダウンロード中 %lld%%";
+"device.games.downloadTheGameCollection" = "ゲームコレクションをダウンロードしますか？";
+"device.games.downloadTheGameCollectionOr" = "ゲームコレクションをダウンロードするか、すでに含まれているフォルダを選択してください。";
+"device.games.folderExists %@" = "%@のフォルダはすでにこのiPodに存在します。";
+"device.games.fromSource %@" = "%@から";
+"device.games.grantAccess" = "アクセスを許可…";
+"device.games.incompleteCopy %@" = "%@のコピーが不完全です。";
+"device.games.invalidFolderName %@" = "%@のフォルダ名が無効です。";
+"device.games.needSpace %@" = "ゲームコレクションには、このMacに約%@の空き容量が必要です。";
+"device.games.noGamesAreInstalled" = "インストールされているゲームはありません。";
+"device.games.noGamesToAddFrom" = "このフォルダに追加できるゲームはありません。";
+"device.games.notEnoughSpace %@ %@" = "これらのゲームには%@が必要ですが、iPodの空き容量は%@です。";
+"device.games.removeTheSelectedGames" = "選択したゲームを削除しますか？";
+"device.games.savedProgressAndHighScores" = "また、これらのゲームのセーブデータやハイスコアも削除されます。";
+"device.games.thisIpodHasNoGame" = "このiPodにはゲーム認証ファイルがありません。ゲームを起動するには、このファイルを用意する必要があります。";
+"device.games.unpackFailed %@" = "ゲームアーカイブの展開に失敗しました。%@";
+"device.games.unpacking" = "展開中…";
+"device.games.verifying" = "検証中…";
+"device.info.capacity" = "容量:";
+"device.info.model" = "モデル:";
+"device.info.name" = "名前:";
+"device.info.serial" = "シリアル番号:";
+"device.info.software" = "ソフトウェアバージョン:";
+"device.info.songs" = "曲:";
+"device.info.videos" = "ビデオ:";
+"device.loading" = "曲を読み込み中…";
+"device.mode.add" = "選択した曲を追加";
+"device.mode.add.help" = "すでにiPodにある曲は残ります。";
+"device.mode.mirror" = "iPodを選択した曲と同じにする";
+"device.mode.mirror.help" = "「ミュージック」リストにない曲は削除されます。";
+"device.onIPod" = "iPod内";
+"device.options.auto" = "ミュージックライブラリ全体を自動的に同期";
+"device.options.auto.help" = "ライブラリのすべての曲をiPodに保持し、曲が追加、変更、削除されたときに更新します。";
+"device.options.bitrate" = "ビットレートが高い曲を次に変換:";
+"device.options.syncMode" = "同期するとき:";
+"device.other" = "その他";
+"device.playlists.checkedPlaylistsAreCopiedTo" = "選択したプレイリストはiPodに同期されます。";
+"device.playlists.macPlaylists" = "Macのプレイリスト";
+"device.playlists.noPlaylistsAreOnThis" = "このiPodにはプレイリストが登録されていません。";
+"device.playlists.removeTheSelectedPlaylists" = "選択したプレイリストを削除しますか？";
+"device.playlists.thePlaylistsAreDeletedFrom" = "プレイリストはiPodから削除されます。曲はiPodに残り、このMac上のプレイリストには影響はありません。";
+"device.playlists.youHaveNoPlaylistsOn" = "このMacにはプレイリストがありません。";
+"device.podcasts.addEpisodes" = "エピソードを追加…";
+"device.podcasts.addEpisodesToIpod" = "iPodにエピソードを追加する";
+"device.podcasts.noDownloadedEpisodesAreWaiting" = "ダウンロード済みのエピソードはありません。まず「Podcasts」でエピソードをダウンロードしてください。";
+"device.podcasts.noPodcastEpisodesAreOn" = "このiPodにはポッドキャストのエピソードが入っていません。";
+"device.podcasts.removeTheSelectedEpisodes" = "選択したエピソードを削除しますか？";
+"device.podcasts.theEpisodesAreDeletedFrom" = "そのエピソードはiPodから削除されます。";
+"device.section.ipod" = "iPod";
+"device.section.options" = "オプション";
+"device.tab.games" = "ゲーム";
+"device.tab.music" = "ミュージック";
+"device.tab.playlists" = "プレイリスト";
+"device.tab.podcasts" = "ポッドキャスト";
+"device.tab.summary" = "概要";
+"device.tab.videos" = "ビデオ";
+"device.toSync" = "同期する曲";
+"device.trackCount" = "iPod内に%d曲";
+"device.video" = "ビデオ";
+"device.videos.addVideos" = "ビデオを追加…";
+"device.videos.addVideosToIpod" = "iPodにビデオを追加";
+"device.videos.limitsNote %lld %lld" = "このiPodは最大%lld×%lldのビデオを再生できます。収まらないビデオは、コピー中に変換されるため、時間がかかることがあります。";
+"device.videos.noVideosAreOnThis" = "このiPodにビデオはありません。";
+"device.videos.removeTheSelectedVideos" = "選択したビデオを削除しますか？";
+"device.videos.theVideosAreDeletedFrom" = "ビデオはiPodから削除されます。このMac上のコピーには影響しません。";
+"device.videos.yourVideoLibraryIsEmpty" = "ビデオライブラリが空です。先にビデオフォルダを選択してください。";
+
+// MARK: - duplicates
+"duplicates.cancel" = "キャンセル";
+"duplicates.confirmMessage" = "このファイルはゴミ箱に移動されます。他のコピーは残ります。";
+"duplicates.confirmTitle" = "「%@」をゴミ箱に入れますか？";
+"duplicates.done" = "完了";
+"duplicates.failed" = "ファイルをゴミ箱に入れられませんでした。";
+"duplicates.finding" = "重複を検索中…";
+"duplicates.found" = "重複 %d 組";
+"duplicates.moveToTrash" = "ゴミ箱に入れる";
+"duplicates.none" = "重複は見つかりませんでした。";
+"duplicates.showInFinder" = "Finderで表示";
+"duplicates.title" = "重複している曲";
+
+// MARK: - eject
+"eject.cancel" = "キャンセル";
+"eject.confirm.message" = "取り出す前に、同期が完了していることを確認してください。";
+"eject.confirm.title" = "iPodを取り出しますか？";
+"eject.eject" = "取り出す";
+
+// MARK: - equalizer
+"equalizer.custom" = "カスタム";
+"equalizer.enable" = "イコライザを有効にする";
+"equalizer.hint" = "スライダーをドラッグして、レベルを調整します（-12～+12 dB）。";
+"equalizer.preset" = "プリセット";
+"equalizer.preset.bassBooster" = "ローブースト";
+"equalizer.preset.bassReducer" = "ロー削減";
+"equalizer.preset.classical" = "クラシック";
+"equalizer.preset.electronic" = "エレクトロニック";
+"equalizer.preset.flat" = "フラット";
+"equalizer.preset.pop" = "ポップ";
+"equalizer.preset.rock" = "ロック";
+"equalizer.preset.trebleBooster" = "ハイブースト";
+"equalizer.preset.vocalBooster" = "ボーカルブースト";
+"equalizer.reset" = "リセット";
+
+// MARK: - library
+"library.stats.one" = "%d曲、%.1f時間、%.2f GB";
+"library.stats.other" = "%d曲、%.1f時間、%.2f GB";
+
+// MARK: - lyrics
+"lyrics.errorMetadata" = "メタデータの読み込み中にエラーが発生しました。";
+"lyrics.lrcUnreadable" = ".lrcファイルが見つかりましたが、読み込めませんでした。";
+"lyrics.noOnline" = "オンラインでも歌詞が見つかりませんでした。";
+"lyrics.title" = "歌詞";
+"lyrics.tryingOnline" = "歌詞が見つかりません。オンラインで検索中…";
+
+// MARK: - menu
+"menu.controls" = "コントロール";
+"menu.decreaseVolume" = "音量を下げる";
+"menu.deletePlaylist" = "プレイリストを削除";
+"menu.exportPlaylist" = "プレイリストを書き出し (M3U)…";
+"menu.find" = "検索";
+"menu.getInfo" = "曲情報…";
+"menu.hideLyrics" = "歌詞を非表示";
+"menu.hideUpNext" = "「次に再生」を非表示";
+"menu.hideVisualizer" = "ビジュアライザを非表示";
+"menu.importMusic" = "ミュージックフォルダを読み込み…";
+"menu.importPlaylist" = "プレイリストを読み込み (M3U)…";
+"menu.increaseVolume" = "音量を上げる";
+"menu.keyboardShortcuts" = "キーボードショートカット…";
+"menu.mute" = "消音";
+"menu.newPlaylist" = "新規プレイリスト…";
+"menu.newSmartPlaylist" = "新規スマートプレイリスト…";
+"menu.nextSong" = "次の曲";
+"menu.pause" = "一時停止";
+"menu.play" = "再生";
+"menu.playPause" = "再生 / 一時停止";
+"menu.previousSong" = "前の曲";
+"menu.repeat" = "リピートモードを切り替え";
+"menu.repeatAll" = "リピート";
+"menu.repeatOff" = "リピート オフ";
+"menu.repeatOne" = "1曲リピート";
+"menu.showAsAlbums" = "アルバムとして表示";
+"menu.showAsCoverFlow" = "Cover Flowとして表示";
+"menu.showAsList" = "リストとして表示";
+"menu.showDuplicates" = "重複項目を表示…";
+"menu.showEqualizer" = "イコライザを表示";
+"menu.showLyrics" = "歌詞を表示";
+"menu.showUpNext" = "「次に再生」を表示";
+"menu.showVisualizer" = "ビジュアライザを表示";
+"menu.shuffle" = "シャッフル";
+"menu.switchToMiniPlayer" = "MiniPlayerに切り替え";
+"menu.toggleLyrics" = "歌詞を表示/非表示";
+"menu.toggleMute" = "消音 / 消音解除";
+"menu.toggleUpNext" = "「次に再生」を表示/非表示";
+"menu.toggleVisualizer" = "ビジュアライザを表示/非表示";
+"menu.unmute" = "消音を解除";
+"menu.visualizerStyle" = "ビジュアライザのスタイル";
+
+// MARK: - miniPlayer
+"miniPlayer.nothingQueued" = "待機中の曲はありません";
+"miniPlayer.openIn" = "ミニプレーヤーで開く";
+"miniPlayer.upNext" = "次に再生";
+
+// MARK: - newPlaylist
+"newPlaylist.cancel" = "キャンセル";
+"newPlaylist.create" = "作成";
+"newPlaylist.nameLabel" = "名前";
+"newPlaylist.namePlaceholder" = "プレイリスト名";
+"newPlaylist.title" = "新規プレイリスト";
+"newPlaylist.type.regular" = "プレイリスト";
+"newPlaylist.type.smart" = "スマートプレイリスト";
+
+// MARK: - panel
+"panel.choose" = "選択";
+
+// MARK: - picker
+"picker.cancel" = "キャンセル";
+"picker.done" = "同期リストに追加";
+"picker.queued" = "待機中";
+"picker.selectAll" = "すべて選択";
+"picker.selected" = "%d件選択中";
+
+// MARK: - playlist
+"playlist.system.classicalMusic" = "クラシック音楽";
+"playlist.system.nineties" = "90年代の音楽";
+"playlist.system.recentlyAdded" = "最近追加した項目";
+"playlist.system.recentlyPlayed" = "最近再生した項目";
+"playlist.system.top25" = "トップ25";
+
+// MARK: - playlistHeader
 "playlistHeader.durationHours" = "%lld時間";
 "playlistHeader.durationHoursPlural" = "%lld時間";
 "playlistHeader.durationMinutes" = "%lld分";
 "playlistHeader.durationMinutesPlural" = "%lld分";
+"playlistHeader.play" = "再生";
+"playlistHeader.shuffle" = "シャッフル";
+"playlistHeader.songCount" = "%lld曲";
+"playlistHeader.songCountPlural" = "%lld曲";
 
-// MARK: - System playlists
-"playlist.system.recentlyPlayed"= "最近再生した項目";
-"playlist.system.top25"       = "トップ25";
-"playlist.system.recentlyAdded"= "最近追加した項目";
-"playlist.system.classicalMusic"= "クラシック音楽";
-"playlist.system.nineties"    = "90年代の音楽";
-
-// MARK: - Playlist artwork
-"artwork.changePhoto"         = "写真を変更…";
-"artwork.removeCustomPhoto"   = "カスタム写真を削除";
-"artwork.help"                = "クリックしてプレイリストのカスタム写真を設定";
-
-// MARK: - New playlist sheet
-"newPlaylist.title"           = "新規プレイリスト";
-"newPlaylist.namePlaceholder" = "プレイリスト名";
-"newPlaylist.nameLabel"       = "名前";
-"newPlaylist.cancel"          = "キャンセル";
-"newPlaylist.create"          = "作成";
-
-// MARK: - Playlist selection sheet
-"playlistSelection.title"     = "プレイリストに追加";
-"playlistSelection.message"   = "「%@」を追加するプレイリストを選択：";
-"playlistSelection.empty"     = "利用可能なプレイリストがありません";
-"playlistSelection.cancel"    = "キャンセル";
+// MARK: - playlistSelection
+"playlistSelection.cancel" = "キャンセル";
+"playlistSelection.empty" = "利用可能なプレイリストがありません";
+"playlistSelection.message" = "「%@」を追加するプレイリストを選択：";
 "playlistSelection.songCount" = "%lld曲";
+"playlistSelection.title" = "プレイリストに追加";
 
-// MARK: - Settings
-"settings.appearance"         = "外観";
-"settings.appAppearance"      = "アプリの外観";
-"settings.system"             = "システム";
-"settings.light"              = "ライト";
-"settings.dark"               = "ダーク";
-"settings.appearanceHelp.system" = "システムの外観に従います。";
-"settings.appearanceHelp.light"  = "常にライト外観を使用します。";
-"settings.appearanceHelp.dark"   = "常にダーク外観を使用します。";
-"settings.themeColor"         = "テーマカラー";
-"settings.themeColor.system"  = "システムアクセントカラー";
-"settings.themeColor.blue"    = "ブルー";
-"settings.themeColor.graphite" = "グラファイト";
-"settings.themeColor.red"     = "レッド";
-"settings.themeColor.orange"  = "オレンジ";
-"settings.themeColor.yellow"  = "イエロー";
-"settings.themeColor.green"   = "グリーン";
-"settings.themeColor.purple"  = "パープル";
-"settings.themeColor.pink"    = "ピンク";
-"settings.albumGrid"          = "アルバムグリッド";
+// MARK: - podcasts
+"podcasts.addPodcast" = "ポッドキャストを追加…";
+"podcasts.addPodcast2" = "ポッドキャストを追加";
+"podcasts.copyFeedUrl" = "フィードのURLをコピー";
+"podcasts.count %lld" = "%lld件のポッドキャスト";
+"podcasts.downloadFailed" = "ダウンロードに失敗しました";
+"podcasts.enterAnHttpOrHttps" = "http または https のアドレスを入力してください。";
+"podcasts.episodeFailed" = "エピソードを再生できませんでした";
+"podcasts.markAsPlayed" = "再生済みにする";
+"podcasts.markAsUnplayed" = "未再生にする";
+"podcasts.noEpisodes" = "エピソードはありません";
+"podcasts.noPodcasts" = "ポッドキャストはありません";
+"podcasts.noPodcastsWereFound" = "該当するポッドキャストは見つかりませんでした。";
+"podcasts.removeDownload" = "ダウンロードを削除";
+"podcasts.searchForAPodcastOr" = "ポッドキャストを検索するか、フィードのURLを貼り付けてください。";
+"podcasts.searchOrFeedUrl" = "検索またはフィードのURL";
+"podcasts.selectAPodcastToSee" = "ポッドキャストを選択すると、そのエピソードが表示されます。";
+"podcasts.theFeedCouldnTBe" = "フィードを読み込めませんでした。";
+
+// MARK: - queue
+"queue.dragHere" = "曲をここにドラッグして待機リストに追加";
+"queue.nextUp" = "次に再生";
+"queue.noSong" = "再生中の曲はありません";
+"queue.noUpcoming" = "次の曲はありません";
+"queue.nowPlaying" = "再生中";
+
+// MARK: - radio
+"radio.addAStreamUrlOr" = "ストリームのURLを追加するか、1行に1つのURLが記載されたテキストファイルをインポートしてください。";
+"radio.addStation" = "局を追加…";
+"radio.addStation2" = "局を追加";
+"radio.count %lld" = "%lld 局";
+"radio.editStation" = "局を編集";
+"radio.enterAnHttpOrHttps" = "まだ保存されていない http または https のアドレスを入力してください。";
+"radio.imported %lld" = "%lld局をインポートしました。";
+"radio.importFromFile" = "ファイルからインポート…";
+"radio.noNewStationsWereFound" = "そのファイルには新しい局は見つかりませんでした。";
+"radio.noRadioStations" = "ラジオ局なし";
+"radio.stationName" = "局名";
+"radio.streamFailed" = "ストリームを再生できませんでした";
+"radio.thatFileCanTBe" = "そのファイルは読み取れません。";
+
+// MARK: - settings
+"settings.albumGrid" = "アルバムグリッド";
 "settings.albumGrid.background" = "背景";
-"settings.albumGrid.note"     = "アプリがダーク外観のとき、この設定に関わらずアルバムグリッドはダークになります。";
-
-// MARK: - Settings tabs
-"settings.tab.general"        = "一般";
-"settings.tab.equalizer"      = "イコライザ";
-"settings.tab.shortcuts"      = "ショートカット";
-
-// MARK: - Equalizer
-"equalizer.enable"            = "イコライザを有効にする";
-"equalizer.preset"            = "プリセット";
-"equalizer.custom"            = "カスタム";
-"equalizer.hint"              = "スライダをドラッグして、その周波数帯域を調整します（−12〜+12 dB）。";
-"equalizer.reset"             = "リセット";
-"equalizer.preset.flat"       = "フラット";
-"equalizer.preset.bassBooster"= "ローブースト";
-"equalizer.preset.bassReducer"= "ロー削減";
-"equalizer.preset.trebleBooster"= "ハイブースト";
-"equalizer.preset.vocalBooster"= "ボーカルブースト";
-"equalizer.preset.rock"       = "ロック";
-"equalizer.preset.pop"        = "ポップ";
-"equalizer.preset.classical"  = "クラシック";
-"equalizer.preset.electronic" = "エレクトロニック";
-
-// MARK: - Tunes Store
-"store.title"                 = "Tunes Store";
-"store.searchPlaceholder"     = "曲、アルバム、アーティスト、映画を検索…";
-"store.searching"             = "Tunes Storeを検索中…";
-"store.noResults.title"       = "結果が見つかりません";
-"store.noResults.subtitle"    = "別のキーワードまたはメディアタイプをお試しください";
-"store.welcome.title"         = "Tunes Storeへようこそ";
-"store.welcome.subtitle"      = "ミュージック、アルバム、映画、テレビ番組を検索";
-"store.media.music"           = "ミュージック";
-"store.media.movies"          = "映画";
-"store.media.tvShows"         = "テレビ番組";
-"store.media.books"          = "ブック";
-"store.media.all"             = "すべて";
-"store.free"                  = "無料";
-"store.preview"               = "プレビュー";
-"store.stop"                  = "停止";
-"store.viewInStore"           = "Storeで見る";
-"store.media.label"           = "メディア";
-"store.unknown"               = "不明";
-
-// MARK: - Lyrics view
-"lyrics.title"                = "歌詞";
-"lyrics.tryingOnline"         = "歌詞が見つかりません。オンラインで検索中…";
-"lyrics.noOnline"             = "オンラインでも歌詞が見つかりませんでした。";
-"lyrics.errorMetadata"        = "メタデータの読み込み中にエラーが発生しました。";
-"lyrics.lrcUnreadable"        = ".lrcファイルが見つかりましたが、読み込めませんでした。";
-
-// MARK: - Album grid / detail
-"albumDetail.songs"           = "%lld曲";
-
-// MARK: - Cover Flow
-"coverFlow.allSongs"          = "すべての曲";
-"coverFlow.albumSongs"        = "アルバムの曲";
-
-// MARK: - Mini player
-"miniPlayer.openIn"           = "ミニプレーヤーで開く";
-"miniPlayer.upNext"           = "次に再生";
-"miniPlayer.nothingQueued"    = "待機中の曲はありません";
-
-// MARK: - Menu commands
-"menu.deletePlaylist"         = "プレイリストを削除";
-"menu.newPlaylist"            = "新規プレイリスト…";
-"menu.importMusic"            = "ミュージックフォルダを読み込み…";
-"menu.importPlaylist"         = "プレイリストを読み込み (M3U)…";
-"menu.exportPlaylist"         = "プレイリストを書き出し (M3U)…";
-"menu.getInfo"                = "曲情報…";
-"menu.find"                   = "検索";
-"menu.showAsList"             = "リストとして表示";
-"menu.showAsAlbums"           = "アルバムとして表示";
-"menu.showAsCoverFlow"        = "Cover Flowとして表示";
-"menu.showUpNext"             = "「次に再生」を表示";
-"menu.hideUpNext"             = "「次に再生」を非表示";
-"menu.showLyrics"             = "歌詞を表示";
-"menu.hideLyrics"             = "歌詞を非表示";
-"menu.switchToMiniPlayer"     = "MiniPlayerに切り替え";
-"menu.showEqualizer"          = "イコライザを表示";
-"menu.controls"               = "コントロール";
-"menu.play"                   = "再生";
-"menu.pause"                  = "一時停止";
-"menu.nextSong"                = "次の曲";
-"menu.previousSong"           = "前の曲";
-"menu.increaseVolume"         = "音量を上げる";
-"menu.decreaseVolume"         = "音量を下げる";
-"menu.mute"                   = "消音";
-"menu.unmute"                 = "消音を解除";
-"menu.shuffle"                = "シャッフル";
-"menu.repeatAll"              = "リピート";
-"menu.repeatOne"              = "1曲リピート";
-"menu.repeatOff"              = "リピート オフ";
-"menu.keyboardShortcuts"      = "キーボードショートカット…";
-
-// MARK: - Keyboard shortcuts sheet
-"shortcuts.title"             = "キーボードショートカット";
-"shortcuts.close"             = "閉じる";
-"shortcuts.group.file"        = "ファイル";
-"shortcuts.group.edit"        = "編集";
-"shortcuts.group.view"        = "表示";
-"shortcuts.group.controls"    = "コントロール";
-"shortcuts.resetHint"         = "上のコントロールを変更するか、標準の設定に戻します。";
-"shortcuts.resetDefaults"     = "初期設定に戻す";
-"shortcuts.pressKeys"         = "キーを押してください…";
-"menu.playPause"              = "再生 / 一時停止";
-"menu.toggleUpNext"           = "「次に再生」を表示/非表示";
-"menu.toggleLyrics"           = "歌詞を表示/非表示";
-"menu.toggleMute"             = "消音 / 消音解除";
-"menu.repeat"                 = "リピートモードを切り替え";
-
-// MARK: - Up Next queue
-"queue.nowPlaying"            = "再生中";
-"queue.nextUp"                = "次に再生";
-"queue.noUpcoming"            = "次の曲はありません";
-"queue.dragHere"              = "曲をここにドラッグして待機リストに追加";
-"queue.noSong"                = "再生中の曲はありません";
-
-// MARK: - iPod Syncing Details
-"device.eject"              = "iPodを取り出す";
-"device.trackCount"         = "iPod内に%d曲";
-"device.empty"              = "このiPodには曲がありません。";
-"sync.addSongs"             = "曲を追加…";
-"sync.dragHere"             = "このiPodに同期するには、\nライブラリから曲を追加してください。";
-"sync.syncNow"              = "同期";
-"sync.sync"                   = "同期";
-"sync.cancel"               = "キャンセル";
-"sync.writing"              = "データベースを書き込み中…";
-"sync.ejecting"             = "終了処理中…";
-"sync.done"                 = "同期が完了しました";
-"sync.failed"               = "同期に失敗しました";
-"sync.chooseSongs"          = "同期する曲を選択";
-"sync.confirm.title"        = "iPodを同期しますか？";
-"sync.confirm.message"      = "これにより、iPod内のすべての%d曲が上書きされます。続行しますか？";
-"eject.confirm.title"       = "iPodを取り出しますか？";
-"eject.confirm.message"     = "取り出す前に、同期が完了していることを確認してください。";
-"eject.eject"               = "取り出す";
-"eject.cancel"              = "キャンセル";
-"picker.done"               = "同期リストに追加";
-"picker.cancel"             = "キャンセル";
-"picker.queued"             = "待機中";
-"device.available"            = "%@ 使用可能";
-"device.loading"              = "曲を読み込み中…";
-"sync.progress"               = "%d / %d";
-"picker.selected"             = "%d件選択中";
-"storage.music"               = "ミュージック: %@";
-"storage.free"                = "空き: %@";
-"storage.total"               = "合計: %@";
-"sync.access.message"         = "ClassicTunesがiPodに曲を同期できるよう、iPodを選択してください。";
-"sync.access.messageSync"     = "曲を同期するには、ClassicTunesがiPodにアクセスできる必要があります。";
-"sync.access.prompt"          = "アクセスを許可";
-"sync.access.denied"          = "iPodへのアクセスが拒否されました。";
-
-"settings.songList" = "曲リスト";
-"settings.background.custom" = "カスタム";
-"settings.background.color" = "カスタムカラー";
+"settings.albumGrid.note" = "ダークの外観では、常にダークなアルバムグリッドが使用されます。";
+"settings.appAppearance" = "アプリの外観";
+"settings.appearance" = "外観";
+"settings.appearanceHelp.dark" = "常にダーク外観を使用します。";
+"settings.appearanceHelp.light" = "常にライト外観を使用します。";
+"settings.appearanceHelp.system" = "システムの外観に従います。";
 "settings.background.chooseImage" = "画像を選択…";
+"settings.background.color" = "カスタムカラー";
+"settings.background.custom" = "カスタム";
 "settings.background.removeImage" = "画像を削除";
 "settings.background.reset" = "リセット";
 "settings.backgrounds" = "背景";
-"settings.library" = "ライブラリ";
-"settings.library.folder" = "ミュージックフォルダ";
-"settings.library.noFolder" = "フォルダが選択されていません";
-"settings.library.change" = "変更…";
-"settings.library.rescan" = "ライブラリを今すぐ再スキャン";
-"settings.playback" = "再生";
-"settings.playback.resumeLast" = "起動時に最後の曲を再開";
-"settings.playback.pauseOnOutputChange" = "オーディオ出力デバイスが変わったら一時停止";
-"settings.playback.crossfade" = "曲をクロスフェード";
-"settings.playback.stableVolume" = "安定した音量";
-"settings.playback.stableVolumeProgress" = "曲を分析中… %d / %d";
-"settings.playback.stableVolumeSummary" = "%d曲を調整済み";
-"settings.playback.crossfadeHelp" = "曲の切り替え時に%d秒間重なります。";
+"settings.dark" = "ダーク";
 "settings.data" = "データとリセット";
-"settings.data.revealPlaylists" = "プレイリストをFinderで表示";
+"settings.data.clear" = "消去";
 "settings.data.clearHistory" = "再生履歴を消去…";
 "settings.data.clearHistoryConfirm" = "再生履歴をすべて消去しますか？";
 "settings.data.clearHistoryMessage" = "再生回数、「最近再生した項目」、「トップ25」が空になります。この操作は取り消せません。";
-"settings.data.clear" = "消去";
 "settings.data.resetAppearance" = "すべての外観をリセット…";
 "settings.data.resetAppearanceConfirm" = "外観をリセットしますか？";
 "settings.data.resetAppearanceMessage" = "外観モード、テーマカラー、2つの背景が初期設定に戻ります。";
-"bottomBar.visualizer"        = "ビジュアライザ";
-"menu.showVisualizer" = "ビジュアライザを表示";
-"menu.hideVisualizer" = "ビジュアライザを非表示";
-"menu.visualizerStyle" = "ビジュアライザのスタイル";
-"menu.toggleVisualizer" = "ビジュアライザを表示/非表示";
-"visualizer.style.classic" = "クラシック";
-"visualizer.style.spectrum" = "スペクトラム";
-"visualizer.style.jelly" = "ジェリー";
-"visualizer.style.particles" = "パーティクル";
-"visualizer.style.analyzerBars" = "アナライザーバー";
-"visualizer.style.oscilloscope" = "オシロスコープ";
-"visualizer.style.kaleidoscope" = "万華鏡";
-"visualizer.style.tunnel" = "トンネル";
-"visualizer.style.rhythmPulse" = "リズムパルス";
-"visualizer.style.frequencyMeters" = "低音 / 中音 / 高音";
-"visualizer.style.spectrogram" = "スペクトログラム";
-"visualizer.label.bass" = "低音";
-"visualizer.label.mid" = "中音";
-"visualizer.label.treble" = "高音";
-"visualizer.hint.bass" = "ドラムとベース";
-"visualizer.hint.mid" = "ボーカルとギター";
-"visualizer.hint.treble" = "シンバルとハイハット";
-"visualizer.label.beat" = "ビート";
-"visualizer.label.highPitch" = "高い音";
-"visualizer.label.lowPitch" = "低い音";
-"visualizer.label.now" = "現在";
-"visualizer.accessibility.label" = "オーディオビジュアライザ";
+"settings.data.revealPlaylists" = "プレイリストをFinderで表示";
+"settings.library" = "ライブラリ";
+"settings.library.change" = "変更…";
+"settings.library.folder" = "ミュージックフォルダ";
+"settings.library.noFolder" = "フォルダが選択されていません";
+"settings.library.rescan" = "ライブラリを今すぐ再スキャン";
+"settings.light" = "ライト";
+"settings.playback" = "再生";
+"settings.playback.crossfade" = "曲をクロスフェード";
+"settings.playback.crossfadeHelp" = "曲の切り替え時に%d秒間重なります。";
+"settings.playback.pauseOnOutputChange" = "オーディオ出力デバイスが変わったら一時停止";
+"settings.playback.resumeLast" = "起動時に最後の曲を再開";
+"settings.playback.stableVolume" = "安定した音量";
+"settings.playback.stableVolumeProgress" = "曲を分析中… %d / %d";
+"settings.playback.stableVolumeSummary" = "%d曲を調整済み";
+"settings.songList" = "曲リスト";
+"settings.system" = "システム";
+"settings.tab.equalizer" = "イコライザ";
+"settings.tab.general" = "一般";
+"settings.tab.shortcuts" = "ショートカット";
+"settings.themeColor" = "テーマカラー";
+"settings.themeColor.blue" = "ブルー";
+"settings.themeColor.graphite" = "グラファイト";
+"settings.themeColor.green" = "グリーン";
+"settings.themeColor.orange" = "オレンジ";
+"settings.themeColor.pink" = "ピンク";
+"settings.themeColor.purple" = "パープル";
+"settings.themeColor.red" = "レッド";
+"settings.themeColor.system" = "システムアクセントカラー";
+"settings.themeColor.yellow" = "イエロー";
 
-// Smart Playlists
+// MARK: - shortcuts
+"shortcuts.close" = "閉じる";
+"shortcuts.group.controls" = "コントロール";
+"shortcuts.group.edit" = "編集";
+"shortcuts.group.file" = "ファイル";
+"shortcuts.group.view" = "表示";
+"shortcuts.pressKeys" = "キーを押してください…";
+"shortcuts.resetDefaults" = "初期設定に戻す";
+"shortcuts.resetHint" = "ショートカットをデフォルトに戻す。";
+"shortcuts.title" = "キーボードショートカット";
+
+// MARK: - sidebar
+"sidebar.books" = "ブック";
+"sidebar.devices" = "デバイス";
+"sidebar.iTunesStore" = "Tunes Store";
+"sidebar.library" = "ライブラリ";
+"sidebar.movies" = "映画";
+"sidebar.music" = "ミュージック";
+"sidebar.newPlaylist" = "新規プレイリスト";
 "sidebar.newSmartPlaylist" = "新規スマートプレイリスト";
+"sidebar.playlists" = "プレイリスト";
+"sidebar.podcasts" = "ポッドキャスト";
+"sidebar.radio" = "ラジオ";
+"sidebar.store" = "ストア";
+"sidebar.tvShows" = "テレビ番組";
+
+// MARK: - smartPlaylist
+"smartPlaylist.addRule" = "ルールを追加";
 "smartPlaylist.edit" = "スマートプレイリストを編集…";
-"smartPlaylist.title.new" = "新規スマートプレイリスト";
-"smartPlaylist.title.edit" = "スマートプレイリストを編集";
-"smartPlaylist.save" = "保存";
+"smartPlaylist.field.album" = "アルバム";
+"smartPlaylist.field.albumArtist" = "アルバムアーティスト";
+"smartPlaylist.field.artist" = "アーティスト";
+"smartPlaylist.field.bpm" = "BPM";
+"smartPlaylist.field.comment" = "コメント";
+"smartPlaylist.field.composer" = "作曲者";
+"smartPlaylist.field.discNumber" = "ディスク番号";
+"smartPlaylist.field.duration" = "長さ（秒）";
+"smartPlaylist.field.genre" = "ジャンル";
+"smartPlaylist.field.grouping" = "グルーピング";
+"smartPlaylist.field.playCount" = "再生回数";
+"smartPlaylist.field.title" = "タイトル";
+"smartPlaylist.field.trackNumber" = "トラック番号";
+"smartPlaylist.field.year" = "年";
+"smartPlaylist.limitTo" = "最大";
 "smartPlaylist.match" = "次の";
 "smartPlaylist.match.all" = "すべて";
 "smartPlaylist.match.any" = "いずれか";
 "smartPlaylist.matchRules" = "のルールに一致:";
-"smartPlaylist.addRule" = "ルールを追加";
-"smartPlaylist.valuePlaceholder" = "値";
-"smartPlaylist.rangeTo" = "〜";
-"smartPlaylist.limitTo" = "最大";
-"smartPlaylist.songsSelectedBy" = "曲、選択基準:";
-"smartPlaylist.field.title" = "タイトル";
-"smartPlaylist.field.artist" = "アーティスト";
-"smartPlaylist.field.album" = "アルバム";
-"smartPlaylist.field.albumArtist" = "アルバムアーティスト";
-"smartPlaylist.field.genre" = "ジャンル";
-"smartPlaylist.field.composer" = "作曲者";
-"smartPlaylist.field.grouping" = "グルーピング";
-"smartPlaylist.field.comment" = "コメント";
-"smartPlaylist.field.year" = "年";
-"smartPlaylist.field.playCount" = "再生回数";
-"smartPlaylist.field.bpm" = "BPM";
-"smartPlaylist.field.trackNumber" = "トラック番号";
-"smartPlaylist.field.discNumber" = "ディスク番号";
-"smartPlaylist.field.duration" = "長さ（秒）";
 "smartPlaylist.operator.contains" = "を含む";
 "smartPlaylist.operator.doesNotContain" = "を含まない";
-"smartPlaylist.operator.is" = "と一致";
-"smartPlaylist.operator.isNot" = "と一致しない";
-"smartPlaylist.operator.startsWith" = "で始まる";
 "smartPlaylist.operator.endsWith" = "で終わる";
 "smartPlaylist.operator.equals" = "と等しい";
-"smartPlaylist.operator.notEquals" = "と等しくない";
 "smartPlaylist.operator.greaterThan" = "より大きい";
-"smartPlaylist.operator.lessThan" = "より小さい";
 "smartPlaylist.operator.inRange" = "の範囲内";
-"smartPlaylist.selection.random" = "ランダム";
-"smartPlaylist.selection.mostPlayed" = "再生回数が多い順";
-"smartPlaylist.selection.leastPlayed" = "再生回数が少ない順";
-"smartPlaylist.selection.title" = "タイトル";
-"smartPlaylist.selection.artist" = "アーティスト";
+"smartPlaylist.operator.is" = "と一致";
+"smartPlaylist.operator.isNot" = "と一致しない";
+"smartPlaylist.operator.lessThan" = "より小さい";
+"smartPlaylist.operator.notEquals" = "と等しくない";
+"smartPlaylist.operator.startsWith" = "で始まる";
+"smartPlaylist.rangeTo" = "〜";
+"smartPlaylist.save" = "保存";
 "smartPlaylist.selection.album" = "アルバム";
+"smartPlaylist.selection.artist" = "アーティスト";
+"smartPlaylist.selection.leastPlayed" = "再生回数が少ない順";
+"smartPlaylist.selection.mostPlayed" = "再生回数が多い順";
 "smartPlaylist.selection.newestYear" = "新しい年順";
 "smartPlaylist.selection.oldestYear" = "古い年順";
-"menu.newSmartPlaylist" = "新規スマートプレイリスト…";
-"newPlaylist.type.regular" = "プレイリスト";
-"newPlaylist.type.smart" = "スマートプレイリスト";
+"smartPlaylist.selection.random" = "ランダム";
+"smartPlaylist.selection.title" = "タイトル";
+"smartPlaylist.songsSelectedBy" = "曲、選択基準:";
+"smartPlaylist.title.edit" = "スマートプレイリストを編集";
+"smartPlaylist.title.new" = "新規スマートプレイリスト";
+"smartPlaylist.valuePlaceholder" = "値";
 
-// MARK: - File choosers
-"panel.choose"                = "選択";
+// MARK: - songInfo
+"songInfo.album" = "アルバム";
+"songInfo.albumArtist" = "アルバムアーティスト";
+"songInfo.artist" = "アーティスト";
+"songInfo.artwork.choose" = "アートワークを選択…";
+"songInfo.artwork.empty" = "ここに画像をドラッグするか、ファイルを選択してください";
+"songInfo.artwork.remove" = "アートワークを削除";
+"songInfo.bitRate" = "ビットレート";
+"songInfo.bpm" = "BPM";
+"songInfo.cancel" = "キャンセル";
+"songInfo.channelCount" = "%dチャンネル";
+"songInfo.channels" = "チャンネル";
+"songInfo.comments" = "コメント";
+"songInfo.compilation" = "コンピレーションの一部";
+"songInfo.composer" = "作曲者";
+"songInfo.dateModified" = "変更日";
+"songInfo.discNumber" = "ディスク番号";
+"songInfo.genre" = "ジャンル";
+"songInfo.grouping" = "グループ化";
+"songInfo.kind" = "種類";
+"songInfo.kind.aac" = "AACオーディオファイル";
+"songInfo.kind.flac" = "FLACオーディオファイル";
+"songInfo.kind.mp3" = "MPEGオーディオファイル";
+"songInfo.kind.other" = "オーディオファイル";
+"songInfo.kind.wav" = "WAVオーディオファイル";
+"songInfo.lastPlayed" = "最終再生日";
+"songInfo.mono" = "モノラル";
+"songInfo.name" = "名前";
+"songInfo.plays" = "再生回数";
+"songInfo.sampleRate" = "サンプルレート";
+"songInfo.save" = "OK";
+"songInfo.saveFailed" = "変更を保存できませんでした";
+"songInfo.size" = "サイズ";
+"songInfo.stereo" = "ステレオ";
+"songInfo.tab.artwork" = "アートワーク";
+"songInfo.tab.info" = "情報";
+"songInfo.tab.lyrics" = "歌詞";
+"songInfo.tab.summary" = "概要";
+"songInfo.trackNumber" = "トラック番号";
+"songInfo.unsupportedFormat" = "編集内容はClassicTunes内に保存されます。この形式ではタグを保存できません。";
+"songInfo.where" = "場所";
+"songInfo.year" = "年";
 
-// MARK: - Library stats (bottom bar)
-"library.stats.one"           = "%d曲、%.1f時間、%.2f GB";
-"library.stats.other"         = "%d曲、%.1f時間、%.2f GB";
+// MARK: - storage
+"storage.free" = "空き: %@";
+"storage.music" = "ミュージック: %@";
+"storage.total" = "合計: %@";
 
-// MARK: - iPod device page
-"device.tab.summary" = "概要";
-"device.tab.music" = "ミュージック";
-"device.section.ipod" = "iPod";
-"device.section.options" = "オプション";
-"device.info.name" = "名前:";
-"device.info.model" = "モデル:";
-"device.info.capacity" = "容量:";
-"device.info.songs" = "曲:";
-"device.info.software" = "ソフトウェアバージョン:";
-"device.info.serial" = "シリアル番号:";
-"device.options.syncMode" = "同期するとき:";
-"device.mode.add" = "選択した曲を追加";
-"device.mode.mirror" = "iPodを選択した曲と同じにする";
-"device.mode.mirror.help" = "ミュージックリストにないiPod上の曲は削除されます。";
-"device.mode.add.help" = "すでにiPodにある曲は残ります。";
-"device.toSync" = "同期する曲";
-"device.onIPod" = "iPod内";
-"device.clear" = "クリア";
-"device.col.name" = "名前";
-"device.col.artist" = "アーティスト";
-"device.col.time" = "時間";
-"device.capacity" = "容量";
-"device.audio" = "オーディオ";
-"device.video" = "ビデオ";
-"device.info.videos" = "ビデオ:";
-"device.other" = "その他";
-"device.free" = "空き";
-"sync.syncing" = "同期中…";
+// MARK: - store
+"store.free" = "無料";
+"store.media.all" = "すべて";
+"store.media.books" = "ブック";
+"store.media.label" = "メディア";
+"store.media.movies" = "映画";
+"store.media.music" = "ミュージック";
+"store.media.tvShows" = "テレビ番組";
+"store.noResults.subtitle" = "別のキーワードまたはメディアタイプをお試しください";
+"store.noResults.title" = "結果が見つかりません";
+"store.preview" = "プレビュー";
+"store.searching" = "Tunes Storeを検索中…";
+"store.searchPlaceholder" = "曲、アルバム、アーティスト、映画を検索…";
+"store.stop" = "停止";
+"store.title" = "Tunes Store";
+"store.unknown" = "不明";
+"store.viewInStore" = "Storeで見る";
+"store.welcome.subtitle" = "ミュージック、アルバム、映画、テレビ番組を検索";
+"store.welcome.title" = "Tunes Storeへようこそ";
+
+// MARK: - sync
+"sync.access.denied" = "iPodへのアクセスが拒否されました。";
+"sync.access.message" = "ClassicTunesがiPodに曲を同期できるよう、iPodを選択してください。";
+"sync.access.messageSync" = "曲を同期するには、ClassicTunesがiPodにアクセスできる必要があります。";
+"sync.access.prompt" = "アクセスを許可";
+"sync.addSongs" = "曲を追加…";
+"sync.cancel" = "キャンセル";
+"sync.chooseSongs" = "同期する曲を選択";
+"sync.confirm.message" = "これにより、iPod内のすべての%d曲が上書きされます。続行しますか？";
 "sync.confirm.messageAdd" = "これらの%d曲をiPodに追加します。iPod上のものは削除されません。続けますか？";
 "sync.confirm.messageMirror" = "iPodにはこの%d曲だけが入ります。それ以外はすべて削除されます。続けますか？";
-"device.addAll" = "すべて追加";
-"device.autoActive" = "ライブラリ全体(%d曲)をこのiPodに保持します。";
-"device.options.auto" = "ミュージックライブラリ全体を自動的に同期";
-"device.options.auto.help" = "ライブラリのすべての曲をiPodに保持し、曲の追加・変更・削除に合わせて更新します。iPod上のその他の曲は削除されます。";
-"picker.selectAll" = "すべて選択";
-"device.options.bitrate" = "ビットレートが高い曲を次に変換:";
-"device.bitrate.off" = "変換しない";
-"device.bitrate.help" = "このレートを超えるビットレートの曲は、容量を節約するためにiPodへ送る際にAACで再エンコードされます。このレート以下の曲とMacのライブラリは変更されません。変換には時間がかかります。";
-"device.clear.title" = "このiPodを消去しますか？";
-"device.clear.confirm" = "iPodを消去";
-"device.clear.message" = "iPodからすべての曲とアートワークが削除されます。Macのライブラリは変更されません。自動同期はオフになります。";
-"device.clear.button" = "iPodを消去…";
-"device.clear.help" = "iPodからすべての曲を削除します。";
+"sync.confirm.title" = "iPodを同期しますか？";
+"sync.done" = "同期が完了しました";
+"sync.dragHere" = "このiPodに同期するには、\nライブラリから曲を追加してください。";
+"sync.ejecting" = "終了処理中…";
+"sync.failed" = "同期に失敗しました";
+"sync.progress" = "%d / %d";
+"sync.sync" = "同期";
+"sync.syncing" = "同期中…";
+"sync.syncNow" = "同期";
+"sync.writing" = "データベースを書き込み中…";
 
-/* Duplicate finder */
-"menu.showDuplicates" = "重複項目を表示…";
-"duplicates.title" = "重複している曲";
-"duplicates.found" = "重複 %d 組";
-"duplicates.finding" = "重複を検索中…";
-"duplicates.none" = "重複は見つかりませんでした。";
-"duplicates.showInFinder" = "Finderで表示";
-"duplicates.moveToTrash" = "ゴミ箱に入れる";
-"duplicates.confirmTitle" = "「%@」をゴミ箱に入れますか？";
-"duplicates.confirmMessage" = "ファイルはゴミ箱に移動されます。ほかのコピーには影響しません。";
-"duplicates.failed" = "ファイルをゴミ箱に入れられませんでした。";
-"duplicates.done" = "完了";
-"duplicates.cancel" = "キャンセル";
+// MARK: - toolbar
+"toolbar.importMusic" = "ミュージックを読み込む";
+"toolbar.search" = "検索";
 
-/* Video library */
-"Change…" = "変更…";
-"Choose" = "選択";
-"Choose Folder…" = "フォルダを選択…";
-"Choose the folder that contains your movies and TV shows." = "映画とテレビ番組が入っているフォルダを選択してください。";
-"Date Added" = "追加日";
-"Episode" = "エピソード";
-"Name" = "名前";
-"No Movies" = "映画がありません";
-"No TV Shows" = "テレビ番組がありません";
-"No Video Folder" = "ビデオフォルダがありません";
-"Play" = "再生";
-"device.tab.videos" = "ビデオ";
-"Add Videos…" = "ビデオを追加…";
-"Remove the selected videos?" = "選択したビデオを削除しますか？";
-"The videos are deleted from the iPod. Your copies on this Mac are not touched." = "ビデオはiPodから削除されます。このMac上のコピーには影響しません。";
-"This iPod plays video up to %lld×%lld. Videos that don't fit are converted while they are copied, which can take a while." = "このiPodは最大%lld×%lldのビデオを再生できます。収まらないビデオは、コピー中に変換されるため、時間がかかることがあります。";
-"No videos are on this iPod." = "このiPodにビデオはありません。";
-"Add Videos to iPod" = "iPodにビデオを追加";
-"Your video library is empty. Choose a video folder first." = "ビデオライブラリが空です。先にビデオフォルダを選択してください。";
+// MARK: - video
 "video.sync.unsupported" = "このiPodはビデオを再生できません。";
-"Remove Download" = "ダウンロードを削除";
-"The download failed" = "ダウンロードに失敗しました";
-"Mark as Played" = "再生済みにする";
-"Mark as Unplayed" = "未再生にする";
-"Enter an http or https address." = "http または https のアドレスを入力してください。";
-"The feed couldn't be loaded." = "フィードを読み込めませんでした。";
-"Refresh" = "更新";
-"Copy Feed URL" = "フィードのURLをコピー";
-"Unsubscribe" = "購読を解除";
-"No Episodes" = "エピソードはありません";
-"Select a podcast to see its episodes." = "ポッドキャストを選択すると、そのエピソードが表示されます。";
-"Title" = "タイトル";
-"Date" = "日付";
-"No Podcasts" = "ポッドキャストはありません";
-"Search for a podcast, or paste its feed URL." = "ポッドキャストを検索するか、フィードのURLを貼り付けてください。";
-"Add Podcast…" = "ポッドキャストを追加…";
-"%lld podcasts" = "%lld件のポッドキャスト";
-"Add Podcast" = "ポッドキャストを追加";
-"Search or Feed URL" = "検索またはフィードのURL";
-"Subscribed" = "購読中";
-"Subscribe" = "購読する";
-"Done" = "完了";
-"No podcasts were found." = "該当するポッドキャストは見つかりませんでした。";
-"The stream was unable to play" = "ストリームを再生できませんでした";
-"Stream URL" = "ストリームのURL";
-"Edit…" = "編集…";
-"Copy URL" = "URLをコピー";
-"No Radio Stations" = "ラジオ局なし";
-"Add a stream URL, or import a text file with one URL per line." = "ストリームのURLを追加するか、1行に1つのURLが記載されたテキストファイルをインポートしてください。";
-"Add Station…" = "局を追加…";
-"Import from File…" = "ファイルからインポート…";
-"%lld stations" = "%lld 局";
-"Imported %lld stations." = "%lld局をインポートしました。";
-"No new stations were found in that file." = "そのファイルには新しい局は見つかりませんでした。";
-"That file can't be read." = "そのファイルは読み取れません。";
-"Add Station" = "局を追加";
-"Edit Station" = "局を編集";
-"Station Name" = "局名";
-"Enter an http or https address that isn't already saved." = "まだ保存されていない http または https のアドレスを入力してください。";
-"OK" = "OK";
-"This book can't be opened." = "この本は開くことができません。";
-"Light" = "ライト";
-"Sepia" = "セピア";
-"Dark" = "ダーク";
-"Previous Chapter" = "前の章";
-"Next Chapter" = "次の章";
-"Table of Contents" = "目次";
-"Smaller Text" = "文字を小さくする";
-"Larger Text" = "文字を大きくする";
-"Reading Theme" = "読書テーマ";
-"No Book Folder" = "ブックフォルダなし";
-"Choose the folder that contains your books." = "書籍が入っているフォルダを選択してください。";
-"No Books" = "書籍なし";
-"ClassicTunes opens EPUB and PDF books." = "ClassicTunesは、EPUBおよびPDF形式の書籍を開くことができます。";
-"Author" = "著者";
-"File Format" = "ファイル形式";
-"Open" = "開く";
-"%lld books" = "%lld冊";
-"Book Folder" = "ブックフォルダ";
-"Rescan Books Now" = "今すぐ本を再スキャン";
-"Get Info…" = "情報を見る…";
-"Type" = "種類";
-"Movie" = "映画";
-"TV Show" = "テレビ番組";
-"Save" = "保存";
-"Revert" = "元に戻す";
-"Edits are not saved to the file due to file format." = "ファイル形式の都合上、編集内容はファイルに保存されません。";
-"ClassicTunes plays MP4, M4V, MOV, MKV, AVI, WebM and other common video formats." = "ClassicTunesは、MP4、M4V、MOV、MKV、AVI、WebMなどの一般的な動画形式を再生できます。";
-"Pause" = "一時停止";
-"Audio Track" = "オーディオトラック";
-"Subtitles" = "字幕";
-"Volume" = "音量";
-"Rescan" = "再スキャン";
-"Rescan Videos Now" = "ビデオを今すぐ再スキャン";
-"Season" = "シーズン";
-"Show" = "番組";
-"Show in Finder" = "Finderで表示";
-"Size" = "サイズ";
-"Time" = "時間";
-"Video Folder" = "ビデオフォルダ";
-"Year" = "年";
-"%lld episodes" = "%lld エピソード";
-"%lld movies" = "%lld 本の映画";
 
-/* Games */
-"Choose the folder that contains the click wheel games." = "クリックホイールゲームが入っているフォルダを選択してください。";
-"Remove the selected games?" = "選択したゲームを削除しますか？";
-"Remove" = "削除";
-"Saved progress and high scores for these games are removed too." = "これらのゲームの保存済みの進行状況とハイスコアも削除されます。";
-"Download the game collection?" = "ゲームコレクションをダウンロードしますか？";
-"Download" = "ダウンロード";
-"About 1.8 GB is downloaded from GitHub and unpacked on this Mac. It needs about 6 GB of free space while it runs." = "GitHubから約1.8 GBをダウンロードし、このMacで展開します。実行中は約6 GBの空き容量が必要です。";
-"ClassicTunes needs access to the iPod to manage its games." = "ゲームを管理するには、ClassicTunesがiPodにアクセスできる必要があります。";
-"Grant Access…" = "アクセスを許可…";
-"On this iPod" = "このiPod内";
-"Remove…" = "削除…";
-"This iPod has no game authorization file, so games copied to it won't launch. ClassicTunes can't create one." = "このiPodにはゲーム認証ファイルがないため、コピーしたゲームは起動しません。ClassicTunesでは作成できません。";
-"This iPod has no game authorization file, so games copied to it won't launch until one is installed." = "このiPodにはゲーム認証ファイルがないため、認証ファイルをインストールするまでは、コピーしたゲームは起動しません。";
-"Choose Authorization File…" = "認証ファイルを選択…";
-"Choose a game authorization file (IC-Info.sidb)." = "ゲーム認証ファイル（IC-Info.sidb）を選択してください。";
-"The selected game authorization file has an invalid size." = "選択されたゲーム認証ファイルのサイズが無効です。";
-"The selected game authorization file failed verification." = "選択されたゲーム認証ファイルの検証に失敗しました。";
-"The source game authorization GUID is invalid." = "ソースゲームの認証 GUID が無効です。";
-"No games are installed." = "インストールされているゲームはありません。";
-"Available games" = "利用可能なゲーム";
-"Search" = "検索";
-"Download Collection…" = "コレクションをダウンロード…";
-"From %@" = "%@から";
-"Select None" = "すべて選択解除";
-"Select All" = "すべて選択";
-"Add to iPod" = "iPodに追加";
-"No games to add from this folder." = "このフォルダに追加できるゲームはありません。";
-"Download the game collection, or choose a folder that already contains it." = "ゲームコレクションをダウンロードするか、すでに含まれているフォルダを選択してください。";
-"Downloading %lld%%" = "ダウンロード中 %lld%%";
-"Cancel" = "キャンセル";
-"Verifying…" = "検証中…";
-"Unpacking…" = "展開中…";
-"Downloaded collection" = "ダウンロード済みコレクション";
-"%@ is already on this iPod." = "%@はすでにこのiPodにあります。";
-"The folder for %@ already exists on this iPod." = "%@のフォルダはすでにこのiPodに存在します。";
-"%@ has an invalid folder name." = "%@のフォルダ名が無効です。";
-"The copy of %@ is incomplete." = "%@のコピーが不完全です。";
-"These games need %@ but the iPod has %@ free." = "これらのゲームには%@が必要ですが、iPodの空き容量は%@です。";
-"The game collection needs about %@ of free space on this Mac." = "ゲームコレクションには、このMacに約%@の空き容量が必要です。";
-"The downloaded game archive failed verification." = "ダウンロードしたゲームアーカイブの検証に失敗しました。";
-"The game archive didn't contain the expected folders." = "ゲームアーカイブに想定されたフォルダが含まれていませんでした。";
-"Unpacking the game archive failed. %@" = "ゲームアーカイブの展開に失敗しました。%@";
-"Untrusted game download address." = "信頼できないゲームのダウンロード先です。";
-"The download server returned an error." = "ダウンロードサーバがエラーを返しました。";
-"device.tab.games" = "ゲーム";
-"device.games" = "ゲーム";
-"device.tab.playlists" = "プレイリスト";
-"Songs" = "曲";
-"No playlists are on this iPod." = "このiPodにはプレイリストが登録されていません。";
-"Mac Playlists" = "Macのプレイリスト";
-"Checked playlists are copied to this iPod when you sync. A playlist you remove from the iPod is unchecked here, so the next sync does not bring it back." = "同期を行うと、チェックマークが付いているプレイリストがこのiPodにコピーされます。iPodから削除したプレイリストは、ここではチェックが外されるため、次回の同期では復元されません。";
-"You have no playlists on this Mac." = "このMacにはプレイリストがありません。";
-"Remove the selected playlists?" = "選択したプレイリストを削除しますか？";
-"The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "プレイリストはiPodから削除されます。曲はiPodに残り、このMac上のプレイリストには影響はありません。";
-"The episode was unable to play" = "エピソードを再生できませんでした";
+// MARK: - videos
+"videos.chooseFolder.hint" = "映画とテレビ番組が入っているフォルダを選択してください。";
+"videos.episodeCount %lld" = "%lld エピソード";
+"videos.folder" = "ビデオフォルダ";
+"videos.formatsNote" = "ClassicTunesは、MP4、M4V、MOV、MKV、AVI、WebMなどの一般的な動画形式を再生できます。";
+"videos.movieCount %lld" = "%lld 本の映画";
+"videos.noMovies" = "映画がありません";
+"videos.noTvShows" = "テレビ番組がありません";
+"videos.noVideoFolder" = "ビデオフォルダがありません";
+"videos.rescanNow" = "ビデオを今すぐ再スキャン";
 
-"device.tab.podcasts" = "ポッドキャスト";
-"Add Episodes…" = "エピソードを追加…";
-"No podcast episodes are on this iPod." = "このiPodにはポッドキャストのエピソードが入っていません。";
-"Remove the selected episodes?" = "選択したエピソードを削除しますか？";
-"The episodes are deleted from the iPod. Your downloads on this Mac are not touched." = "iPodからエピソードが削除されます。このMacにダウンロードしたファイルには影響ありません。";
-"Add Episodes to iPod" = "iPodにエピソードを追加する";
-"No downloaded episodes are waiting. Download episodes in Podcasts first." = "ダウンロード済みのエピソードはありません。まず「Podcasts」でエピソードをダウンロードしてください。";
+// MARK: - visualizer
+"visualizer.accessibility.label" = "オーディオビジュアライザ";
+"visualizer.hint.bass" = "ドラムとベース";
+"visualizer.hint.mid" = "ボーカルとギター";
+"visualizer.hint.treble" = "シンバルとハイハット";
+"visualizer.label.bass" = "低音";
+"visualizer.label.beat" = "ビート";
+"visualizer.label.highPitch" = "高い音";
+"visualizer.label.lowPitch" = "低い音";
+"visualizer.label.mid" = "中音";
+"visualizer.label.now" = "現在";
+"visualizer.label.treble" = "高音";
+"visualizer.style.analyzerBars" = "アナライザーバー";
+"visualizer.style.classic" = "クラシック";
+"visualizer.style.frequencyMeters" = "低音 / 中音 / 高音";
+"visualizer.style.jelly" = "ジェリー";
+"visualizer.style.kaleidoscope" = "万華鏡";
+"visualizer.style.oscilloscope" = "オシロスコープ";
+"visualizer.style.particles" = "パーティクル";
+"visualizer.style.rhythmPulse" = "リズムパルス";
+"visualizer.style.spectrogram" = "スペクトログラム";
+"visualizer.style.spectrum" = "スペクトラム";
+"visualizer.style.tunnel" = "トンネル";

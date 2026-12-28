@@ -103,17 +103,17 @@ struct MiniPlayerView: View {
 
     private var transportControls: some View {
         HStack(spacing: 6) {
-            roundButton("backward.fill", action: onPrevious)
-            roundButton(displayPlaying ? "pause.fill" : "play.fill") {
+            roundButton("backward.fill", label: "a11y.previous", action: onPrevious)
+            roundButton(displayPlaying ? "pause.fill" : "play.fill", label: displayPlaying ? "a11y.pause" : "a11y.play") {
                 onPlayPause()
                 displayPlaying = isPlaying
             }
-            roundButton("forward.fill", action: onNext)
+            roundButton("forward.fill", label: "a11y.next", action: onNext)
         }
         .disabled(selectedSong == nil)
     }
 
-    private func roundButton(_ symbol: String, action: @escaping () -> Void) -> some View {
+    private func roundButton(_ symbol: String, label: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol)
                 .padding(8)
@@ -130,6 +130,7 @@ struct MiniPlayerView: View {
                 .foregroundColor(.primary)
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(Text(label))
     }
 
     private var buttonBackground: AnyShapeStyle {
@@ -156,6 +157,7 @@ struct MiniPlayerView: View {
                 .background(Circle().fill(Color.primary.opacity(0.1)))
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(Text("a11y.close"))
     }
 
     // MARK: - Up Next queue
@@ -393,6 +395,18 @@ struct ThemedScrubBar: View {
             )
         }
         .frame(height: 12)
+        .accessibilityElement()
+        .accessibilityLabel(String(localized: "a11y.position", defaultValue: "Playback position"))
+        .accessibilityValue(Text("a11y.percent \(Int(min(max(position, 0), 1) * 100))"))
+        .accessibilityAdjustableAction { direction in
+            guard isEnabled else { return }
+            switch direction {
+            case .increment: position = min(1, position + 0.05)
+            case .decrement: position = max(0, position - 0.05)
+            @unknown default: return
+            }
+            onSeek(position)
+        }
     }
 }
 

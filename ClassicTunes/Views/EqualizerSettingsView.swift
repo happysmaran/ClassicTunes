@@ -63,6 +63,17 @@ struct EqualizerSettingsView: View {
 
             VerticalSlider(value: $equalizer.gains[index], range: Equalizer.gainRange)
                 .frame(width: 24, height: 130)
+                .accessibilityElement()
+                .accessibilityLabel(frequencyLabel(Equalizer.frequencies[index]))
+                .accessibilityValue(String(format: "%+.0f dB", equalizer.gains[index]))
+                .accessibilityAdjustableAction { direction in
+                    let range = Equalizer.gainRange
+                    switch direction {
+                    case .increment: equalizer.gains[index] = min(range.upperBound, equalizer.gains[index] + 1)
+                    case .decrement: equalizer.gains[index] = max(range.lowerBound, equalizer.gains[index] - 1)
+                    @unknown default: break
+                    }
+                }
 
             Text(frequencyLabel(Equalizer.frequencies[index]))
                 .font(.system(size: 10))

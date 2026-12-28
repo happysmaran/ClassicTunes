@@ -189,6 +189,8 @@ struct AlbumGridView: View {
         }
         .frame(width: coverSize)
         .contentShape(Rectangle())
+        .accessibilityAddTraits(.isButton)
+        .accessibilityValue(Text(expandedAlbum == album ? "a11y.expanded" : "a11y.collapsed"))
         .onTapGesture {
             withAnimation(.easeInOut(duration: 0.3)) {
                 if expandedAlbum == album {
@@ -221,6 +223,8 @@ struct AlbumGridView: View {
             .frame(width: coverSize)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityValue(Text(expandedAlbum == album ? "a11y.expanded" : "a11y.collapsed"))
         .onTapGesture {
             withAnimation(.easeInOut(duration: 0.3)) {
                 if expandedAlbum == album {

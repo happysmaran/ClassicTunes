@@ -33,7 +33,7 @@ nonisolated enum GameCollection {
         let free = (try? folder.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]))?
             .volumeAvailableCapacityForImportantUsage
         if let free, free < requiredFreeBytes {
-            throw GameFailure(message: String(localized: "The game collection needs about \(ByteCountFormatter.string(fromByteCount: requiredFreeBytes, countStyle: .file)) of free space on this Mac."))
+            throw GameFailure(message: String(localized: "device.games.needSpace \(ByteCountFormatter.string(fromByteCount: requiredFreeBytes, countStyle: .file))"))
         }
 
         let archive = folder.appendingPathComponent("iPod.Games.Files.7z")
@@ -42,7 +42,7 @@ nonisolated enum GameCollection {
             progress(.verifying)
             guard isVerified(archive) else {
                 try? fm.removeItem(at: archive)
-                throw GameFailure(message: String(localized: "The downloaded game archive failed verification."))
+                throw GameFailure(message: String(localized: "app.theDownloadedGameArchiveFailed"))
             }
         }
 
@@ -54,7 +54,7 @@ nonisolated enum GameCollection {
 
         let prepared = work.appendingPathComponent(archiveRoot, isDirectory: true)
         guard fm.fileExists(atPath: prepared.path) else {
-            throw GameFailure(message: String(localized: "The game archive didn't contain the expected folders."))
+            throw GameFailure(message: String(localized: "app.theGameArchiveDidnT"))
         }
         if fm.fileExists(atPath: filesFolder.path) { try fm.removeItem(at: filesFolder) }
         try fm.moveItem(at: prepared, to: filesFolder)
@@ -94,7 +94,7 @@ nonisolated enum GameCollection {
         process.waitUntilExit()
         guard process.terminationStatus == 0 else {
             let text = String(data: errors.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
-            throw GameFailure(message: String(localized: "Unpacking the game archive failed. \(String(text.prefix(200)))"))
+            throw GameFailure(message: String(localized: "device.games.unpackFailed \(String(text.prefix(200)))"))
         }
     }
 }
@@ -118,7 +118,7 @@ nonisolated final class GameArchiveDownloader: NSObject, URLSessionDownloadDeleg
     }
 
     func download(from url: URL) async throws {
-        guard Self.isTrusted(url) else { throw GameFailure(message: String(localized: "Untrusted game download address.")) }
+        guard Self.isTrusted(url) else { throw GameFailure(message: String(localized: "app.untrustedGameDownloadAddress")) }
         try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
                 let session = URLSession(configuration: .ephemeral, delegate: self, delegateQueue: nil)
@@ -157,7 +157,7 @@ nonisolated final class GameArchiveDownloader: NSObject, URLSessionDownloadDeleg
     // The temporary file is deleted when this returns, so it has to be moved here.
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
         guard (downloadTask.response as? HTTPURLResponse)?.statusCode == 200 else {
-            moveError = GameFailure(message: String(localized: "The download server returned an error."))
+            moveError = GameFailure(message: String(localized: "app.theDownloadServerReturnedAn"))
             return
         }
         do {

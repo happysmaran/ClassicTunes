@@ -116,19 +116,19 @@ nonisolated enum GameStore {
             taken.insert(game.directory.lowercased())
         }
         for game in games where taken.contains(game.identifier.lowercased()) {
-            throw GameFailure(message: String(localized: "\(game.title) is already on this iPod."))
+            throw GameFailure(message: String(localized: "device.games.alreadyOnIpod \(game.title)"))
         }
 
         let needed = games.reduce(Int64(0)) { $0 + size(of: $1) }
         let free = freeBytes(base: base)
         if let free, needed > free {
-            throw GameFailure(message: String(localized: "These games need \(ByteCountFormatter.string(fromByteCount: needed, countStyle: .file)) but the iPod has \(ByteCountFormatter.string(fromByteCount: free, countStyle: .file)) free."))
+            throw GameFailure(message: String(localized: "device.games.notEnoughSpace \(ByteCountFormatter.string(fromByteCount: needed, countStyle: .file)) \(ByteCountFormatter.string(fromByteCount: free, countStyle: .file))"))
         }
 
         for (index, game) in games.enumerated() {
             let destination = root.appendingPathComponent(game.identifier, isDirectory: true)
             guard !fm.fileExists(atPath: destination.path) else {
-                throw GameFailure(message: String(localized: "The folder for \(game.title) already exists on this iPod."))
+                throw GameFailure(message: String(localized: "device.games.folderExists \(game.title)"))
             }
             do {
                 try copy(game, to: destination)
@@ -158,7 +158,7 @@ nonisolated enum GameStore {
     // even when the remaining file cleanup is interrupted by an eject or crash.
     static func uninstall(_ game: IPodGame, from base: URL) throws {
         guard isSingleComponent(game.directory), isSingleComponent(game.identifier) else {
-            throw GameFailure(message: String(localized: "\(game.title) has an invalid folder name."))
+            throw GameFailure(message: String(localized: "device.games.invalidFolderName \(game.title)"))
         }
         let fm = FileManager.default
         let gameDir = base.appendingPathComponent(gamesFolder).appendingPathComponent(game.directory)
@@ -200,7 +200,7 @@ nonisolated enum GameStore {
 
         // A copy that returns without error can still leave files missing when the iPod is ejected mid-write.
         for relative in relatives where !fm.fileExists(atPath: destination.appendingPathComponent(relative).path) {
-            throw GameFailure(message: String(localized: "The copy of \(game.title) is incomplete."))
+            throw GameFailure(message: String(localized: "device.games.incompleteCopy \(game.title)"))
         }
     }
 

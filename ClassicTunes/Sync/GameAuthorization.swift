@@ -212,12 +212,12 @@ nonisolated enum GameAuthorization {
     static func loadSourceFile(at url: URL, expectedSHA256: String? = nil) throws -> Data {
         let data = try Data(contentsOf: url)
         guard !data.isEmpty, data.count <= maxAuthorizationBytes else {
-            throw GameFailure(message: String(localized: "The selected game authorization file has an invalid size."))
+            throw GameFailure(message: String(localized: "app.theSelectedGameAuthorizationFile"))
         }
         if let expectedSHA256 {
             let digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
             guard digest.caseInsensitiveCompare(expectedSHA256) == .orderedSame else {
-                throw GameFailure(message: String(localized: "The selected game authorization file failed verification."))
+                throw GameFailure(message: String(localized: "app.theSelectedGameAuthorizationFile2"))
             }
         }
         return data
@@ -256,7 +256,7 @@ nonisolated enum GameAuthorization {
         sessions: ICInfoSessions? = nil
     ) throws -> ICInfoTransferResult {
         guard let sourceGUID = parseGUID(sourceGUIDHex) else {
-            throw GameFailure(message: String(localized: "The source game authorization GUID is invalid."))
+            throw GameFailure(message: String(localized: "app.theSourceGameAuthorizationGuid"))
         }
         let sourceData = try loadSourceFile(at: sourceURL, expectedSHA256: expectedSHA256)
         let resolvedTables = try tables ?? ICInfoTables.loadFromBundle()

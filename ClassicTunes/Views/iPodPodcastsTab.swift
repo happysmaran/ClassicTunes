@@ -21,11 +21,11 @@ struct iPodPodcastsTab: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text(String(localized: "On this iPod", defaultValue: "On this iPod")).font(.headline)
+                Text(String(localized: "common.onThisIpod", defaultValue: "On this iPod")).font(.headline)
                 Spacer()
-                Button(String(localized: "Remove…", defaultValue: "Remove…")) { showRemoveConfirm = true }
+                Button(String(localized: "common.removeEllipsis", defaultValue: "Remove…")) { showRemoveConfirm = true }
                     .disabled(selection.isEmpty || busy)
-                Button(String(localized: "Add Episodes…", defaultValue: "Add Episodes…")) { showPicker = true }
+                Button(String(localized: "device.podcasts.addEpisodes", defaultValue: "Add Episodes…")) { showPicker = true }
                     .disabled(busy)
             }
             if let errorMessage {
@@ -34,18 +34,18 @@ struct iPodPodcastsTab: View {
                     .foregroundColor(.red)
             }
             if episodes.isEmpty {
-                Text(String(localized: "No podcast episodes are on this iPod.", defaultValue: "No podcast episodes are on this iPod."))
+                Text(String(localized: "device.podcasts.noPodcastEpisodesAreOn", defaultValue: "No podcast episodes are on this iPod."))
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
             } else {
                 Table(episodes, selection: $selection) {
-                    TableColumn(String(localized: "Title", defaultValue: "Title"), value: \.title)
-                    TableColumn(String(localized: "Show", defaultValue: "Show"), value: \.album)
-                    TableColumn(String(localized: "Time", defaultValue: "Time")) { episode in
+                    TableColumn(String(localized: "common.title", defaultValue: "Title"), value: \.title)
+                    TableColumn(String(localized: "common.show", defaultValue: "Show"), value: \.album)
+                    TableColumn(String(localized: "common.time", defaultValue: "Time")) { episode in
                         Text(iPodVideosTab.durationLabel(episode.durationMS))
                     }
                     .width(70)
-                    TableColumn(String(localized: "Size", defaultValue: "Size")) { episode in
+                    TableColumn(String(localized: "common.size", defaultValue: "Size")) { episode in
                         Text(ByteCountFormatter.string(fromByteCount: Int64(episode.sizeBytes), countStyle: .file))
                     }
                     .width(80)
@@ -65,13 +65,13 @@ struct iPodPodcastsTab: View {
             }
         }
         .confirmationDialog(
-            String(localized: "Remove the selected episodes?", defaultValue: "Remove the selected episodes?"),
+            String(localized: "device.podcasts.removeTheSelectedEpisodes", defaultValue: "Remove the selected episodes?"),
             isPresented: $showRemoveConfirm
         ) {
-            Button(String(localized: "Remove", defaultValue: "Remove"), role: .destructive) { remove(selection) }
+            Button(String(localized: "common.remove", defaultValue: "Remove"), role: .destructive) { remove(selection) }
         } message: {
-            Text(String(localized: "The episodes are deleted from the iPod. Your downloads on this Mac are not touched.",
-                        defaultValue: "The episodes are deleted from the iPod. Your downloads on this Mac are not touched."))
+            Text(String(localized: "device.podcasts.theEpisodesAreDeletedFrom",
+                        defaultValue: "The episodes will be deleted from the iPod."))
         }
     }
 
@@ -111,17 +111,17 @@ private struct EpisodePickerSheet: View {
     var body: some View {
         let items = available
         VStack(alignment: .leading, spacing: 12) {
-            Text(String(localized: "Add Episodes to iPod", defaultValue: "Add Episodes to iPod")).font(.headline)
+            Text(String(localized: "device.podcasts.addEpisodesToIpod", defaultValue: "Add Episodes to iPod")).font(.headline)
             if items.isEmpty {
-                Text(String(localized: "No downloaded episodes are waiting. Download episodes in Podcasts first.",
-                            defaultValue: "No downloaded episodes are waiting. Download episodes in Podcasts first."))
+                Text(String(localized: "device.podcasts.noDownloadedEpisodesAreWaiting",
+                            defaultValue: "No downloaded episodes exist. Download episodes in Podcasts first."))
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 Table(items, selection: $selection) {
-                    TableColumn(String(localized: "Title", defaultValue: "Title")) { Text($0.episode.title) }
-                    TableColumn(String(localized: "Show", defaultValue: "Show")) { Text($0.show.title) }
-                    TableColumn(String(localized: "Time", defaultValue: "Time")) { item in
+                    TableColumn(String(localized: "common.title", defaultValue: "Title")) { Text($0.episode.title) }
+                    TableColumn(String(localized: "common.show", defaultValue: "Show")) { Text($0.show.title) }
+                    TableColumn(String(localized: "common.time", defaultValue: "Time")) { item in
                         Text(PodcastsView.durationText(item.episode.duration))
                     }
                     .width(70)
@@ -129,9 +129,9 @@ private struct EpisodePickerSheet: View {
             }
             HStack {
                 Spacer()
-                Button(String(localized: "Cancel", defaultValue: "Cancel")) { dismiss() }
+                Button(String(localized: "common.cancel", defaultValue: "Cancel")) { dismiss() }
                     .keyboardShortcut(.cancelAction)
-                Button(String(localized: "Add to iPod", defaultValue: "Add to iPod")) {
+                Button(String(localized: "common.addToIpod", defaultValue: "Add to iPod")) {
                     onChoose(items.filter { selection.contains($0.id) })
                     dismiss()
                 }

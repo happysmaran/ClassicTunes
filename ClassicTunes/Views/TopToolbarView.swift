@@ -61,15 +61,15 @@ struct TopToolbarView: View {
     // MARK: - Transport Control Subviews
     private var playbackControlsGroup: some View {
         HStack(spacing: 8) {
-            playbackButton(icon: "backward.fill", action: playPrevious)
-            playbackButton(icon: isPlaying ? "pause.fill" : "play.fill") {
+            playbackButton(icon: "backward.fill", label: String(localized: "a11y.previous", defaultValue: "Previous"), action: playPrevious)
+            playbackButton(icon: isPlaying ? "pause.fill" : "play.fill", label: isPlaying ? String(localized: "a11y.pause", defaultValue: "Pause") : String(localized: "a11y.play", defaultValue: "Play")) {
                 isPlaying.toggle()
             }
-            playbackButton(icon: "stop.fill") {
+            playbackButton(icon: "stop.fill", label: String(localized: "a11y.stop", defaultValue: "Stop")) {
                 onStop()
                 isStopped = true
             }
-            playbackButton(icon: "forward.fill", action: playNext)
+            playbackButton(icon: "forward.fill", label: String(localized: "a11y.next", defaultValue: "Next"), action: playNext)
         }
     }
 
@@ -169,22 +169,22 @@ struct TopToolbarView: View {
     // MARK: - View Mode & Utility Subviews
     private var viewToggleButtons: some View {
         HStack(spacing: 6) {
-            toggleButton(icon: "list.bullet", isActive: viewModeEnabled && !isAlbumView && !isCoverFlowActive) {
+            toggleButton(icon: "list.bullet", label: String(localized: "a11y.view.list", defaultValue: "List view"), isActive: viewModeEnabled && !isAlbumView && !isCoverFlowActive) {
                 isAlbumView = false
                 isCoverFlowActive = false
             }
             .disabled(!viewModeEnabled)
-            toggleButton(icon: "square.grid.2x2", isActive: viewModeEnabled && isAlbumView) {
+            toggleButton(icon: "square.grid.2x2", label: String(localized: "a11y.view.grid", defaultValue: "Album grid"), isActive: viewModeEnabled && isAlbumView) {
                 isAlbumView = true
                 isCoverFlowActive = false
             }
             .disabled(!viewModeEnabled)
-            toggleButton(icon: "square.stack.3d.down.forward", isActive: viewModeEnabled && coverFlowEnabled && isCoverFlowActive) {
+            toggleButton(icon: "square.stack.3d.down.forward", label: String(localized: "a11y.view.coverflow", defaultValue: "Cover Flow"), isActive: viewModeEnabled && coverFlowEnabled && isCoverFlowActive) {
                 isCoverFlowActive = true
                 isAlbumView = false
             }
             .disabled(!viewModeEnabled || !coverFlowEnabled)
-            toggleButton(icon: "shuffle", isActive: isShuffleEnabled) { isShuffleEnabled.toggle() }
+            toggleButton(icon: "shuffle", label: String(localized: "a11y.shuffle", defaultValue: "Shuffle"), isActive: isShuffleEnabled) { isShuffleEnabled.toggle() }
             RepeatButton(isRepeatAll: $isRepeatEnabled, isRepeatOne: $isRepeatOne)
         }
     }
@@ -219,7 +219,7 @@ struct TopToolbarView: View {
         }
     }
 
-    private func playbackButton(icon: String, action: @escaping () -> Void) -> some View {
+    private func playbackButton(icon: String, label: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: icon)
                 .padding(8)
@@ -236,6 +236,7 @@ struct TopToolbarView: View {
                 .foregroundColor(.primary)
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(label)
     }
 
     private var buttonBackground: AnyShapeStyle {
@@ -253,12 +254,14 @@ struct TopToolbarView: View {
         }
     }
 
-    private func toggleButton(icon: String, isActive: Bool, action: @escaping () -> Void) -> some View {
+    private func toggleButton(icon: String, label: String, isActive: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: icon)
                 .foregroundStyle(isActive ? AnyShapeStyle(.tint) : AnyShapeStyle(Color.gray))
         }
         .buttonStyle(.borderless)
+        .accessibilityLabel(label)
+        .accessibilityAddTraits(isActive ? .isSelected : [])
     }
 }
 
@@ -333,7 +336,7 @@ struct ClassicVolumeSlider: View {
         .frame(height: 18)
         .accessibilityElement()
         .accessibilityLabel(accessibilityName)
-        .accessibilityValue("\(Int(value * 100)) percent")
+        .accessibilityValue(Text("a11y.percent \(Int(value * 100))"))
         .accessibilityAdjustableAction { direction in
             switch direction {
             case .increment: value = min(1, value + 0.1)
@@ -370,6 +373,8 @@ struct RepeatButton: View {
             }
         }
         .buttonStyle(.borderless)
+        .accessibilityLabel(String(localized: "a11y.repeat", defaultValue: "Repeat"))
+        .accessibilityValue(isRepeatOne ? String(localized: "a11y.repeat.one", defaultValue: "One") : (isRepeatAll ? String(localized: "a11y.repeat.all", defaultValue: "All") : String(localized: "a11y.repeat.off", defaultValue: "Off")))
     }
 
     private func cycleRepeatMode() {

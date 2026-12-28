@@ -310,7 +310,7 @@ final class ITunesDBDocument {
             durationMS: mhit.header.readLE(UInt32.self, at: 0x28) ?? 0,
             mediaType: mhit.header.readLE(UInt32.self, at: 0xD0) ?? 1,
             podcastGUID: mhit.children.first { $0.magic == "mhod" && $0.header.readLE(UInt32.self, at: 0x0C) == 15 }
-                .map(decodeURL) ?? ""
+                .map { Self.decodeURL($0) } ?? ""
         )
     }
 
@@ -493,7 +493,7 @@ final class ITunesDBDocument {
 
         func isGroupRow(_ item: DBChunk) -> Bool { (item.header.readLE(UInt8.self, at: 0x11) ?? 0) != 0 }
         func rowTitle(_ item: DBChunk) -> String? {
-            item.children.first { $0.header.readLE(UInt32.self, at: 0x0C) == 1 }.flatMap(Self.decodeString)
+            item.children.first { $0.header.readLE(UInt32.self, at: 0x0C) == 1 }.flatMap { Self.decodeString($0) }
         }
         // Ids already in use are kept so an episode's row survives a rebuild; the firmware needs
         // them to rise down the list, so a retained id that would break that order is replaced.

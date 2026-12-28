@@ -83,8 +83,10 @@ struct DuplicatesView: View {
             Spacer()
             Button { NSWorkspace.shared.activateFileViewerSelecting([song.url]) } label: { Image(systemName: "magnifyingglass") }
                 .buttonStyle(.borderless).help(Text("duplicates.showInFinder"))
+                .accessibilityLabel(Text("duplicates.showInFinder"))
             Button { pendingTrash = song } label: { Image(systemName: "trash") }
                 .buttonStyle(.borderless).help(Text("duplicates.moveToTrash"))
+                .accessibilityLabel(Text("duplicates.moveToTrash"))
         }
     }
 

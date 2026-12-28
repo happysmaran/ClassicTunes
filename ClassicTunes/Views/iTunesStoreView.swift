@@ -247,6 +247,7 @@ struct StoreItemView: View {
                     .buttonStyle(.bordered)
                     .controlSize(.small)
                     .help(Text(engine.previewKey == preview ? LocalizedStringKey("store.stop") : LocalizedStringKey("store.preview")))
+                    .accessibilityLabel(Text(engine.previewKey == preview ? LocalizedStringKey("store.stop") : LocalizedStringKey("store.preview")))
                 }
 
                 Spacer(minLength: 0)

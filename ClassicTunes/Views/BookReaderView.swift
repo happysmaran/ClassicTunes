@@ -16,7 +16,7 @@ struct BookReaderView: View {
             switch BookFormat(url: url) {
             case .pdf: PDFReaderView(url: url)
             case .epub: EPUBReaderView(url: url)
-            case nil: ReaderMessage(text: String(localized: "This book can't be opened.", defaultValue: "This book can't be opened."))
+            case nil: ReaderMessage(text: String(localized: "books.thisBookCanTBe", defaultValue: "This book can't be opened."))
             }
         }
         .navigationTitle(request.title)
@@ -118,9 +118,9 @@ nonisolated enum EPUBTheme: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .light: String(localized: "Light", defaultValue: "Light")
-        case .sepia: String(localized: "Sepia", defaultValue: "Sepia")
-        case .dark: String(localized: "Dark", defaultValue: "Dark")
+        case .light: String(localized: "common.light", defaultValue: "Light")
+        case .sepia: String(localized: "common.sepia", defaultValue: "Sepia")
+        case .dark: String(localized: "common.dark", defaultValue: "Dark")
         }
     }
 }
@@ -206,7 +206,7 @@ private struct EPUBReaderView: View {
     var body: some View {
         Group {
             if model.failed {
-                ReaderMessage(text: String(localized: "This book can't be opened.", defaultValue: "This book can't be opened."))
+                ReaderMessage(text: String(localized: "books.thisBookCanTBe", defaultValue: "This book can't be opened."))
             } else if let root = model.root, let url = model.chapterURL {
                 EPUBWebView(
                     chapterURL: url, root: root, fontScale: fontScale, theme: theme,
@@ -224,10 +224,12 @@ private struct EPUBReaderView: View {
         .toolbar {
             ToolbarItemGroup {
                 Button { model.go(to: model.chapter - 1) } label: { Image(systemName: "chevron.left") }
-                    .help(Text("Previous Chapter"))
+                    .help(Text("books.previousChapter"))
+                    .accessibilityLabel(Text("books.previousChapter"))
                     .disabled(model.chapter <= 0)
                 Button { model.go(to: model.chapter + 1) } label: { Image(systemName: "chevron.right") }
-                    .help(Text("Next Chapter"))
+                    .help(Text("books.nextChapter"))
+                    .accessibilityLabel(Text("books.nextChapter"))
                     .disabled(model.package.map { model.chapter >= $0.spine.count - 1 } ?? true)
                 if let toc = model.package?.toc, !toc.isEmpty {
                     Menu {
@@ -235,16 +237,20 @@ private struct EPUBReaderView: View {
                             Button(entry.title) { model.go(toPath: entry.path, fragment: entry.fragment) }
                         }
                     } label: { Image(systemName: "list.bullet") }
-                    .help(Text("Table of Contents"))
+                    .help(Text("books.tableOfContents"))
+                    .accessibilityLabel(Text("books.tableOfContents"))
                 }
                 Button { fontScale = max(0.7, fontScale - 0.1) } label: { Image(systemName: "textformat.size.smaller") }
-                    .help(Text("Smaller Text"))
+                    .help(Text("books.smallerText"))
+                    .accessibilityLabel(Text("books.smallerText"))
                 Button { fontScale = min(2.0, fontScale + 0.1) } label: { Image(systemName: "textformat.size.larger") }
-                    .help(Text("Larger Text"))
+                    .help(Text("books.largerText"))
+                    .accessibilityLabel(Text("books.largerText"))
                 Picker(selection: $themeName) {
                     ForEach(EPUBTheme.allCases) { Text($0.title).tag($0.rawValue) }
                 } label: { Image(systemName: "circle.lefthalf.filled") }
-                .help(Text("Reading Theme"))
+                .help(Text("books.readingTheme"))
+                .accessibilityLabel(Text("books.readingTheme"))
             }
         }
     }

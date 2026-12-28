@@ -1,649 +1,697 @@
 // ClassicTunes – Localizable.strings  (Korean – 한국어)
 
-// MARK: - Sidebar sections
-"sidebar.library"             = "보관함";
-"sidebar.store"               = "스토어";
-"sidebar.playlists"           = "플레이리스트";
-"sidebar.devices"             = "기기";
+// MARK: - a11y
+"a11y.albumPosition" = "앨범 위치";
+"a11y.back10" = "10초 뒤로";
+"a11y.close" = "닫기";
+"a11y.collapsed" = "접힘";
+"a11y.downloaded" = "다운로드됨";
+"a11y.downloading" = "다운로드 중";
+"a11y.expanded" = "펼쳐짐";
+"a11y.forward10" = "10초 앞으로";
+"a11y.hideArtwork" = "앨범 커버 숨기기";
+"a11y.moveDown" = "아래로 이동";
+"a11y.moveUp" = "위로 이동";
+"a11y.next" = "다음";
+"a11y.nowPlaying" = "현재 재생 중";
+"a11y.pause" = "일시 정지";
+"a11y.percent %lld" = "%lld퍼센트";
+"a11y.play" = "재생";
+"a11y.position" = "재생 위치";
+"a11y.positionOf %lld %lld" = "%lld/%lld";
+"a11y.previous" = "이전";
+"a11y.removeFromIPod" = "iPod에서 삭제";
+"a11y.removeFromList" = "목록에서 제거";
+"a11y.removeRule" = "규칙 삭제";
+"a11y.repeat" = "반복";
+"a11y.repeat.all" = "전체";
+"a11y.repeat.off" = "끔";
+"a11y.repeat.one" = "한 곡";
+"a11y.seconds %lld" = "%lld초";
+"a11y.showArtwork" = "앨범 커버 보기";
+"a11y.shuffle" = "셔플";
+"a11y.stop" = "정지";
+"a11y.unplayed" = "재생 안 함";
+"a11y.view.coverflow" = "커버 플로우";
+"a11y.view.grid" = "앨범 그리드";
+"a11y.view.list" = "목록 보기";
 
-// MARK: - Sidebar items
-"sidebar.music"               = "음악";
-"sidebar.movies"              = "영화";
-"sidebar.tvShows"             = "TV 프로그램";
-"sidebar.podcasts"            = "팟캐스트";
-"sidebar.books"               = "도서";
-"sidebar.radio"               = "라디오";
-"sidebar.iTunesStore"         = "Tunes Store";
-"sidebar.newPlaylist"         = "새로운 플레이리스트";
+// MARK: - albumDetail
+"albumDetail.songs" = "%lld곡";
 
-// MARK: - Unavailable alert
-"alert.comingSoon.title"      = "사용 불가";
-"alert.comingSoon.message"    = "%@은(는) 사용할 수 없습니다.";
-"alert.ok"                    = "확인";
+// MARK: - alert
+"alert.comingSoon.message" = "%@은(는) 사용할 수 없습니다.";
+"alert.comingSoon.title" = "사용 불가";
+"alert.ok" = "확인";
 
-// MARK: - Top toolbar
-"toolbar.importMusic"         = "음악 가져오기";
-"toolbar.search"              = "검색";
+// MARK: - app
+"app.theDownloadedGameArchiveFailed" = "다운로드한 게임 아카이브의 검증에 실패했습니다.";
+"app.theDownloadServerReturnedAn" = "다운로드 서버에서 오류가 반환되었습니다.";
+"app.theGameArchiveDidnT" = "게임 아카이브에 필요한 폴더가 없습니다.";
+"app.theSelectedGameAuthorizationFile" = "선택한 게임 인증 파일의 크기가 유효하지 않습니다.";
+"app.theSelectedGameAuthorizationFile2" = "선택한 게임 인증 파일이 검증에 실패했습니다.";
+"app.theSourceGameAuthorizationGuid" = "소스 게임 인증 GUID가 유효하지 않습니다.";
+"app.untrustedGameDownloadAddress" = "신뢰할 수 없는 게임 다운로드 주소입니다.";
 
-// MARK: - Bottom bar
-"bottomBar.lyrics"            = "가사";
-"bottomBar.upNext"            = "다음 재생";
-"bottomBar.importM3U"         = "M3U 가져오기";
-"bottomBar.exportM3U"         = "M3U 내보내기";
+// MARK: - artwork
+"artwork.changePhoto" = "사진 변경…";
+"artwork.help" = "클릭하여 플레이리스트 사용자화 사진 설정";
+"artwork.removeCustomPhoto" = "사용자화 사진 제거";
 
-// MARK: - Song list column headers
-"column.title"                = "제목";
-"column.artist"               = "아티스트";
-"column.album"                = "앨범";
-"column.genre"                = "장르";
-"column.time"                 = "시간";
-"column.track"                = "트랙 번호";
-"column.disc"                 = "디스크 번호";
-"column.year"                 = "연도";
-"column.composer"             = "작곡가";
-"column.plays"                = "재생 횟수";
-"column.comment"              = "설명";
+// MARK: - books
+"books.chooseFolder.hint" = "책이 들어 있는 폴더를 선택하세요.";
+"books.classictunesOpensEpubAndPdf" = "ClassicTunes는 EPUB 및 PDF 형식의 책을 열 수 있습니다.";
+"books.count %lld" = "책 %lld권";
+"books.editsNotSaved" = "파일 형식상의 이유로 수정 내용이 파일에 저장되지 않습니다.";
+"books.folder" = "책 폴더";
+"books.largerText" = "글자 크기 확대";
+"books.nextChapter" = "다음 장";
+"books.noBookFolder" = "책 폴더 없음";
+"books.noBooks" = "책 없음";
+"books.previousChapter" = "이전 장";
+"books.readingTheme" = "읽기 테마";
+"books.rescanNow" = "지금 책 다시 스캔";
+"books.smallerText" = "글자 크기 줄이기";
+"books.tableOfContents" = "목차";
+"books.thisBookCanTBe" = "이 책은 열 수 없습니다.";
 
-// MARK: - Song row context menu
-"contextMenu.playNext"        = "다음에 재생";
-"contextMenu.addToPlaylist"   = "플레이리스트에 추가";
-"contextMenu.findMusicVideo"  = "뮤직비디오 찾기";
-"contextMenu.resetColumns"    = "열 재설정";
-"contextMenu.songInfo"        = "노래 정보…";
+// MARK: - bottomBar
+"bottomBar.artworkToggle.help" = "앨범 아트워크 표시 또는 숨기기";
+"bottomBar.exportM3U" = "M3U 내보내기";
+"bottomBar.importM3U" = "M3U 가져오기";
+"bottomBar.lyrics" = "가사";
+"bottomBar.upNext" = "다음 재생";
+"bottomBar.visualizer" = "비주얼라이저";
 
-// MARK: - Song Info sheet
-"songInfo.tab.summary"        = "요약";
-"songInfo.tab.info"           = "정보";
-"songInfo.tab.lyrics"         = "가사";
-"songInfo.tab.artwork"        = "아트워크";
-"songInfo.name"               = "이름";
-"songInfo.artist"             = "아티스트";
-"songInfo.album"              = "앨범";
-"songInfo.year"               = "연도";
-"songInfo.trackNumber"        = "트랙 번호";
-"songInfo.discNumber"         = "디스크 번호";
-"songInfo.composer"           = "작곡가";
-"songInfo.comments"           = "설명";
-"songInfo.genre"              = "장르";
-"songInfo.albumArtist"        = "앨범 아티스트";
-"songInfo.grouping"           = "그룹화";
-"songInfo.bpm"                = "BPM";
-"songInfo.compilation"        = "컴필레이션의 일부";
-"songInfo.kind"               = "종류";
-"songInfo.size"               = "크기";
-"songInfo.bitRate"            = "비트 전송률";
-"songInfo.sampleRate"         = "샘플링 속도";
-"songInfo.channels"           = "채널";
-"songInfo.dateModified"       = "수정한 날짜";
-"songInfo.plays"              = "재생 횟수";
-"songInfo.lastPlayed"         = "마지막 재생";
-"songInfo.where"              = "위치";
-"songInfo.cancel"             = "취소";
-"songInfo.save"               = "확인";
-"songInfo.saveFailed"         = "변경 사항을 저장할 수 없습니다";
-"songInfo.unsupportedFormat"  = "이 파일 형식의 태그 변경 사항은 ClassicTunes에 저장되지만 파일에는 다시 기록되지 않습니다.";
-"songInfo.artwork.choose"     = "아트워크 선택…";
-"songInfo.artwork.remove"     = "아트워크 제거";
-"songInfo.artwork.empty"      = "여기에 이미지를 드래그하거나 파일을 선택하세요";
-"songInfo.mono"               = "모노";
-"songInfo.stereo"             = "스테레오";
-"songInfo.channelCount"       = "%d채널";
-"songInfo.kind.aac"           = "AAC 오디오 파일";
-"songInfo.kind.mp3"           = "MPEG 오디오 파일";
-"songInfo.kind.wav"           = "WAV 오디오 파일";
-"songInfo.kind.flac"          = "FLAC 오디오 파일";
-"songInfo.kind.other"         = "오디오 파일";
+// MARK: - column
+"column.album" = "앨범";
+"column.artist" = "아티스트";
+"column.comment" = "설명";
+"column.composer" = "작곡가";
+"column.disc" = "디스크 번호";
+"column.genre" = "장르";
+"column.plays" = "재생 횟수";
+"column.time" = "시간";
+"column.title" = "제목";
+"column.track" = "트랙 번호";
+"column.year" = "연도";
 
-// MARK: - Playlist header
-"playlistHeader.play"         = "재생";
-"playlistHeader.shuffle"      = "셔플";
-"playlistHeader.songCount"    = "%lld곡";
-"playlistHeader.songCountPlural" = "%lld곡";
+// MARK: - common
+"common.addToIpod" = "iPod에 추가";
+"common.audioTrack" = "오디오 트랙";
+"common.author" = "저자";
+"common.cancel" = "취소";
+"common.change" = "변경…";
+"common.choose" = "선택";
+"common.chooseFolder" = "폴더 선택…";
+"common.copyUrl" = "URL 복사";
+"common.dark" = "어둡게";
+"common.date" = "날짜";
+"common.dateAdded" = "추가한 날짜";
+"common.done" = "완료";
+"common.download" = "다운로드";
+"common.edit" = "편집…";
+"common.episode" = "에피소드";
+"common.fileFormat" = "파일 형식";
+"common.getInfo" = "정보 보기…";
+"common.light" = "밝게";
+"common.movie" = "영화";
+"common.name" = "이름";
+"common.ok" = "확인";
+"common.onThisIpod" = "이 iPod에 있음";
+"common.open" = "열기";
+"common.pause" = "일시 정지";
+"common.play" = "재생";
+"common.refresh" = "새로 고침";
+"common.remove" = "제거";
+"common.removeEllipsis" = "제거…";
+"common.rescan" = "다시 스캔";
+"common.revert" = "되돌리기";
+"common.save" = "저장";
+"common.search" = "검색";
+"common.season" = "시즌";
+"common.selectAll" = "모두 선택";
+"common.selectNone" = "모두 선택 해제";
+"common.sepia" = "세피아";
+"common.show" = "프로그램";
+"common.showInFinder" = "Finder에서 보기";
+"common.size" = "크기";
+"common.songs" = "노래";
+"common.streamUrl" = "스트리밍 URL";
+"common.subscribe" = "구독";
+"common.subscribed" = "구독 중";
+"common.subtitles" = "자막";
+"common.time" = "시간";
+"common.title" = "제목";
+"common.tvShow" = "TV 프로그램";
+"common.type" = "유형";
+"common.unsubscribe" = "구독 취소";
+"common.volume" = "음량";
+"common.year" = "연도";
+
+// MARK: - contextMenu
+"contextMenu.addToPlaylist" = "플레이리스트에 추가";
+"contextMenu.findMusicVideo" = "뮤직비디오 찾기";
+"contextMenu.playNext" = "다음에 재생";
+"contextMenu.resetColumns" = "열 재설정";
+"contextMenu.songInfo" = "노래 정보…";
+
+// MARK: - coverFlow
+"coverFlow.albumSongs" = "앨범 수록곡";
+"coverFlow.allSongs" = "모든 곡";
+
+// MARK: - device
+"device.addAll" = "모두 추가";
+"device.audio" = "오디오";
+"device.autoActive" = "전체 보관함(노래 %d곡)이 이 iPod에 유지됩니다.";
+"device.available" = "%@ 사용 가능";
+"device.bitrate.help" = "이 비트레이트보다 높게 인코딩된 곡은 저장 공간을 절약하기 위해 iPod으로 전송되는 과정에서 AAC로 다시 인코딩됩니다.";
+"device.bitrate.off" = "변환 안 함";
+"device.capacity" = "용량";
+"device.clear" = "지우기";
+"device.clear.button" = "iPod 지우기…";
+"device.clear.confirm" = "iPod 지우기";
+"device.clear.help" = "iPod에서 모든 노래를 삭제합니다.";
+"device.clear.message" = "iPod에서 모든 곡과 앨범 커버가 삭제되며, 자동 동기화가 꺼집니다.";
+"device.clear.title" = "이 iPod을 지우겠습니까?";
+"device.col.artist" = "아티스트";
+"device.col.name" = "이름";
+"device.col.time" = "시간";
+"device.eject" = "iPod 추출";
+"device.empty" = "이 iPod에 노래가 없습니다.";
+"device.free" = "남은 공간";
+"device.games" = "게임";
+"device.games.about18GbIs" = "약 1.8 GB의 파일이 다운로드되어 압축이 해제됩니다. 약 6 GB의 여유 공간이 필요합니다.";
+"device.games.alreadyOnIpod %@" = "%@은(는) 이미 이 iPod에 있습니다.";
+"device.games.availableGames" = "사용 가능한 게임";
+"device.games.chooseAGameAuthorizationFile" = "게임 인증 파일(IC-Info.sidb)을 선택하십시오.";
+"device.games.chooseAuthorizationFile" = "인증 파일 선택…";
+"device.games.chooseFolder.hint" = "클릭 휠 게임이 들어 있는 폴더를 선택하세요.";
+"device.games.classictunesNeedsAccessToThe" = "게임을 관리하려면 ClassicTunes가 iPod에 접근할 수 있어야 합니다.";
+"device.games.downloadCollection" = "컬렉션 다운로드…";
+"device.games.downloadedCollection" = "다운로드한 컬렉션";
+"device.games.downloading %lld" = "다운로드 중 %lld%%";
+"device.games.downloadTheGameCollection" = "게임 컬렉션을 다운로드할까요?";
+"device.games.downloadTheGameCollectionOr" = "게임 컬렉션을 다운로드하거나 이미 포함된 폴더를 선택하세요.";
+"device.games.folderExists %@" = "%@의 폴더가 이미 이 iPod에 있습니다.";
+"device.games.fromSource %@" = "%@에서";
+"device.games.grantAccess" = "접근 허용…";
+"device.games.incompleteCopy %@" = "%@의 사본이 불완전합니다.";
+"device.games.invalidFolderName %@" = "%@의 폴더 이름이 올바르지 않습니다.";
+"device.games.needSpace %@" = "게임 컬렉션에는 이 Mac에 약 %@의 여유 공간이 필요합니다.";
+"device.games.noGamesAreInstalled" = "설치된 게임이 없습니다.";
+"device.games.noGamesToAddFrom" = "이 폴더에는 추가할 게임이 없습니다.";
+"device.games.notEnoughSpace %@ %@" = "이 게임들에는 %@이(가) 필요하지만 iPod의 여유 공간은 %@입니다.";
+"device.games.removeTheSelectedGames" = "선택한 게임을 제거할까요?";
+"device.games.savedProgressAndHighScores" = "이 게임들의 저장된 진행 상황과 최고 점수도 삭제됩니다.";
+"device.games.thisIpodHasNoGame" = "이 iPod에는 게임 인증 파일이 없으므로, 게임을 실행하려면 해당 파일을 제공해야 합니다.";
+"device.games.unpackFailed %@" = "게임 아카이브의 압축을 풀지 못했습니다. %@";
+"device.games.unpacking" = "압축 해제 중…";
+"device.games.verifying" = "확인 중…";
+"device.info.capacity" = "용량:";
+"device.info.model" = "모델:";
+"device.info.name" = "이름:";
+"device.info.serial" = "일련번호:";
+"device.info.software" = "소프트웨어 버전:";
+"device.info.songs" = "노래:";
+"device.info.videos" = "비디오:";
+"device.loading" = "곡 불러오는 중…";
+"device.mode.add" = "선택한 노래 추가";
+"device.mode.add.help" = "iPod에 이미 있는 노래는 유지됩니다.";
+"device.mode.mirror" = "iPod을 선택한 노래와 일치시키기";
+"device.mode.mirror.help" = "음악 목록에 없는 곡은 삭제됩니다.";
+"device.onIPod" = "iPod에 있음";
+"device.options.auto" = "전체 음악 보관함 자동 동기화";
+"device.options.auto.help" = "라이브러리의 모든 곡을 iPod에 유지하고, 곡이 추가, 변경 또는 삭제될 때 업데이트합니다.";
+"device.options.bitrate" = "비트 전송률이 높은 노래 변환:";
+"device.options.syncMode" = "동기화할 때:";
+"device.other" = "기타";
+"device.playlists.checkedPlaylistsAreCopiedTo" = "선택한 재생 목록이 iPod에 동기화됩니다.";
+"device.playlists.macPlaylists" = "Mac 플레이리스트";
+"device.playlists.noPlaylistsAreOnThis" = "이 iPod에는 플레이리스트가 하나도 없습니다.";
+"device.playlists.removeTheSelectedPlaylists" = "선택한 플레이리스트를 삭제하시겠습니까?";
+"device.playlists.thePlaylistsAreDeletedFrom" = "플레이리스트가 iPod에서 삭제됩니다. 노래는 iPod에 그대로 남아 있으며, 이 Mac에 있는 플레이리스트는 변경되지 않습니다.";
+"device.playlists.youHaveNoPlaylistsOn" = "이 Mac에는 플레이리스트가 없습니다.";
+"device.podcasts.addEpisodes" = "에피소드 추가…";
+"device.podcasts.addEpisodesToIpod" = "iPod에 에피소드 추가하기";
+"device.podcasts.noDownloadedEpisodesAreWaiting" = "다운로드된 에피소드가 없습니다. 먼저 ‘팟캐스트’ 앱에서 에피소드를 다운로드하세요.";
+"device.podcasts.noPodcastEpisodesAreOn" = "이 iPod에는 팟캐스트 에피소드가 없습니다.";
+"device.podcasts.removeTheSelectedEpisodes" = "선택한 에피소드를 삭제하시겠습니까?";
+"device.podcasts.theEpisodesAreDeletedFrom" = "해당 에피소드들은 iPod에서 삭제됩니다.";
+"device.section.ipod" = "iPod";
+"device.section.options" = "옵션";
+"device.tab.games" = "게임";
+"device.tab.music" = "음악";
+"device.tab.playlists" = "플레이리스트";
+"device.tab.podcasts" = "팟캐스트";
+"device.tab.summary" = "요약";
+"device.tab.videos" = "비디오";
+"device.toSync" = "동기화할 노래";
+"device.trackCount" = "iPod에 노래 %d곡";
+"device.video" = "비디오";
+"device.videos.addVideos" = "비디오 추가…";
+"device.videos.addVideosToIpod" = "iPod에 비디오 추가";
+"device.videos.limitsNote %lld %lld" = "이 iPod은 최대 %lld×%lld 해상도의 비디오를 재생합니다. 맞지 않는 비디오는 복사하는 동안 변환되며, 시간이 걸릴 수 있습니다.";
+"device.videos.noVideosAreOnThis" = "이 iPod에 비디오가 없습니다.";
+"device.videos.removeTheSelectedVideos" = "선택한 비디오를 삭제하시겠습니까?";
+"device.videos.theVideosAreDeletedFrom" = "비디오가 iPod에서 삭제됩니다. 이 Mac의 사본은 변경되지 않습니다.";
+"device.videos.yourVideoLibraryIsEmpty" = "비디오 보관함이 비어 있습니다. 먼저 비디오 폴더를 선택하세요.";
+
+// MARK: - duplicates
+"duplicates.cancel" = "취소";
+"duplicates.confirmMessage" = "이 파일은 휴지통으로 이동됩니다. 다른 사본은 그대로 유지됩니다.";
+"duplicates.confirmTitle" = "“%@”을(를) 휴지통으로 이동하시겠습니까?";
+"duplicates.done" = "완료";
+"duplicates.failed" = "파일을 휴지통으로 이동할 수 없습니다.";
+"duplicates.finding" = "중복 항목 검색 중…";
+"duplicates.found" = "중복 %d건";
+"duplicates.moveToTrash" = "휴지통으로 이동";
+"duplicates.none" = "중복 항목이 없습니다.";
+"duplicates.showInFinder" = "Finder에서 보기";
+"duplicates.title" = "중복된 노래";
+
+// MARK: - eject
+"eject.cancel" = "취소";
+"eject.confirm.message" = "추출하기 전에 동기화가 완료되었는지 확인하십시오.";
+"eject.confirm.title" = "iPod을 추출하겠습니까?";
+"eject.eject" = "추출";
+
+// MARK: - equalizer
+"equalizer.custom" = "사용자 지정";
+"equalizer.enable" = "이퀄라이저 사용";
+"equalizer.hint" = "슬라이더를 드래그하여 레벨을 조절하세요(-12~+12 dB).";
+"equalizer.preset" = "프리셋";
+"equalizer.preset.bassBooster" = "저음 강조";
+"equalizer.preset.bassReducer" = "저음 감소";
+"equalizer.preset.classical" = "클래식";
+"equalizer.preset.electronic" = "일렉트로닉";
+"equalizer.preset.flat" = "플랫";
+"equalizer.preset.pop" = "팝";
+"equalizer.preset.rock" = "록";
+"equalizer.preset.trebleBooster" = "고음 강조";
+"equalizer.preset.vocalBooster" = "보컬 강조";
+"equalizer.reset" = "재설정";
+
+// MARK: - library
+"library.stats.one" = "%d곡, %.1f시간, %.2f GB";
+"library.stats.other" = "%d곡, %.1f시간, %.2f GB";
+
+// MARK: - lyrics
+"lyrics.errorMetadata" = "메타데이터를 불러오는 중 오류가 발생했습니다.";
+"lyrics.lrcUnreadable" = ".lrc 파일을 찾았지만 읽을 수 없습니다.";
+"lyrics.noOnline" = "온라인에서도 가사를 찾을 수 없습니다.";
+"lyrics.title" = "가사";
+"lyrics.tryingOnline" = "가사를 찾을 수 없습니다. 온라인에서 검색 중…";
+
+// MARK: - menu
+"menu.controls" = "제어";
+"menu.decreaseVolume" = "음량 낮추기";
+"menu.deletePlaylist" = "플레이리스트 삭제";
+"menu.exportPlaylist" = "플레이리스트 내보내기 (M3U)…";
+"menu.find" = "찾기";
+"menu.getInfo" = "노래 정보…";
+"menu.hideLyrics" = "가사 가리기";
+"menu.hideUpNext" = "다음에 재생할 목록 가리기";
+"menu.hideVisualizer" = "비주얼라이저 가리기";
+"menu.importMusic" = "음악 폴더 가져오기…";
+"menu.importPlaylist" = "플레이리스트 가져오기 (M3U)…";
+"menu.increaseVolume" = "음량 높이기";
+"menu.keyboardShortcuts" = "키보드 단축키…";
+"menu.mute" = "소리 끔";
+"menu.newPlaylist" = "새로운 플레이리스트…";
+"menu.newSmartPlaylist" = "새로운 스마트 플레이리스트…";
+"menu.nextSong" = "다음 곡";
+"menu.pause" = "일시 정지";
+"menu.play" = "재생";
+"menu.playPause" = "재생 / 일시 정지";
+"menu.previousSong" = "이전 곡";
+"menu.repeat" = "반복 모드 전환";
+"menu.repeatAll" = "반복";
+"menu.repeatOff" = "반복 끔";
+"menu.repeatOne" = "한 곡 반복";
+"menu.showAsAlbums" = "앨범으로 보기";
+"menu.showAsCoverFlow" = "Cover Flow로 보기";
+"menu.showAsList" = "목록으로 보기";
+"menu.showDuplicates" = "중복 항목 보기…";
+"menu.showEqualizer" = "이퀄라이저 보기";
+"menu.showLyrics" = "가사 보기";
+"menu.showUpNext" = "다음에 재생할 목록 보기";
+"menu.showVisualizer" = "비주얼라이저 보기";
+"menu.shuffle" = "임의 재생";
+"menu.switchToMiniPlayer" = "MiniPlayer로 전환";
+"menu.toggleLyrics" = "가사 보기/가리기";
+"menu.toggleMute" = "소리 끔 / 소리 켬";
+"menu.toggleUpNext" = "다음에 재생할 목록 보기/가리기";
+"menu.toggleVisualizer" = "비주얼라이저 보기/가리기";
+"menu.unmute" = "소리 켬";
+"menu.visualizerStyle" = "비주얼라이저 스타일";
+
+// MARK: - miniPlayer
+"miniPlayer.nothingQueued" = "대기 중인 곡 없음";
+"miniPlayer.openIn" = "미니 플레이어에서 열기";
+"miniPlayer.upNext" = "다음 재생";
+
+// MARK: - newPlaylist
+"newPlaylist.cancel" = "취소";
+"newPlaylist.create" = "생성";
+"newPlaylist.nameLabel" = "이름";
+"newPlaylist.namePlaceholder" = "플레이리스트 이름";
+"newPlaylist.title" = "새로운 플레이리스트";
+"newPlaylist.type.regular" = "플레이리스트";
+"newPlaylist.type.smart" = "스마트 플레이리스트";
+
+// MARK: - panel
+"panel.choose" = "선택";
+
+// MARK: - picker
+"picker.cancel" = "취소";
+"picker.done" = "동기화 목록에 추가";
+"picker.queued" = "대기 중";
+"picker.selectAll" = "모두 선택";
+"picker.selected" = "%d개 선택됨";
+
+// MARK: - playlist
+"playlist.system.classicalMusic" = "클래식 음악";
+"playlist.system.nineties" = "90년대 음악";
+"playlist.system.recentlyAdded" = "최근 추가된 항목";
+"playlist.system.recentlyPlayed" = "최근 재생 항목";
+"playlist.system.top25" = "가장 많이 재생한 25곡";
+
+// MARK: - playlistHeader
 "playlistHeader.durationHours" = "%lld시간";
 "playlistHeader.durationHoursPlural" = "%lld시간";
 "playlistHeader.durationMinutes" = "%lld분";
 "playlistHeader.durationMinutesPlural" = "%lld분";
+"playlistHeader.play" = "재생";
+"playlistHeader.shuffle" = "셔플";
+"playlistHeader.songCount" = "%lld곡";
+"playlistHeader.songCountPlural" = "%lld곡";
 
-// MARK: - System playlists
-"playlist.system.recentlyPlayed"= "최근 재생 항목";
-"playlist.system.top25"       = "가장 많이 재생한 25곡";
-"playlist.system.recentlyAdded"= "최근 추가된 항목";
-"playlist.system.classicalMusic"= "클래식 음악";
-"playlist.system.nineties"    = "90년대 음악";
-
-// MARK: - Playlist artwork
-"artwork.changePhoto"         = "사진 변경…";
-"artwork.removeCustomPhoto"   = "사용자화 사진 제거";
-"artwork.help"                = "클릭하여 플레이리스트 사용자화 사진 설정";
-
-// MARK: - New playlist sheet
-"newPlaylist.title"           = "새로운 플레이리스트";
-"newPlaylist.namePlaceholder" = "플레이리스트 이름";
-"newPlaylist.nameLabel"       = "이름";
-"newPlaylist.cancel"          = "취소";
-"newPlaylist.create"          = "생성";
-
-// MARK: - Playlist selection sheet
-"playlistSelection.title"     = "플레이리스트에 추가";
-"playlistSelection.message"   = "'%@'을(를) 추가할 플레이리스트 선택:";
-"playlistSelection.empty"     = "사용 가능한 플레이리스트 없음";
-"playlistSelection.cancel"    = "취소";
+// MARK: - playlistSelection
+"playlistSelection.cancel" = "취소";
+"playlistSelection.empty" = "사용 가능한 플레이리스트 없음";
+"playlistSelection.message" = "'%@'을(를) 추가할 플레이리스트 선택:";
 "playlistSelection.songCount" = "%lld곡";
+"playlistSelection.title" = "플레이리스트에 추가";
 
-// MARK: - Settings
-"settings.appearance"         = "화면 모드";
-"settings.appAppearance"      = "앱 화면 모드";
-"settings.system"             = "시스템";
-"settings.light"              = "라이트";
-"settings.dark"               = "다크";
-"settings.appearanceHelp.system" = "시스템 화면 모드를 따릅니다.";
-"settings.appearanceHelp.light"  = "앱이 항상 라이트 모드를 사용합니다.";
-"settings.appearanceHelp.dark"   = "앱이 항상 다크 모드를 사용합니다.";
-"settings.themeColor"         = "테마 색상";
-"settings.themeColor.system"  = "시스템 강조 색상";
-"settings.themeColor.blue"    = "블루";
-"settings.themeColor.graphite" = "그래파이트";
-"settings.themeColor.red"     = "레드";
-"settings.themeColor.orange"  = "오렌지";
-"settings.themeColor.yellow"  = "옐로";
-"settings.themeColor.green"   = "그린";
-"settings.themeColor.purple"  = "퍼플";
-"settings.themeColor.pink"    = "핑크";
-"settings.albumGrid"          = "앨범 그리드";
+// MARK: - podcasts
+"podcasts.addPodcast" = "팟캐스트 추가…";
+"podcasts.addPodcast2" = "팟캐스트 추가";
+"podcasts.copyFeedUrl" = "피드 URL 복사";
+"podcasts.count %lld" = "팟캐스트 %lld개";
+"podcasts.downloadFailed" = "다운로드에 실패했습니다";
+"podcasts.enterAnHttpOrHttps" = "http 또는 https 주소를 입력하세요.";
+"podcasts.episodeFailed" = "에피소드를 재생할 수 없습니다";
+"podcasts.markAsPlayed" = "재생 완료로 표시";
+"podcasts.markAsUnplayed" = "재생 안 함으로 표시";
+"podcasts.noEpisodes" = "에피소드 없음";
+"podcasts.noPodcasts" = "팟캐스트 없음";
+"podcasts.noPodcastsWereFound" = "팟캐스트를 찾을 수 없습니다.";
+"podcasts.removeDownload" = "다운로드 삭제";
+"podcasts.searchForAPodcastOr" = "팟캐스트를 검색하거나 피드 URL을 붙여넣으세요.";
+"podcasts.searchOrFeedUrl" = "검색 또는 피드 URL";
+"podcasts.selectAPodcastToSee" = "팟캐스트를 선택하면 해당 팟캐스트의 에피소드를 확인할 수 있습니다.";
+"podcasts.theFeedCouldnTBe" = "피드를 불러올 수 없습니다.";
+
+// MARK: - queue
+"queue.dragHere" = "곡을 여기로 드래그하여 대기열에 추가";
+"queue.nextUp" = "다음 재생";
+"queue.noSong" = "재생 중인 곡 없음";
+"queue.noUpcoming" = "다음 곡 없음";
+"queue.nowPlaying" = "지금 재생 중";
+
+// MARK: - radio
+"radio.addAStreamUrlOr" = "스트림 URL을 추가하거나, 한 줄에 하나의 URL이 포함된 텍스트 파일을 가져오세요.";
+"radio.addStation" = "방송국 추가…";
+"radio.addStation2" = "방송국 추가";
+"radio.count %lld" = "%lld개 방송국";
+"radio.editStation" = "방송국 편집";
+"radio.enterAnHttpOrHttps" = "아직 저장되지 않은 http 또는 https 주소를 입력하세요.";
+"radio.imported %lld" = "%lld개의 방송국을 가져왔습니다.";
+"radio.importFromFile" = "파일에서 가져오기…";
+"radio.noNewStationsWereFound" = "해당 파일에서 새로운 방송국은 발견되지 않았습니다.";
+"radio.noRadioStations" = "라디오 방송국 없음";
+"radio.stationName" = "방송국 이름";
+"radio.streamFailed" = "스트림을 재생할 수 없습니다";
+"radio.thatFileCanTBe" = "해당 파일을 읽을 수 없습니다.";
+
+// MARK: - settings
+"settings.albumGrid" = "앨범 그리드";
 "settings.albumGrid.background" = "배경";
-"settings.albumGrid.note"     = "앱이 다크 모드일 때 앨범 그리드는 이 설정과 관계없이 다크를 사용합니다.";
-
-// MARK: - Settings tabs
-"settings.tab.general"        = "일반";
-"settings.tab.equalizer"      = "이퀄라이저";
-"settings.tab.shortcuts"      = "단축키";
-
-// MARK: - Equalizer
-"equalizer.enable"            = "이퀄라이저 사용";
-"equalizer.preset"            = "프리셋";
-"equalizer.custom"            = "사용자 지정";
-"equalizer.hint"              = "슬라이더를 드래그하여 해당 주파수 대역을 조정하세요(−12~+12 dB).";
-"equalizer.reset"             = "재설정";
-"equalizer.preset.flat"       = "플랫";
-"equalizer.preset.bassBooster"= "저음 강조";
-"equalizer.preset.bassReducer"= "저음 감소";
-"equalizer.preset.trebleBooster"= "고음 강조";
-"equalizer.preset.vocalBooster"= "보컬 강조";
-"equalizer.preset.rock"       = "록";
-"equalizer.preset.pop"        = "팝";
-"equalizer.preset.classical"  = "클래식";
-"equalizer.preset.electronic" = "일렉트로닉";
-
-// MARK: - Tunes Store
-"store.title"                 = "Tunes Store";
-"store.searchPlaceholder"     = "노래, 앨범, 아티스트, 영화 검색…";
-"store.searching"             = "Tunes Store 검색 중…";
-"store.noResults.title"       = "결과 없음";
-"store.noResults.subtitle"    = "다른 키워드나 미디어 유형을 사용해 보세요";
-"store.welcome.title"         = "Tunes Store에 오신 것을 환영합니다";
-"store.welcome.subtitle"      = "음악, 앨범, 영화, TV 프로그램 검색";
-"store.media.music"           = "음악";
-"store.media.movies"          = "영화";
-"store.media.tvShows"         = "TV 프로그램";
-"store.media.books"          = "도서";
-"store.media.all"             = "전체";
-"store.free"                  = "무료";
-"store.preview"               = "미리 듣기";
-"store.stop"                  = "정지";
-"store.viewInStore"           = "Store에서 보기";
-"store.media.label"           = "미디어";
-"store.unknown"               = "알 수 없음";
-
-// MARK: - Lyrics view
-"lyrics.title"                = "가사";
-"lyrics.tryingOnline"         = "가사를 찾을 수 없습니다. 온라인에서 검색 중…";
-"lyrics.noOnline"             = "온라인에서도 가사를 찾을 수 없습니다.";
-"lyrics.errorMetadata"        = "메타데이터를 불러오는 중 오류가 발생했습니다.";
-"lyrics.lrcUnreadable"        = ".lrc 파일을 찾았지만 읽을 수 없습니다.";
-
-// MARK: - Album grid / detail
-"albumDetail.songs"           = "%lld곡";
-
-// MARK: - Cover Flow
-"coverFlow.allSongs"          = "모든 곡";
-"coverFlow.albumSongs"        = "앨범 수록곡";
-
-// MARK: - Mini player
-"miniPlayer.openIn"           = "미니 플레이어에서 열기";
-"miniPlayer.upNext"           = "다음 재생";
-"miniPlayer.nothingQueued"    = "대기 중인 곡 없음";
-
-// MARK: - Menu commands
-"menu.deletePlaylist"         = "플레이리스트 삭제";
-"menu.newPlaylist"            = "새로운 플레이리스트…";
-"menu.importMusic"            = "음악 폴더 가져오기…";
-"menu.importPlaylist"         = "플레이리스트 가져오기 (M3U)…";
-"menu.exportPlaylist"         = "플레이리스트 내보내기 (M3U)…";
-"menu.getInfo"                = "노래 정보…";
-"menu.find"                   = "찾기";
-"menu.showAsList"             = "목록으로 보기";
-"menu.showAsAlbums"           = "앨범으로 보기";
-"menu.showAsCoverFlow"        = "Cover Flow로 보기";
-"menu.showUpNext"             = "다음에 재생할 목록 보기";
-"menu.hideUpNext"             = "다음에 재생할 목록 가리기";
-"menu.showLyrics"             = "가사 보기";
-"menu.hideLyrics"             = "가사 가리기";
-"menu.switchToMiniPlayer"     = "MiniPlayer로 전환";
-"menu.showEqualizer"          = "이퀄라이저 보기";
-"menu.controls"               = "제어";
-"menu.play"                   = "재생";
-"menu.pause"                  = "일시 정지";
-"menu.nextSong"                = "다음 곡";
-"menu.previousSong"           = "이전 곡";
-"menu.increaseVolume"         = "음량 높이기";
-"menu.decreaseVolume"         = "음량 낮추기";
-"menu.mute"                   = "소리 끔";
-"menu.unmute"                 = "소리 켬";
-"menu.shuffle"                = "임의 재생";
-"menu.repeatAll"              = "반복";
-"menu.repeatOne"              = "한 곡 반복";
-"menu.repeatOff"              = "반복 끔";
-"menu.keyboardShortcuts"      = "키보드 단축키…";
-
-// MARK: - Keyboard shortcuts sheet
-"shortcuts.title"             = "키보드 단축키";
-"shortcuts.close"             = "닫기";
-"shortcuts.group.file"        = "파일";
-"shortcuts.group.edit"        = "편집";
-"shortcuts.group.view"        = "보기";
-"shortcuts.group.controls"    = "제어";
-"shortcuts.resetHint"         = "위의 제어 항목을 변경하거나 기본 설정으로 되돌립니다.";
-"shortcuts.resetDefaults"     = "기본값으로 재설정";
-"shortcuts.pressKeys"         = "키를 누르세요…";
-"menu.playPause"              = "재생 / 일시 정지";
-"menu.toggleUpNext"           = "다음에 재생할 목록 보기/가리기";
-"menu.toggleLyrics"           = "가사 보기/가리기";
-"menu.toggleMute"             = "소리 끔 / 소리 켬";
-"menu.repeat"                 = "반복 모드 전환";
-
-// MARK: - Up Next queue
-"queue.nowPlaying"            = "지금 재생 중";
-"queue.nextUp"                = "다음 재생";
-"queue.noUpcoming"            = "다음 곡 없음";
-"queue.dragHere"              = "곡을 여기로 드래그하여 대기열에 추가";
-"queue.noSong"                = "재생 중인 곡 없음";
-
-// MARK: - iPod Syncing Details
-"device.eject"              = "iPod 추출";
-"device.trackCount"         = "iPod에 노래 %d곡";
-"device.empty"              = "이 iPod에 노래가 없습니다.";
-"sync.addSongs"             = "노래 추가…";
-"sync.dragHere"             = "이 iPod에 동기화하려면\n보관함에서 노래를 추가하십시오.";
-"sync.syncNow"              = "동기화";
-"sync.sync"                   = "동기화";
-"sync.cancel"               = "취소";
-"sync.writing"              = "데이터베이스 쓰는 중…";
-"sync.ejecting"             = "마무리 중…";
-"sync.done"                 = "동기화 완료";
-"sync.failed"               = "동기화 실패";
-"sync.chooseSongs"          = "동기화할 노래 선택";
-"sync.confirm.title"        = "iPod을 동기화하겠습니까?";
-"sync.confirm.message"      = "이 작업은 iPod의 모든 %d곡을 대체합니다. 계속하시겠습니까?";
-"eject.confirm.title"       = "iPod을 추출하겠습니까?";
-"eject.confirm.message"     = "추출하기 전에 동기화가 완료되었는지 확인하십시오.";
-"eject.eject"               = "추출";
-"eject.cancel"              = "취소";
-"picker.done"               = "동기화 목록에 추가";
-"picker.cancel"             = "취소";
-"picker.queued"             = "대기 중";
-"device.available"            = "%@ 사용 가능";
-"device.loading"              = "곡 불러오는 중…";
-"sync.progress"               = "%d/%d";
-"picker.selected"             = "%d개 선택됨";
-"storage.music"               = "음악: %@";
-"storage.free"                = "남은 공간: %@";
-"storage.total"               = "전체: %@";
-"sync.access.message"         = "ClassicTunes가 음악을 동기화할 수 있도록 iPod을 선택하세요.";
-"sync.access.messageSync"     = "음악을 동기화하려면 ClassicTunes가 iPod에 접근할 수 있어야 합니다.";
-"sync.access.prompt"          = "접근 허용";
-"sync.access.denied"          = "iPod 접근이 거부되었습니다.";
-
-"settings.songList" = "곡 목록";
-"settings.background.custom" = "사용자 지정";
-"settings.background.color" = "사용자 지정 색상";
+"settings.albumGrid.note" = "다크 모드에서는 항상 어두운 앨범 그리드가 사용됩니다.";
+"settings.appAppearance" = "앱 화면 모드";
+"settings.appearance" = "화면 모드";
+"settings.appearanceHelp.dark" = "앱이 항상 다크 모드를 사용합니다.";
+"settings.appearanceHelp.light" = "앱이 항상 라이트 모드를 사용합니다.";
+"settings.appearanceHelp.system" = "시스템 화면 모드를 따릅니다.";
 "settings.background.chooseImage" = "이미지 선택…";
+"settings.background.color" = "사용자 지정 색상";
+"settings.background.custom" = "사용자 지정";
 "settings.background.removeImage" = "이미지 제거";
 "settings.background.reset" = "재설정";
 "settings.backgrounds" = "배경";
-"settings.library" = "보관함";
-"settings.library.folder" = "음악 폴더";
-"settings.library.noFolder" = "선택된 폴더 없음";
-"settings.library.change" = "변경…";
-"settings.library.rescan" = "보관함 지금 다시 스캔";
-"settings.playback" = "재생";
-"settings.playback.resumeLast" = "실행 시 마지막 곡 이어서 재생";
-"settings.playback.pauseOnOutputChange" = "오디오 출력 장치가 바뀌면 일시 정지";
-"settings.playback.crossfade" = "곡 크로스페이드";
-"settings.playback.stableVolume" = "안정적인 볼륨";
-"settings.playback.stableVolumeProgress" = "곡 분석 중… %d/%d";
-"settings.playback.stableVolumeSummary" = "%d곡 조정됨";
-"settings.playback.crossfadeHelp" = "곡이 바뀔 때 %d초 동안 겹쳐서 재생됩니다.";
+"settings.dark" = "다크";
 "settings.data" = "데이터 및 재설정";
-"settings.data.revealPlaylists" = "Finder에서 플레이리스트 보기";
+"settings.data.clear" = "지우기";
 "settings.data.clearHistory" = "재생 기록 지우기…";
 "settings.data.clearHistoryConfirm" = "재생 기록을 모두 지울까요?";
 "settings.data.clearHistoryMessage" = "재생 횟수, 최근 재생 항목, 가장 많이 재생한 25곡이 비워집니다. 이 작업은 되돌릴 수 없습니다.";
-"settings.data.clear" = "지우기";
 "settings.data.resetAppearance" = "모든 화면 모드 재설정…";
 "settings.data.resetAppearanceConfirm" = "화면 모드를 재설정할까요?";
 "settings.data.resetAppearanceMessage" = "화면 모드, 테마 색상, 두 배경이 기본값으로 돌아갑니다.";
-"bottomBar.visualizer"        = "비주얼라이저";
-"menu.showVisualizer" = "비주얼라이저 보기";
-"menu.hideVisualizer" = "비주얼라이저 가리기";
-"menu.visualizerStyle" = "비주얼라이저 스타일";
-"menu.toggleVisualizer" = "비주얼라이저 보기/가리기";
-"visualizer.style.classic" = "클래식";
-"visualizer.style.spectrum" = "스펙트럼";
-"visualizer.style.jelly" = "젤리";
-"visualizer.style.particles" = "파티클";
-"visualizer.style.analyzerBars" = "분석기 막대";
-"visualizer.style.oscilloscope" = "오실로스코프";
-"visualizer.style.kaleidoscope" = "만화경";
-"visualizer.style.tunnel" = "터널";
-"visualizer.style.rhythmPulse" = "리듬 펄스";
-"visualizer.style.frequencyMeters" = "저음 / 중음 / 고음";
-"visualizer.style.spectrogram" = "스펙트로그램";
-"visualizer.label.bass" = "저음";
-"visualizer.label.mid" = "중음";
-"visualizer.label.treble" = "고음";
-"visualizer.hint.bass" = "드럼과 베이스";
-"visualizer.hint.mid" = "보컬과 기타";
-"visualizer.hint.treble" = "심벌과 하이햇";
-"visualizer.label.beat" = "비트";
-"visualizer.label.highPitch" = "높은 음";
-"visualizer.label.lowPitch" = "낮은 음";
-"visualizer.label.now" = "현재";
-"visualizer.accessibility.label" = "오디오 비주얼라이저";
+"settings.data.revealPlaylists" = "Finder에서 플레이리스트 보기";
+"settings.library" = "보관함";
+"settings.library.change" = "변경…";
+"settings.library.folder" = "음악 폴더";
+"settings.library.noFolder" = "선택된 폴더 없음";
+"settings.library.rescan" = "보관함 지금 다시 스캔";
+"settings.light" = "라이트";
+"settings.playback" = "재생";
+"settings.playback.crossfade" = "곡 크로스페이드";
+"settings.playback.crossfadeHelp" = "곡이 바뀔 때 %d초 동안 겹쳐서 재생됩니다.";
+"settings.playback.pauseOnOutputChange" = "오디오 출력 장치가 바뀌면 일시 정지";
+"settings.playback.resumeLast" = "실행 시 마지막 곡 이어서 재생";
+"settings.playback.stableVolume" = "안정적인 볼륨";
+"settings.playback.stableVolumeProgress" = "곡 분석 중… %d/%d";
+"settings.playback.stableVolumeSummary" = "%d곡 조정됨";
+"settings.songList" = "곡 목록";
+"settings.system" = "시스템";
+"settings.tab.equalizer" = "이퀄라이저";
+"settings.tab.general" = "일반";
+"settings.tab.shortcuts" = "단축키";
+"settings.themeColor" = "테마 색상";
+"settings.themeColor.blue" = "블루";
+"settings.themeColor.graphite" = "그래파이트";
+"settings.themeColor.green" = "그린";
+"settings.themeColor.orange" = "오렌지";
+"settings.themeColor.pink" = "핑크";
+"settings.themeColor.purple" = "퍼플";
+"settings.themeColor.red" = "레드";
+"settings.themeColor.system" = "시스템 강조 색상";
+"settings.themeColor.yellow" = "옐로";
 
-// Smart Playlists
+// MARK: - shortcuts
+"shortcuts.close" = "닫기";
+"shortcuts.group.controls" = "제어";
+"shortcuts.group.edit" = "편집";
+"shortcuts.group.file" = "파일";
+"shortcuts.group.view" = "보기";
+"shortcuts.pressKeys" = "키를 누르세요…";
+"shortcuts.resetDefaults" = "기본값으로 재설정";
+"shortcuts.resetHint" = "기본 단축키로 되돌리기.";
+"shortcuts.title" = "키보드 단축키";
+
+// MARK: - sidebar
+"sidebar.books" = "도서";
+"sidebar.devices" = "기기";
+"sidebar.iTunesStore" = "Tunes Store";
+"sidebar.library" = "보관함";
+"sidebar.movies" = "영화";
+"sidebar.music" = "음악";
+"sidebar.newPlaylist" = "새로운 플레이리스트";
 "sidebar.newSmartPlaylist" = "새로운 스마트 플레이리스트";
+"sidebar.playlists" = "플레이리스트";
+"sidebar.podcasts" = "팟캐스트";
+"sidebar.radio" = "라디오";
+"sidebar.store" = "스토어";
+"sidebar.tvShows" = "TV 프로그램";
+
+// MARK: - smartPlaylist
+"smartPlaylist.addRule" = "규칙 추가";
 "smartPlaylist.edit" = "스마트 플레이리스트 편집…";
-"smartPlaylist.title.new" = "새로운 스마트 플레이리스트";
-"smartPlaylist.title.edit" = "스마트 플레이리스트 편집";
-"smartPlaylist.save" = "저장";
+"smartPlaylist.field.album" = "앨범";
+"smartPlaylist.field.albumArtist" = "앨범 아티스트";
+"smartPlaylist.field.artist" = "아티스트";
+"smartPlaylist.field.bpm" = "BPM";
+"smartPlaylist.field.comment" = "설명";
+"smartPlaylist.field.composer" = "작곡가";
+"smartPlaylist.field.discNumber" = "디스크 번호";
+"smartPlaylist.field.duration" = "길이(초)";
+"smartPlaylist.field.genre" = "장르";
+"smartPlaylist.field.grouping" = "그룹";
+"smartPlaylist.field.playCount" = "재생 횟수";
+"smartPlaylist.field.title" = "제목";
+"smartPlaylist.field.trackNumber" = "트랙 번호";
+"smartPlaylist.field.year" = "연도";
+"smartPlaylist.limitTo" = "최대";
 "smartPlaylist.match" = "다음 규칙 중";
 "smartPlaylist.match.all" = "모두";
 "smartPlaylist.match.any" = "하나라도";
 "smartPlaylist.matchRules" = "일치:";
-"smartPlaylist.addRule" = "규칙 추가";
-"smartPlaylist.valuePlaceholder" = "값";
-"smartPlaylist.rangeTo" = "~";
-"smartPlaylist.limitTo" = "최대";
-"smartPlaylist.songsSelectedBy" = "곡, 선택 기준:";
-"smartPlaylist.field.title" = "제목";
-"smartPlaylist.field.artist" = "아티스트";
-"smartPlaylist.field.album" = "앨범";
-"smartPlaylist.field.albumArtist" = "앨범 아티스트";
-"smartPlaylist.field.genre" = "장르";
-"smartPlaylist.field.composer" = "작곡가";
-"smartPlaylist.field.grouping" = "그룹";
-"smartPlaylist.field.comment" = "설명";
-"smartPlaylist.field.year" = "연도";
-"smartPlaylist.field.playCount" = "재생 횟수";
-"smartPlaylist.field.bpm" = "BPM";
-"smartPlaylist.field.trackNumber" = "트랙 번호";
-"smartPlaylist.field.discNumber" = "디스크 번호";
-"smartPlaylist.field.duration" = "길이(초)";
 "smartPlaylist.operator.contains" = "포함";
 "smartPlaylist.operator.doesNotContain" = "포함하지 않음";
-"smartPlaylist.operator.is" = "일치";
-"smartPlaylist.operator.isNot" = "일치하지 않음";
-"smartPlaylist.operator.startsWith" = "시작 문자";
 "smartPlaylist.operator.endsWith" = "끝 문자";
 "smartPlaylist.operator.equals" = "같음";
-"smartPlaylist.operator.notEquals" = "같지 않음";
 "smartPlaylist.operator.greaterThan" = "초과";
-"smartPlaylist.operator.lessThan" = "미만";
 "smartPlaylist.operator.inRange" = "범위 내";
-"smartPlaylist.selection.random" = "무작위";
-"smartPlaylist.selection.mostPlayed" = "가장 많이 재생";
-"smartPlaylist.selection.leastPlayed" = "가장 적게 재생";
-"smartPlaylist.selection.title" = "제목";
-"smartPlaylist.selection.artist" = "아티스트";
+"smartPlaylist.operator.is" = "일치";
+"smartPlaylist.operator.isNot" = "일치하지 않음";
+"smartPlaylist.operator.lessThan" = "미만";
+"smartPlaylist.operator.notEquals" = "같지 않음";
+"smartPlaylist.operator.startsWith" = "시작 문자";
+"smartPlaylist.rangeTo" = "~";
+"smartPlaylist.save" = "저장";
 "smartPlaylist.selection.album" = "앨범";
+"smartPlaylist.selection.artist" = "아티스트";
+"smartPlaylist.selection.leastPlayed" = "가장 적게 재생";
+"smartPlaylist.selection.mostPlayed" = "가장 많이 재생";
 "smartPlaylist.selection.newestYear" = "최신 연도";
 "smartPlaylist.selection.oldestYear" = "오래된 연도";
-"menu.newSmartPlaylist" = "새로운 스마트 플레이리스트…";
-"newPlaylist.type.regular" = "플레이리스트";
-"newPlaylist.type.smart" = "스마트 플레이리스트";
+"smartPlaylist.selection.random" = "무작위";
+"smartPlaylist.selection.title" = "제목";
+"smartPlaylist.songsSelectedBy" = "곡, 선택 기준:";
+"smartPlaylist.title.edit" = "스마트 플레이리스트 편집";
+"smartPlaylist.title.new" = "새로운 스마트 플레이리스트";
+"smartPlaylist.valuePlaceholder" = "값";
 
-// MARK: - File choosers
-"panel.choose"                = "선택";
+// MARK: - songInfo
+"songInfo.album" = "앨범";
+"songInfo.albumArtist" = "앨범 아티스트";
+"songInfo.artist" = "아티스트";
+"songInfo.artwork.choose" = "아트워크 선택…";
+"songInfo.artwork.empty" = "여기에 이미지를 드래그하거나 파일을 선택하세요";
+"songInfo.artwork.remove" = "아트워크 제거";
+"songInfo.bitRate" = "비트 전송률";
+"songInfo.bpm" = "BPM";
+"songInfo.cancel" = "취소";
+"songInfo.channelCount" = "%d채널";
+"songInfo.channels" = "채널";
+"songInfo.comments" = "설명";
+"songInfo.compilation" = "컴필레이션의 일부";
+"songInfo.composer" = "작곡가";
+"songInfo.dateModified" = "수정한 날짜";
+"songInfo.discNumber" = "디스크 번호";
+"songInfo.genre" = "장르";
+"songInfo.grouping" = "그룹화";
+"songInfo.kind" = "종류";
+"songInfo.kind.aac" = "AAC 오디오 파일";
+"songInfo.kind.flac" = "FLAC 오디오 파일";
+"songInfo.kind.mp3" = "MPEG 오디오 파일";
+"songInfo.kind.other" = "오디오 파일";
+"songInfo.kind.wav" = "WAV 오디오 파일";
+"songInfo.lastPlayed" = "마지막 재생";
+"songInfo.mono" = "모노";
+"songInfo.name" = "이름";
+"songInfo.plays" = "재생 횟수";
+"songInfo.sampleRate" = "샘플링 속도";
+"songInfo.save" = "확인";
+"songInfo.saveFailed" = "변경 사항을 저장할 수 없습니다";
+"songInfo.size" = "크기";
+"songInfo.stereo" = "스테레오";
+"songInfo.tab.artwork" = "아트워크";
+"songInfo.tab.info" = "정보";
+"songInfo.tab.lyrics" = "가사";
+"songInfo.tab.summary" = "요약";
+"songInfo.trackNumber" = "트랙 번호";
+"songInfo.unsupportedFormat" = "편집 내용은 ClassicTunes에 그대로 유지됩니다. 이 형식은 태그를 저장할 수 없습니다.";
+"songInfo.where" = "위치";
+"songInfo.year" = "연도";
 
-// MARK: - Library stats (bottom bar)
-"library.stats.one"           = "%d곡, %.1f시간, %.2f GB";
-"library.stats.other"         = "%d곡, %.1f시간, %.2f GB";
+// MARK: - storage
+"storage.free" = "남은 공간: %@";
+"storage.music" = "음악: %@";
+"storage.total" = "전체: %@";
 
-// MARK: - iPod device page
-"device.tab.summary" = "요약";
-"device.tab.music" = "음악";
-"device.section.ipod" = "iPod";
-"device.section.options" = "옵션";
-"device.info.name" = "이름:";
-"device.info.model" = "모델:";
-"device.info.capacity" = "용량:";
-"device.info.songs" = "노래:";
-"device.info.software" = "소프트웨어 버전:";
-"device.info.serial" = "일련번호:";
-"device.options.syncMode" = "동기화할 때:";
-"device.mode.add" = "선택한 노래 추가";
-"device.mode.mirror" = "iPod을 선택한 노래와 일치시키기";
-"device.mode.mirror.help" = "음악 목록에 없는 iPod의 노래는 삭제됩니다.";
-"device.mode.add.help" = "iPod에 이미 있는 노래는 유지됩니다.";
-"device.toSync" = "동기화할 노래";
-"device.onIPod" = "iPod에 있음";
-"device.clear" = "지우기";
-"device.col.name" = "이름";
-"device.col.artist" = "아티스트";
-"device.col.time" = "시간";
-"device.capacity" = "용량";
-"device.audio" = "오디오";
-"device.video" = "비디오";
-"device.info.videos" = "비디오:";
-"device.other" = "기타";
-"device.free" = "남은 공간";
-"sync.syncing" = "동기화 중…";
+// MARK: - store
+"store.free" = "무료";
+"store.media.all" = "전체";
+"store.media.books" = "도서";
+"store.media.label" = "미디어";
+"store.media.movies" = "영화";
+"store.media.music" = "음악";
+"store.media.tvShows" = "TV 프로그램";
+"store.noResults.subtitle" = "다른 키워드나 미디어 유형을 사용해 보세요";
+"store.noResults.title" = "결과 없음";
+"store.preview" = "미리 듣기";
+"store.searching" = "Tunes Store 검색 중…";
+"store.searchPlaceholder" = "노래, 앨범, 아티스트, 영화 검색…";
+"store.stop" = "정지";
+"store.title" = "Tunes Store";
+"store.unknown" = "알 수 없음";
+"store.viewInStore" = "Store에서 보기";
+"store.welcome.subtitle" = "음악, 앨범, 영화, TV 프로그램 검색";
+"store.welcome.title" = "Tunes Store에 오신 것을 환영합니다";
+
+// MARK: - sync
+"sync.access.denied" = "iPod 접근이 거부되었습니다.";
+"sync.access.message" = "ClassicTunes가 음악을 동기화할 수 있도록 iPod을 선택하세요.";
+"sync.access.messageSync" = "음악을 동기화하려면 ClassicTunes가 iPod에 접근할 수 있어야 합니다.";
+"sync.access.prompt" = "접근 허용";
+"sync.addSongs" = "노래 추가…";
+"sync.cancel" = "취소";
+"sync.chooseSongs" = "동기화할 노래 선택";
+"sync.confirm.message" = "이 작업은 iPod의 모든 %d곡을 대체합니다. 계속하시겠습니까?";
 "sync.confirm.messageAdd" = "이 노래 %d곡이 iPod에 추가됩니다. iPod의 기존 항목은 삭제되지 않습니다. 계속하겠습니까?";
 "sync.confirm.messageMirror" = "iPod에는 정확히 이 노래 %d곡만 남습니다. 나머지는 모두 삭제됩니다. 계속하겠습니까?";
-"device.addAll" = "모두 추가";
-"device.autoActive" = "전체 보관함(노래 %d곡)이 이 iPod에 유지됩니다.";
-"device.options.auto" = "전체 음악 보관함 자동 동기화";
-"device.options.auto.help" = "보관함의 모든 노래를 iPod에 유지하고, 노래가 추가, 변경 또는 삭제되면 업데이트합니다. iPod의 다른 노래는 삭제됩니다.";
-"picker.selectAll" = "모두 선택";
-"device.options.bitrate" = "비트 전송률이 높은 노래 변환:";
-"device.bitrate.off" = "변환 안 함";
-"device.bitrate.help" = "이 전송률보다 높게 인코딩된 노래는 공간을 절약하기 위해 iPod로 보내는 중에 AAC로 다시 인코딩됩니다. 이 전송률 이하의 노래와 Mac 보관함은 변경되지 않습니다. 변환에는 시간이 더 걸립니다.";
-"device.clear.title" = "이 iPod을 지우겠습니까?";
-"device.clear.confirm" = "iPod 지우기";
-"device.clear.message" = "iPod에서 모든 노래와 앨범 아트가 삭제됩니다. Mac 보관함은 변경되지 않습니다. 자동 동기화는 꺼집니다.";
-"device.clear.button" = "iPod 지우기…";
-"device.clear.help" = "iPod에서 모든 노래를 삭제합니다.";
+"sync.confirm.title" = "iPod을 동기화하겠습니까?";
+"sync.done" = "동기화 완료";
+"sync.dragHere" = "이 iPod에 동기화하려면\n보관함에서 노래를 추가하십시오.";
+"sync.ejecting" = "마무리 중…";
+"sync.failed" = "동기화 실패";
+"sync.progress" = "%d/%d";
+"sync.sync" = "동기화";
+"sync.syncing" = "동기화 중…";
+"sync.syncNow" = "동기화";
+"sync.writing" = "데이터베이스 쓰는 중…";
 
-/* Duplicate finder */
-"menu.showDuplicates" = "중복 항목 보기…";
-"duplicates.title" = "중복된 노래";
-"duplicates.found" = "중복 %d건";
-"duplicates.finding" = "중복 항목 검색 중…";
-"duplicates.none" = "중복 항목이 없습니다.";
-"duplicates.showInFinder" = "Finder에서 보기";
-"duplicates.moveToTrash" = "휴지통으로 이동";
-"duplicates.confirmTitle" = "“%@”을(를) 휴지통으로 이동하시겠습니까?";
-"duplicates.confirmMessage" = "파일이 휴지통으로 이동됩니다. 다른 사본에는 영향이 없습니다.";
-"duplicates.failed" = "파일을 휴지통으로 이동할 수 없습니다.";
-"duplicates.done" = "완료";
-"duplicates.cancel" = "취소";
+// MARK: - toolbar
+"toolbar.importMusic" = "음악 가져오기";
+"toolbar.search" = "검색";
 
-/* Video library */
-"Change…" = "변경…";
-"Choose" = "선택";
-"Choose Folder…" = "폴더 선택…";
-"Choose the folder that contains your movies and TV shows." = "영화와 TV 프로그램이 들어 있는 폴더를 선택하세요.";
-"Date Added" = "추가한 날짜";
-"Episode" = "에피소드";
-"Name" = "이름";
-"No Movies" = "영화 없음";
-"No TV Shows" = "TV 프로그램 없음";
-"No Video Folder" = "비디오 폴더 없음";
-"Play" = "재생";
-"device.tab.videos" = "비디오";
-"Add Videos…" = "비디오 추가…";
-"Remove the selected videos?" = "선택한 비디오를 삭제하시겠습니까?";
-"The videos are deleted from the iPod. Your copies on this Mac are not touched." = "비디오가 iPod에서 삭제됩니다. 이 Mac의 사본은 변경되지 않습니다.";
-"This iPod plays video up to %lld×%lld. Videos that don't fit are converted while they are copied, which can take a while." = "이 iPod은 최대 %lld×%lld 해상도의 비디오를 재생합니다. 맞지 않는 비디오는 복사하는 동안 변환되며, 시간이 걸릴 수 있습니다.";
-"No videos are on this iPod." = "이 iPod에 비디오가 없습니다.";
-"Add Videos to iPod" = "iPod에 비디오 추가";
-"Your video library is empty. Choose a video folder first." = "비디오 보관함이 비어 있습니다. 먼저 비디오 폴더를 선택하세요.";
+// MARK: - video
 "video.sync.unsupported" = "이 iPod은 비디오를 재생할 수 없습니다.";
-"Remove Download" = "다운로드 삭제";
-"The download failed" = "다운로드에 실패했습니다";
-"Mark as Played" = "재생 완료로 표시";
-"Mark as Unplayed" = "재생 안 함으로 표시";
-"Enter an http or https address." = "http 또는 https 주소를 입력하세요.";
-"The feed couldn't be loaded." = "피드를 불러올 수 없습니다.";
-"Refresh" = "새로 고침";
-"Copy Feed URL" = "피드 URL 복사";
-"Unsubscribe" = "구독 취소";
-"No Episodes" = "에피소드 없음";
-"Select a podcast to see its episodes." = "팟캐스트를 선택하면 해당 팟캐스트의 에피소드를 확인할 수 있습니다.";
-"Title" = "제목";
-"Date" = "날짜";
-"No Podcasts" = "팟캐스트 없음";
-"Search for a podcast, or paste its feed URL." = "팟캐스트를 검색하거나 피드 URL을 붙여넣으세요.";
-"Add Podcast…" = "팟캐스트 추가…";
-"%lld podcasts" = "팟캐스트 %lld개";
-"Add Podcast" = "팟캐스트 추가";
-"Search or Feed URL" = "검색 또는 피드 URL";
-"Subscribed" = "구독 중";
-"Subscribe" = "구독";
-"Done" = "완료";
-"No podcasts were found." = "팟캐스트를 찾을 수 없습니다.";
-"The stream was unable to play" = "스트림을 재생할 수 없습니다";
-"Stream URL" = "스트리밍 URL";
-"Edit…" = "편집…";
-"Copy URL" = "URL 복사";
-"No Radio Stations" = "라디오 방송국 없음";
-"Add a stream URL, or import a text file with one URL per line." = "스트림 URL을 추가하거나, 한 줄에 하나의 URL이 포함된 텍스트 파일을 가져오세요.";
-"Add Station…" = "방송국 추가…";
-"Import from File…" = "파일에서 가져오기…";
-"%lld stations" = "%lld개 방송국";
-"Imported %lld stations." = "%lld개의 방송국을 가져왔습니다.";
-"No new stations were found in that file." = "해당 파일에서 새로운 방송국은 발견되지 않았습니다.";
-"That file can't be read." = "해당 파일을 읽을 수 없습니다.";
-"Add Station" = "방송국 추가";
-"Edit Station" = "방송국 편집";
-"Station Name" = "방송국 이름";
-"Enter an http or https address that isn't already saved." = "아직 저장되지 않은 http 또는 https 주소를 입력하세요.";
-"OK" = "확인";
-"This book can't be opened." = "이 책은 열 수 없습니다.";
-"Light" = "밝게";
-"Sepia" = "세피아";
-"Dark" = "어둡게";
-"Previous Chapter" = "이전 장";
-"Next Chapter" = "다음 장";
-"Table of Contents" = "목차";
-"Smaller Text" = "글자 크기 줄이기";
-"Larger Text" = "글자 크기 확대";
-"Reading Theme" = "읽기 테마";
-"No Book Folder" = "책 폴더 없음";
-"Choose the folder that contains your books." = "책이 들어 있는 폴더를 선택하세요.";
-"No Books" = "책 없음";
-"ClassicTunes opens EPUB and PDF books." = "ClassicTunes는 EPUB 및 PDF 형식의 책을 열 수 있습니다.";
-"Author" = "저자";
-"File Format" = "파일 형식";
-"Open" = "열기";
-"%lld books" = "책 %lld권";
-"Book Folder" = "책 폴더";
-"Rescan Books Now" = "지금 책 다시 스캔";
-"Get Info…" = "정보 보기…";
-"Type" = "유형";
-"Movie" = "영화";
-"TV Show" = "TV 프로그램";
-"Save" = "저장";
-"Revert" = "되돌리기";
-"Edits are not saved to the file due to file format." = "파일 형식상의 이유로 수정 내용이 파일에 저장되지 않습니다.";
-"ClassicTunes plays MP4, M4V, MOV, MKV, AVI, WebM and other common video formats." = "ClassicTunes는 MP4, M4V, MOV, MKV, AVI, WebM 및 기타 일반적인 동영상 형식을 재생합니다.";
-"Pause" = "일시 정지";
-"Audio Track" = "오디오 트랙";
-"Subtitles" = "자막";
-"Volume" = "음량";
-"Rescan" = "다시 스캔";
-"Rescan Videos Now" = "비디오 지금 다시 스캔";
-"Season" = "시즌";
-"Show" = "프로그램";
-"Show in Finder" = "Finder에서 보기";
-"Size" = "크기";
-"Time" = "시간";
-"Video Folder" = "비디오 폴더";
-"Year" = "연도";
-"%lld episodes" = "에피소드 %lld개";
-"%lld movies" = "영화 %lld편";
 
-/* Games */
-"Choose the folder that contains the click wheel games." = "클릭 휠 게임이 들어 있는 폴더를 선택하세요.";
-"Remove the selected games?" = "선택한 게임을 제거할까요?";
-"Remove" = "제거";
-"Saved progress and high scores for these games are removed too." = "이 게임들의 저장된 진행 상황과 최고 점수도 함께 삭제됩니다.";
-"Download the game collection?" = "게임 컬렉션을 다운로드할까요?";
-"Download" = "다운로드";
-"About 1.8 GB is downloaded from GitHub and unpacked on this Mac. It needs about 6 GB of free space while it runs." = "GitHub에서 약 1.8GB를 다운로드하여 이 Mac에서 압축을 풉니다. 진행하는 동안 약 6GB의 여유 공간이 필요합니다.";
-"ClassicTunes needs access to the iPod to manage its games." = "게임을 관리하려면 ClassicTunes가 iPod에 접근할 수 있어야 합니다.";
-"Grant Access…" = "접근 허용…";
-"On this iPod" = "이 iPod에 있음";
-"Remove…" = "제거…";
-"This iPod has no game authorization file, so games copied to it won't launch. ClassicTunes can't create one." = "이 iPod에는 게임 인증 파일이 없어서 복사한 게임이 실행되지 않습니다. ClassicTunes는 인증 파일을 만들 수 없습니다.";
-"This iPod has no game authorization file, so games copied to it won't launch until one is installed." = "이 iPod에는 게임 인증 파일이 없으므로, 해당 파일이 설치되기 전까지는 이 기기에 복사된 게임이 실행되지 않습니다.";
-"Choose Authorization File…" = "인증 파일 선택…";
-"Choose a game authorization file (IC-Info.sidb)." = "게임 인증 파일(IC-Info.sidb)을 선택하십시오.";
-"The selected game authorization file has an invalid size." = "선택한 게임 인증 파일의 크기가 유효하지 않습니다.";
-"The selected game authorization file failed verification." = "선택한 게임 인증 파일이 검증에 실패했습니다.";
-"The source game authorization GUID is invalid." = "소스 게임 인증 GUID가 유효하지 않습니다.";
-"No games are installed." = "설치된 게임이 없습니다.";
-"Available games" = "사용 가능한 게임";
-"Search" = "검색";
-"Download Collection…" = "컬렉션 다운로드…";
-"From %@" = "%@에서";
-"Select None" = "모두 선택 해제";
-"Select All" = "모두 선택";
-"Add to iPod" = "iPod에 추가";
-"No games to add from this folder." = "이 폴더에는 추가할 게임이 없습니다.";
-"Download the game collection, or choose a folder that already contains it." = "게임 컬렉션을 다운로드하거나 이미 포함된 폴더를 선택하세요.";
-"Downloading %lld%%" = "다운로드 중 %lld%%";
-"Cancel" = "취소";
-"Verifying…" = "확인 중…";
-"Unpacking…" = "압축 해제 중…";
-"Downloaded collection" = "다운로드한 컬렉션";
-"%@ is already on this iPod." = "%@은(는) 이미 이 iPod에 있습니다.";
-"The folder for %@ already exists on this iPod." = "%@의 폴더가 이미 이 iPod에 있습니다.";
-"%@ has an invalid folder name." = "%@의 폴더 이름이 올바르지 않습니다.";
-"The copy of %@ is incomplete." = "%@의 사본이 불완전합니다.";
-"These games need %@ but the iPod has %@ free." = "이 게임들에는 %@이(가) 필요하지만 iPod의 여유 공간은 %@입니다.";
-"The game collection needs about %@ of free space on this Mac." = "게임 컬렉션에는 이 Mac에 약 %@의 여유 공간이 필요합니다.";
-"The downloaded game archive failed verification." = "다운로드한 게임 아카이브의 검증에 실패했습니다.";
-"The game archive didn't contain the expected folders." = "게임 아카이브에 필요한 폴더가 없습니다.";
-"Unpacking the game archive failed. %@" = "게임 아카이브의 압축을 풀지 못했습니다. %@";
-"Untrusted game download address." = "신뢰할 수 없는 게임 다운로드 주소입니다.";
-"The download server returned an error." = "다운로드 서버에서 오류가 반환되었습니다.";
-"device.tab.games" = "게임";
-"device.games" = "게임";
-"device.tab.playlists" = "플레이리스트";
-"Songs" = "노래";
-"No playlists are on this iPod." = "이 iPod에는 플레이리스트가 하나도 없습니다.";
-"Mac Playlists" = "Mac 플레이리스트";
-"Checked playlists are copied to this iPod when you sync. A playlist you remove from the iPod is unchecked here, so the next sync does not bring it back." = "동기화할 때 선택된 플레이리스트는 이 iPod으로 복사됩니다. iPod에서 삭제한 플레이리스트는 여기에서 선택이 해제되므로, 다음 동기화 시 해당 플레이리스트가 다시 추가되지 않습니다.";
-"You have no playlists on this Mac." = "이 Mac에는 플레이리스트가 없습니다.";
-"Remove the selected playlists?" = "선택한 플레이리스트를 삭제하시겠습니까?";
-"The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "플레이리스트가 iPod에서 삭제됩니다. 노래는 iPod에 그대로 남아 있으며, 이 Mac에 있는 플레이리스트는 변경되지 않습니다.";
-"The episode was unable to play" = "에피소드를 재생할 수 없습니다";
+// MARK: - videos
+"videos.chooseFolder.hint" = "영화와 TV 프로그램이 들어 있는 폴더를 선택하세요.";
+"videos.episodeCount %lld" = "에피소드 %lld개";
+"videos.folder" = "비디오 폴더";
+"videos.formatsNote" = "ClassicTunes는 MP4, M4V, MOV, MKV, AVI, WebM 및 기타 일반적인 동영상 형식을 재생합니다.";
+"videos.movieCount %lld" = "영화 %lld편";
+"videos.noMovies" = "영화 없음";
+"videos.noTvShows" = "TV 프로그램 없음";
+"videos.noVideoFolder" = "비디오 폴더 없음";
+"videos.rescanNow" = "비디오 지금 다시 스캔";
 
-"device.tab.podcasts" = "팟캐스트";
-"Add Episodes…" = "에피소드 추가…";
-"No podcast episodes are on this iPod." = "이 iPod에는 팟캐스트 에피소드가 없습니다.";
-"Remove the selected episodes?" = "선택한 에피소드를 삭제하시겠습니까?";
-"The episodes are deleted from the iPod. Your downloads on this Mac are not touched." = "에피소드가 iPod에서 삭제됩니다. 이 Mac에 다운로드한 파일은 그대로 유지됩니다.";
-"Add Episodes to iPod" = "iPod에 에피소드 추가하기";
-"No downloaded episodes are waiting. Download episodes in Podcasts first." = "다운로드된 에피소드가 없습니다. 먼저 ‘팟캐스트’에서 에피소드를 다운로드하세요.";
+// MARK: - visualizer
+"visualizer.accessibility.label" = "오디오 비주얼라이저";
+"visualizer.hint.bass" = "드럼과 베이스";
+"visualizer.hint.mid" = "보컬과 기타";
+"visualizer.hint.treble" = "심벌과 하이햇";
+"visualizer.label.bass" = "저음";
+"visualizer.label.beat" = "비트";
+"visualizer.label.highPitch" = "높은 음";
+"visualizer.label.lowPitch" = "낮은 음";
+"visualizer.label.mid" = "중음";
+"visualizer.label.now" = "현재";
+"visualizer.label.treble" = "고음";
+"visualizer.style.analyzerBars" = "분석기 막대";
+"visualizer.style.classic" = "클래식";
+"visualizer.style.frequencyMeters" = "저음 / 중음 / 고음";
+"visualizer.style.jelly" = "젤리";
+"visualizer.style.kaleidoscope" = "만화경";
+"visualizer.style.oscilloscope" = "오실로스코프";
+"visualizer.style.particles" = "파티클";
+"visualizer.style.rhythmPulse" = "리듬 펄스";
+"visualizer.style.spectrogram" = "스펙트로그램";
+"visualizer.style.spectrum" = "스펙트럼";
+"visualizer.style.tunnel" = "터널";

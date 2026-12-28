@@ -233,6 +233,7 @@ struct iPodDeviceView: View {
             .buttonStyle(ClassicPushButtonStyle(compact: true))
             .disabled(isBusy)
             .help("device.eject")
+            .accessibilityLabel(Text("device.eject"))
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 7)
@@ -445,6 +446,7 @@ struct iPodDeviceView: View {
                 .buttonStyle(ClassicPushButtonStyle(compact: true))
                 .disabled(autoSync)
                 .help("sync.addSongs")
+                .accessibilityLabel(Text("sync.addSongs"))
             }
             if autoSync {
                 VStack(spacing: 10) {
@@ -541,6 +543,7 @@ struct iPodDeviceView: View {
                             .buttonStyle(.plain)
                             .disabled(isBusy)
                             .frame(width: Column.action)
+                            .accessibilityLabel(Text("a11y.removeFromIPod"))
                         }
                         .font(.system(size: 12))
                         .padding(.vertical, 1)
@@ -1047,6 +1050,7 @@ private struct SyncSongRow: View {
             }
             .buttonStyle(.plain)
             .frame(width: 16)
+            .accessibilityLabel(Text("a11y.removeFromList"))
         }
         .font(.system(size: 12))
         .padding(.vertical, 1)

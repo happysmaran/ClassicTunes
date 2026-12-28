@@ -454,6 +454,8 @@ struct CoverFlowView: View {
                 .frame(width: coverWidth, height: frameHeight)
                 .position(x: xPosition, y: itemCenterY)
                 .zIndex(Double(sortedAlbums.count) - abs(Double(index - currentIndex)))
+                .accessibilityLabel(album.name)
+                .accessibilityAddTraits(.isButton)
                 .onTapGesture {
                     // Animates to center, then commits and plays once settled.
                     isInteracting = true
@@ -1013,6 +1015,20 @@ struct ClassicCoverFlowSlider: View {
     var onEditingChanged: (Bool) -> Void
 
     var body: some View {
+        track
+            .accessibilityElement()
+            .accessibilityLabel(Text("a11y.albumPosition"))
+            .accessibilityValue(Text("a11y.positionOf \(Int(value.rounded()) + 1) \(Int(range.upperBound) + 1)"))
+            .accessibilityAdjustableAction { direction in
+                switch direction {
+                case .increment: value = min(range.upperBound, value.rounded() + 1)
+                case .decrement: value = max(range.lowerBound, value.rounded() - 1)
+                @unknown default: return
+                }
+            }
+    }
+
+    private var track: some View {
         GeometryReader { geo in
             let trackHeight: CGFloat = 10
             let thumbWidth: CGFloat = 36

@@ -42,19 +42,19 @@ struct VideoLibraryView: View {
         VStack(spacing: 0) {
             if !library.hasFolder {
                 emptyState(
-                    title: String(localized: "No Video Folder", defaultValue: "No Video Folder"),
-                    detail: String(localized: "Choose the folder that contains your movies and TV shows.", defaultValue: "Choose the folder that contains your movies and TV shows."),
-                    buttonTitle: String(localized: "Choose Folder…", defaultValue: "Choose Folder…")
+                    title: String(localized: "videos.noVideoFolder", defaultValue: "No Video Folder"),
+                    detail: String(localized: "videos.chooseFolder.hint", defaultValue: "Choose the folder that contains your movies and TV shows."),
+                    buttonTitle: String(localized: "common.chooseFolder", defaultValue: "Choose Folder…")
                 ) { library.chooseFolder() }
             } else if library.isScanning && library.items.isEmpty {
                 ProgressView().controlSize(.large).frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if visible.isEmpty {
                 emptyState(
                     title: kind == .movie
-                        ? String(localized: "No Movies", defaultValue: "No Movies")
-                        : String(localized: "No TV Shows", defaultValue: "No TV Shows"),
-                    detail: String(localized: "ClassicTunes plays MP4, M4V, MOV, MKV, AVI, WebM and other common video formats.", defaultValue: "ClassicTunes plays MP4, M4V, MOV, MKV, AVI, WebM and other common video formats."),
-                    buttonTitle: String(localized: "Rescan", defaultValue: "Rescan")
+                        ? String(localized: "videos.noMovies", defaultValue: "No Movies")
+                        : String(localized: "videos.noTvShows", defaultValue: "No TV Shows"),
+                    detail: String(localized: "videos.formatsNote", defaultValue: "ClassicTunes plays MP4, M4V, MOV, MKV, AVI, WebM and other common video formats."),
+                    buttonTitle: String(localized: "common.rescan", defaultValue: "Rescan")
                 ) { library.rescan() }
             } else if isGrid {
                 grid
@@ -79,28 +79,28 @@ struct VideoLibraryView: View {
     private var list: some View {
         if kind == .tvShow {
             Table(visible, selection: $selection, sortOrder: $sortOrder) {
-                TableColumn(String(localized: "Name", defaultValue: "Name"), value: \.title)
-                TableColumn(String(localized: "Show", defaultValue: "Show"), value: \.sortShow) { Text($0.sortShow) }
-                TableColumn(String(localized: "Season", defaultValue: "Season"), value: \.sortSeason) { Text($0.season.map(String.init) ?? "") }
+                TableColumn(String(localized: "common.name", defaultValue: "Name"), value: \.title)
+                TableColumn(String(localized: "common.show", defaultValue: "Show"), value: \.sortShow) { Text($0.sortShow) }
+                TableColumn(String(localized: "common.season", defaultValue: "Season"), value: \.sortSeason) { Text($0.season.map(String.init) ?? "") }
                     .width(60)
-                TableColumn(String(localized: "Episode", defaultValue: "Episode"), value: \.sortEpisode) { Text($0.episode.map(String.init) ?? "") }
+                TableColumn(String(localized: "common.episode", defaultValue: "Episode"), value: \.sortEpisode) { Text($0.episode.map(String.init) ?? "") }
                     .width(60)
-                TableColumn(String(localized: "Time", defaultValue: "Time"), value: \.duration) { Text($0.durationLabel) }
+                TableColumn(String(localized: "common.time", defaultValue: "Time"), value: \.duration) { Text($0.durationLabel) }
                     .width(70)
-                TableColumn(String(localized: "Size", defaultValue: "Size"), value: \.sortPixels) { Text($0.resolutionLabel) }
+                TableColumn(String(localized: "common.size", defaultValue: "Size"), value: \.sortPixels) { Text($0.resolutionLabel) }
                     .width(90)
             }
             .contextMenu(forSelectionType: String.self) { ids in menu(for: ids) } primaryAction: { play($0) }
         } else {
             Table(visible, selection: $selection, sortOrder: $sortOrder) {
-                TableColumn(String(localized: "Name", defaultValue: "Name"), value: \.title)
-                TableColumn(String(localized: "Time", defaultValue: "Time"), value: \.duration) { Text($0.durationLabel) }
+                TableColumn(String(localized: "common.name", defaultValue: "Name"), value: \.title)
+                TableColumn(String(localized: "common.time", defaultValue: "Time"), value: \.duration) { Text($0.durationLabel) }
                     .width(70)
-                TableColumn(String(localized: "Year", defaultValue: "Year"), value: \.sortYear) { Text($0.year.map(String.init) ?? "") }
+                TableColumn(String(localized: "common.year", defaultValue: "Year"), value: \.sortYear) { Text($0.year.map(String.init) ?? "") }
                     .width(60)
-                TableColumn(String(localized: "Size", defaultValue: "Size"), value: \.sortPixels) { Text($0.resolutionLabel) }
+                TableColumn(String(localized: "common.size", defaultValue: "Size"), value: \.sortPixels) { Text($0.resolutionLabel) }
                     .width(90)
-                TableColumn(String(localized: "Date Added", defaultValue: "Date Added"), value: \.dateAdded) {
+                TableColumn(String(localized: "common.dateAdded", defaultValue: "Date Added"), value: \.dateAdded) {
                     Text($0.dateAdded.formatted(date: .abbreviated, time: .omitted))
                 }
                 .width(110)
@@ -130,9 +130,9 @@ struct VideoLibraryView: View {
     @ViewBuilder
     private func menu(for ids: Set<String>) -> some View {
         if let item = library.items.first(where: { ids.contains($0.id) }) {
-            Button(String(localized: "Play", defaultValue: "Play")) { onPlay(item) }
-            Button(String(localized: "Get Info…", defaultValue: "Get Info…")) { infoItem = item }
-            Button(String(localized: "Show in Finder", defaultValue: "Show in Finder")) {
+            Button(String(localized: "common.play", defaultValue: "Play")) { onPlay(item) }
+            Button(String(localized: "common.getInfo", defaultValue: "Get Info…")) { infoItem = item }
+            Button(String(localized: "common.showInFinder", defaultValue: "Show in Finder")) {
                 NSWorkspace.shared.activateFileViewerSelecting([item.url])
             }
         }
@@ -146,8 +146,8 @@ struct VideoLibraryView: View {
         HStack {
             let count = visible.count
             Text(kind == .movie
-                 ? String(localized: "\(count) movies")
-                 : String(localized: "\(count) episodes"))
+                 ? String(localized: "videos.movieCount \(count)")
+                 : String(localized: "videos.episodeCount \(count)"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Spacer()

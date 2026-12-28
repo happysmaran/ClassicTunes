@@ -1,649 +1,697 @@
 // ClassicTunes – Localizable.strings  (Hindi – हिन्दी)
 
-// MARK: - Sidebar sections
-"sidebar.library"             = "लाइब्रेरी";
-"sidebar.store"               = "स्टोर";
-"sidebar.playlists"           = "प्लेलिस्ट";
-"sidebar.devices"             = "डिवाइस";
+// MARK: - a11y
+"a11y.albumPosition" = "एल्बम की स्थिति";
+"a11y.back10" = "10 सेकंड पीछे";
+"a11y.close" = "बंद करें";
+"a11y.collapsed" = "संक्षिप्त";
+"a11y.downloaded" = "डाउनलोड हो गया";
+"a11y.downloading" = "डाउनलोड हो रहा है";
+"a11y.expanded" = "विस्तारित";
+"a11y.forward10" = "10 सेकंड आगे";
+"a11y.hideArtwork" = "एल्बम आर्टवर्क छिपाएँ";
+"a11y.moveDown" = "नीचे ले जाएँ";
+"a11y.moveUp" = "ऊपर ले जाएँ";
+"a11y.next" = "अगला";
+"a11y.nowPlaying" = "अभी चल रहा है";
+"a11y.pause" = "रोकें";
+"a11y.percent %lld" = "%lld प्रतिशत";
+"a11y.play" = "चलाएँ";
+"a11y.position" = "प्लेबैक की स्थिति";
+"a11y.positionOf %lld %lld" = "%2$lld में से %1$lld";
+"a11y.previous" = "पिछला";
+"a11y.removeFromIPod" = "iPod से हटाएँ";
+"a11y.removeFromList" = "सूची से हटाएँ";
+"a11y.removeRule" = "नियम हटाएँ";
+"a11y.repeat" = "दोहराएँ";
+"a11y.repeat.all" = "सभी";
+"a11y.repeat.off" = "बंद";
+"a11y.repeat.one" = "एक";
+"a11y.seconds %lld" = "%lld सेकंड";
+"a11y.showArtwork" = "एल्बम आर्टवर्क दिखाएँ";
+"a11y.shuffle" = "शफ़ल";
+"a11y.stop" = "बंद करें";
+"a11y.unplayed" = "न चलाया गया";
+"a11y.view.coverflow" = "कवर फ़्लो";
+"a11y.view.grid" = "एल्बम ग्रिड";
+"a11y.view.list" = "सूची दृश्य";
 
-// MARK: - Sidebar items
-"sidebar.music"               = "संगीत";
-"sidebar.movies"              = "फ़िल्में";
-"sidebar.tvShows"             = "टीवी शो";
-"sidebar.podcasts"            = "पॉडकास्ट";
-"sidebar.books"               = "पुस्तकें";
-"sidebar.radio"               = "रेडियो";
-"sidebar.iTunesStore"         = "Tunes Store";
-"sidebar.newPlaylist"         = "नई प्लेलिस्ट";
+// MARK: - albumDetail
+"albumDetail.songs" = "%lld गाने";
 
-// MARK: - Unavailable alert
-"alert.comingSoon.title"      = "अनुपलब्ध";
-"alert.comingSoon.message"    = "%@ उपलब्ध नहीं है।";
-"alert.ok"                    = "ठीक है";
+// MARK: - alert
+"alert.comingSoon.message" = "%@ उपलब्ध नहीं है।";
+"alert.comingSoon.title" = "अनुपलब्ध";
+"alert.ok" = "ठीक है";
 
-// MARK: - Top toolbar
-"toolbar.importMusic"         = "संगीत आयात करें";
-"toolbar.search"              = "खोजें";
+// MARK: - app
+"app.theDownloadedGameArchiveFailed" = "डाउनलोड किया गया गेम आर्काइव सत्यापन में विफल रहा।";
+"app.theDownloadServerReturnedAn" = "डाउनलोड सर्वर ने त्रुटि लौटाई।";
+"app.theGameArchiveDidnT" = "गेम आर्काइव में अपेक्षित फ़ोल्डर नहीं थे।";
+"app.theSelectedGameAuthorizationFile" = "चुनी गई गेम प्राधिकरण फ़ाइल का आकार अमान्य है।";
+"app.theSelectedGameAuthorizationFile2" = "चयनित गेम प्राधिकरण फ़ाइल सत्यापन में असफल रही।";
+"app.theSourceGameAuthorizationGuid" = "स्रोत गेम प्राधिकरण GUID अमान्य है।";
+"app.untrustedGameDownloadAddress" = "गेम डाउनलोड का पता भरोसेमंद नहीं है।";
 
-// MARK: - Bottom bar
-"bottomBar.lyrics"            = "गीत के बोल";
-"bottomBar.upNext"            = "आगे क्या";
-"bottomBar.importM3U"         = "M3U आयात करें";
-"bottomBar.exportM3U"         = "M3U निर्यात करें";
+// MARK: - artwork
+"artwork.changePhoto" = "फ़ोटो बदलें…";
+"artwork.help" = "कस्टम प्लेलिस्ट फ़ोटो सेट करने के लिए क्लिक करें";
+"artwork.removeCustomPhoto" = "कस्टम फ़ोटो हटाएँ";
 
-// MARK: - Song list column headers
-"column.title"                = "शीर्षक";
-"column.artist"               = "कलाकार";
-"column.album"                = "एल्बम";
-"column.genre"                = "शैली";
-"column.time"                 = "अवधि";
-"column.track"                = "ट्रैक";
-"column.disc"                 = "डिस्क";
-"column.year"                 = "वर्ष";
-"column.composer"             = "संगीतकार";
-"column.plays"                = "प्ले संख्या";
-"column.comment"              = "टिप्पणी";
+// MARK: - books
+"books.chooseFolder.hint" = "उस फ़ोल्डर का चयन करें जिसमें आपकी किताबें हैं।";
+"books.classictunesOpensEpubAndPdf" = "ClassicTunes EPUB और PDF किताबें खोलता है।";
+"books.count %lld" = "%lld पुस्तकें";
+"books.editsNotSaved" = "फ़ाइल प्रारूप के कारण संपादन फ़ाइल में सहेजे नहीं जा रहे हैं।";
+"books.folder" = "पुस्तक फ़ोल्डर";
+"books.largerText" = "बड़ा पाठ";
+"books.nextChapter" = "अगला अध्याय";
+"books.noBookFolder" = "कोई पुस्तक फ़ोल्डर नहीं";
+"books.noBooks" = "कोई किताबें नहीं";
+"books.previousChapter" = "पिछला अध्याय";
+"books.readingTheme" = "पढ़ने की थीम";
+"books.rescanNow" = "अब किताबें फिर से स्कैन करें";
+"books.smallerText" = "छोटा पाठ";
+"books.tableOfContents" = "विषय-सूची";
+"books.thisBookCanTBe" = "इस किताब को नहीं खोला जा सकता।";
 
-// MARK: - Song row context menu
-"contextMenu.playNext"        = "अगला चलाएँ";
-"contextMenu.addToPlaylist"   = "प्लेलिस्ट में जोड़ें";
-"contextMenu.findMusicVideo"  = "म्यूज़िक वीडियो ढूंढें";
-"contextMenu.resetColumns"    = "कॉलम रीसेट करें";
-"contextMenu.songInfo"        = "गाने की जानकारी…";
+// MARK: - bottomBar
+"bottomBar.artworkToggle.help" = "एल्बम आर्टवर्क दिखाएँ या छिपाएँ";
+"bottomBar.exportM3U" = "M3U निर्यात करें";
+"bottomBar.importM3U" = "M3U आयात करें";
+"bottomBar.lyrics" = "गीत के बोल";
+"bottomBar.upNext" = "आगे क्या";
+"bottomBar.visualizer" = "विज़ुअलाइज़र";
 
-// MARK: - Song Info sheet
-"songInfo.tab.summary"        = "सारांश";
-"songInfo.tab.info"           = "जानकारी";
-"songInfo.tab.lyrics"         = "गीत के बोल";
-"songInfo.tab.artwork"        = "आर्टवर्क";
-"songInfo.name"               = "नाम";
-"songInfo.artist"             = "कलाकार";
-"songInfo.album"              = "एल्बम";
-"songInfo.year"               = "वर्ष";
-"songInfo.trackNumber"        = "ट्रैक नंबर";
-"songInfo.discNumber"         = "डिस्क नंबर";
-"songInfo.composer"           = "संगीतकार";
-"songInfo.comments"           = "टिप्पणियाँ";
-"songInfo.genre"              = "शैली";
-"songInfo.albumArtist"        = "एल्बम कलाकार";
-"songInfo.grouping"           = "समूहन";
-"songInfo.bpm"                = "बीपीएम";
-"songInfo.compilation"        = "संकलन का हिस्सा";
-"songInfo.kind"               = "प्रकार";
-"songInfo.size"               = "आकार";
-"songInfo.bitRate"            = "बिट रेट";
-"songInfo.sampleRate"         = "सैंपल रेट";
-"songInfo.channels"           = "चैनल";
-"songInfo.dateModified"       = "संशोधन तिथि";
-"songInfo.plays"              = "प्ले संख्या";
-"songInfo.lastPlayed"         = "आख़िरी बार चलाया गया";
-"songInfo.where"              = "स्थान";
-"songInfo.cancel"             = "रद्द करें";
-"songInfo.save"               = "ठीक है";
-"songInfo.saveFailed"         = "बदलाव सहेजे नहीं जा सके";
-"songInfo.unsupportedFormat"  = "इस फ़ाइल फ़ॉर्मेट के लिए टैग बदलाव ClassicTunes में सेव होते हैं, लेकिन फ़ाइल में वापस नहीं लिखे जाते।";
-"songInfo.artwork.choose"     = "आर्टवर्क चुनें…";
-"songInfo.artwork.remove"     = "आर्टवर्क हटाएँ";
-"songInfo.artwork.empty"      = "यहाँ इमेज खींचें, या कोई फ़ाइल चुनें";
-"songInfo.mono"               = "मोनो";
-"songInfo.stereo"             = "स्टीरियो";
-"songInfo.channelCount"       = "%d चैनल";
-"songInfo.kind.aac"           = "AAC ऑडियो फ़ाइल";
-"songInfo.kind.mp3"           = "MPEG ऑडियो फ़ाइल";
-"songInfo.kind.wav"           = "WAV ऑडियो फ़ाइल";
-"songInfo.kind.flac"          = "FLAC ऑडियो फ़ाइल";
-"songInfo.kind.other"         = "ऑडियो फ़ाइल";
+// MARK: - column
+"column.album" = "एल्बम";
+"column.artist" = "कलाकार";
+"column.comment" = "टिप्पणी";
+"column.composer" = "संगीतकार";
+"column.disc" = "डिस्क";
+"column.genre" = "शैली";
+"column.plays" = "प्ले संख्या";
+"column.time" = "अवधि";
+"column.title" = "शीर्षक";
+"column.track" = "ट्रैक";
+"column.year" = "वर्ष";
 
-// MARK: - Playlist header
-"playlistHeader.play"         = "चलाएँ";
-"playlistHeader.shuffle"      = "शफ़ल";
-"playlistHeader.songCount"    = "%lld गाना";
-"playlistHeader.songCountPlural" = "%lld गाने";
+// MARK: - common
+"common.addToIpod" = "iPod में जोड़ें";
+"common.audioTrack" = "ऑडियो ट्रैक";
+"common.author" = "लेखक";
+"common.cancel" = "रद्द करें";
+"common.change" = "बदलें…";
+"common.choose" = "चुनें";
+"common.chooseFolder" = "फ़ोल्डर चुनें…";
+"common.copyUrl" = "URL कॉपी करें";
+"common.dark" = "गहरा";
+"common.date" = "दिनांक";
+"common.dateAdded" = "जोड़ने की तारीख़";
+"common.done" = "हो गया";
+"common.download" = "डाउनलोड करें";
+"common.edit" = "संपादित करें…";
+"common.episode" = "एपिसोड";
+"common.fileFormat" = "फ़ाइल प्रारूप";
+"common.getInfo" = "जानकारी प्राप्त करें…";
+"common.light" = "हल्का";
+"common.movie" = "फिल्म";
+"common.name" = "नाम";
+"common.ok" = "ठीक है";
+"common.onThisIpod" = "इस iPod पर";
+"common.open" = "खोलें";
+"common.pause" = "रोकें";
+"common.play" = "बजाएँ";
+"common.refresh" = "ताज़ा करें";
+"common.remove" = "हटाएँ";
+"common.removeEllipsis" = "हटाएँ…";
+"common.rescan" = "दोबारा स्कैन करें";
+"common.revert" = "पहले जैसा करें";
+"common.save" = "सहेजें";
+"common.search" = "खोजें";
+"common.season" = "सीज़न";
+"common.selectAll" = "सभी चुनें";
+"common.selectNone" = "सभी अचयनित करें";
+"common.sepia" = "सेपिया";
+"common.show" = "शो";
+"common.showInFinder" = "Finder में दिखाएँ";
+"common.size" = "आकार";
+"common.songs" = "गाने";
+"common.streamUrl" = "स्ट्रीम URL";
+"common.subscribe" = "सब्सक्राइब करें";
+"common.subscribed" = "सब्सक्राइब किया गया";
+"common.subtitles" = "उपशीर्षक";
+"common.time" = "अवधि";
+"common.title" = "शीर्षक";
+"common.tvShow" = "टीवी शो";
+"common.type" = "प्रकार";
+"common.unsubscribe" = "सदस्यता रद्द करें";
+"common.volume" = "वॉल्यूम";
+"common.year" = "वर्ष";
+
+// MARK: - contextMenu
+"contextMenu.addToPlaylist" = "प्लेलिस्ट में जोड़ें";
+"contextMenu.findMusicVideo" = "म्यूज़िक वीडियो ढूंढें";
+"contextMenu.playNext" = "अगला चलाएँ";
+"contextMenu.resetColumns" = "कॉलम रीसेट करें";
+"contextMenu.songInfo" = "गाने की जानकारी…";
+
+// MARK: - coverFlow
+"coverFlow.albumSongs" = "एल्बम के गाने";
+"coverFlow.allSongs" = "सभी गाने";
+
+// MARK: - device
+"device.addAll" = "सभी जोड़ें";
+"device.audio" = "ऑडियो";
+"device.autoActive" = "पूरी लाइब्रेरी (%d गाने) इस iPod पर रखी गई है।";
+"device.available" = "%@ उपलब्ध";
+"device.bitrate.help" = "इस दर से ऊपर एन्कोड किए गए गाने जगह बचाने के लिए iPod पर भेजते समय AAC में दोबारा एन्कोड किए जाते हैं।";
+"device.bitrate.off" = "न बदलें";
+"device.capacity" = "क्षमता";
+"device.clear" = "साफ़ करें";
+"device.clear.button" = "iPod साफ़ करें…";
+"device.clear.confirm" = "iPod साफ़ करें";
+"device.clear.help" = "iPod से सभी गाने हटाता है।";
+"device.clear.message" = "iPod से सभी गाने और कवर आर्ट हटा दिए जाएँगे, और ऑटोमैटिक सिंक बंद कर दिया जाएगा।";
+"device.clear.title" = "इस iPod को साफ़ करें?";
+"device.col.artist" = "कलाकार";
+"device.col.name" = "नाम";
+"device.col.time" = "अवधि";
+"device.eject" = "iPod बाहर निकालें";
+"device.empty" = "इस iPod पर कोई गाने नहीं हैं।";
+"device.free" = "खाली";
+"device.games" = "गेम";
+"device.games.about18GbIs" = "लगभग 1.8 GB डाउनलोड और अनपैक किया जाएगा। लगभग 6 GB खाली जगह की ज़रूरत है।";
+"device.games.alreadyOnIpod %@" = "%@ पहले से इस iPod पर है।";
+"device.games.availableGames" = "उपलब्ध गेम";
+"device.games.chooseAGameAuthorizationFile" = "एक गेम प्राधिकरण फ़ाइल (IC-Info.sidb) चुनें।";
+"device.games.chooseAuthorizationFile" = "प्राधिकरण फ़ाइल चुनें…";
+"device.games.chooseFolder.hint" = "क्लिक व्हील गेम वाला फ़ोल्डर चुनें।";
+"device.games.classictunesNeedsAccessToThe" = "iPod के गेम प्रबंधित करने के लिए ClassicTunes को उसकी पहुँच चाहिए।";
+"device.games.downloadCollection" = "कलेक्शन डाउनलोड करें…";
+"device.games.downloadedCollection" = "डाउनलोड किया गया कलेक्शन";
+"device.games.downloading %lld" = "डाउनलोड हो रहा है %lld%%";
+"device.games.downloadTheGameCollection" = "गेम कलेक्शन डाउनलोड करें?";
+"device.games.downloadTheGameCollectionOr" = "गेम कलेक्शन डाउनलोड करें, या ऐसा फ़ोल्डर चुनें जिसमें वह पहले से हो।";
+"device.games.folderExists %@" = "%@ का फ़ोल्डर इस iPod पर पहले से मौजूद है।";
+"device.games.fromSource %@" = "%@ से";
+"device.games.grantAccess" = "पहुँच दें…";
+"device.games.incompleteCopy %@" = "%@ की प्रति अधूरी है।";
+"device.games.invalidFolderName %@" = "%@ का फ़ोल्डर नाम अमान्य है।";
+"device.games.needSpace %@" = "गेम कलेक्शन के लिए इस Mac पर लगभग %@ खाली जगह चाहिए।";
+"device.games.noGamesAreInstalled" = "कोई गेम इंस्टॉल नहीं है।";
+"device.games.noGamesToAddFrom" = "इस फ़ोल्डर में जोड़ने के लिए कोई गेम नहीं है।";
+"device.games.notEnoughSpace %@ %@" = "इन गेम के लिए %@ चाहिए, पर iPod पर %@ जगह बची है।";
+"device.games.removeTheSelectedGames" = "चुने हुए गेम हटाएँ?";
+"device.games.savedProgressAndHighScores" = "इन गेम्स की सहेजी गई प्रगति और हाई स्कोर भी हटा दिए जाएँगे।";
+"device.games.thisIpodHasNoGame" = "इस iPod में गेम ऑथराइज़ेशन फ़ाइल नहीं है, और गेम चलाने के लिए एक फ़ाइल उपलब्ध कराई जानी चाहिए।";
+"device.games.unpackFailed %@" = "गेम आर्काइव खोलना विफल रहा। %@";
+"device.games.unpacking" = "खोला जा रहा है…";
+"device.games.verifying" = "जाँच हो रही है…";
+"device.info.capacity" = "क्षमता:";
+"device.info.model" = "मॉडल:";
+"device.info.name" = "नाम:";
+"device.info.serial" = "क्रम संख्या:";
+"device.info.software" = "सॉफ़्टवेयर संस्करण:";
+"device.info.songs" = "गाने:";
+"device.info.videos" = "वीडियो:";
+"device.loading" = "गाने लोड हो रहे हैं…";
+"device.mode.add" = "चुने हुए गाने जोड़ें";
+"device.mode.add.help" = "iPod पर पहले से मौजूद गाने रखे जाएँगे।";
+"device.mode.mirror" = "iPod को चुने हुए गानों के अनुसार बनाएँ";
+"device.mode.mirror.help" = "जो गाने संगीत सूची में नहीं हैं, उन्हें हटा दिया जाता है।";
+"device.onIPod" = "iPod पर";
+"device.options.auto" = "पूरी संगीत लाइब्रेरी अपने आप सिंक करें";
+"device.options.auto.help" = "लाइब्रेरी के सभी गाने iPod पर रखता है और गाने जोड़ने, बदलने या हटाने पर उसे अपडेट करता है।";
+"device.options.bitrate" = "अधिक बिटरेट वाले गानों को इसमें बदलें:";
+"device.options.syncMode" = "सिंक करते समय:";
+"device.other" = "अन्य";
+"device.playlists.checkedPlaylistsAreCopiedTo" = "चुनी गई प्लेलिस्ट iPod से सिंक की जाएँगी।";
+"device.playlists.macPlaylists" = "Mac की प्लेलिस्ट";
+"device.playlists.noPlaylistsAreOnThis" = "इस iPod पर कोई प्लेलिस्ट नहीं है।";
+"device.playlists.removeTheSelectedPlaylists" = "चुनी हुई प्लेलिस्ट हटाएँ?";
+"device.playlists.thePlaylistsAreDeletedFrom" = "प्लेलिस्ट iPod से हटा दी जाती हैं। गाने iPod पर बने रहते हैं, और इस Mac की आपकी प्लेलिस्ट में कोई बदलाव नहीं होता।";
+"device.playlists.youHaveNoPlaylistsOn" = "इस Mac पर आपकी कोई प्लेलिस्ट नहीं है।";
+"device.podcasts.addEpisodes" = "एपिसोड जोड़ें…";
+"device.podcasts.addEpisodesToIpod" = "iPod में एपिसोड जोड़ें";
+"device.podcasts.noDownloadedEpisodesAreWaiting" = "कोई डाउनलोड किया हुआ एपिसोड मौजूद नहीं है। पहले पॉडकास्ट में एपिसोड डाउनलोड करें।";
+"device.podcasts.noPodcastEpisodesAreOn" = "इस iPod पर कोई पॉडकास्ट एपिसोड नहीं है।";
+"device.podcasts.removeTheSelectedEpisodes" = "चुने हुए एपिसोड हटाएँ?";
+"device.podcasts.theEpisodesAreDeletedFrom" = "एपिसोड iPod से हटा दिए जाएँगे।";
+"device.section.ipod" = "iPod";
+"device.section.options" = "विकल्प";
+"device.tab.games" = "गेम";
+"device.tab.music" = "संगीत";
+"device.tab.playlists" = "प्लेलिस्ट";
+"device.tab.podcasts" = "पॉडकास्ट";
+"device.tab.summary" = "सारांश";
+"device.tab.videos" = "वीडियो";
+"device.toSync" = "सिंक करने के गाने";
+"device.trackCount" = "iPod पर %d गाने";
+"device.video" = "वीडियो";
+"device.videos.addVideos" = "वीडियो जोड़ें…";
+"device.videos.addVideosToIpod" = "iPod में वीडियो जोड़ें";
+"device.videos.limitsNote %lld %lld" = "यह iPod %lld×%lld तक का वीडियो चलाता है। जो वीडियो फ़िट नहीं होते, उन्हें कॉपी करते समय बदला जाता है, जिसमें कुछ समय लग सकता है।";
+"device.videos.noVideosAreOnThis" = "इस iPod में कोई वीडियो नहीं है।";
+"device.videos.removeTheSelectedVideos" = "चुने गए वीडियो हटाएँ?";
+"device.videos.theVideosAreDeletedFrom" = "वीडियो iPod से हटा दिए जाएँगे। इस Mac पर मौजूद प्रतियाँ अछूती रहेंगी।";
+"device.videos.yourVideoLibraryIsEmpty" = "वीडियो लाइब्रेरी खाली है। पहले एक वीडियो फ़ोल्डर चुनें।";
+
+// MARK: - duplicates
+"duplicates.cancel" = "रद्द करें";
+"duplicates.confirmMessage" = "यह फ़ाइल ट्रैश में भेज दी जाएगी। दूसरी कॉपियाँ बनी रहेंगी।";
+"duplicates.confirmTitle" = "“%@” को ट्रैश में ले जाएँ?";
+"duplicates.done" = "पूर्ण";
+"duplicates.failed" = "फ़ाइल को ट्रैश में नहीं ले जाया जा सका।";
+"duplicates.finding" = "डुप्लिकेट खोजे जा रहे हैं…";
+"duplicates.found" = "डुप्लिकेट के %d समूह";
+"duplicates.moveToTrash" = "ट्रैश में ले जाएँ";
+"duplicates.none" = "कोई डुप्लिकेट नहीं मिला।";
+"duplicates.showInFinder" = "Finder में दिखाएँ";
+"duplicates.title" = "डुप्लिकेट गाने";
+
+// MARK: - eject
+"eject.cancel" = "रद्द करें";
+"eject.confirm.message" = "बाहर निकालने से पहले सुनिश्चित करें कि सिंक पूरा हो गया है।";
+"eject.confirm.title" = "iPod बाहर निकालें?";
+"eject.eject" = "बाहर निकालें";
+
+// MARK: - equalizer
+"equalizer.custom" = "कस्टम";
+"equalizer.enable" = "इक्वलाइज़र चालू करें";
+"equalizer.hint" = "स्तर बदलने के लिए स्लाइडर खींचें (-12 से +12 dB)।";
+"equalizer.preset" = "प्रीसेट";
+"equalizer.preset.bassBooster" = "बास बूस्टर";
+"equalizer.preset.bassReducer" = "बास रिड्यूसर";
+"equalizer.preset.classical" = "शास्त्रीय";
+"equalizer.preset.electronic" = "इलेक्ट्रॉनिक";
+"equalizer.preset.flat" = "फ़्लैट";
+"equalizer.preset.pop" = "पॉप";
+"equalizer.preset.rock" = "रॉक";
+"equalizer.preset.trebleBooster" = "ट्रेबल बूस्टर";
+"equalizer.preset.vocalBooster" = "वोकल बूस्टर";
+"equalizer.reset" = "रीसेट";
+
+// MARK: - library
+"library.stats.one" = "%d गाना, %.1f घंटे, %.2f GB";
+"library.stats.other" = "%d गाने, %.1f घंटे, %.2f GB";
+
+// MARK: - lyrics
+"lyrics.errorMetadata" = "मेटाडेटा लोड करने में त्रुटि।";
+"lyrics.lrcUnreadable" = ".lrc फ़ाइल मिली, लेकिन उसे पढ़ा नहीं जा सका।";
+"lyrics.noOnline" = "ऑनलाइन गीत के बोल नहीं मिले।";
+"lyrics.title" = "गीत के बोल";
+"lyrics.tryingOnline" = "गीत के बोल नहीं मिले। ऑनलाइन खोजा जा रहा है…";
+
+// MARK: - menu
+"menu.controls" = "नियंत्रण";
+"menu.decreaseVolume" = "आवाज़ कम करें";
+"menu.deletePlaylist" = "प्लेलिस्ट हटाएँ";
+"menu.exportPlaylist" = "प्लेलिस्ट एक्सपोर्ट करें (M3U)…";
+"menu.find" = "खोजें";
+"menu.getInfo" = "गाने की जानकारी…";
+"menu.hideLyrics" = "बोल छिपाएँ";
+"menu.hideUpNext" = "अगली कतार छिपाएँ";
+"menu.hideVisualizer" = "विज़ुअलाइज़र छिपाएँ";
+"menu.importMusic" = "संगीत फ़ोल्डर इम्पोर्ट करें…";
+"menu.importPlaylist" = "प्लेलिस्ट इम्पोर्ट करें (M3U)…";
+"menu.increaseVolume" = "आवाज़ बढ़ाएँ";
+"menu.keyboardShortcuts" = "कीबोर्ड शॉर्टकट…";
+"menu.mute" = "म्यूट करें";
+"menu.newPlaylist" = "नई प्लेलिस्ट…";
+"menu.newSmartPlaylist" = "नई स्मार्ट प्लेलिस्ट…";
+"menu.nextSong" = "अगला गाना";
+"menu.pause" = "रोकें";
+"menu.play" = "बजाएँ";
+"menu.playPause" = "बजाएँ / रोकें";
+"menu.previousSong" = "पिछला गाना";
+"menu.repeat" = "रिपीट मोड बदलें";
+"menu.repeatAll" = "दोहराएँ";
+"menu.repeatOff" = "दोहराना बंद करें";
+"menu.repeatOne" = "एक गाना दोहराएँ";
+"menu.showAsAlbums" = "एल्बम के रूप में";
+"menu.showAsCoverFlow" = "कवर फ़्लो के रूप में";
+"menu.showAsList" = "सूची के रूप में";
+"menu.showDuplicates" = "डुप्लिकेट दिखाएँ…";
+"menu.showEqualizer" = "इक्वलाइज़र दिखाएँ";
+"menu.showLyrics" = "बोल दिखाएँ";
+"menu.showUpNext" = "अगली कतार दिखाएँ";
+"menu.showVisualizer" = "विज़ुअलाइज़र दिखाएँ";
+"menu.shuffle" = "शफल";
+"menu.switchToMiniPlayer" = "मिनीप्लेयर पर जाएँ";
+"menu.toggleLyrics" = "बोल दिखाएँ/छिपाएँ";
+"menu.toggleMute" = "म्यूट / अनम्यूट";
+"menu.toggleUpNext" = "अगली कतार दिखाएँ/छिपाएँ";
+"menu.toggleVisualizer" = "विज़ुअलाइज़र दिखाएँ/छिपाएँ";
+"menu.unmute" = "अनम्यूट करें";
+"menu.visualizerStyle" = "विज़ुअलाइज़र शैली";
+
+// MARK: - miniPlayer
+"miniPlayer.nothingQueued" = "कतार में कुछ नहीं";
+"miniPlayer.openIn" = "मिनी प्लेयर में खोलें";
+"miniPlayer.upNext" = "आगे";
+
+// MARK: - newPlaylist
+"newPlaylist.cancel" = "रद्द करें";
+"newPlaylist.create" = "बनाएँ";
+"newPlaylist.nameLabel" = "नाम";
+"newPlaylist.namePlaceholder" = "प्लेलिस्ट का नाम";
+"newPlaylist.title" = "नई प्लेलिस्ट";
+"newPlaylist.type.regular" = "प्लेलिस्ट";
+"newPlaylist.type.smart" = "स्मार्ट प्लेलिस्ट";
+
+// MARK: - panel
+"panel.choose" = "चुनें";
+
+// MARK: - picker
+"picker.cancel" = "रद्द करें";
+"picker.done" = "सिंक सूची में जोड़ें";
+"picker.queued" = "कतार में है";
+"picker.selectAll" = "सभी चुनें";
+"picker.selected" = "%d चयनित";
+
+// MARK: - playlist
+"playlist.system.classicalMusic" = "शास्त्रीय संगीत";
+"playlist.system.nineties" = "90 के दशक का संगीत";
+"playlist.system.recentlyAdded" = "हाल में जोड़े गए";
+"playlist.system.recentlyPlayed" = "हाल में चलाए गए";
+"playlist.system.top25" = "शीर्ष 25";
+
+// MARK: - playlistHeader
 "playlistHeader.durationHours" = "%lld घंटा";
 "playlistHeader.durationHoursPlural" = "%lld घंटे";
 "playlistHeader.durationMinutes" = "%lld मिनट";
 "playlistHeader.durationMinutesPlural" = "%lld मिनट";
+"playlistHeader.play" = "चलाएँ";
+"playlistHeader.shuffle" = "शफ़ल";
+"playlistHeader.songCount" = "%lld गाना";
+"playlistHeader.songCountPlural" = "%lld गाने";
 
-// MARK: - System playlists
-"playlist.system.recentlyPlayed"= "हाल में चलाए गए";
-"playlist.system.top25"       = "शीर्ष 25";
-"playlist.system.recentlyAdded"= "हाल में जोड़े गए";
-"playlist.system.classicalMusic"= "शास्त्रीय संगीत";
-"playlist.system.nineties"    = "90 के दशक का संगीत";
-
-// MARK: - Playlist artwork
-"artwork.changePhoto"         = "फ़ोटो बदलें…";
-"artwork.removeCustomPhoto"   = "कस्टम फ़ोटो हटाएँ";
-"artwork.help"                = "कस्टम प्लेलिस्ट फ़ोटो सेट करने के लिए क्लिक करें";
-
-// MARK: - New playlist sheet
-"newPlaylist.title"           = "नई प्लेलिस्ट";
-"newPlaylist.namePlaceholder" = "प्लेलिस्ट का नाम";
-"newPlaylist.nameLabel"       = "नाम";
-"newPlaylist.cancel"          = "रद्द करें";
-"newPlaylist.create"          = "बनाएँ";
-
-// MARK: - Playlist selection sheet
-"playlistSelection.title"     = "प्लेलिस्ट में जोड़ें";
-"playlistSelection.message"   = "'%@' को जोड़ने के लिए प्लेलिस्ट चुनें:";
-"playlistSelection.empty"     = "कोई प्लेलिस्ट उपलब्ध नहीं";
-"playlistSelection.cancel"    = "रद्द करें";
+// MARK: - playlistSelection
+"playlistSelection.cancel" = "रद्द करें";
+"playlistSelection.empty" = "कोई प्लेलिस्ट उपलब्ध नहीं";
+"playlistSelection.message" = "'%@' को जोड़ने के लिए प्लेलिस्ट चुनें:";
 "playlistSelection.songCount" = "%lld गाने";
+"playlistSelection.title" = "प्लेलिस्ट में जोड़ें";
 
-// MARK: - Settings
-"settings.appearance"         = "दिखावट";
-"settings.appAppearance"      = "ऐप की दिखावट";
-"settings.system"             = "सिस्टम";
-"settings.light"              = "हल्का";
-"settings.dark"               = "गहरा";
-"settings.appearanceHelp.system" = "सिस्टम की दिखावट का अनुसरण करता है।";
-"settings.appearanceHelp.light"  = "ऐप को हमेशा हल्की दिखावट में रखता है।";
-"settings.appearanceHelp.dark"   = "ऐप को हमेशा गहरी दिखावट में रखता है।";
-"settings.themeColor"         = "थीम रंग";
-"settings.themeColor.system"  = "सिस्टम एक्सेंट रंग";
-"settings.themeColor.blue"    = "नीला";
-"settings.themeColor.graphite" = "ग्रेफाइट";
-"settings.themeColor.red"     = "लाल";
-"settings.themeColor.orange"  = "नारंगी";
-"settings.themeColor.yellow"  = "पीला";
-"settings.themeColor.green"   = "हरा";
-"settings.themeColor.purple"  = "बैंगनी";
-"settings.themeColor.pink"    = "गुलाबी";
-"settings.albumGrid"          = "एल्बम ग्रिड";
+// MARK: - podcasts
+"podcasts.addPodcast" = "पॉडकास्ट जोड़ें…";
+"podcasts.addPodcast2" = "पॉडकास्ट जोड़ें";
+"podcasts.copyFeedUrl" = "फ़ीड URL कॉपी करें";
+"podcasts.count %lld" = "%lld पॉडकास्ट";
+"podcasts.downloadFailed" = "डाउनलोड विफल रहा";
+"podcasts.enterAnHttpOrHttps" = "एक http या https पता दर्ज करें।";
+"podcasts.episodeFailed" = "एपिसोड चला नहीं सका";
+"podcasts.markAsPlayed" = "चलाया हुआ चिह्नित करें";
+"podcasts.markAsUnplayed" = "न चलाया हुआ चिह्नित करें";
+"podcasts.noEpisodes" = "कोई एपिसोड नहीं";
+"podcasts.noPodcasts" = "कोई पॉडकास्ट नहीं";
+"podcasts.noPodcastsWereFound" = "कोई पॉडकास्ट नहीं मिला।";
+"podcasts.removeDownload" = "डाउनलोड हटाएँ";
+"podcasts.searchForAPodcastOr" = "पॉडकास्ट खोजें, या उसका फ़ीड URL पेस्ट करें।";
+"podcasts.searchOrFeedUrl" = "खोज या फ़ीड URL";
+"podcasts.selectAPodcastToSee" = "किसी पॉडकास्ट का चयन करें ताकि आप उसके एपिसोड देख सकें।";
+"podcasts.theFeedCouldnTBe" = "फ़ीड लोड नहीं हो सका।";
+
+// MARK: - queue
+"queue.dragHere" = "गानों को कतार में जोड़ने के लिए यहाँ खींचें";
+"queue.nextUp" = "आगे";
+"queue.noSong" = "कोई गाना नहीं चल रहा";
+"queue.noUpcoming" = "आगे कोई गाना नहीं";
+"queue.nowPlaying" = "अभी चल रहा है";
+
+// MARK: - radio
+"radio.addAStreamUrlOr" = "एक स्ट्रीम URL जोड़ें, या प्रति पंक्ति एक URL वाली टेक्स्ट फ़ाइल आयात करें।";
+"radio.addStation" = "स्टेशन जोड़ें…";
+"radio.addStation2" = "स्टेशन जोड़ें";
+"radio.count %lld" = "%lld स्टेशन";
+"radio.editStation" = "स्टेशन संपादित करें";
+"radio.enterAnHttpOrHttps" = "ऐसा http या https पता दर्ज करें जो पहले से सहेजा न गया हो।";
+"radio.imported %lld" = "%lld स्टेशन आयात किए गए।";
+"radio.importFromFile" = "फ़ाइल से आयात करें…";
+"radio.noNewStationsWereFound" = "उस फ़ाइल में कोई नए स्टेशन नहीं मिले।";
+"radio.noRadioStations" = "कोई रेडियो स्टेशन नहीं";
+"radio.stationName" = "स्टेशन का नाम";
+"radio.streamFailed" = "स्ट्रीम चला नहीं सका";
+"radio.thatFileCanTBe" = "उस फ़ाइल को पढ़ा नहीं जा सकता।";
+
+// MARK: - settings
+"settings.albumGrid" = "एल्बम ग्रिड";
 "settings.albumGrid.background" = "पृष्ठभूमि";
-"settings.albumGrid.note"     = "जब ऐप गहरी दिखावट में हो, तो इस सेटिंग की परवाह किए बिना एल्बम ग्रिड गहरा रहेगा।";
-
-// MARK: - Settings tabs
-"settings.tab.general"        = "सामान्य";
-"settings.tab.equalizer"      = "इक्वलाइज़र";
-"settings.tab.shortcuts"      = "शॉर्टकट";
-
-// MARK: - Equalizer
-"equalizer.enable"            = "इक्वलाइज़र चालू करें";
-"equalizer.preset"            = "प्रीसेट";
-"equalizer.custom"            = "कस्टम";
-"equalizer.hint"              = "उस आवृत्ति बैंड को समायोजित करने के लिए स्लाइडर खींचें (−12 से +12 dB)।";
-"equalizer.reset"             = "रीसेट";
-"equalizer.preset.flat"       = "फ़्लैट";
-"equalizer.preset.bassBooster"= "बास बूस्टर";
-"equalizer.preset.bassReducer"= "बास रिड्यूसर";
-"equalizer.preset.trebleBooster"= "ट्रेबल बूस्टर";
-"equalizer.preset.vocalBooster"= "वोकल बूस्टर";
-"equalizer.preset.rock"       = "रॉक";
-"equalizer.preset.pop"        = "पॉप";
-"equalizer.preset.classical"  = "शास्त्रीय";
-"equalizer.preset.electronic" = "इलेक्ट्रॉनिक";
-
-// MARK: - Tunes Store
-"store.title"                 = "Tunes Store";
-"store.searchPlaceholder"     = "गाने, एल्बम, कलाकार, फ़िल्में खोजें…";
-"store.searching"             = "Tunes Store खोजा जा रहा है…";
-"store.noResults.title"       = "कोई परिणाम नहीं मिला";
-"store.noResults.subtitle"    = "अलग कीवर्ड या मीडिया प्रकार आज़माएँ";
-"store.welcome.title"         = "Tunes Store में आपका स्वागत है";
-"store.welcome.subtitle"      = "संगीत, एल्बम, फ़िल्में और टीवी शो खोजें";
-"store.media.music"           = "संगीत";
-"store.media.movies"          = "फ़िल्में";
-"store.media.tvShows"         = "टीवी शो";
-"store.media.books"          = "पुस्तकें";
-"store.media.all"             = "सभी";
-"store.free"                  = "निःशुल्क";
-"store.preview"               = "पूर्वावलोकन";
-"store.stop"                  = "रोकें";
-"store.viewInStore"           = "स्टोर में देखें";
-"store.media.label"           = "मीडिया";
-"store.unknown"               = "अज्ञात";
-
-// MARK: - Lyrics view
-"lyrics.title"                = "गीत के बोल";
-"lyrics.tryingOnline"         = "गीत के बोल नहीं मिले। ऑनलाइन खोजा जा रहा है…";
-"lyrics.noOnline"             = "ऑनलाइन गीत के बोल नहीं मिले।";
-"lyrics.errorMetadata"        = "मेटाडेटा लोड करने में त्रुटि।";
-"lyrics.lrcUnreadable"        = ".lrc फ़ाइल मिली, लेकिन उसे पढ़ा नहीं जा सका।";
-
-// MARK: - Album grid / detail
-"albumDetail.songs"           = "%lld गाने";
-
-// MARK: - Cover Flow
-"coverFlow.allSongs"          = "सभी गाने";
-"coverFlow.albumSongs"        = "एल्बम के गाने";
-
-// MARK: - Mini player
-"miniPlayer.openIn"           = "मिनी प्लेयर में खोलें";
-"miniPlayer.upNext"           = "आगे";
-"miniPlayer.nothingQueued"    = "कतार में कुछ नहीं";
-
-// MARK: - Menu commands
-"menu.deletePlaylist"         = "प्लेलिस्ट हटाएँ";
-"menu.newPlaylist"            = "नई प्लेलिस्ट…";
-"menu.importMusic"            = "संगीत फ़ोल्डर इम्पोर्ट करें…";
-"menu.importPlaylist"         = "प्लेलिस्ट इम्पोर्ट करें (M3U)…";
-"menu.exportPlaylist"         = "प्लेलिस्ट एक्सपोर्ट करें (M3U)…";
-"menu.getInfo"                = "गाने की जानकारी…";
-"menu.find"                   = "खोजें";
-"menu.showAsList"             = "सूची के रूप में";
-"menu.showAsAlbums"           = "एल्बम के रूप में";
-"menu.showAsCoverFlow"        = "कवर फ़्लो के रूप में";
-"menu.showUpNext"             = "अगली कतार दिखाएँ";
-"menu.hideUpNext"             = "अगली कतार छिपाएँ";
-"menu.showLyrics"             = "बोल दिखाएँ";
-"menu.hideLyrics"             = "बोल छिपाएँ";
-"menu.switchToMiniPlayer"     = "मिनीप्लेयर पर जाएँ";
-"menu.showEqualizer"          = "इक्वलाइज़र दिखाएँ";
-"menu.controls"               = "नियंत्रण";
-"menu.play"                   = "बजाएँ";
-"menu.pause"                  = "रोकें";
-"menu.nextSong"                = "अगला गाना";
-"menu.previousSong"           = "पिछला गाना";
-"menu.increaseVolume"         = "आवाज़ बढ़ाएँ";
-"menu.decreaseVolume"         = "आवाज़ कम करें";
-"menu.mute"                   = "म्यूट करें";
-"menu.unmute"                 = "अनम्यूट करें";
-"menu.shuffle"                = "शफल";
-"menu.repeatAll"              = "दोहराएँ";
-"menu.repeatOne"              = "एक गाना दोहराएँ";
-"menu.repeatOff"              = "दोहराना बंद करें";
-"menu.keyboardShortcuts"      = "कीबोर्ड शॉर्टकट…";
-
-// MARK: - Keyboard shortcuts sheet
-"shortcuts.title"             = "कीबोर्ड शॉर्टकट";
-"shortcuts.close"             = "बंद करें";
-"shortcuts.group.file"        = "फ़ाइल";
-"shortcuts.group.edit"        = "एडिट";
-"shortcuts.group.view"        = "व्यू";
-"shortcuts.group.controls"    = "नियंत्रण";
-"shortcuts.resetHint"         = "ऊपर दिए गए नियंत्रण बदलें या मानक लेआउट पर वापस जाएँ।";
-"shortcuts.resetDefaults"     = "डिफ़ॉल्ट पर रीसेट करें";
-"shortcuts.pressKeys"         = "कुंजियाँ दबाएँ…";
-"menu.playPause"              = "बजाएँ / रोकें";
-"menu.toggleUpNext"           = "अगली कतार दिखाएँ/छिपाएँ";
-"menu.toggleLyrics"           = "बोल दिखाएँ/छिपाएँ";
-"menu.toggleMute"             = "म्यूट / अनम्यूट";
-"menu.repeat"                 = "रिपीट मोड बदलें";
-
-// MARK: - Up Next queue
-"queue.nowPlaying"            = "अभी चल रहा है";
-"queue.nextUp"                = "आगे";
-"queue.noUpcoming"            = "आगे कोई गाना नहीं";
-"queue.dragHere"              = "गानों को कतार में जोड़ने के लिए यहाँ खींचें";
-"queue.noSong"                = "कोई गाना नहीं चल रहा";
-
-// MARK: - iPod Syncing Details
-"device.eject"              = "iPod बाहर निकालें";
-"device.trackCount"         = "iPod पर %d गाने";
-"device.empty"              = "इस iPod पर कोई गाने नहीं हैं।";
-"sync.addSongs"             = "गाने जोड़ें…";
-"sync.dragHere"             = "इस iPod पर सिंक करने के लिए\nअपनी लाइब्रेरी से गाने जोड़ें।";
-"sync.syncNow"              = "सिंक करें";
-"sync.sync"                   = "सिंक करें";
-"sync.cancel"               = "रद्द करें";
-"sync.writing"              = "डेटाबेस लिखा जा रहा है…";
-"sync.ejecting"             = "समाप्त किया जा रहा है…";
-"sync.done"                 = "सिंक पूरा हुआ";
-"sync.failed"               = "सिंक विफल रहा";
-"sync.chooseSongs"          = "सिंक करने के लिए गाने चुनें";
-"sync.confirm.title"        = "iPod सिंक करें?";
-"sync.confirm.message"      = "इससे iPod पर मौजूद सभी %d गाने बदल दिए जाएँगे। जारी रखें?";
-"eject.confirm.title"       = "iPod बाहर निकालें?";
-"eject.confirm.message"     = "बाहर निकालने से पहले सुनिश्चित करें कि सिंक पूरा हो गया है।";
-"eject.eject"               = "बाहर निकालें";
-"eject.cancel"              = "रद्द करें";
-"picker.done"               = "सिंक सूची में जोड़ें";
-"picker.cancel"             = "रद्द करें";
-"picker.queued"             = "कतार में है";
-"device.available"            = "%@ उपलब्ध";
-"device.loading"              = "गाने लोड हो रहे हैं…";
-"sync.progress"               = "%d में से %d";
-"picker.selected"             = "%d चयनित";
-"storage.music"               = "संगीत: %@";
-"storage.free"                = "खाली: %@";
-"storage.total"               = "कुल: %@";
-"sync.access.message"         = "अपना iPod चुनें ताकि ClassicTunes उस पर संगीत सिंक कर सके।";
-"sync.access.messageSync"     = "संगीत सिंक करने के लिए ClassicTunes को आपके iPod तक पहुँच चाहिए।";
-"sync.access.prompt"          = "पहुँच दें";
-"sync.access.denied"          = "iPod तक पहुँच अस्वीकृत की गई।";
-
-"settings.songList" = "गीत सूची";
-"settings.background.custom" = "कस्टम";
-"settings.background.color" = "कस्टम रंग";
+"settings.albumGrid.note" = "डार्क अपीयरेंस में एल्बम ग्रिड हमेशा डार्क रहता है।";
+"settings.appAppearance" = "ऐप की दिखावट";
+"settings.appearance" = "दिखावट";
+"settings.appearanceHelp.dark" = "ऐप को हमेशा गहरी दिखावट में रखता है।";
+"settings.appearanceHelp.light" = "ऐप को हमेशा हल्की दिखावट में रखता है।";
+"settings.appearanceHelp.system" = "सिस्टम की दिखावट का अनुसरण करता है।";
 "settings.background.chooseImage" = "छवि चुनें…";
+"settings.background.color" = "कस्टम रंग";
+"settings.background.custom" = "कस्टम";
 "settings.background.removeImage" = "छवि हटाएँ";
 "settings.background.reset" = "रीसेट";
 "settings.backgrounds" = "पृष्ठभूमियाँ";
-"settings.library" = "लाइब्रेरी";
-"settings.library.folder" = "संगीत फ़ोल्डर";
-"settings.library.noFolder" = "कोई फ़ोल्डर चयनित नहीं";
-"settings.library.change" = "बदलें…";
-"settings.library.rescan" = "लाइब्रेरी अभी दोबारा स्कैन करें";
-"settings.playback" = "प्लेबैक";
-"settings.playback.resumeLast" = "लॉन्च पर आख़िरी गीत फिर शुरू करें";
-"settings.playback.pauseOnOutputChange" = "ऑडियो आउटपुट डिवाइस बदलने पर रोकें";
-"settings.playback.crossfade" = "गानों को क्रॉसफ़ेड करें";
-"settings.playback.stableVolume" = "स्थिर वॉल्यूम";
-"settings.playback.stableVolumeProgress" = "गाने विश्लेषित हो रहे हैं… %d में से %d";
-"settings.playback.stableVolumeSummary" = "%d गाने समायोजित";
-"settings.playback.crossfadeHelp" = "एक गाने से दूसरे में जाते समय गाने %d सेकंड तक ओवरलैप होते हैं।";
+"settings.dark" = "गहरा";
 "settings.data" = "डेटा और रीसेट";
-"settings.data.revealPlaylists" = "प्लेलिस्ट Finder में दिखाएँ";
+"settings.data.clear" = "साफ़ करें";
 "settings.data.clearHistory" = "प्ले इतिहास साफ़ करें…";
 "settings.data.clearHistoryConfirm" = "सारा प्ले इतिहास साफ़ करें?";
 "settings.data.clearHistoryMessage" = "प्ले काउंट, हाल में चलाए गए और शीर्ष 25 खाली हो जाएँगे। इसे पूर्ववत नहीं किया जा सकता।";
-"settings.data.clear" = "साफ़ करें";
 "settings.data.resetAppearance" = "सारी दिखावट रीसेट करें…";
 "settings.data.resetAppearanceConfirm" = "दिखावट रीसेट करें?";
 "settings.data.resetAppearanceMessage" = "दिखावट मोड, थीम रंग और दोनों पृष्ठभूमियाँ डिफ़ॉल्ट पर लौट जाएँगी।";
-"bottomBar.visualizer"        = "विज़ुअलाइज़र";
-"menu.showVisualizer" = "विज़ुअलाइज़र दिखाएँ";
-"menu.hideVisualizer" = "विज़ुअलाइज़र छिपाएँ";
-"menu.visualizerStyle" = "विज़ुअलाइज़र शैली";
-"menu.toggleVisualizer" = "विज़ुअलाइज़र दिखाएँ/छिपाएँ";
-"visualizer.style.classic" = "क्लासिक";
-"visualizer.style.spectrum" = "स्पेक्ट्रम";
-"visualizer.style.jelly" = "जेली";
-"visualizer.style.particles" = "कण";
-"visualizer.style.analyzerBars" = "एनालाइज़र बार";
-"visualizer.style.oscilloscope" = "ऑसिलोस्कोप";
-"visualizer.style.kaleidoscope" = "कैलेडोस्कोप";
-"visualizer.style.tunnel" = "सुरंग";
-"visualizer.style.rhythmPulse" = "लय स्पंदन";
-"visualizer.style.frequencyMeters" = "बास / मिड / ट्रेबल";
-"visualizer.style.spectrogram" = "स्पेक्ट्रोग्राम";
-"visualizer.label.bass" = "बास";
-"visualizer.label.mid" = "मिड";
-"visualizer.label.treble" = "ट्रेबल";
-"visualizer.hint.bass" = "ड्रम और बास";
-"visualizer.hint.mid" = "वोकल और गिटार";
-"visualizer.hint.treble" = "झांझ और हाई-हैट";
-"visualizer.label.beat" = "बीट";
-"visualizer.label.highPitch" = "ऊँचे स्वर";
-"visualizer.label.lowPitch" = "नीचे स्वर";
-"visualizer.label.now" = "अभी";
-"visualizer.accessibility.label" = "ऑडियो विज़ुअलाइज़र";
+"settings.data.revealPlaylists" = "प्लेलिस्ट Finder में दिखाएँ";
+"settings.library" = "लाइब्रेरी";
+"settings.library.change" = "बदलें…";
+"settings.library.folder" = "संगीत फ़ोल्डर";
+"settings.library.noFolder" = "कोई फ़ोल्डर चयनित नहीं";
+"settings.library.rescan" = "लाइब्रेरी अभी दोबारा स्कैन करें";
+"settings.light" = "हल्का";
+"settings.playback" = "प्लेबैक";
+"settings.playback.crossfade" = "गानों को क्रॉसफ़ेड करें";
+"settings.playback.crossfadeHelp" = "एक गाने से दूसरे में जाते समय गाने %d सेकंड तक ओवरलैप होते हैं।";
+"settings.playback.pauseOnOutputChange" = "ऑडियो आउटपुट डिवाइस बदलने पर रोकें";
+"settings.playback.resumeLast" = "लॉन्च पर आख़िरी गीत फिर शुरू करें";
+"settings.playback.stableVolume" = "स्थिर वॉल्यूम";
+"settings.playback.stableVolumeProgress" = "गाने विश्लेषित हो रहे हैं… %d में से %d";
+"settings.playback.stableVolumeSummary" = "%d गाने समायोजित";
+"settings.songList" = "गीत सूची";
+"settings.system" = "सिस्टम";
+"settings.tab.equalizer" = "इक्वलाइज़र";
+"settings.tab.general" = "सामान्य";
+"settings.tab.shortcuts" = "शॉर्टकट";
+"settings.themeColor" = "थीम रंग";
+"settings.themeColor.blue" = "नीला";
+"settings.themeColor.graphite" = "ग्रेफाइट";
+"settings.themeColor.green" = "हरा";
+"settings.themeColor.orange" = "नारंगी";
+"settings.themeColor.pink" = "गुलाबी";
+"settings.themeColor.purple" = "बैंगनी";
+"settings.themeColor.red" = "लाल";
+"settings.themeColor.system" = "सिस्टम एक्सेंट रंग";
+"settings.themeColor.yellow" = "पीला";
 
-// Smart Playlists
+// MARK: - shortcuts
+"shortcuts.close" = "बंद करें";
+"shortcuts.group.controls" = "नियंत्रण";
+"shortcuts.group.edit" = "एडिट";
+"shortcuts.group.file" = "फ़ाइल";
+"shortcuts.group.view" = "व्यू";
+"shortcuts.pressKeys" = "कुंजियाँ दबाएँ…";
+"shortcuts.resetDefaults" = "डिफ़ॉल्ट पर रीसेट करें";
+"shortcuts.resetHint" = "डिफ़ॉल्ट शॉर्टकट पर वापस जाएँ।";
+"shortcuts.title" = "कीबोर्ड शॉर्टकट";
+
+// MARK: - sidebar
+"sidebar.books" = "पुस्तकें";
+"sidebar.devices" = "डिवाइस";
+"sidebar.iTunesStore" = "Tunes Store";
+"sidebar.library" = "लाइब्रेरी";
+"sidebar.movies" = "फ़िल्में";
+"sidebar.music" = "संगीत";
+"sidebar.newPlaylist" = "नई प्लेलिस्ट";
 "sidebar.newSmartPlaylist" = "नई स्मार्ट प्लेलिस्ट";
+"sidebar.playlists" = "प्लेलिस्ट";
+"sidebar.podcasts" = "पॉडकास्ट";
+"sidebar.radio" = "रेडियो";
+"sidebar.store" = "स्टोर";
+"sidebar.tvShows" = "टीवी शो";
+
+// MARK: - smartPlaylist
+"smartPlaylist.addRule" = "नियम जोड़ें";
 "smartPlaylist.edit" = "स्मार्ट प्लेलिस्ट संपादित करें…";
-"smartPlaylist.title.new" = "नई स्मार्ट प्लेलिस्ट";
-"smartPlaylist.title.edit" = "स्मार्ट प्लेलिस्ट संपादित करें";
-"smartPlaylist.save" = "सहेजें";
+"smartPlaylist.field.album" = "एल्बम";
+"smartPlaylist.field.albumArtist" = "एल्बम कलाकार";
+"smartPlaylist.field.artist" = "कलाकार";
+"smartPlaylist.field.bpm" = "BPM";
+"smartPlaylist.field.comment" = "टिप्पणी";
+"smartPlaylist.field.composer" = "संगीतकार";
+"smartPlaylist.field.discNumber" = "डिस्क नंबर";
+"smartPlaylist.field.duration" = "अवधि (सेकंड)";
+"smartPlaylist.field.genre" = "शैली";
+"smartPlaylist.field.grouping" = "समूहन";
+"smartPlaylist.field.playCount" = "प्ले संख्या";
+"smartPlaylist.field.title" = "शीर्षक";
+"smartPlaylist.field.trackNumber" = "ट्रैक नंबर";
+"smartPlaylist.field.year" = "वर्ष";
+"smartPlaylist.limitTo" = "सीमा";
 "smartPlaylist.match" = "मिलान करें";
 "smartPlaylist.match.all" = "सभी";
 "smartPlaylist.match.any" = "कोई भी";
 "smartPlaylist.matchRules" = "निम्न नियमों में से:";
-"smartPlaylist.addRule" = "नियम जोड़ें";
-"smartPlaylist.valuePlaceholder" = "मान";
-"smartPlaylist.rangeTo" = "से";
-"smartPlaylist.limitTo" = "सीमा";
-"smartPlaylist.songsSelectedBy" = "गाने, चयन आधार:";
-"smartPlaylist.field.title" = "शीर्षक";
-"smartPlaylist.field.artist" = "कलाकार";
-"smartPlaylist.field.album" = "एल्बम";
-"smartPlaylist.field.albumArtist" = "एल्बम कलाकार";
-"smartPlaylist.field.genre" = "शैली";
-"smartPlaylist.field.composer" = "संगीतकार";
-"smartPlaylist.field.grouping" = "समूहन";
-"smartPlaylist.field.comment" = "टिप्पणी";
-"smartPlaylist.field.year" = "वर्ष";
-"smartPlaylist.field.playCount" = "प्ले संख्या";
-"smartPlaylist.field.bpm" = "BPM";
-"smartPlaylist.field.trackNumber" = "ट्रैक नंबर";
-"smartPlaylist.field.discNumber" = "डिस्क नंबर";
-"smartPlaylist.field.duration" = "अवधि (सेकंड)";
 "smartPlaylist.operator.contains" = "में शामिल है";
 "smartPlaylist.operator.doesNotContain" = "में शामिल नहीं है";
-"smartPlaylist.operator.is" = "है";
-"smartPlaylist.operator.isNot" = "नहीं है";
-"smartPlaylist.operator.startsWith" = "से शुरू होता है";
 "smartPlaylist.operator.endsWith" = "पर समाप्त होता है";
 "smartPlaylist.operator.equals" = "बराबर है";
-"smartPlaylist.operator.notEquals" = "बराबर नहीं है";
 "smartPlaylist.operator.greaterThan" = "से बड़ा है";
-"smartPlaylist.operator.lessThan" = "से छोटा है";
 "smartPlaylist.operator.inRange" = "सीमा में है";
-"smartPlaylist.selection.random" = "यादृच्छिक";
-"smartPlaylist.selection.mostPlayed" = "सबसे ज़्यादा चलाए गए";
-"smartPlaylist.selection.leastPlayed" = "सबसे कम चलाए गए";
-"smartPlaylist.selection.title" = "शीर्षक";
-"smartPlaylist.selection.artist" = "कलाकार";
+"smartPlaylist.operator.is" = "है";
+"smartPlaylist.operator.isNot" = "नहीं है";
+"smartPlaylist.operator.lessThan" = "से छोटा है";
+"smartPlaylist.operator.notEquals" = "बराबर नहीं है";
+"smartPlaylist.operator.startsWith" = "से शुरू होता है";
+"smartPlaylist.rangeTo" = "से";
+"smartPlaylist.save" = "सहेजें";
 "smartPlaylist.selection.album" = "एल्बम";
+"smartPlaylist.selection.artist" = "कलाकार";
+"smartPlaylist.selection.leastPlayed" = "सबसे कम चलाए गए";
+"smartPlaylist.selection.mostPlayed" = "सबसे ज़्यादा चलाए गए";
 "smartPlaylist.selection.newestYear" = "नया वर्ष";
 "smartPlaylist.selection.oldestYear" = "पुराना वर्ष";
-"menu.newSmartPlaylist" = "नई स्मार्ट प्लेलिस्ट…";
-"newPlaylist.type.regular" = "प्लेलिस्ट";
-"newPlaylist.type.smart" = "स्मार्ट प्लेलिस्ट";
+"smartPlaylist.selection.random" = "यादृच्छिक";
+"smartPlaylist.selection.title" = "शीर्षक";
+"smartPlaylist.songsSelectedBy" = "गाने, चयन आधार:";
+"smartPlaylist.title.edit" = "स्मार्ट प्लेलिस्ट संपादित करें";
+"smartPlaylist.title.new" = "नई स्मार्ट प्लेलिस्ट";
+"smartPlaylist.valuePlaceholder" = "मान";
 
-// MARK: - File choosers
-"panel.choose"                = "चुनें";
+// MARK: - songInfo
+"songInfo.album" = "एल्बम";
+"songInfo.albumArtist" = "एल्बम कलाकार";
+"songInfo.artist" = "कलाकार";
+"songInfo.artwork.choose" = "आर्टवर्क चुनें…";
+"songInfo.artwork.empty" = "यहाँ इमेज खींचें, या कोई फ़ाइल चुनें";
+"songInfo.artwork.remove" = "आर्टवर्क हटाएँ";
+"songInfo.bitRate" = "बिट रेट";
+"songInfo.bpm" = "बीपीएम";
+"songInfo.cancel" = "रद्द करें";
+"songInfo.channelCount" = "%d चैनल";
+"songInfo.channels" = "चैनल";
+"songInfo.comments" = "टिप्पणियाँ";
+"songInfo.compilation" = "संकलन का हिस्सा";
+"songInfo.composer" = "संगीतकार";
+"songInfo.dateModified" = "संशोधन तिथि";
+"songInfo.discNumber" = "डिस्क नंबर";
+"songInfo.genre" = "शैली";
+"songInfo.grouping" = "समूहन";
+"songInfo.kind" = "प्रकार";
+"songInfo.kind.aac" = "AAC ऑडियो फ़ाइल";
+"songInfo.kind.flac" = "FLAC ऑडियो फ़ाइल";
+"songInfo.kind.mp3" = "MPEG ऑडियो फ़ाइल";
+"songInfo.kind.other" = "ऑडियो फ़ाइल";
+"songInfo.kind.wav" = "WAV ऑडियो फ़ाइल";
+"songInfo.lastPlayed" = "आख़िरी बार चलाया गया";
+"songInfo.mono" = "मोनो";
+"songInfo.name" = "नाम";
+"songInfo.plays" = "प्ले संख्या";
+"songInfo.sampleRate" = "सैंपल रेट";
+"songInfo.save" = "ठीक है";
+"songInfo.saveFailed" = "बदलाव सहेजे नहीं जा सके";
+"songInfo.size" = "आकार";
+"songInfo.stereo" = "स्टीरियो";
+"songInfo.tab.artwork" = "आर्टवर्क";
+"songInfo.tab.info" = "जानकारी";
+"songInfo.tab.lyrics" = "गीत के बोल";
+"songInfo.tab.summary" = "सारांश";
+"songInfo.trackNumber" = "ट्रैक नंबर";
+"songInfo.unsupportedFormat" = "बदलाव ClassicTunes में ही रहते हैं। यह फ़ॉर्मैट टैग सहेज नहीं सकता।";
+"songInfo.where" = "स्थान";
+"songInfo.year" = "वर्ष";
 
-// MARK: - Library stats (bottom bar)
-"library.stats.one"           = "%d गाना, %.1f घंटे, %.2f GB";
-"library.stats.other"         = "%d गाने, %.1f घंटे, %.2f GB";
+// MARK: - storage
+"storage.free" = "खाली: %@";
+"storage.music" = "संगीत: %@";
+"storage.total" = "कुल: %@";
 
-// MARK: - iPod device page
-"device.tab.summary" = "सारांश";
-"device.tab.music" = "संगीत";
-"device.section.ipod" = "iPod";
-"device.section.options" = "विकल्प";
-"device.info.name" = "नाम:";
-"device.info.model" = "मॉडल:";
-"device.info.capacity" = "क्षमता:";
-"device.info.songs" = "गाने:";
-"device.info.software" = "सॉफ़्टवेयर संस्करण:";
-"device.info.serial" = "क्रम संख्या:";
-"device.options.syncMode" = "सिंक करते समय:";
-"device.mode.add" = "चुने हुए गाने जोड़ें";
-"device.mode.mirror" = "iPod को चुने हुए गानों के अनुसार बनाएँ";
-"device.mode.mirror.help" = "iPod पर जो गाने संगीत सूची में नहीं हैं, उन्हें हटा दिया जाएगा।";
-"device.mode.add.help" = "iPod पर पहले से मौजूद गाने रखे जाएँगे।";
-"device.toSync" = "सिंक करने के गाने";
-"device.onIPod" = "iPod पर";
-"device.clear" = "साफ़ करें";
-"device.col.name" = "नाम";
-"device.col.artist" = "कलाकार";
-"device.col.time" = "अवधि";
-"device.capacity" = "क्षमता";
-"device.audio" = "ऑडियो";
-"device.video" = "वीडियो";
-"device.info.videos" = "वीडियो:";
-"device.other" = "अन्य";
-"device.free" = "खाली";
-"sync.syncing" = "सिंक हो रहा है…";
+// MARK: - store
+"store.free" = "निःशुल्क";
+"store.media.all" = "सभी";
+"store.media.books" = "पुस्तकें";
+"store.media.label" = "मीडिया";
+"store.media.movies" = "फ़िल्में";
+"store.media.music" = "संगीत";
+"store.media.tvShows" = "टीवी शो";
+"store.noResults.subtitle" = "अलग कीवर्ड या मीडिया प्रकार आज़माएँ";
+"store.noResults.title" = "कोई परिणाम नहीं मिला";
+"store.preview" = "पूर्वावलोकन";
+"store.searching" = "Tunes Store खोजा जा रहा है…";
+"store.searchPlaceholder" = "गाने, एल्बम, कलाकार, फ़िल्में खोजें…";
+"store.stop" = "रोकें";
+"store.title" = "Tunes Store";
+"store.unknown" = "अज्ञात";
+"store.viewInStore" = "स्टोर में देखें";
+"store.welcome.subtitle" = "संगीत, एल्बम, फ़िल्में और टीवी शो खोजें";
+"store.welcome.title" = "Tunes Store में आपका स्वागत है";
+
+// MARK: - sync
+"sync.access.denied" = "iPod तक पहुँच अस्वीकृत की गई।";
+"sync.access.message" = "अपना iPod चुनें ताकि ClassicTunes उस पर संगीत सिंक कर सके।";
+"sync.access.messageSync" = "संगीत सिंक करने के लिए ClassicTunes को आपके iPod तक पहुँच चाहिए।";
+"sync.access.prompt" = "पहुँच दें";
+"sync.addSongs" = "गाने जोड़ें…";
+"sync.cancel" = "रद्द करें";
+"sync.chooseSongs" = "सिंक करने के लिए गाने चुनें";
+"sync.confirm.message" = "इससे iPod पर मौजूद सभी %d गाने बदल दिए जाएँगे। जारी रखें?";
 "sync.confirm.messageAdd" = "ये %d गाने iPod में जोड़े जाएँगे। उस पर से कुछ भी नहीं हटाया जाएगा। जारी रखें?";
 "sync.confirm.messageMirror" = "iPod पर ठीक यही %d गाने रहेंगे। बाकी सब कुछ हटा दिया जाएगा। जारी रखें?";
-"device.addAll" = "सभी जोड़ें";
-"device.autoActive" = "पूरी लाइब्रेरी (%d गाने) इस iPod पर रखी गई है।";
-"device.options.auto" = "पूरी संगीत लाइब्रेरी अपने आप सिंक करें";
-"device.options.auto.help" = "लाइब्रेरी के सभी गाने iPod पर रखता है और गाने जोड़े, बदले या हटाए जाने पर उसे अपडेट करता है। iPod के अन्य गाने हटा दिए जाते हैं।";
-"picker.selectAll" = "सभी चुनें";
-"device.options.bitrate" = "अधिक बिटरेट वाले गानों को इसमें बदलें:";
-"device.bitrate.off" = "न बदलें";
-"device.bitrate.help" = "इस दर से अधिक पर एन्कोड किए गए गानों को जगह बचाने के लिए iPod पर भेजते समय AAC में दोबारा एन्कोड किया जाता है। इस दर या उससे कम वाले गाने और आपकी Mac लाइब्रेरी नहीं बदलती। बदलने में अधिक समय लगता है।";
-"device.clear.title" = "इस iPod को साफ़ करें?";
-"device.clear.confirm" = "iPod साफ़ करें";
-"device.clear.message" = "iPod से सभी गाने और सारे कवर आर्ट हटा दिए जाएँगे। आपकी Mac लाइब्रेरी नहीं बदलेगी। अपने आप सिंक होना बंद कर दिया जाएगा।";
-"device.clear.button" = "iPod साफ़ करें…";
-"device.clear.help" = "iPod से सभी गाने हटाता है।";
+"sync.confirm.title" = "iPod सिंक करें?";
+"sync.done" = "सिंक पूरा हुआ";
+"sync.dragHere" = "इस iPod पर सिंक करने के लिए\nअपनी लाइब्रेरी से गाने जोड़ें।";
+"sync.ejecting" = "समाप्त किया जा रहा है…";
+"sync.failed" = "सिंक विफल रहा";
+"sync.progress" = "%d में से %d";
+"sync.sync" = "सिंक करें";
+"sync.syncing" = "सिंक हो रहा है…";
+"sync.syncNow" = "सिंक करें";
+"sync.writing" = "डेटाबेस लिखा जा रहा है…";
 
-/* Duplicate finder */
-"menu.showDuplicates" = "डुप्लिकेट दिखाएँ…";
-"duplicates.title" = "डुप्लिकेट गाने";
-"duplicates.found" = "डुप्लिकेट के %d समूह";
-"duplicates.finding" = "डुप्लिकेट खोजे जा रहे हैं…";
-"duplicates.none" = "कोई डुप्लिकेट नहीं मिला।";
-"duplicates.showInFinder" = "Finder में दिखाएँ";
-"duplicates.moveToTrash" = "ट्रैश में ले जाएँ";
-"duplicates.confirmTitle" = "“%@” को ट्रैश में ले जाएँ?";
-"duplicates.confirmMessage" = "फ़ाइल ट्रैश में चली जाएगी। अन्य प्रतियों पर कोई असर नहीं पड़ेगा।";
-"duplicates.failed" = "फ़ाइल को ट्रैश में नहीं ले जाया जा सका।";
-"duplicates.done" = "पूर्ण";
-"duplicates.cancel" = "रद्द करें";
+// MARK: - toolbar
+"toolbar.importMusic" = "संगीत आयात करें";
+"toolbar.search" = "खोजें";
 
-/* Video library */
-"Change…" = "बदलें…";
-"Choose" = "चुनें";
-"Choose Folder…" = "फ़ोल्डर चुनें…";
-"Choose the folder that contains your movies and TV shows." = "वह फ़ोल्डर चुनें जिसमें आपकी फ़िल्में और टीवी शो हैं।";
-"Date Added" = "जोड़ने की तारीख़";
-"Episode" = "एपिसोड";
-"Name" = "नाम";
-"No Movies" = "कोई फ़िल्म नहीं";
-"No TV Shows" = "कोई टीवी शो नहीं";
-"No Video Folder" = "कोई वीडियो फ़ोल्डर नहीं";
-"Play" = "बजाएँ";
-"device.tab.videos" = "वीडियो";
-"Add Videos…" = "वीडियो जोड़ें…";
-"Remove the selected videos?" = "चुने गए वीडियो हटाएँ?";
-"The videos are deleted from the iPod. Your copies on this Mac are not touched." = "वीडियो iPod से हटा दिए जाएँगे। इस Mac पर मौजूद प्रतियाँ अछूती रहेंगी।";
-"This iPod plays video up to %lld×%lld. Videos that don't fit are converted while they are copied, which can take a while." = "यह iPod %lld×%lld तक का वीडियो चलाता है। जो वीडियो फ़िट नहीं होते, उन्हें कॉपी करते समय बदला जाता है, जिसमें कुछ समय लग सकता है।";
-"No videos are on this iPod." = "इस iPod में कोई वीडियो नहीं है।";
-"Add Videos to iPod" = "iPod में वीडियो जोड़ें";
-"Your video library is empty. Choose a video folder first." = "वीडियो लाइब्रेरी खाली है। पहले एक वीडियो फ़ोल्डर चुनें।";
+// MARK: - video
 "video.sync.unsupported" = "यह iPod वीडियो नहीं चला सकता।";
-"Remove Download" = "डाउनलोड हटाएँ";
-"The download failed" = "डाउनलोड विफल रहा";
-"Mark as Played" = "चलाया हुआ चिह्नित करें";
-"Mark as Unplayed" = "न चलाया हुआ चिह्नित करें";
-"Enter an http or https address." = "एक http या https पता दर्ज करें।";
-"The feed couldn't be loaded." = "फ़ीड लोड नहीं हो सका।";
-"Refresh" = "ताज़ा करें";
-"Copy Feed URL" = "फ़ीड URL कॉपी करें";
-"Unsubscribe" = "सदस्यता रद्द करें";
-"No Episodes" = "कोई एपिसोड नहीं";
-"Select a podcast to see its episodes." = "किसी पॉडकास्ट का चयन करें ताकि आप उसके एपिसोड देख सकें।";
-"Title" = "शीर्षक";
-"Date" = "दिनांक";
-"No Podcasts" = "कोई पॉडकास्ट नहीं";
-"Search for a podcast, or paste its feed URL." = "पॉडकास्ट खोजें, या उसका फ़ीड URL पेस्ट करें।";
-"Add Podcast…" = "पॉडकास्ट जोड़ें…";
-"%lld podcasts" = "%lld पॉडकास्ट";
-"Add Podcast" = "पॉडकास्ट जोड़ें";
-"Search or Feed URL" = "खोज या फ़ीड URL";
-"Subscribed" = "सब्सक्राइब किया गया";
-"Subscribe" = "सब्सक्राइब करें";
-"Done" = "हो गया";
-"No podcasts were found." = "कोई पॉडकास्ट नहीं मिला।";
-"The stream was unable to play" = "स्ट्रीम चला नहीं सका";
-"Stream URL" = "स्ट्रीम URL";
-"Edit…" = "संपादित करें…";
-"Copy URL" = "URL कॉपी करें";
-"No Radio Stations" = "कोई रेडियो स्टेशन नहीं";
-"Add a stream URL, or import a text file with one URL per line." = "एक स्ट्रीम URL जोड़ें, या प्रति पंक्ति एक URL वाली टेक्स्ट फ़ाइल आयात करें।";
-"Add Station…" = "स्टेशन जोड़ें…";
-"Import from File…" = "फ़ाइल से आयात करें…";
-"%lld stations" = "%lld स्टेशन";
-"Imported %lld stations." = "%lld स्टेशन आयात किए गए।";
-"No new stations were found in that file." = "उस फ़ाइल में कोई नए स्टेशन नहीं मिले।";
-"That file can't be read." = "उस फ़ाइल को पढ़ा नहीं जा सकता।";
-"Add Station" = "स्टेशन जोड़ें";
-"Edit Station" = "स्टेशन संपादित करें";
-"Station Name" = "स्टेशन का नाम";
-"Enter an http or https address that isn't already saved." = "ऐसा http या https पता दर्ज करें जो पहले से सहेजा न गया हो।";
-"OK" = "ठीक है";
-"This book can't be opened." = "इस किताब को नहीं खोला जा सकता।";
-"Light" = "हल्का";
-"Sepia" = "सेपिया";
-"Dark" = "गहरा";
-"Previous Chapter" = "पिछला अध्याय";
-"Next Chapter" = "अगला अध्याय";
-"Table of Contents" = "विषय-सूची";
-"Smaller Text" = "छोटा पाठ";
-"Larger Text" = "बड़ा पाठ";
-"Reading Theme" = "पढ़ने की थीम";
-"No Book Folder" = "कोई पुस्तक फ़ोल्डर नहीं";
-"Choose the folder that contains your books." = "उस फ़ोल्डर का चयन करें जिसमें आपकी किताबें हैं।";
-"No Books" = "कोई किताबें नहीं";
-"ClassicTunes opens EPUB and PDF books." = "ClassicTunes EPUB और PDF किताबें खोलता है।";
-"Author" = "लेखक";
-"File Format" = "फ़ाइल प्रारूप";
-"Open" = "खोलें";
-"%lld books" = "%lld पुस्तकें";
-"Book Folder" = "पुस्तक फ़ोल्डर";
-"Rescan Books Now" = "अब किताबें फिर से स्कैन करें";
-"Get Info…" = "जानकारी प्राप्त करें…";
-"Type" = "प्रकार";
-"Movie" = "फिल्म";
-"TV Show" = "टीवी शो";
-"Save" = "सहेजें";
-"Revert" = "पहले जैसा करें";
-"Edits are not saved to the file due to file format." = "फ़ाइल प्रारूप के कारण संपादन फ़ाइल में सहेजे नहीं जा रहे हैं।";
-"ClassicTunes plays MP4, M4V, MOV, MKV, AVI, WebM and other common video formats." = "ClassicTunes MP4, M4V, MOV, MKV, AVI, WebM और अन्य सामान्य वीडियो प्रारूपों को चलाता है।";
-"Pause" = "रोकें";
-"Audio Track" = "ऑडियो ट्रैक";
-"Subtitles" = "उपशीर्षक";
-"Volume" = "वॉल्यूम";
-"Rescan" = "दोबारा स्कैन करें";
-"Rescan Videos Now" = "वीडियो अभी दोबारा स्कैन करें";
-"Season" = "सीज़न";
-"Show" = "शो";
-"Show in Finder" = "Finder में दिखाएँ";
-"Size" = "आकार";
-"Time" = "अवधि";
-"Video Folder" = "वीडियो फ़ोल्डर";
-"Year" = "वर्ष";
-"%lld episodes" = "%lld एपिसोड";
-"%lld movies" = "%lld फ़िल्में";
 
-/* Games */
-"Choose the folder that contains the click wheel games." = "क्लिक व्हील गेम वाला फ़ोल्डर चुनें।";
-"Remove the selected games?" = "चुने हुए गेम हटाएँ?";
-"Remove" = "हटाएँ";
-"Saved progress and high scores for these games are removed too." = "इन गेम की सहेजी गई प्रगति और हाई स्कोर भी हटा दिए जाएँगे।";
-"Download the game collection?" = "गेम कलेक्शन डाउनलोड करें?";
-"Download" = "डाउनलोड करें";
-"About 1.8 GB is downloaded from GitHub and unpacked on this Mac. It needs about 6 GB of free space while it runs." = "GitHub से लगभग 1.8 GB डाउनलोड होकर इस Mac पर खोला जाता है। इस दौरान लगभग 6 GB खाली जगह चाहिए।";
-"ClassicTunes needs access to the iPod to manage its games." = "iPod के गेम प्रबंधित करने के लिए ClassicTunes को उसकी पहुँच चाहिए।";
-"Grant Access…" = "पहुँच दें…";
-"On this iPod" = "इस iPod पर";
-"Remove…" = "हटाएँ…";
-"This iPod has no game authorization file, so games copied to it won't launch. ClassicTunes can't create one." = "इस iPod में गेम ऑथराइज़ेशन फ़ाइल नहीं है, इसलिए कॉपी किए गए गेम नहीं चलेंगे। ClassicTunes यह फ़ाइल नहीं बना सकता।";
-"This iPod has no game authorization file, so games copied to it won't launch until one is installed." = "इस iPod में कोई गेम प्राधिकरण फ़ाइल नहीं है, इसलिए इसमें कॉपी किए गए गेम तब तक लॉन्च नहीं होंगे जब तक कि एक स्थापित न हो जाए।";
-"Choose Authorization File…" = "प्राधिकरण फ़ाइल चुनें…";
-"Choose a game authorization file (IC-Info.sidb)." = "एक गेम प्राधिकरण फ़ाइल (IC-Info.sidb) चुनें।";
-"The selected game authorization file has an invalid size." = "चुनी गई गेम प्राधिकरण फ़ाइल का आकार अमान्य है।";
-"The selected game authorization file failed verification." = "चयनित गेम प्राधिकरण फ़ाइल सत्यापन में असफल रही।";
-"The source game authorization GUID is invalid." = "स्रोत गेम प्राधिकरण GUID अमान्य है।";
-"No games are installed." = "कोई गेम इंस्टॉल नहीं है।";
-"Available games" = "उपलब्ध गेम";
-"Search" = "खोजें";
-"Download Collection…" = "कलेक्शन डाउनलोड करें…";
-"From %@" = "%@ से";
-"Select None" = "सभी अचयनित करें";
-"Select All" = "सभी चुनें";
-"Add to iPod" = "iPod में जोड़ें";
-"No games to add from this folder." = "इस फ़ोल्डर में जोड़ने के लिए कोई गेम नहीं है।";
-"Download the game collection, or choose a folder that already contains it." = "गेम कलेक्शन डाउनलोड करें, या ऐसा फ़ोल्डर चुनें जिसमें वह पहले से हो।";
-"Downloading %lld%%" = "डाउनलोड हो रहा है %lld%%";
-"Cancel" = "रद्द करें";
-"Verifying…" = "जाँच हो रही है…";
-"Unpacking…" = "खोला जा रहा है…";
-"Downloaded collection" = "डाउनलोड किया गया कलेक्शन";
-"%@ is already on this iPod." = "%@ पहले से इस iPod पर है।";
-"The folder for %@ already exists on this iPod." = "%@ का फ़ोल्डर इस iPod पर पहले से मौजूद है।";
-"%@ has an invalid folder name." = "%@ का फ़ोल्डर नाम अमान्य है।";
-"The copy of %@ is incomplete." = "%@ की प्रति अधूरी है।";
-"These games need %@ but the iPod has %@ free." = "इन गेम के लिए %@ चाहिए, पर iPod पर %@ जगह बची है।";
-"The game collection needs about %@ of free space on this Mac." = "गेम कलेक्शन के लिए इस Mac पर लगभग %@ खाली जगह चाहिए।";
-"The downloaded game archive failed verification." = "डाउनलोड किया गया गेम आर्काइव सत्यापन में विफल रहा।";
-"The game archive didn't contain the expected folders." = "गेम आर्काइव में अपेक्षित फ़ोल्डर नहीं थे।";
-"Unpacking the game archive failed. %@" = "गेम आर्काइव खोलना विफल रहा। %@";
-"Untrusted game download address." = "गेम डाउनलोड का पता भरोसेमंद नहीं है।";
-"The download server returned an error." = "डाउनलोड सर्वर ने त्रुटि लौटाई।";
-"device.tab.games" = "गेम";
-"device.games" = "गेम";
-"device.tab.playlists" = "प्लेलिस्ट";
-"Songs" = "गाने";
-"No playlists are on this iPod." = "इस iPod पर कोई प्लेलिस्ट नहीं है।";
-"Mac Playlists" = "Mac की प्लेलिस्ट";
-"Checked playlists are copied to this iPod when you sync. A playlist you remove from the iPod is unchecked here, so the next sync does not bring it back." = "सिंक करने पर चुनी हुई प्लेलिस्ट इस iPod पर कॉपी की जाती हैं। iPod से हटाई गई प्लेलिस्ट यहाँ अचयनित हो जाती है, ताकि अगला सिंक उसे वापस न लाए।";
-"You have no playlists on this Mac." = "इस Mac पर आपकी कोई प्लेलिस्ट नहीं है।";
-"Remove the selected playlists?" = "चुनी हुई प्लेलिस्ट हटाएँ?";
-"The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "प्लेलिस्ट iPod से हटा दी जाती हैं। गाने iPod पर बने रहते हैं, और इस Mac की आपकी प्लेलिस्ट में कोई बदलाव नहीं होता।";
-"The episode was unable to play" = "एपिसोड चला नहीं सका";
+// MARK: - videos
+"videos.chooseFolder.hint" = "वह फ़ोल्डर चुनें जिसमें आपकी फ़िल्में और टीवी शो हैं।";
+"videos.episodeCount %lld" = "%lld एपिसोड";
+"videos.folder" = "वीडियो फ़ोल्डर";
+"videos.formatsNote" = "ClassicTunes MP4, M4V, MOV, MKV, AVI, WebM और अन्य सामान्य वीडियो प्रारूपों को चलाता है।";
+"videos.movieCount %lld" = "%lld फ़िल्में";
+"videos.noMovies" = "कोई फ़िल्म नहीं";
+"videos.noTvShows" = "कोई टीवी शो नहीं";
+"videos.noVideoFolder" = "कोई वीडियो फ़ोल्डर नहीं";
+"videos.rescanNow" = "वीडियो अभी दोबारा स्कैन करें";
 
-"device.tab.podcasts" = "पॉडकास्ट";
-"Add Episodes…" = "एपिसोड जोड़ें…";
-"No podcast episodes are on this iPod." = "इस iPod पर कोई पॉडकास्ट एपिसोड नहीं है।";
-"Remove the selected episodes?" = "चुने हुए एपिसोड हटाएँ?";
-"The episodes are deleted from the iPod. Your downloads on this Mac are not touched." = "एपिसोड iPod से हटा दिए जाएँगे। इस Mac पर आपके डाउनलोड सुरक्षित रहेंगे।";
-"Add Episodes to iPod" = "iPod में एपिसोड जोड़ें";
-"No downloaded episodes are waiting. Download episodes in Podcasts first." = "कोई डाउनलोड किया हुआ एपिसोड नहीं है। पहले पॉडकास्ट में एपिसोड डाउनलोड करें।";
+// MARK: - visualizer
+"visualizer.accessibility.label" = "ऑडियो विज़ुअलाइज़र";
+"visualizer.hint.bass" = "ड्रम और बास";
+"visualizer.hint.mid" = "वोकल और गिटार";
+"visualizer.hint.treble" = "झांझ और हाई-हैट";
+"visualizer.label.bass" = "बास";
+"visualizer.label.beat" = "बीट";
+"visualizer.label.highPitch" = "ऊँचे स्वर";
+"visualizer.label.lowPitch" = "नीचे स्वर";
+"visualizer.label.mid" = "मिड";
+"visualizer.label.now" = "अभी";
+"visualizer.label.treble" = "ट्रेबल";
+"visualizer.style.analyzerBars" = "एनालाइज़र बार";
+"visualizer.style.classic" = "क्लासिक";
+"visualizer.style.frequencyMeters" = "बास / मिड / ट्रेबल";
+"visualizer.style.jelly" = "जेली";
+"visualizer.style.kaleidoscope" = "कैलेडोस्कोप";
+"visualizer.style.oscilloscope" = "ऑसिलोस्कोप";
+"visualizer.style.particles" = "कण";
+"visualizer.style.rhythmPulse" = "लय स्पंदन";
+"visualizer.style.spectrogram" = "स्पेक्ट्रोग्राम";
+"visualizer.style.spectrum" = "स्पेक्ट्रम";
+"visualizer.style.tunnel" = "सुरंग";

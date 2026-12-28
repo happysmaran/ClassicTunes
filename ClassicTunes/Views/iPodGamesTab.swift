@@ -28,7 +28,7 @@ final class IPodGamesModel: ObservableObject {
         restoreSource()
         restoreAuthorizationSource()
         if sourceURL == nil, hasDownloadedCollection {
-            useSource(GameCollection.filesFolder, name: String(localized: "Downloaded collection"))
+            useSource(GameCollection.filesFolder, name: String(localized: "device.games.downloadedCollection"))
         }
     }
 
@@ -45,7 +45,7 @@ final class IPodGamesModel: ObservableObject {
                     }
                 }
                 hasDownloadedCollection = true
-                useSource(files, name: String(localized: "Downloaded collection"))
+                useSource(files, name: String(localized: "device.games.downloadedCollection"))
             } catch {
                 if !(error is CancellationError), (error as? URLError)?.code != .cancelled {
                     errorMessage = error.localizedDescription
@@ -62,7 +62,7 @@ final class IPodGamesModel: ObservableObject {
 
     func chooseSource() {
         let panel = NSOpenPanel()
-        panel.message = String(localized: "Choose the folder that contains the click wheel games.")
+        panel.message = String(localized: "device.games.chooseFolder.hint")
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
         panel.allowsMultipleSelection = false
@@ -75,7 +75,7 @@ final class IPodGamesModel: ObservableObject {
 
     func chooseAuthorizationSource(installingTo base: URL? = nil) {
         let panel = NSOpenPanel()
-        panel.message = String(localized: "Choose a game authorization file (IC-Info.sidb).")
+        panel.message = String(localized: "device.games.chooseAGameAuthorizationFile")
         panel.canChooseFiles = true
         panel.canChooseDirectories = false
         panel.allowsMultipleSelection = false
@@ -254,26 +254,26 @@ struct iPodGamesTab: View {
                 onSpaceChanged(space.0, space.1)
             }
         }
-        .confirmationDialog("Remove the selected games?", isPresented: $showRemoveConfirm) {
-            Button("Remove", role: .destructive) {
+        .confirmationDialog("device.games.removeTheSelectedGames", isPresented: $showRemoveConfirm) {
+            Button("common.remove", role: .destructive) {
                 guard let base else { return }
                 model.uninstall(model.installed.filter { selectedInstalled.contains($0.id) }, from: base)
                 selectedInstalled = []
             }
         } message: {
-            Text("Saved progress and high scores for these games are removed too.")
+            Text("device.games.savedProgressAndHighScores")
         }
-        .confirmationDialog("Download the game collection?", isPresented: $showDownloadConfirm) {
-            Button("Download") { model.downloadCollection() }
+        .confirmationDialog("device.games.downloadTheGameCollection", isPresented: $showDownloadConfirm) {
+            Button("common.download") { model.downloadCollection() }
         } message: {
-            Text("About 1.8 GB is downloaded from GitHub and unpacked on this Mac. It needs about 6 GB of free space while it runs.")
+            Text("device.games.about18GbIs")
         }
     }
 
     private var accessPrompt: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("ClassicTunes needs access to the iPod to manage its games.")
-            Button("Grant Access…") {
+            Text("device.games.classictunesNeedsAccessToThe")
+            Button("device.games.grantAccess") {
                 base = syncEngine.resolveAccess(for: device)
                 if let base { model.refreshInstalled(base: base) }
             }
@@ -285,18 +285,18 @@ struct iPodGamesTab: View {
     private var installedSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text("On this iPod").font(.headline)
+                Text("common.onThisIpod").font(.headline)
                 Spacer()
-                Button("Remove…") { showRemoveConfirm = true }
+                Button("common.removeEllipsis") { showRemoveConfirm = true }
                     .disabled(selectedInstalled.isEmpty || busy)
             }
             if !model.hasAuthorization {
                 HStack(spacing: 8) {
-                    Label("This iPod has no game authorization file, so games copied to it won't launch until one is installed.",
+                    Label("device.games.thisIpodHasNoGame",
                           systemImage: "exclamationmark.triangle.fill")
                         .font(.caption)
                         .foregroundColor(.orange)
-                    Button("Choose Authorization File…") {
+                    Button("device.games.chooseAuthorizationFile") {
                         model.chooseAuthorizationSource(installingTo: base)
                     }
                     .controlSize(.small)
@@ -306,7 +306,7 @@ struct iPodGamesTab: View {
                 ProgressView(value: Double(model.completed), total: Double(max(model.total, 1)))
             }
             if model.installed.isEmpty {
-                Text("No games are installed.").foregroundStyle(.secondary)
+                Text("device.games.noGamesAreInstalled").foregroundStyle(.secondary)
             } else {
                 grid(model.installed, selection: $selectedInstalled)
             }
@@ -318,32 +318,32 @@ struct iPodGamesTab: View {
     private var availableSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text("Available games").font(.headline)
+                Text("device.games.availableGames").font(.headline)
                 Spacer()
                 if model.sourceName != nil {
-                    TextField("Search", text: $search)
+                    TextField("common.search", text: $search)
                         .textFieldStyle(.roundedBorder)
                         .frame(width: 160)
                 }
                 if !model.hasDownloadedCollection {
-                    Button("Download Collection…") { showDownloadConfirm = true }
+                    Button("device.games.downloadCollection") { showDownloadConfirm = true }
                         .disabled(busy || model.collectionPhase != nil)
                 }
-                Button("Choose Folder…") { model.chooseSource() }
+                Button("common.chooseFolder") { model.chooseSource() }
                     .disabled(busy || model.collectionPhase != nil)
             }
             collectionStatus
             if let name = model.sourceName {
                 HStack {
-                    Text("From \(name)").font(.caption).foregroundStyle(.secondary)
+                    Text("device.games.fromSource \(name)").font(.caption).foregroundStyle(.secondary)
                     Spacer()
                     if !candidates.isEmpty {
-                        Button(selectedAvailable.count == candidates.count ? "Select None" : "Select All") {
+                        Button(selectedAvailable.count == candidates.count ? "common.selectNone" : "common.selectAll") {
                             selectedAvailable = selectedAvailable.count == candidates.count ? [] : Set(candidates.map(\.id))
                         }
                         .buttonStyle(.link)
                     }
-                    Button("Add to iPod") {
+                    Button("common.addToIpod") {
                         guard let base else { return }
                         model.install(candidates.filter { selectedAvailable.contains($0.id) }, to: base, bsdName: device.bsdName)
                         selectedAvailable = []
@@ -354,12 +354,12 @@ struct iPodGamesTab: View {
                     ProgressView(value: Double(model.completed), total: Double(max(model.total, 1)))
                 }
                 if candidates.isEmpty {
-                    Text("No games to add from this folder.").foregroundStyle(.secondary)
+                    Text("device.games.noGamesToAddFrom").foregroundStyle(.secondary)
                 } else {
                     grid(candidates, selection: $selectedAvailable)
                 }
             } else {
-                Text("Download the game collection, or choose a folder that already contains it.")
+                Text("device.games.downloadTheGameCollectionOr")
                     .foregroundStyle(.secondary)
             }
         }
@@ -372,14 +372,14 @@ struct iPodGamesTab: View {
                 switch phase {
                 case .downloading(let fraction):
                     ProgressView(value: fraction)
-                    Text("Downloading \(Int(fraction * 100))%").font(.caption)
-                    Button("Cancel") { model.cancelDownload() }
+                    Text("device.games.downloading \(Int(fraction * 100))").font(.caption)
+                    Button("common.cancel") { model.cancelDownload() }
                 case .verifying:
                     ProgressView().controlSize(.small)
-                    Text("Verifying…").font(.caption)
+                    Text("device.games.verifying").font(.caption)
                 case .extracting:
                     ProgressView().controlSize(.small)
-                    Text("Unpacking…").font(.caption)
+                    Text("device.games.unpacking").font(.caption)
                 }
             }
         }

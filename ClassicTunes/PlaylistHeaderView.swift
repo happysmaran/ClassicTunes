@@ -164,6 +164,8 @@ struct PlaylistHeaderView: View {
         }
         .frame(width: 80, height: 80)
         .onHover { isHoveringArtwork = $0 }
+        .accessibilityLabel(Text("artwork.changePhoto"))
+        .accessibilityAddTraits(.isButton)
         .onTapGesture { pickArtwork() }
         .contextMenu {
             Button("artwork.changePhoto") { pickArtwork() }

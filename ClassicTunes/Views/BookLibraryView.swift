@@ -25,17 +25,17 @@ struct BookLibraryView: View {
         VStack(spacing: 0) {
             if !library.hasFolder {
                 emptyState(
-                    title: String(localized: "No Book Folder", defaultValue: "No Book Folder"),
-                    detail: String(localized: "Choose the folder that contains your books.", defaultValue: "Choose the folder that contains your books."),
-                    buttonTitle: String(localized: "Choose Folder…", defaultValue: "Choose Folder…")
+                    title: String(localized: "books.noBookFolder", defaultValue: "No Book Folder"),
+                    detail: String(localized: "books.chooseFolder.hint", defaultValue: "Choose the folder that contains your books."),
+                    buttonTitle: String(localized: "common.chooseFolder", defaultValue: "Choose Folder…")
                 ) { library.chooseFolder() }
             } else if library.isScanning && library.items.isEmpty {
                 ProgressView().controlSize(.large).frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if visible.isEmpty {
                 emptyState(
-                    title: String(localized: "No Books", defaultValue: "No Books"),
-                    detail: String(localized: "ClassicTunes opens EPUB and PDF books.", defaultValue: "ClassicTunes opens EPUB and PDF books."),
-                    buttonTitle: String(localized: "Rescan", defaultValue: "Rescan")
+                    title: String(localized: "books.noBooks", defaultValue: "No Books"),
+                    detail: String(localized: "books.classictunesOpensEpubAndPdf", defaultValue: "ClassicTunes opens EPUB and PDF books."),
+                    buttonTitle: String(localized: "common.rescan", defaultValue: "Rescan")
                 ) { library.rescan() }
             } else if isGrid {
                 grid
@@ -56,13 +56,13 @@ struct BookLibraryView: View {
 
     private var list: some View {
         Table(visible, selection: $selection, sortOrder: $sortOrder) {
-            TableColumn(String(localized: "Name", defaultValue: "Name"), value: \.title)
-            TableColumn(String(localized: "Author", defaultValue: "Author"), value: \.author)
-            TableColumn(String(localized: "Year", defaultValue: "Year"), value: \.sortYear) { Text($0.year.map(String.init) ?? "") }
+            TableColumn(String(localized: "common.name", defaultValue: "Name"), value: \.title)
+            TableColumn(String(localized: "common.author", defaultValue: "Author"), value: \.author)
+            TableColumn(String(localized: "common.year", defaultValue: "Year"), value: \.sortYear) { Text($0.year.map(String.init) ?? "") }
                 .width(60)
-            TableColumn(String(localized: "File Format", defaultValue: "File Format")) { Text($0.format.label) }
+            TableColumn(String(localized: "common.fileFormat", defaultValue: "File Format")) { Text($0.format.label) }
                 .width(70)
-            TableColumn(String(localized: "Date Added", defaultValue: "Date Added"), value: \.dateAdded) {
+            TableColumn(String(localized: "common.dateAdded", defaultValue: "Date Added"), value: \.dateAdded) {
                 Text($0.dateAdded.formatted(date: .abbreviated, time: .omitted))
             }
             .width(110)
@@ -87,9 +87,9 @@ struct BookLibraryView: View {
     @ViewBuilder
     private func menu(for ids: Set<String>) -> some View {
         if let item = library.items.first(where: { ids.contains($0.id) }) {
-            Button(String(localized: "Open", defaultValue: "Open")) { onOpen(item) }
-            Button(String(localized: "Get Info…", defaultValue: "Get Info…")) { infoItem = item }
-            Button(String(localized: "Show in Finder", defaultValue: "Show in Finder")) {
+            Button(String(localized: "common.open", defaultValue: "Open")) { onOpen(item) }
+            Button(String(localized: "common.getInfo", defaultValue: "Get Info…")) { infoItem = item }
+            Button(String(localized: "common.showInFinder", defaultValue: "Show in Finder")) {
                 NSWorkspace.shared.activateFileViewerSelecting([item.url])
             }
         }
@@ -102,7 +102,7 @@ struct BookLibraryView: View {
     private var footer: some View {
         HStack {
             let count = visible.count
-            Text(String(localized: "\(count) books"))
+            Text(String(localized: "books.count \(count)"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Spacer()

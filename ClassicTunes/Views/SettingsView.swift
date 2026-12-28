@@ -102,34 +102,34 @@ struct SettingsView: View {
                     }
                     .controlSize(.small)
 
-                    LabeledContent(String(localized: "Video Folder", defaultValue: "Video Folder")) {
+                    LabeledContent(String(localized: "videos.folder", defaultValue: "Video Folder")) {
                         Text(folderPath(for: videoFolderBookmarkData))
                             .lineLimit(1)
                             .truncationMode(.middle)
                             .foregroundStyle(.secondary)
                     }
                     HStack {
-                        Button(String(localized: "Change…", defaultValue: "Change…")) {
+                        Button(String(localized: "common.change", defaultValue: "Change…")) {
                             NotificationCenter.default.post(name: .ChooseVideoFolderRequested, object: nil)
                         }
-                        Button(String(localized: "Rescan Videos Now", defaultValue: "Rescan Videos Now")) {
+                        Button(String(localized: "videos.rescanNow", defaultValue: "Rescan Videos Now")) {
                             NotificationCenter.default.post(name: .RescanVideosRequested, object: nil)
                         }
                         .disabled(videoFolderBookmarkData.isEmpty)
                     }
                     .controlSize(.small)
 
-                    LabeledContent(String(localized: "Book Folder", defaultValue: "Book Folder")) {
+                    LabeledContent(String(localized: "books.folder", defaultValue: "Book Folder")) {
                         Text(folderPath(for: bookFolderBookmarkData))
                             .lineLimit(1)
                             .truncationMode(.middle)
                             .foregroundStyle(.secondary)
                     }
                     HStack {
-                        Button(String(localized: "Change…", defaultValue: "Change…")) {
+                        Button(String(localized: "common.change", defaultValue: "Change…")) {
                             NotificationCenter.default.post(name: .ChooseBookFolderRequested, object: nil)
                         }
-                        Button(String(localized: "Rescan Books Now", defaultValue: "Rescan Books Now")) {
+                        Button(String(localized: "books.rescanNow", defaultValue: "Rescan Books Now")) {
                             NotificationCenter.default.post(name: .RescanBooksRequested, object: nil)
                         }
                         .disabled(bookFolderBookmarkData.isEmpty)
@@ -149,6 +149,8 @@ struct SettingsView: View {
                     HStack {
                         Text("1 s").font(.caption).foregroundStyle(.secondary)
                         Slider(value: $crossfadeDuration, in: 1...12)
+                            .accessibilityLabel(Text("settings.playback.crossfade"))
+                            .accessibilityValue(Text("a11y.seconds \(Int(crossfadeDuration.rounded()))"))
                         Text("12 s").font(.caption).foregroundStyle(.secondary)
                     }
                     .disabled(!isCrossfadeEnabled)

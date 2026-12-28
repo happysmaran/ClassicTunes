@@ -23,8 +23,8 @@ final class BookLibrary: ObservableObject {
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
         panel.allowsMultipleSelection = false
-        panel.prompt = String(localized: "Choose", defaultValue: "Choose")
-        panel.message = String(localized: "Choose the folder that contains your books.", defaultValue: "Choose the folder that contains your books.")
+        panel.prompt = String(localized: "common.choose", defaultValue: "Choose")
+        panel.message = String(localized: "books.chooseFolder.hint", defaultValue: "Choose the folder that contains your books.")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         access?.stopAccessingSecurityScopedResource()
         guard url.startAccessingSecurityScopedResource() else { return }

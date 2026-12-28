@@ -482,7 +482,8 @@ struct ContentView: View {
             .padding(.leading)
             .foregroundColor(showArtworkPane ? appearanceManager.themeColor : .primary)
             .buttonStyle(PlainButtonStyle())
-            .help("Show or hide album artwork")
+            .help("bottomBar.artworkToggle.help")
+            .accessibilityLabel(Text(LocalizedStringKey(showArtworkPane ? "a11y.hideArtwork" : "a11y.showArtwork")))
 
             Spacer()
             Button(action: toggleVisualizerMenuAction) {
@@ -1770,6 +1771,20 @@ struct UpNextView: View {
                     LazyVStack(spacing: 0) {
                         ForEach(Array(upcomingSongs.enumerated()), id: \.element.id) { index, song in
                             UpNextSongBlock(song: song, index: index, isDragging: draggingIndex == index)
+                                .accessibilityElement(children: .ignore)
+                                .accessibilityLabel("\(index + 1), \(song.title), \(song.artist)")
+                                .accessibilityAddTraits(.isButton)
+                                .accessibilityAction(named: String(localized: "a11y.moveUp", defaultValue: "Move up")) {
+                                    guard index > 0 else { return }
+                                    upcomingSongs.move(fromOffsets: IndexSet(integer: index), toOffset: index - 1)
+                                    onMove(IndexSet(integer: index), index - 1)
+                                }
+                                .accessibilityAction(named: String(localized: "a11y.moveDown", defaultValue: "Move down")) {
+                                    guard index < upcomingSongs.count - 1 else { return }
+                                    upcomingSongs.move(fromOffsets: IndexSet(integer: index), toOffset: index + 2)
+                                    onMove(IndexSet(integer: index), index + 2)
+                                }
+                                .accessibilityAction { onSongSelect(song) }
                                 .overlay(alignment: .top) { insertionMarker(show: insertionIndex == index) }
                                 .overlay(alignment: .bottom) {
                                     insertionMarker(show: index == upcomingSongs.count - 1 && insertionIndex == index + 1)

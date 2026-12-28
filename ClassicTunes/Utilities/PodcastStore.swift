@@ -14,9 +14,9 @@ final class PodcastStore: ObservableObject {
         var errorDescription: String? {
             switch self {
             case .invalidURL:
-                return String(localized: "Enter an http or https address.", defaultValue: "Enter an http or https address.")
+                return String(localized: "podcasts.enterAnHttpOrHttps", defaultValue: "Enter an http or https address.")
             case .unreadableFeed:
-                return String(localized: "The feed couldn't be loaded.", defaultValue: "The feed couldn't be loaded.")
+                return String(localized: "podcasts.theFeedCouldnTBe", defaultValue: "The feed couldn't be loaded.")
             }
         }
     }

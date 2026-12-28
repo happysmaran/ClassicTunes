@@ -20,9 +20,9 @@ struct iPodPlaylistsTab: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text(String(localized: "On this iPod", defaultValue: "On this iPod")).font(.headline)
+                Text(String(localized: "common.onThisIpod", defaultValue: "On this iPod")).font(.headline)
                 Spacer()
-                Button(String(localized: "Remove…", defaultValue: "Remove…")) { showRemoveConfirm = true }
+                Button(String(localized: "common.removeEllipsis", defaultValue: "Remove…")) { showRemoveConfirm = true }
                     .disabled(selection.isEmpty || busy)
             }
             if let errorMessage {
@@ -31,15 +31,15 @@ struct iPodPlaylistsTab: View {
                     .foregroundColor(.red)
             }
             if devicePlaylists.isEmpty {
-                Text(String(localized: "No playlists are on this iPod.", defaultValue: "No playlists are on this iPod."))
+                Text(String(localized: "device.playlists.noPlaylistsAreOnThis", defaultValue: "No playlists are on this iPod."))
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, minHeight: 80)
             } else {
                 Table(devicePlaylists, selection: $selection) {
-                    TableColumn(String(localized: "Name", defaultValue: "Name")) { playlist in
+                    TableColumn(String(localized: "common.name", defaultValue: "Name")) { playlist in
                         Text(playlist.name)
                     }
-                    TableColumn(String(localized: "Songs", defaultValue: "Songs")) { playlist in
+                    TableColumn(String(localized: "common.songs", defaultValue: "Songs")) { playlist in
                         Text("\(playlist.trackIDs.count)")
                     }
                     .width(70)
@@ -48,13 +48,13 @@ struct iPodPlaylistsTab: View {
             }
 
             Divider()
-            Text(String(localized: "Mac Playlists", defaultValue: "Mac Playlists")).font(.headline)
-            Text(String(localized: "Checked playlists are copied to this iPod when you sync. A playlist you remove from the iPod is unchecked here, so the next sync does not bring it back.",
-                        defaultValue: "Checked playlists are copied to this iPod when you sync. A playlist you remove from the iPod is unchecked here, so the next sync does not bring it back."))
+            Text(String(localized: "device.playlists.macPlaylists", defaultValue: "Mac Playlists")).font(.headline)
+            Text(String(localized: "device.playlists.checkedPlaylistsAreCopiedTo",
+                        defaultValue: "Selected playlists will be synced to the iPod."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
             if macPlaylists.isEmpty {
-                Text(String(localized: "You have no playlists on this Mac.", defaultValue: "You have no playlists on this Mac."))
+                Text(String(localized: "device.playlists.youHaveNoPlaylistsOn", defaultValue: "You have no playlists on this Mac."))
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, minHeight: 80)
             } else {
@@ -65,10 +65,10 @@ struct iPodPlaylistsTab: View {
                             .disabled(busy)
                     }
                     .width(50)
-                    TableColumn(String(localized: "Name", defaultValue: "Name")) { playlist in
+                    TableColumn(String(localized: "common.name", defaultValue: "Name")) { playlist in
                         Text(playlist.name)
                     }
-                    TableColumn(String(localized: "Songs", defaultValue: "Songs")) { playlist in
+                    TableColumn(String(localized: "common.songs", defaultValue: "Songs")) { playlist in
                         Text("\(playlist.songs.count)")
                     }
                     .width(70)
@@ -79,12 +79,12 @@ struct iPodPlaylistsTab: View {
         .padding(18)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .confirmationDialog(
-            String(localized: "Remove the selected playlists?", defaultValue: "Remove the selected playlists?"),
+            String(localized: "device.playlists.removeTheSelectedPlaylists", defaultValue: "Remove the selected playlists?"),
             isPresented: $showRemoveConfirm
         ) {
-            Button(String(localized: "Remove", defaultValue: "Remove"), role: .destructive) { remove(selection) }
+            Button(String(localized: "common.remove", defaultValue: "Remove"), role: .destructive) { remove(selection) }
         } message: {
-            Text(String(localized: "The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched.",
+            Text(String(localized: "device.playlists.thePlaylistsAreDeletedFrom",
                         defaultValue: "The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched."))
         }
     }

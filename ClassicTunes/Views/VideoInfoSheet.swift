@@ -34,33 +34,33 @@ struct VideoInfoSheet: View {
                 .lineLimit(1)
                 .truncationMode(.middle)
             Form {
-                TextField(String(localized: "Name", defaultValue: "Name"), text: $title)
-                Picker(String(localized: "Type", defaultValue: "Type"), selection: $kind) {
-                    Text(String(localized: "Movie", defaultValue: "Movie")).tag(VideoKind.movie)
-                    Text(String(localized: "TV Show", defaultValue: "TV Show")).tag(VideoKind.tvShow)
+                TextField(String(localized: "common.name", defaultValue: "Name"), text: $title)
+                Picker(String(localized: "common.type", defaultValue: "Type"), selection: $kind) {
+                    Text(String(localized: "common.movie", defaultValue: "Movie")).tag(VideoKind.movie)
+                    Text(String(localized: "common.tvShow", defaultValue: "TV Show")).tag(VideoKind.tvShow)
                 }
                 if kind == .tvShow {
-                    TextField(String(localized: "Show", defaultValue: "Show"), text: $showName)
-                    TextField(String(localized: "Season", defaultValue: "Season"), value: $season, format: .number.grouping(.never))
-                    TextField(String(localized: "Episode", defaultValue: "Episode"), value: $episode, format: .number.grouping(.never))
+                    TextField(String(localized: "common.show", defaultValue: "Show"), text: $showName)
+                    TextField(String(localized: "common.season", defaultValue: "Season"), value: $season, format: .number.grouping(.never))
+                    TextField(String(localized: "common.episode", defaultValue: "Episode"), value: $episode, format: .number.grouping(.never))
                 } else {
-                    TextField(String(localized: "Year", defaultValue: "Year"), value: $year, format: .number.grouping(.never))
+                    TextField(String(localized: "common.year", defaultValue: "Year"), value: $year, format: .number.grouping(.never))
                 }
             }
             // Edits live beside the library: tagging a video in place is not possible for most
             // containers, and rewriting a large file just to change a title is not worth the risk.
-            Text(String(localized: "Edits are not saved to the file due to file format.", defaultValue: "Edits are not saved to the file due to file format."))
+            Text(String(localized: "books.editsNotSaved", defaultValue: "Edits are not saved to the file due to file format."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
             HStack {
-                Button(String(localized: "Revert", defaultValue: "Revert")) {
+                Button(String(localized: "common.revert", defaultValue: "Revert")) {
                     onRevert()
                     dismiss()
                 }
                 Spacer()
-                Button(String(localized: "Cancel", defaultValue: "Cancel")) { dismiss() }
+                Button(String(localized: "common.cancel", defaultValue: "Cancel")) { dismiss() }
                     .keyboardShortcut(.cancelAction)
-                Button(String(localized: "Save", defaultValue: "Save")) {
+                Button(String(localized: "common.save", defaultValue: "Save")) {
                     onSave(edit)
                     dismiss()
                 }

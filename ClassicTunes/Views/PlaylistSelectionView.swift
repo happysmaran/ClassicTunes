@@ -42,6 +42,7 @@ struct PlaylistSelectionView: View {
                     }
                     .padding(.vertical, 4)
                     .contentShape(Rectangle())
+                    .accessibilityAddTraits(.isButton)
                     .onTapGesture {
                         onAddToPlaylist(playlist)
                         presentationMode.wrappedValue.dismiss()

@@ -24,8 +24,8 @@ final class VideoLibrary: ObservableObject {
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
         panel.allowsMultipleSelection = false
-        panel.prompt = String(localized: "Choose", defaultValue: "Choose")
-        panel.message = String(localized: "Choose the folder that contains your movies and TV shows.", defaultValue: "Choose the folder that contains your movies and TV shows.")
+        panel.prompt = String(localized: "common.choose", defaultValue: "Choose")
+        panel.message = String(localized: "videos.chooseFolder.hint", defaultValue: "Choose the folder that contains your movies and TV shows.")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         access?.stopAccessingSecurityScopedResource()
         guard url.startAccessingSecurityScopedResource() else { return }

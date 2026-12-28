@@ -21,14 +21,14 @@ struct iPodVideosTab: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text(String(localized: "On this iPod", defaultValue: "On this iPod")).font(.headline)
+                Text(String(localized: "common.onThisIpod", defaultValue: "On this iPod")).font(.headline)
                 Spacer()
-                Button(String(localized: "Remove…", defaultValue: "Remove…")) { showRemoveConfirm = true }
+                Button(String(localized: "common.removeEllipsis", defaultValue: "Remove…")) { showRemoveConfirm = true }
                     .disabled(selection.isEmpty || busy)
-                Button(String(localized: "Add Videos…", defaultValue: "Add Videos…")) { showPicker = true }
+                Button(String(localized: "device.videos.addVideos", defaultValue: "Add Videos…")) { showPicker = true }
                     .disabled(busy)
             }
-            Text(String(localized: "This iPod plays video up to \(limits.maxWidth)×\(limits.maxHeight). Videos that don't fit are converted while they are copied, which can take a while."))
+            Text(String(localized: "device.videos.limitsNote \(limits.maxWidth) \(limits.maxHeight)"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
             if let errorMessage {
@@ -37,21 +37,21 @@ struct iPodVideosTab: View {
                     .foregroundColor(.red)
             }
             if videos.isEmpty {
-                Text(String(localized: "No videos are on this iPod.", defaultValue: "No videos are on this iPod."))
+                Text(String(localized: "device.videos.noVideosAreOnThis", defaultValue: "No videos are on this iPod."))
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
             } else {
                 Table(videos, selection: $selection) {
-                    TableColumn(String(localized: "Title", defaultValue: "Title"), value: \.title)
-                    TableColumn(String(localized: "Type", defaultValue: "Type")) { video in
+                    TableColumn(String(localized: "common.title", defaultValue: "Title"), value: \.title)
+                    TableColumn(String(localized: "common.type", defaultValue: "Type")) { video in
                         Text(Self.kindLabel(video.mediaType))
                     }
                     .width(90)
-                    TableColumn(String(localized: "Time", defaultValue: "Time")) { video in
+                    TableColumn(String(localized: "common.time", defaultValue: "Time")) { video in
                         Text(Self.durationLabel(video.durationMS))
                     }
                     .width(70)
-                    TableColumn(String(localized: "Size", defaultValue: "Size")) { video in
+                    TableColumn(String(localized: "common.size", defaultValue: "Size")) { video in
                         Text(ByteCountFormatter.string(fromByteCount: Int64(video.sizeBytes), countStyle: .file))
                     }
                     .width(80)
@@ -71,12 +71,12 @@ struct iPodVideosTab: View {
             }
         }
         .confirmationDialog(
-            String(localized: "Remove the selected videos?", defaultValue: "Remove the selected videos?"),
+            String(localized: "device.videos.removeTheSelectedVideos", defaultValue: "Remove the selected videos?"),
             isPresented: $showRemoveConfirm
         ) {
-            Button(String(localized: "Remove", defaultValue: "Remove"), role: .destructive) { remove(selection) }
+            Button(String(localized: "common.remove", defaultValue: "Remove"), role: .destructive) { remove(selection) }
         } message: {
-            Text(String(localized: "The videos are deleted from the iPod. Your copies on this Mac are not touched.", defaultValue: "The videos are deleted from the iPod. Your copies on this Mac are not touched."))
+            Text(String(localized: "device.videos.theVideosAreDeletedFrom", defaultValue: "The videos are deleted from the iPod. Your copies on this Mac are not touched."))
         }
     }
 
@@ -95,8 +95,8 @@ struct iPodVideosTab: View {
 
     static func kindLabel(_ mediaType: UInt32) -> String {
         mediaType & 0x40 != 0
-            ? String(localized: "TV Show", defaultValue: "TV Show")
-            : String(localized: "Movie", defaultValue: "Movie")
+            ? String(localized: "common.tvShow", defaultValue: "TV Show")
+            : String(localized: "common.movie", defaultValue: "Movie")
     }
 
     static func durationLabel(_ milliseconds: UInt32) -> String {
@@ -120,22 +120,22 @@ private struct VideoPickerSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(String(localized: "Add Videos to iPod", defaultValue: "Add Videos to iPod")).font(.headline)
+            Text(String(localized: "device.videos.addVideosToIpod", defaultValue: "Add Videos to iPod")).font(.headline)
             if library.items.isEmpty {
-                Text(String(localized: "Your video library is empty. Choose a video folder first.", defaultValue: "Your video library is empty. Choose a video folder first."))
+                Text(String(localized: "device.videos.yourVideoLibraryIsEmpty", defaultValue: "Your video library is empty. Choose a video folder first."))
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 Table(library.items, selection: $selection) {
-                    TableColumn(String(localized: "Title", defaultValue: "Title"), value: \.title)
-                    TableColumn(String(localized: "Type", defaultValue: "Type")) { item in
+                    TableColumn(String(localized: "common.title", defaultValue: "Title"), value: \.title)
+                    TableColumn(String(localized: "common.type", defaultValue: "Type")) { item in
                         Text(item.kind == .tvShow
-                             ? String(localized: "TV Show", defaultValue: "TV Show")
-                             : String(localized: "Movie", defaultValue: "Movie"))
+                             ? String(localized: "common.tvShow", defaultValue: "TV Show")
+                             : String(localized: "common.movie", defaultValue: "Movie"))
                     }
                     .width(90)
                     TableColumn("") { item in Text(item.subtitle).foregroundStyle(.secondary) }
-                    TableColumn(String(localized: "Time", defaultValue: "Time")) { item in
+                    TableColumn(String(localized: "common.time", defaultValue: "Time")) { item in
                         Text(iPodVideosTab.durationLabel(UInt32(clamping: Int(item.duration * 1000))))
                     }
                     .width(70)
@@ -143,9 +143,9 @@ private struct VideoPickerSheet: View {
             }
             HStack {
                 Spacer()
-                Button(String(localized: "Cancel", defaultValue: "Cancel")) { dismiss() }
+                Button(String(localized: "common.cancel", defaultValue: "Cancel")) { dismiss() }
                     .keyboardShortcut(.cancelAction)
-                Button(String(localized: "Add to iPod", defaultValue: "Add to iPod")) {
+                Button(String(localized: "common.addToIpod", defaultValue: "Add to iPod")) {
                     onChoose(library.items.filter { selection.contains($0.id) })
                     dismiss()
                 }

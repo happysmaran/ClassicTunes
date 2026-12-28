@@ -1,649 +1,697 @@
 // ClassicTunes – Localizable.strings  (Telugu – తెలుగు)
 
-// MARK: - Sidebar sections
-"sidebar.library"             = "లైబ్రరీ";
-"sidebar.store"               = "స్టోర్";
-"sidebar.playlists"           = "ప్లేలిస్ట్‌లు";
-"sidebar.devices"             = "పరికరాలు";
+// MARK: - a11y
+"a11y.albumPosition" = "ఆల్బమ్ స్థానం";
+"a11y.back10" = "10 సెకన్లు వెనక్కి";
+"a11y.close" = "మూసివేయండి";
+"a11y.collapsed" = "కుదించబడింది";
+"a11y.downloaded" = "డౌన్‌లోడ్ అయింది";
+"a11y.downloading" = "డౌన్‌లోడ్ అవుతోంది";
+"a11y.expanded" = "విస్తరించబడింది";
+"a11y.forward10" = "10 సెకన్లు ముందుకు";
+"a11y.hideArtwork" = "ఆల్బమ్ ఆర్ట్‌వర్క్‌ను దాచండి";
+"a11y.moveDown" = "క్రిందికి జరపండి";
+"a11y.moveUp" = "పైకి జరపండి";
+"a11y.next" = "తదుపరి";
+"a11y.nowPlaying" = "ఇప్పుడు ప్లే అవుతోంది";
+"a11y.pause" = "ఆపండి";
+"a11y.percent %lld" = "%lld శాతం";
+"a11y.play" = "ప్లే చేయండి";
+"a11y.position" = "ప్లేబ్యాక్ స్థానం";
+"a11y.positionOf %lld %lld" = "%2$lld లో %1$lld";
+"a11y.previous" = "మునుపటి";
+"a11y.removeFromIPod" = "iPod నుండి తొలగించండి";
+"a11y.removeFromList" = "జాబితా నుండి తొలగించండి";
+"a11y.removeRule" = "నియమాన్ని తొలగించండి";
+"a11y.repeat" = "పునరావృతం";
+"a11y.repeat.all" = "అన్నీ";
+"a11y.repeat.off" = "ఆఫ్";
+"a11y.repeat.one" = "ఒకటి";
+"a11y.seconds %lld" = "%lld సెకన్లు";
+"a11y.showArtwork" = "ఆల్బమ్ ఆర్ట్‌వర్క్‌ను చూపండి";
+"a11y.shuffle" = "షఫుల్";
+"a11y.stop" = "ఆపు";
+"a11y.unplayed" = "ప్లే చేయనిది";
+"a11y.view.coverflow" = "కవర్ ఫ్లో";
+"a11y.view.grid" = "ఆల్బమ్ గ్రిడ్";
+"a11y.view.list" = "జాబితా వీక్షణ";
 
-// MARK: - Sidebar items
-"sidebar.music"               = "సంగీతం";
-"sidebar.movies"              = "సినిమాలు";
-"sidebar.tvShows"             = "టీవీ షోలు";
-"sidebar.podcasts"            = "పాడ్‌కాస్ట్‌లు";
-"sidebar.books"               = "పుస్తకాలు";
-"sidebar.radio"               = "రేడియో";
-"sidebar.iTunesStore"         = "Tunes Store";
-"sidebar.newPlaylist"         = "కొత్త ప్లేలిస్ట్";
+// MARK: - albumDetail
+"albumDetail.songs" = "%lld పాటలు";
 
-// MARK: - Unavailable alert
-"alert.comingSoon.title"      = "అందుబాటులో లేదు";
-"alert.comingSoon.message"    = "%@ అందుబాటులో లేదు.";
-"alert.ok"                    = "సరే";
+// MARK: - alert
+"alert.comingSoon.message" = "%@ అందుబాటులో లేదు.";
+"alert.comingSoon.title" = "అందుబాటులో లేదు";
+"alert.ok" = "సరే";
 
-// MARK: - Top toolbar
-"toolbar.importMusic"         = "సంగీతాన్ని దిగుమతి చేయండి";
-"toolbar.search"              = "వెతకండి";
+// MARK: - app
+"app.theDownloadedGameArchiveFailed" = "డౌన్‌లోడ్ చేసిన గేమ్ ఆర్కైవ్ ధృవీకరణలో విఫలమైంది.";
+"app.theDownloadServerReturnedAn" = "డౌన్‌లోడ్ సర్వర్ లోపాన్ని చూపింది.";
+"app.theGameArchiveDidnT" = "గేమ్ ఆర్కైవ్‌లో ఆశించిన ఫోల్డర్‌లు లేవు.";
+"app.theSelectedGameAuthorizationFile" = "ఎంచుకున్న గేమ్ అధికార ఫైల్ పరిమాణం చెల్లనిదిగా ఉంది.";
+"app.theSelectedGameAuthorizationFile2" = "ఎంచుకున్న గేమ్ అధికార ఫైల్ ధ్రువీకరణలో విఫలమైంది.";
+"app.theSourceGameAuthorizationGuid" = "మూల గేమ్ అధికార GUID చెల్లదు.";
+"app.untrustedGameDownloadAddress" = "నమ్మదగని గేమ్ డౌన్‌లోడ్ చిరునామా.";
 
-// MARK: - Bottom bar
-"bottomBar.lyrics"            = "సాహిత్యం";
-"bottomBar.upNext"            = "తర్వాత రాబోయేవి";
-"bottomBar.importM3U"         = "M3U దిగుమతి";
-"bottomBar.exportM3U"         = "M3U ఎగుమతి";
+// MARK: - artwork
+"artwork.changePhoto" = "ఫోటో మార్చు…";
+"artwork.help" = "కస్టమ్ ప్లేలిస్ట్ ఫోటో సెట్ చేయడానికి క్లిక్ చేయండి";
+"artwork.removeCustomPhoto" = "కస్టమ్ ఫోటో తొలగించు";
 
-// MARK: - Song list column headers
-"column.title"                = "శీర్షిక";
-"column.artist"               = "కళాకారుడు";
-"column.album"                = "ఆల్బమ్";
-"column.genre"                = "శైలి";
-"column.time"                 = "వ్యవధి";
-"column.track"                = "ట్రాక్";
-"column.disc"                 = "డిస్క్";
-"column.year"                 = "సంవత్సరం";
-"column.composer"             = "స్వరకర్త";
-"column.plays"                = "ప్లేల సంఖ్య";
-"column.comment"              = "వ్యాఖ్య";
+// MARK: - books
+"books.chooseFolder.hint" = "మీ పుస్తకాలు ఉన్న ఫోల్డర్‌ను ఎంచుకోండి.";
+"books.classictunesOpensEpubAndPdf" = "ClassicTunes EPUB మరియు PDF పుస్తకాలను తెరుస్తుంది.";
+"books.count %lld" = "%lld పుస్తకాలు";
+"books.editsNotSaved" = "ఫైల్ ఫార్మాట్ కారణంగా మార్పులు ఫైల్‌కు సేవ్ చేయబడలేదు.";
+"books.folder" = "పుస్తక ఫోల్డర్";
+"books.largerText" = "పెద్ద అక్షరాలు";
+"books.nextChapter" = "తదుపరి అధ్యాయం";
+"books.noBookFolder" = "పుస్తక ఫోల్డర్ లేదు";
+"books.noBooks" = "పుస్తకాలు లేవు";
+"books.previousChapter" = "మునుపటి అధ్యాయం";
+"books.readingTheme" = "చదవడానికి థీమ్";
+"books.rescanNow" = "పుస్తకాలను ఇప్పుడు తిరిగి స్కాన్ చేయండి";
+"books.smallerText" = "చిన్న అక్షరాలు";
+"books.tableOfContents" = "విషయసూచిక";
+"books.thisBookCanTBe" = "ఈ పుస్తకాన్ని తెరవలేము.";
 
-// MARK: - Song row context menu
-"contextMenu.playNext"        = "తర్వాత ప్లే చేయి";
-"contextMenu.addToPlaylist"   = "ప్లేలిస్ట్‌కు జోడించు";
-"contextMenu.findMusicVideo"  = "మ్యూజిక్ వీడియోను కనుగొనండి";
-"contextMenu.resetColumns"    = "నిలువు వరుసలను రీసెట్ చేయండి";
-"contextMenu.songInfo"        = "పాట సమాచారం…";
+// MARK: - bottomBar
+"bottomBar.artworkToggle.help" = "ఆల్బమ్ ఆర్ట్‌వర్క్‌ను చూపండి లేదా దాచండి";
+"bottomBar.exportM3U" = "M3U ఎగుమతి";
+"bottomBar.importM3U" = "M3U దిగుమతి";
+"bottomBar.lyrics" = "సాహిత్యం";
+"bottomBar.upNext" = "తర్వాత రాబోయేవి";
+"bottomBar.visualizer" = "విజువలైజర్";
 
-// MARK: - Song Info sheet
-"songInfo.tab.summary"        = "సారాంశం";
-"songInfo.tab.info"           = "సమాచారం";
-"songInfo.tab.lyrics"         = "సాహిత్యం";
-"songInfo.tab.artwork"        = "ఆర్ట్‌వర్క్";
-"songInfo.name"               = "పేరు";
-"songInfo.artist"             = "కళాకారుడు";
-"songInfo.album"              = "ఆల్బమ్";
-"songInfo.year"               = "సంవత్సరం";
-"songInfo.trackNumber"        = "ట్రాక్ నంబర్";
-"songInfo.discNumber"         = "డిస్క్ నంబర్";
-"songInfo.composer"           = "స్వరకర్త";
-"songInfo.comments"           = "వ్యాఖ్యలు";
-"songInfo.genre"              = "శైలి";
-"songInfo.albumArtist"        = "ఆల్బమ్ కళాకారుడు";
-"songInfo.grouping"           = "గ్రూపింగ్";
-"songInfo.bpm"                = "బీపీఎం";
-"songInfo.compilation"        = "సంకలనంలో భాగం";
-"songInfo.kind"               = "రకం";
-"songInfo.size"               = "పరిమాణం";
-"songInfo.bitRate"            = "బిట్ రేట్";
-"songInfo.sampleRate"         = "శాంపిల్ రేట్";
-"songInfo.channels"           = "ఛానెల్‌లు";
-"songInfo.dateModified"       = "సవరించిన తేదీ";
-"songInfo.plays"              = "ప్లేల సంఖ్య";
-"songInfo.lastPlayed"         = "చివరిసారి ప్లే చేసినది";
-"songInfo.where"              = "స్థానం";
-"songInfo.cancel"             = "రద్దు చేయి";
-"songInfo.save"               = "సరే";
-"songInfo.saveFailed"         = "మార్పులను సేవ్ చేయడం సాధ్యం కాలేదు";
-"songInfo.unsupportedFormat"  = "ఈ ఫైల్ ఫార్మాట్ కోసం ట్యాగ్ మార్పులు ClassicTunesలో సేవ్ చేయబడతాయి, కానీ ఫైల్‌లోకి తిరిగి వ్రాయబడవు.";
-"songInfo.artwork.choose"     = "ఆర్ట్‌వర్క్ ఎంచుకోండి…";
-"songInfo.artwork.remove"     = "ఆర్ట్‌వర్క్ తీసివేయి";
-"songInfo.artwork.empty"      = "ఇక్కడ చిత్రాన్ని లాగండి, లేదా ఫైల్‌ను ఎంచుకోండి";
-"songInfo.mono"               = "మోనో";
-"songInfo.stereo"             = "స్టీరియో";
-"songInfo.channelCount"       = "%d ఛానెల్‌లు";
-"songInfo.kind.aac"           = "AAC ఆడియో ఫైల్";
-"songInfo.kind.mp3"           = "MPEG ఆడియో ఫైల్";
-"songInfo.kind.wav"           = "WAV ఆడియో ఫైల్";
-"songInfo.kind.flac"          = "FLAC ఆడియో ఫైల్";
-"songInfo.kind.other"         = "ఆడియో ఫైల్";
+// MARK: - column
+"column.album" = "ఆల్బమ్";
+"column.artist" = "కళాకారుడు";
+"column.comment" = "వ్యాఖ్య";
+"column.composer" = "స్వరకర్త";
+"column.disc" = "డిస్క్";
+"column.genre" = "శైలి";
+"column.plays" = "ప్లేల సంఖ్య";
+"column.time" = "వ్యవధి";
+"column.title" = "శీర్షిక";
+"column.track" = "ట్రాక్";
+"column.year" = "సంవత్సరం";
 
-// MARK: - Playlist header
-"playlistHeader.play"         = "ప్లే చేయి";
-"playlistHeader.shuffle"      = "షఫుల్";
-"playlistHeader.songCount"    = "%lld పాట";
-"playlistHeader.songCountPlural" = "%lld పాటలు";
+// MARK: - common
+"common.addToIpod" = "iPodకి జోడించండి";
+"common.audioTrack" = "శ్రవణ ట్రాక్";
+"common.author" = "రచయిత";
+"common.cancel" = "రద్దు చేయి";
+"common.change" = "మార్చండి…";
+"common.choose" = "ఎంచుకోండి";
+"common.chooseFolder" = "ఫోల్డర్‌ను ఎంచుకోండి…";
+"common.copyUrl" = "URL కాపీ చేయండి";
+"common.dark" = "డార్క్";
+"common.date" = "తేదీ";
+"common.dateAdded" = "జోడించిన తేదీ";
+"common.done" = "పూర్తయింది";
+"common.download" = "డౌన్‌లోడ్";
+"common.edit" = "సవరించు…";
+"common.episode" = "ఎపిసోడ్";
+"common.fileFormat" = "ఫైల్ ఫార్మాట్";
+"common.getInfo" = "వివరాలు పొందండి…";
+"common.light" = "లైట్";
+"common.movie" = "సినిమా";
+"common.name" = "పేరు";
+"common.ok" = "సరే";
+"common.onThisIpod" = "ఈ iPodలో";
+"common.open" = "తెరవండి";
+"common.pause" = "పాజ్";
+"common.play" = "ప్లే చేయండి";
+"common.refresh" = "రిఫ్రెష్ చేయండి";
+"common.remove" = "తీసివేయి";
+"common.removeEllipsis" = "తీసివేయి…";
+"common.rescan" = "మళ్లీ స్కాన్ చేయండి";
+"common.revert" = "తిరిగి మార్చండి";
+"common.save" = "సేవ్ చేయండి";
+"common.search" = "వెతకండి";
+"common.season" = "సీజన్";
+"common.selectAll" = "అన్నీ ఎంచుకోండి";
+"common.selectNone" = "ఎంపిక తీసివేయి";
+"common.sepia" = "సెపియా";
+"common.show" = "షో";
+"common.showInFinder" = "Finderలో చూపండి";
+"common.size" = "పరిమాణం";
+"common.songs" = "పాటలు";
+"common.streamUrl" = "స్ట్రీమ్ URL";
+"common.subscribe" = "చందా తీసుకోండి";
+"common.subscribed" = "చందా తీసుకున్నారు";
+"common.subtitles" = "ఉపశీర్షికలు";
+"common.time" = "సమయం";
+"common.title" = "శీర్షిక";
+"common.tvShow" = "టీవీ షో";
+"common.type" = "రకం";
+"common.unsubscribe" = "చందాను రద్దు చేయండి";
+"common.volume" = "వాల్యూమ్";
+"common.year" = "సంవత్సరం";
+
+// MARK: - contextMenu
+"contextMenu.addToPlaylist" = "ప్లేలిస్ట్‌కు జోడించు";
+"contextMenu.findMusicVideo" = "మ్యూజిక్ వీడియోను కనుగొనండి";
+"contextMenu.playNext" = "తర్వాత ప్లే చేయి";
+"contextMenu.resetColumns" = "నిలువు వరుసలను రీసెట్ చేయండి";
+"contextMenu.songInfo" = "పాట సమాచారం…";
+
+// MARK: - coverFlow
+"coverFlow.albumSongs" = "ఆల్బమ్ పాటలు";
+"coverFlow.allSongs" = "అన్ని పాటలు";
+
+// MARK: - device
+"device.addAll" = "అన్నీ జోడించు";
+"device.audio" = "ఆడియో";
+"device.autoActive" = "మొత్తం లైబ్రరీ (%d పాటలు) ఈ iPodలో ఉంచబడింది.";
+"device.available" = "%@ అందుబాటులో ఉంది";
+"device.bitrate.help" = "ఈ రేటు కంటే ఎక్కువగా ఎన్కోడ్ చేసిన పాటలు, స్థలం ఆదా చేయడానికి iPodకు పంపేటప్పుడు AACగా మళ్లీ ఎన్కోడ్ చేయబడతాయి.";
+"device.bitrate.off" = "మార్చవద్దు";
+"device.capacity" = "సామర్థ్యం";
+"device.clear" = "క్లియర్ చేయి";
+"device.clear.button" = "iPodని క్లియర్ చేయి…";
+"device.clear.confirm" = "iPodని క్లియర్ చేయి";
+"device.clear.help" = "iPod నుండి ప్రతి పాటను తొలగిస్తుంది.";
+"device.clear.message" = "iPod నుండి అన్ని పాటలు మరియు కవర్ ఆర్ట్ తొలగించబడతాయి, మరియు ఆటోమేటిక్ సింక్ ఆపివేయబడుతుంది.";
+"device.clear.title" = "ఈ iPodని క్లియర్ చేయాలా?";
+"device.col.artist" = "కళాకారుడు";
+"device.col.name" = "పేరు";
+"device.col.time" = "సమయం";
+"device.eject" = "iPodని ఎజెక్ట్ చేయి";
+"device.empty" = "ఈ iPodలో పాటలు లేవు.";
+"device.free" = "ఖాళీ";
+"device.games" = "గేమ్‌లు";
+"device.games.about18GbIs" = "సుమారు 1.8 GB డౌన్‌లోడ్ చేసి అన్‌ప్యాక్ చేయబడుతుంది. సుమారు 6 GB ఖాళీ స్థలం అవసరం.";
+"device.games.alreadyOnIpod %@" = "%@ ఇప్పటికే ఈ iPodలో ఉంది.";
+"device.games.availableGames" = "అందుబాటులో ఉన్న గేమ్‌లు";
+"device.games.chooseAGameAuthorizationFile" = "గేమ్ అధికార ఫైల్‌ను (IC-Info.sidb) ఎంచుకోండి.";
+"device.games.chooseAuthorizationFile" = "అధికార ఫైల్‌ను ఎంచుకోండి…";
+"device.games.chooseFolder.hint" = "క్లిక్ వీల్ గేమ్‌లు ఉన్న ఫోల్డర్‌ను ఎంచుకోండి.";
+"device.games.classictunesNeedsAccessToThe" = "గేమ్‌లను నిర్వహించడానికి ClassicTunesకు iPod యాక్సెస్ కావాలి.";
+"device.games.downloadCollection" = "కలెక్షన్ డౌన్‌లోడ్…";
+"device.games.downloadedCollection" = "డౌన్‌లోడ్ చేసిన కలెక్షన్";
+"device.games.downloading %lld" = "డౌన్‌లోడ్ అవుతోంది %lld%%";
+"device.games.downloadTheGameCollection" = "గేమ్ కలెక్షన్‌ను డౌన్‌లోడ్ చేయాలా?";
+"device.games.downloadTheGameCollectionOr" = "గేమ్ కలెక్షన్‌ను డౌన్‌లోడ్ చేయండి, లేదా అది ఇప్పటికే ఉన్న ఫోల్డర్‌ను ఎంచుకోండి.";
+"device.games.folderExists %@" = "%@ ఫోల్డర్ ఇప్పటికే ఈ iPodలో ఉంది.";
+"device.games.fromSource %@" = "%@ నుండి";
+"device.games.grantAccess" = "యాక్సెస్ ఇవ్వండి…";
+"device.games.incompleteCopy %@" = "%@ యొక్క కాపీ అసంపూర్ణంగా ఉంది.";
+"device.games.invalidFolderName %@" = "%@ ఫోల్డర్ పేరు చెల్లదు.";
+"device.games.needSpace %@" = "గేమ్ కలెక్షన్‌కు ఈ Macలో సుమారు %@ ఖాళీ స్థలం అవసరం.";
+"device.games.noGamesAreInstalled" = "ఏ గేమ్‌లూ ఇన్‌స్టాల్ చేయలేదు.";
+"device.games.noGamesToAddFrom" = "ఈ ఫోల్డర్‌లో జోడించడానికి గేమ్‌లు లేవు.";
+"device.games.notEnoughSpace %@ %@" = "ఈ గేమ్‌లకు %@ అవసరం, కానీ iPodలో %@ ఖాళీ స్థలం ఉంది.";
+"device.games.removeTheSelectedGames" = "ఎంచుకున్న గేమ్‌లను తీసివేయాలా?";
+"device.games.savedProgressAndHighScores" = "ఈ గేమ్‌ల సేవ్ చేసిన ప్రోగ్రెస్ మరియు హై స్కోర్‌లు కూడా తొలగించబడతాయి.";
+"device.games.thisIpodHasNoGame" = "ఈ iPodలో గేమ్ ఆథరైజేషన్ ఫైల్ లేదు, గేమ్‌లను ప్రారంభించడానికి ఒకటి అందించాలి.";
+"device.games.unpackFailed %@" = "గేమ్ ఆర్కైవ్‌ను అన్‌ప్యాక్ చేయడం విఫలమైంది. %@";
+"device.games.unpacking" = "అన్‌ప్యాక్ చేస్తోంది…";
+"device.games.verifying" = "ధృవీకరిస్తోంది…";
+"device.info.capacity" = "సామర్థ్యం:";
+"device.info.model" = "మోడల్:";
+"device.info.name" = "పేరు:";
+"device.info.serial" = "సీరియల్ నంబర్:";
+"device.info.software" = "సాఫ్ట్‌వేర్ వెర్షన్:";
+"device.info.songs" = "పాటలు:";
+"device.info.videos" = "వీడియోలు:";
+"device.loading" = "పాటలు లోడ్ అవుతున్నాయి…";
+"device.mode.add" = "ఎంచుకున్న పాటలను జోడించు";
+"device.mode.add.help" = "iPodలో ఇప్పటికే ఉన్న పాటలు అలాగే ఉంటాయి.";
+"device.mode.mirror" = "iPodని ఎంచుకున్న పాటలకు సరిపోయేలా చేయి";
+"device.mode.mirror.help" = "సంగీత జాబితాలో లేని పాటలు తొలగించబడతాయి.";
+"device.onIPod" = "iPodలో";
+"device.options.auto" = "మొత్తం సంగీత లైబ్రరీని ఆటోమేటిక్‌గా సింక్ చేయి";
+"device.options.auto.help" = "లైబ్రరీలోని ప్రతి పాటను iPodలో ఉంచుతుంది, పాటలు జోడించినప్పుడు, మార్చినప్పుడు లేదా తొలగించినప్పుడు దాన్ని అప్‌డేట్ చేస్తుంది.";
+"device.options.bitrate" = "ఎక్కువ బిట్‌రేట్ ఉన్న పాటలను దీనికి మార్చు:";
+"device.options.syncMode" = "సింక్ చేసేటప్పుడు:";
+"device.other" = "ఇతరాలు";
+"device.playlists.checkedPlaylistsAreCopiedTo" = "ఎంచుకున్న ప్లేలిస్ట్‌లు iPodకు సింక్ చేయబడతాయి.";
+"device.playlists.macPlaylists" = "Mac ప్లేలిస్ట్‌లు";
+"device.playlists.noPlaylistsAreOnThis" = "ఈ iPodలో ప్లేలిస్ట్‌లు ఏవీ లేవు.";
+"device.playlists.removeTheSelectedPlaylists" = "ఎంచుకున్న ప్లేలిస్ట్‌లను తొలగించాలా?";
+"device.playlists.thePlaylistsAreDeletedFrom" = "ప్లేలిస్ట్‌లు iPod నుండి తొలగించబడతాయి. పాటలు iPodలోనే ఉంటాయి, మరియు ఈ Macలోని మీ ప్లేలిస్ట్‌లు మారవు.";
+"device.playlists.youHaveNoPlaylistsOn" = "ఈ Macలో మీకు ప్లేలిస్ట్‌లు లేవు.";
+"device.podcasts.addEpisodes" = "ఎపిసోడ్‌లను జోడించండి…";
+"device.podcasts.addEpisodesToIpod" = "iPodకు ఎపిసోడ్‌లను జోడించండి";
+"device.podcasts.noDownloadedEpisodesAreWaiting" = "డౌన్‌లోడ్ చేసిన ఎపిసోడ్‌లు ఏవీ లేవు. ముందుగా పాడ్‌కాస్ట్‌లలో ఎపిసోడ్‌లను డౌన్‌లోడ్ చేయండి.";
+"device.podcasts.noPodcastEpisodesAreOn" = "ఈ iPodలో పాడ్‌కాస్ట్ ఎపిసోడ్‌లు లేవు.";
+"device.podcasts.removeTheSelectedEpisodes" = "ఎంచుకున్న ఎపిసోడ్‌లను తొలగించాలా?";
+"device.podcasts.theEpisodesAreDeletedFrom" = "ఎపిసోడ్‌లు iPod నుండి తొలగించబడతాయి.";
+"device.section.ipod" = "iPod";
+"device.section.options" = "ఎంపికలు";
+"device.tab.games" = "గేమ్‌లు";
+"device.tab.music" = "సంగీతం";
+"device.tab.playlists" = "ప్లేలిస్ట్‌లు";
+"device.tab.podcasts" = "పాడ్‌కాస్ట్‌లు";
+"device.tab.summary" = "సారాంశం";
+"device.tab.videos" = "వీడియోలు";
+"device.toSync" = "సింక్ చేయవలసిన పాటలు";
+"device.trackCount" = "iPodలో %d పాటలు ఉన్నాయి";
+"device.video" = "వీడియో";
+"device.videos.addVideos" = "వీడియోలను జోడించండి…";
+"device.videos.addVideosToIpod" = "iPodకు వీడియోలను జోడించండి";
+"device.videos.limitsNote %lld %lld" = "ఈ iPod %lld×%lld వరకు వీడియోను ప్లే చేస్తుంది. సరిపోని వీడియోలు కాపీ చేసేటప్పుడు మార్చబడతాయి, దీనికి కొంత సమయం పట్టవచ్చు.";
+"device.videos.noVideosAreOnThis" = "ఈ iPodలో వీడియోలు లేవు.";
+"device.videos.removeTheSelectedVideos" = "ఎంచుకున్న వీడియోలను తీసివేయాలా?";
+"device.videos.theVideosAreDeletedFrom" = "వీడియోలు iPod నుండి తొలగించబడతాయి. ఈ Macలోని కాపీలు మారవు.";
+"device.videos.yourVideoLibraryIsEmpty" = "వీడియో లైబ్రరీ ఖాళీగా ఉంది. ముందుగా వీడియో ఫోల్డర్‌ను ఎంచుకోండి.";
+
+// MARK: - duplicates
+"duplicates.cancel" = "రద్దు చేయి";
+"duplicates.confirmMessage" = "ఈ ఫైల్ ట్రాష్‌కు తరలించబడుతుంది. ఇతర కాపీలు అలాగే ఉంటాయి.";
+"duplicates.confirmTitle" = "“%@”ను ట్రాష్‌కి తరలించాలా?";
+"duplicates.done" = "పూర్తయింది";
+"duplicates.failed" = "ఫైల్‌ను ట్రాష్‌కి తరలించడం సాధ్యం కాలేదు.";
+"duplicates.finding" = "డూప్లికేట్‌ల కోసం వెతుకుతోంది…";
+"duplicates.found" = "%d డూప్లికేట్ సమూహాలు";
+"duplicates.moveToTrash" = "ట్రాష్‌కి తరలించు";
+"duplicates.none" = "డూప్లికేట్‌లు ఏవీ దొరకలేదు.";
+"duplicates.showInFinder" = "Finderలో చూపించు";
+"duplicates.title" = "డూప్లికేట్ పాటలు";
+
+// MARK: - eject
+"eject.cancel" = "రద్దు చేయి";
+"eject.confirm.message" = "ఎజెక్ట్ చేయడానికి ముందు సింక్ పూర్తయిందని నిర్ధారించుకోండి.";
+"eject.confirm.title" = "iPodని ఎజెక్ట్ చేయాలా?";
+"eject.eject" = "ఎజెక్ట్ చేయి";
+
+// MARK: - equalizer
+"equalizer.custom" = "కస్టమ్";
+"equalizer.enable" = "ఈక్వలైజర్‌ను ప్రారంభించు";
+"equalizer.hint" = "స్థాయిని మార్చడానికి స్లైడర్‌ను లాగండి (-12 నుండి +12 dB).";
+"equalizer.preset" = "ప్రీసెట్";
+"equalizer.preset.bassBooster" = "బాస్ బూస్టర్";
+"equalizer.preset.bassReducer" = "బాస్ రిడ్యూసర్";
+"equalizer.preset.classical" = "క్లాసికల్";
+"equalizer.preset.electronic" = "ఎలక్ట్రానిక్";
+"equalizer.preset.flat" = "ఫ్లాట్";
+"equalizer.preset.pop" = "పాప్";
+"equalizer.preset.rock" = "రాక్";
+"equalizer.preset.trebleBooster" = "ట్రెబుల్ బూస్టర్";
+"equalizer.preset.vocalBooster" = "వోకల్ బూస్టర్";
+"equalizer.reset" = "రీసెట్";
+
+// MARK: - library
+"library.stats.one" = "%d పాట, %.1f గంటలు, %.2f GB";
+"library.stats.other" = "%d పాటలు, %.1f గంటలు, %.2f GB";
+
+// MARK: - lyrics
+"lyrics.errorMetadata" = "మెటాడేటా లోడ్ చేయడంలో లోపం.";
+"lyrics.lrcUnreadable" = ".lrc ఫైల్ కనుగొనబడింది, కానీ చదవలేకపోయాము.";
+"lyrics.noOnline" = "ఆన్‌లైన్‌లో సాహిత్యం కనుగొనబడలేదు.";
+"lyrics.title" = "సాహిత్యం";
+"lyrics.tryingOnline" = "సాహిత్యం కనుగొనబడలేదు. ఆన్‌లైన్‌లో వెతుకుతోంది…";
+
+// MARK: - menu
+"menu.controls" = "నియంత్రణలు";
+"menu.decreaseVolume" = "వాల్యూమ్ తగ్గించు";
+"menu.deletePlaylist" = "ప్లేలిస్ట్‌ని తొలగించు";
+"menu.exportPlaylist" = "ప్లేలిస్ట్‌ను ఎక్స్‌పోర్ట్ చేయి (M3U)…";
+"menu.find" = "వెతుకు";
+"menu.getInfo" = "పాట సమాచారం…";
+"menu.hideLyrics" = "సాహిత్యం దాచు";
+"menu.hideUpNext" = "తర్వాత రాబోయేవి దాచు";
+"menu.hideVisualizer" = "విజువలైజర్ దాచు";
+"menu.importMusic" = "మ్యూజిక్ ఫోల్డర్‌ను ఇంపోర్ట్ చేయి…";
+"menu.importPlaylist" = "ప్లేలిస్ట్‌ను ఇంపోర్ట్ చేయి (M3U)…";
+"menu.increaseVolume" = "వాల్యూమ్ పెంచు";
+"menu.keyboardShortcuts" = "కీబోర్డ్ షార్ట్‌కట్‌లు…";
+"menu.mute" = "మ్యూట్ చేయి";
+"menu.newPlaylist" = "కొత్త ప్లేలిస్ట్…";
+"menu.newSmartPlaylist" = "కొత్త స్మార్ట్ ప్లేలిస్ట్…";
+"menu.nextSong" = "తర్వాతి పాట";
+"menu.pause" = "పాజ్ చేయి";
+"menu.play" = "ప్లే చేయి";
+"menu.playPause" = "ప్లే / పాజ్";
+"menu.previousSong" = "మునుపటి పాట";
+"menu.repeat" = "రిపీట్ మోడ్‌ను మార్చు";
+"menu.repeatAll" = "రిపీట్ చేయి";
+"menu.repeatOff" = "రిపీట్ ఆఫ్ చేయి";
+"menu.repeatOne" = "ఒకదాన్ని రిపీట్ చేయి";
+"menu.showAsAlbums" = "ఆల్బమ్‌లుగా చూపించు";
+"menu.showAsCoverFlow" = "కవర్ ఫ్లోగా చూపించు";
+"menu.showAsList" = "జాబితాగా చూపించు";
+"menu.showDuplicates" = "డూప్లికేట్‌లను చూపించు…";
+"menu.showEqualizer" = "ఈక్వలైజర్ చూపించు";
+"menu.showLyrics" = "సాహిత్యం చూపించు";
+"menu.showUpNext" = "తర్వాత రాబోయేవి చూపించు";
+"menu.showVisualizer" = "విజువలైజర్ చూపించు";
+"menu.shuffle" = "షఫుల్";
+"menu.switchToMiniPlayer" = "మినిప్లేయర్‌కి మారు";
+"menu.toggleLyrics" = "సాహిత్యం చూపించు/దాచు";
+"menu.toggleMute" = "మ్యూట్ / అన్‌మ్యూట్";
+"menu.toggleUpNext" = "తర్వాత రాబోయేవి చూపించు/దాచు";
+"menu.toggleVisualizer" = "విజువలైజర్ చూపించు/దాచు";
+"menu.unmute" = "అన్‌మ్యూట్ చేయి";
+"menu.visualizerStyle" = "విజువలైజర్ శైలి";
+
+// MARK: - miniPlayer
+"miniPlayer.nothingQueued" = "క్యూలో ఏమీ లేదు";
+"miniPlayer.openIn" = "మినీ ప్లేయర్‌లో తెరవండి";
+"miniPlayer.upNext" = "తర్వాత";
+
+// MARK: - newPlaylist
+"newPlaylist.cancel" = "రద్దు చేయి";
+"newPlaylist.create" = "సృష్టించు";
+"newPlaylist.nameLabel" = "పేరు";
+"newPlaylist.namePlaceholder" = "ప్లేలిస్ట్ పేరు";
+"newPlaylist.title" = "కొత్త ప్లేలిస్ట్";
+"newPlaylist.type.regular" = "ప్లేలిస్ట్";
+"newPlaylist.type.smart" = "స్మార్ట్ ప్లేలిస్ట్";
+
+// MARK: - panel
+"panel.choose" = "ఎంచుకో";
+
+// MARK: - picker
+"picker.cancel" = "రద్దు చేయి";
+"picker.done" = "సింక్ లిస్ట్‌కు జోడించు";
+"picker.queued" = "క్యూలో ఉంది";
+"picker.selectAll" = "అన్నీ ఎంచుకో";
+"picker.selected" = "%d ఎంచుకోబడ్డాయి";
+
+// MARK: - playlist
+"playlist.system.classicalMusic" = "శాస్త్రీయ సంగీతం";
+"playlist.system.nineties" = "90ల నాటి సంగీతం";
+"playlist.system.recentlyAdded" = "ఇటీవల జోడించినవి";
+"playlist.system.recentlyPlayed" = "ఇటీవల ప్లే చేసినవి";
+"playlist.system.top25" = "టాప్ 25";
+
+// MARK: - playlistHeader
 "playlistHeader.durationHours" = "%lld గంట";
 "playlistHeader.durationHoursPlural" = "%lld గంటలు";
 "playlistHeader.durationMinutes" = "%lld నిమిషం";
 "playlistHeader.durationMinutesPlural" = "%lld నిమిషాలు";
+"playlistHeader.play" = "ప్లే చేయి";
+"playlistHeader.shuffle" = "షఫుల్";
+"playlistHeader.songCount" = "%lld పాట";
+"playlistHeader.songCountPlural" = "%lld పాటలు";
 
-// MARK: - System playlists
-"playlist.system.recentlyPlayed"= "ఇటీవల ప్లే చేసినవి";
-"playlist.system.top25"       = "టాప్ 25";
-"playlist.system.recentlyAdded"= "ఇటీవల జోడించినవి";
-"playlist.system.classicalMusic"= "శాస్త్రీయ సంగీతం";
-"playlist.system.nineties"    = "90ల నాటి సంగీతం";
-
-// MARK: - Playlist artwork
-"artwork.changePhoto"         = "ఫోటో మార్చు…";
-"artwork.removeCustomPhoto"   = "కస్టమ్ ఫోటో తొలగించు";
-"artwork.help"                = "కస్టమ్ ప్లేలిస్ట్ ఫోటో సెట్ చేయడానికి క్లిక్ చేయండి";
-
-// MARK: - New playlist sheet
-"newPlaylist.title"           = "కొత్త ప్లేలిస్ట్";
-"newPlaylist.namePlaceholder" = "ప్లేలిస్ట్ పేరు";
-"newPlaylist.nameLabel"       = "పేరు";
-"newPlaylist.cancel"          = "రద్దు చేయి";
-"newPlaylist.create"          = "సృష్టించు";
-
-// MARK: - Playlist selection sheet
-"playlistSelection.title"     = "ప్లేలిస్ట్‌కు జోడించు";
-"playlistSelection.message"   = "'%@'ని జోడించడానికి ప్లేలిస్ట్ ఎంచుకోండి:";
-"playlistSelection.empty"     = "ప్లేలిస్ట్‌లు ఏవీ అందుబాటులో లేవు";
-"playlistSelection.cancel"    = "రద్దు చేయి";
+// MARK: - playlistSelection
+"playlistSelection.cancel" = "రద్దు చేయి";
+"playlistSelection.empty" = "ప్లేలిస్ట్‌లు ఏవీ అందుబాటులో లేవు";
+"playlistSelection.message" = "'%@'ని జోడించడానికి ప్లేలిస్ట్ ఎంచుకోండి:";
 "playlistSelection.songCount" = "%lld పాటలు";
+"playlistSelection.title" = "ప్లేలిస్ట్‌కు జోడించు";
 
-// MARK: - Settings
-"settings.appearance"         = "రూపం";
-"settings.appAppearance"      = "యాప్ రూపం";
-"settings.system"             = "సిస్టమ్";
-"settings.light"              = "లైట్";
-"settings.dark"               = "డార్క్";
-"settings.appearanceHelp.system" = "సిస్టమ్ రూపాన్ని అనుసరిస్తుంది.";
-"settings.appearanceHelp.light"  = "యాప్ ఎల్లప్పుడూ లైట్ రూపాన్ని ఉపయోగిస్తుంది.";
-"settings.appearanceHelp.dark"   = "యాప్ ఎల్లప్పుడూ డార్క్ రూపాన్ని ఉపయోగిస్తుంది.";
-"settings.themeColor"         = "థీమ్ రంగు";
-"settings.themeColor.system"  = "సిస్టమ్ యాక్సెంట్ రంగు";
-"settings.themeColor.blue"    = "నీలం";
-"settings.themeColor.graphite" = "గ్రాఫైట్";
-"settings.themeColor.red"     = "ఎరుపు";
-"settings.themeColor.orange"  = "నారింజ";
-"settings.themeColor.yellow"  = "పసుపు";
-"settings.themeColor.green"   = "ఆకుపచ్చ";
-"settings.themeColor.purple"  = "ఊదా";
-"settings.themeColor.pink"    = "గులాబీ";
-"settings.albumGrid"          = "ఆల్బమ్ గ్రిడ్";
+// MARK: - podcasts
+"podcasts.addPodcast" = "పాడ్‌కాస్ట్‌ను జోడించండి…";
+"podcasts.addPodcast2" = "పాడ్‌కాస్ట్ జోడించండి";
+"podcasts.copyFeedUrl" = "ఫీడ్ URL కాపీ చేయండి";
+"podcasts.count %lld" = "%lld పాడ్‌కాస్ట్‌లు";
+"podcasts.downloadFailed" = "డౌన్‌లోడ్ విఫలమైంది";
+"podcasts.enterAnHttpOrHttps" = "http లేదా https చిరునామాను నమోదు చేయండి.";
+"podcasts.episodeFailed" = "ఎపిసోడ్ ప్లే చేయబడలేదు";
+"podcasts.markAsPlayed" = "ప్లే చేసినట్లు గుర్తించండి";
+"podcasts.markAsUnplayed" = "ప్లే చేయనిదిగా గుర్తించండి";
+"podcasts.noEpisodes" = "ఎపిసోడ్‌లు లేవు";
+"podcasts.noPodcasts" = "పాడ్‌కాస్ట్‌లు లేవు";
+"podcasts.noPodcastsWereFound" = "పాడ్‌కాస్ట్‌లు దొరకలేదు.";
+"podcasts.removeDownload" = "డౌన్‌లోడ్‌ను తీసివేయండి";
+"podcasts.searchForAPodcastOr" = "పాడ్‌కాస్ట్ కోసం వెతకండి, లేదా దాని ఫీడ్ URLను పేస్ట్ చేయండి.";
+"podcasts.searchOrFeedUrl" = "శోధన లేదా ఫీడ్ URL";
+"podcasts.selectAPodcastToSee" = "ఎపిసోడ్‌లను చూడటానికి ఒక పాడ్‌కాస్ట్‌ను ఎంచుకోండి.";
+"podcasts.theFeedCouldnTBe" = "ఫీడ్‌ను లోడ్ చేయలేకపోయాము.";
+
+// MARK: - queue
+"queue.dragHere" = "పాటలను క్యూలో చేర్చడానికి ఇక్కడ లాగండి";
+"queue.nextUp" = "తర్వాత";
+"queue.noSong" = "ఏ పాటా ప్లే కావడం లేదు";
+"queue.noUpcoming" = "తర్వాత పాటలు లేవు";
+"queue.nowPlaying" = "ఇప్పుడు ప్లే అవుతోంది";
+
+// MARK: - radio
+"radio.addAStreamUrlOr" = "ఒక స్ట్రీమ్ URLను జోడించండి, లేదా ప్రతి లైన్‌లో ఒక URLతో ఉన్న టెక్స్ట్ ఫైల్‌ను దిగుమతి చేసుకోండి.";
+"radio.addStation" = "స్టేషన్ జోడించండి…";
+"radio.addStation2" = "స్టేషన్ జోడించండి";
+"radio.count %lld" = "%lld స్టేషన్లు";
+"radio.editStation" = "స్టేషన్‌ను సవరించండి";
+"radio.enterAnHttpOrHttps" = "ఇప్పటికే సేవ్ చేయని http లేదా https చిరునామాను నమోదు చేయండి.";
+"radio.imported %lld" = "దిగుమతి చేసుకున్న %lld స్టేషన్లు.";
+"radio.importFromFile" = "ఫైల్ నుండి దిగుమతి చేసుకోండి…";
+"radio.noNewStationsWereFound" = "ఆ ఫైల్‌లో కొత్త స్టేషన్లు ఏవీ కనుగొనబడలేదు.";
+"radio.noRadioStations" = "రేడియో స్టేషన్లు లేవు";
+"radio.stationName" = "స్టేషన్ పేరు";
+"radio.streamFailed" = "స్ట్రీమ్ ప్లే చేయబడలేదు";
+"radio.thatFileCanTBe" = "ఆ ఫైల్‌ను చదవలేము.";
+
+// MARK: - settings
+"settings.albumGrid" = "ఆల్బమ్ గ్రిడ్";
 "settings.albumGrid.background" = "నేపథ్యం";
-"settings.albumGrid.note"     = "యాప్ డార్క్ రూపంలో ఉన్నప్పుడు, ఈ సెట్టింగ్ తో నిమిత్తం లేకుండా ఆల్బమ్ గ్రిడ్ డార్క్‌ని ఉపయోగిస్తుంది.";
-
-// MARK: - Settings tabs
-"settings.tab.general"        = "సాధారణం";
-"settings.tab.equalizer"      = "ఈక్వలైజర్";
-"settings.tab.shortcuts"      = "షార్ట్‌కట్‌లు";
-
-// MARK: - Equalizer
-"equalizer.enable"            = "ఈక్వలైజర్‌ను ప్రారంభించు";
-"equalizer.preset"            = "ప్రీసెట్";
-"equalizer.custom"            = "కస్టమ్";
-"equalizer.hint"              = "ఆ ఫ్రీక్వెన్సీ బ్యాండ్‌ను సర్దుబాటు చేయడానికి స్లైడర్‌ను లాగండి (−12 నుండి +12 dB).";
-"equalizer.reset"             = "రీసెట్";
-"equalizer.preset.flat"       = "ఫ్లాట్";
-"equalizer.preset.bassBooster"= "బాస్ బూస్టర్";
-"equalizer.preset.bassReducer"= "బాస్ రిడ్యూసర్";
-"equalizer.preset.trebleBooster"= "ట్రెబుల్ బూస్టర్";
-"equalizer.preset.vocalBooster"= "వోకల్ బూస్టర్";
-"equalizer.preset.rock"       = "రాక్";
-"equalizer.preset.pop"        = "పాప్";
-"equalizer.preset.classical"  = "క్లాసికల్";
-"equalizer.preset.electronic" = "ఎలక్ట్రానిక్";
-
-// MARK: - Tunes Store
-"store.title"                 = "Tunes Store";
-"store.searchPlaceholder"     = "పాటలు, ఆల్బమ్‌లు, కళాకారులు, సినిమాలు వెతకండి…";
-"store.searching"             = "Tunes Storeలో వెతుకుతోంది…";
-"store.noResults.title"       = "ఫలితాలు కనుగొనబడలేదు";
-"store.noResults.subtitle"    = "వేరే కీవర్డులు లేదా మీడియా రకాన్ని ప్రయత్నించండి";
-"store.welcome.title"         = "Tunes Store కి స్వాగతం";
-"store.welcome.subtitle"      = "సంగీతం, ఆల్బమ్‌లు, సినిమాలు మరియు టీవీ షోలు వెతకండి";
-"store.media.music"           = "సంగీతం";
-"store.media.movies"          = "సినిమాలు";
-"store.media.tvShows"         = "టీవీ షోలు";
-"store.media.books"          = "పుస్తకాలు";
-"store.media.all"             = "అన్నీ";
-"store.free"                  = "ఉచితం";
-"store.preview"               = "ప్రివ్యూ";
-"store.stop"                  = "ఆపు";
-"store.viewInStore"           = "స్టోర్‌లో చూడు";
-"store.media.label"           = "మీడియా";
-"store.unknown"               = "తెలియదు";
-
-// MARK: - Lyrics view
-"lyrics.title"                = "సాహిత్యం";
-"lyrics.tryingOnline"         = "సాహిత్యం కనుగొనబడలేదు. ఆన్‌లైన్‌లో వెతుకుతోంది…";
-"lyrics.noOnline"             = "ఆన్‌లైన్‌లో సాహిత్యం కనుగొనబడలేదు.";
-"lyrics.errorMetadata"        = "మెటాడేటా లోడ్ చేయడంలో లోపం.";
-"lyrics.lrcUnreadable"        = ".lrc ఫైల్ కనుగొనబడింది, కానీ చదవలేకపోయాము.";
-
-// MARK: - Album grid / detail
-"albumDetail.songs"           = "%lld పాటలు";
-
-// MARK: - Cover Flow
-"coverFlow.allSongs"          = "అన్ని పాటలు";
-"coverFlow.albumSongs"        = "ఆల్బమ్ పాటలు";
-
-// MARK: - Mini player
-"miniPlayer.openIn"           = "మినీ ప్లేయర్‌లో తెరవండి";
-"miniPlayer.upNext"           = "తర్వాత";
-"miniPlayer.nothingQueued"    = "క్యూలో ఏమీ లేదు";
-
-// MARK: - Menu commands
-"menu.deletePlaylist"         = "ప్లేలిస్ట్‌ని తొలగించు";
-"menu.newPlaylist"            = "కొత్త ప్లేలిస్ట్…";
-"menu.importMusic"            = "మ్యూజిక్ ఫోల్డర్‌ను ఇంపోర్ట్ చేయి…";
-"menu.importPlaylist"         = "ప్లేలిస్ట్‌ను ఇంపోర్ట్ చేయి (M3U)…";
-"menu.exportPlaylist"         = "ప్లేలిస్ట్‌ను ఎక్స్‌పోర్ట్ చేయి (M3U)…";
-"menu.getInfo"                = "పాట సమాచారం…";
-"menu.find"                   = "వెతుకు";
-"menu.showAsList"             = "జాబితాగా చూపించు";
-"menu.showAsAlbums"           = "ఆల్బమ్‌లుగా చూపించు";
-"menu.showAsCoverFlow"        = "కవర్ ఫ్లోగా చూపించు";
-"menu.showUpNext"             = "తర్వాత రాబోయేవి చూపించు";
-"menu.hideUpNext"             = "తర్వాత రాబోయేవి దాచు";
-"menu.showLyrics"             = "సాహిత్యం చూపించు";
-"menu.hideLyrics"             = "సాహిత్యం దాచు";
-"menu.switchToMiniPlayer"     = "మినిప్లేయర్‌కి మారు";
-"menu.showEqualizer"          = "ఈక్వలైజర్ చూపించు";
-"menu.controls"               = "నియంత్రణలు";
-"menu.play"                   = "ప్లే చేయి";
-"menu.pause"                  = "పాజ్ చేయి";
-"menu.nextSong"                = "తర్వాతి పాట";
-"menu.previousSong"           = "మునుపటి పాట";
-"menu.increaseVolume"         = "వాల్యూమ్ పెంచు";
-"menu.decreaseVolume"         = "వాల్యూమ్ తగ్గించు";
-"menu.mute"                   = "మ్యూట్ చేయి";
-"menu.unmute"                 = "అన్‌మ్యూట్ చేయి";
-"menu.shuffle"                = "షఫుల్";
-"menu.repeatAll"              = "రిపీట్ చేయి";
-"menu.repeatOne"              = "ఒకదాన్ని రిపీట్ చేయి";
-"menu.repeatOff"              = "రిపీట్ ఆఫ్ చేయి";
-"menu.keyboardShortcuts"      = "కీబోర్డ్ షార్ట్‌కట్‌లు…";
-
-// MARK: - Keyboard shortcuts sheet
-"shortcuts.title"             = "కీబోర్డ్ షార్ట్‌కట్‌లు";
-"shortcuts.close"             = "మూసివేయి";
-"shortcuts.group.file"        = "ఫైల్";
-"shortcuts.group.edit"        = "ఎడిట్";
-"shortcuts.group.view"        = "వ్యూ";
-"shortcuts.group.controls"    = "నియంత్రణలు";
-"shortcuts.resetHint"         = "పైన ఉన్న నియంత్రణలను మార్చండి లేదా ప్రామాణిక అమరికకు తిరిగి వెళ్లండి.";
-"shortcuts.resetDefaults"     = "డిఫాల్ట్‌లకు రీసెట్ చేయి";
-"shortcuts.pressKeys"         = "కీలను నొక్కండి…";
-"menu.playPause"              = "ప్లే / పాజ్";
-"menu.toggleUpNext"           = "తర్వాత రాబోయేవి చూపించు/దాచు";
-"menu.toggleLyrics"           = "సాహిత్యం చూపించు/దాచు";
-"menu.toggleMute"             = "మ్యూట్ / అన్‌మ్యూట్";
-"menu.repeat"                 = "రిపీట్ మోడ్‌ను మార్చు";
-
-// MARK: - Up Next queue
-"queue.nowPlaying"            = "ఇప్పుడు ప్లే అవుతోంది";
-"queue.nextUp"                = "తర్వాత";
-"queue.noUpcoming"            = "తర్వాత పాటలు లేవు";
-"queue.dragHere"              = "పాటలను క్యూలో చేర్చడానికి ఇక్కడ లాగండి";
-"queue.noSong"                = "ఏ పాటా ప్లే కావడం లేదు";
-
-// MARK: - iPod Syncing Details
-"device.eject"              = "iPodని ఎజెక్ట్ చేయి";
-"device.trackCount"         = "iPodలో %d పాటలు ఉన్నాయి";
-"device.empty"              = "ఈ iPodలో పాటలు లేవు.";
-"sync.addSongs"             = "పాటలను జోడించు…";
-"sync.dragHere"             = "ఈ iPodకి సింక్ చేయడానికి,\nమీ లైబ్రరీ నుండి పాటలను జోడించండి.";
-"sync.syncNow"              = "సింక్ చేయి";
-"sync.sync"                   = "సింక్ చేయి";
-"sync.cancel"               = "రద్దు చేయి";
-"sync.writing"              = "డేటాబేస్ వ్రాయబడుతోంది…";
-"sync.ejecting"             = "ముగిస్తోంది…";
-"sync.done"                 = "సింక్ పూర్తయింది";
-"sync.failed"               = "సింక్ విఫలమైంది";
-"sync.chooseSongs"          = "సింక్ చేయడానికి పాటలను ఎంచుకోండి";
-"sync.confirm.title"        = "iPodని సింక్ చేయాలా?";
-"sync.confirm.message"      = "ఇది iPodలోని అన్ని %d పాటలను భర్తీ చేస్తుంది. కొనసాగించాలా?";
-"eject.confirm.title"       = "iPodని ఎజెక్ట్ చేయాలా?";
-"eject.confirm.message"     = "ఎజెక్ట్ చేయడానికి ముందు సింక్ పూర్తయిందని నిర్ధారించుకోండి.";
-"eject.eject"               = "ఎజెక్ట్ చేయి";
-"eject.cancel"              = "రద్దు చేయి";
-"picker.done"               = "సింక్ లిస్ట్‌కు జోడించు";
-"picker.cancel"             = "రద్దు చేయి";
-"picker.queued"             = "క్యూలో ఉంది";
-"device.available"            = "%@ అందుబాటులో ఉంది";
-"device.loading"              = "పాటలు లోడ్ అవుతున్నాయి…";
-"sync.progress"               = "%d / %d";
-"picker.selected"             = "%d ఎంచుకోబడ్డాయి";
-"storage.music"               = "సంగీతం: %@";
-"storage.free"                = "ఖాళీ: %@";
-"storage.total"               = "మొత్తం: %@";
-"sync.access.message"         = "ClassicTunes సంగీతాన్ని సింక్ చేయడానికి అనుమతించేందుకు మీ iPodను ఎంచుకోండి.";
-"sync.access.messageSync"     = "సంగీతాన్ని సింక్ చేయడానికి ClassicTunesకు మీ iPodకి ప్రాప్యత అవసరం.";
-"sync.access.prompt"          = "ప్రాప్యత ఇవ్వు";
-"sync.access.denied"          = "iPodకి ప్రాప్యత నిరాకరించబడింది.";
-
-"settings.songList" = "పాటల జాబితా";
-"settings.background.custom" = "కస్టమ్";
-"settings.background.color" = "కస్టమ్ రంగు";
+"settings.albumGrid.note" = "డార్క్ అపియరెన్స్‌లో ఆల్బమ్ గ్రిడ్ ఎల్లప్పుడూ డార్క్‌గా ఉంటుంది.";
+"settings.appAppearance" = "యాప్ రూపం";
+"settings.appearance" = "రూపం";
+"settings.appearanceHelp.dark" = "యాప్ ఎల్లప్పుడూ డార్క్ రూపాన్ని ఉపయోగిస్తుంది.";
+"settings.appearanceHelp.light" = "యాప్ ఎల్లప్పుడూ లైట్ రూపాన్ని ఉపయోగిస్తుంది.";
+"settings.appearanceHelp.system" = "సిస్టమ్ రూపాన్ని అనుసరిస్తుంది.";
 "settings.background.chooseImage" = "చిత్రాన్ని ఎంచుకోండి…";
+"settings.background.color" = "కస్టమ్ రంగు";
+"settings.background.custom" = "కస్టమ్";
 "settings.background.removeImage" = "చిత్రాన్ని తీసివేయండి";
 "settings.background.reset" = "రీసెట్";
 "settings.backgrounds" = "నేపథ్యాలు";
-"settings.library" = "లైబ్రరీ";
-"settings.library.folder" = "సంగీత ఫోల్డర్";
-"settings.library.noFolder" = "ఫోల్డర్ ఎంచుకోలేదు";
-"settings.library.change" = "మార్చు…";
-"settings.library.rescan" = "లైబ్రరీని ఇప్పుడే మళ్లీ స్కాన్ చేయి";
-"settings.playback" = "ప్లేబ్యాక్";
-"settings.playback.resumeLast" = "ప్రారంభంలో చివరి పాటను కొనసాగించు";
-"settings.playback.pauseOnOutputChange" = "ఆడియో అవుట్‌పుట్ పరికరం మారినప్పుడు పాజ్ చేయి";
-"settings.playback.crossfade" = "పాటలను క్రాస్‌ఫేడ్ చేయి";
-"settings.playback.stableVolume" = "స్థిర వాల్యూమ్";
-"settings.playback.stableVolumeProgress" = "పాటలను విశ్లేషిస్తున్నాం… %d / %d";
-"settings.playback.stableVolumeSummary" = "%d పాటలు సర్దుబాటు చేయబడ్డాయి";
-"settings.playback.crossfadeHelp" = "పాట మారేటప్పుడు పాటలు %d సెకన్ల పాటు కలుస్తాయి.";
+"settings.dark" = "డార్క్";
 "settings.data" = "డేటా & రీసెట్";
-"settings.data.revealPlaylists" = "ప్లేలిస్ట్‌లను Finderలో చూపించు";
+"settings.data.clear" = "క్లియర్";
 "settings.data.clearHistory" = "ప్లే చరిత్రను క్లియర్ చేయి…";
 "settings.data.clearHistoryConfirm" = "మొత్తం ప్లే చరిత్రను క్లియర్ చేయాలా?";
 "settings.data.clearHistoryMessage" = "ప్లే కౌంట్‌లు, ఇటీవల ప్లే చేసినవి, టాప్ 25 ఖాళీ అవుతాయి. దీన్ని రద్దు చేయలేరు.";
-"settings.data.clear" = "క్లియర్";
 "settings.data.resetAppearance" = "మొత్తం రూపాన్ని రీసెట్ చేయి…";
 "settings.data.resetAppearanceConfirm" = "రూపాన్ని రీసెట్ చేయాలా?";
 "settings.data.resetAppearanceMessage" = "రూప మోడ్, థీమ్ రంగు, రెండు నేపథ్యాలు డిఫాల్ట్‌కు తిరిగి వస్తాయి.";
-"bottomBar.visualizer"        = "విజువలైజర్";
-"menu.showVisualizer" = "విజువలైజర్ చూపించు";
-"menu.hideVisualizer" = "విజువలైజర్ దాచు";
-"menu.visualizerStyle" = "విజువలైజర్ శైలి";
-"menu.toggleVisualizer" = "విజువలైజర్ చూపించు/దాచు";
-"visualizer.style.classic" = "క్లాసిక్";
-"visualizer.style.spectrum" = "స్పెక్ట్రమ్";
-"visualizer.style.jelly" = "జెల్లీ";
-"visualizer.style.particles" = "పార్టికల్స్";
-"visualizer.style.analyzerBars" = "ఎనలైజర్ బార్లు";
-"visualizer.style.oscilloscope" = "ఆసిలోస్కోప్";
-"visualizer.style.kaleidoscope" = "కెలిడోస్కోప్";
-"visualizer.style.tunnel" = "సొరంగం";
-"visualizer.style.rhythmPulse" = "రిథమ్ పల్స్";
-"visualizer.style.frequencyMeters" = "బాస్ / మిడ్ / ట్రెబుల్";
-"visualizer.style.spectrogram" = "స్పెక్ట్రోగ్రామ్";
-"visualizer.label.bass" = "బాస్";
-"visualizer.label.mid" = "మిడ్";
-"visualizer.label.treble" = "ట్రెబుల్";
-"visualizer.hint.bass" = "డ్రమ్స్ & బాస్";
-"visualizer.hint.mid" = "గాత్రం & గిటార్లు";
-"visualizer.hint.treble" = "సింబల్స్ & హై-హ్యాట్స్";
-"visualizer.label.beat" = "బీట్";
-"visualizer.label.highPitch" = "ఎత్తైన స్వరం";
-"visualizer.label.lowPitch" = "తక్కువ స్వరం";
-"visualizer.label.now" = "ఇప్పుడు";
-"visualizer.accessibility.label" = "ఆడియో విజువలైజర్";
+"settings.data.revealPlaylists" = "ప్లేలిస్ట్‌లను Finderలో చూపించు";
+"settings.library" = "లైబ్రరీ";
+"settings.library.change" = "మార్చు…";
+"settings.library.folder" = "సంగీత ఫోల్డర్";
+"settings.library.noFolder" = "ఫోల్డర్ ఎంచుకోలేదు";
+"settings.library.rescan" = "లైబ్రరీని ఇప్పుడే మళ్లీ స్కాన్ చేయి";
+"settings.light" = "లైట్";
+"settings.playback" = "ప్లేబ్యాక్";
+"settings.playback.crossfade" = "పాటలను క్రాస్‌ఫేడ్ చేయి";
+"settings.playback.crossfadeHelp" = "పాట మారేటప్పుడు పాటలు %d సెకన్ల పాటు కలుస్తాయి.";
+"settings.playback.pauseOnOutputChange" = "ఆడియో అవుట్‌పుట్ పరికరం మారినప్పుడు పాజ్ చేయి";
+"settings.playback.resumeLast" = "ప్రారంభంలో చివరి పాటను కొనసాగించు";
+"settings.playback.stableVolume" = "స్థిర వాల్యూమ్";
+"settings.playback.stableVolumeProgress" = "పాటలను విశ్లేషిస్తున్నాం… %d / %d";
+"settings.playback.stableVolumeSummary" = "%d పాటలు సర్దుబాటు చేయబడ్డాయి";
+"settings.songList" = "పాటల జాబితా";
+"settings.system" = "సిస్టమ్";
+"settings.tab.equalizer" = "ఈక్వలైజర్";
+"settings.tab.general" = "సాధారణం";
+"settings.tab.shortcuts" = "షార్ట్‌కట్‌లు";
+"settings.themeColor" = "థీమ్ రంగు";
+"settings.themeColor.blue" = "నీలం";
+"settings.themeColor.graphite" = "గ్రాఫైట్";
+"settings.themeColor.green" = "ఆకుపచ్చ";
+"settings.themeColor.orange" = "నారింజ";
+"settings.themeColor.pink" = "గులాబీ";
+"settings.themeColor.purple" = "ఊదా";
+"settings.themeColor.red" = "ఎరుపు";
+"settings.themeColor.system" = "సిస్టమ్ యాక్సెంట్ రంగు";
+"settings.themeColor.yellow" = "పసుపు";
 
-// Smart Playlists
+// MARK: - shortcuts
+"shortcuts.close" = "మూసివేయి";
+"shortcuts.group.controls" = "నియంత్రణలు";
+"shortcuts.group.edit" = "ఎడిట్";
+"shortcuts.group.file" = "ఫైల్";
+"shortcuts.group.view" = "వ్యూ";
+"shortcuts.pressKeys" = "కీలను నొక్కండి…";
+"shortcuts.resetDefaults" = "డిఫాల్ట్‌లకు రీసెట్ చేయి";
+"shortcuts.resetHint" = "డిఫాల్ట్ షార్ట్‌కట్‌లకు తిరిగి వెళ్ళండి.";
+"shortcuts.title" = "కీబోర్డ్ షార్ట్‌కట్‌లు";
+
+// MARK: - sidebar
+"sidebar.books" = "పుస్తకాలు";
+"sidebar.devices" = "పరికరాలు";
+"sidebar.iTunesStore" = "Tunes Store";
+"sidebar.library" = "లైబ్రరీ";
+"sidebar.movies" = "సినిమాలు";
+"sidebar.music" = "సంగీతం";
+"sidebar.newPlaylist" = "కొత్త ప్లేలిస్ట్";
 "sidebar.newSmartPlaylist" = "కొత్త స్మార్ట్ ప్లేలిస్ట్";
+"sidebar.playlists" = "ప్లేలిస్ట్‌లు";
+"sidebar.podcasts" = "పాడ్‌కాస్ట్‌లు";
+"sidebar.radio" = "రేడియో";
+"sidebar.store" = "స్టోర్";
+"sidebar.tvShows" = "టీవీ షోలు";
+
+// MARK: - smartPlaylist
+"smartPlaylist.addRule" = "నియమాన్ని జోడించండి";
 "smartPlaylist.edit" = "స్మార్ట్ ప్లేలిస్ట్‌ను సవరించండి…";
-"smartPlaylist.title.new" = "కొత్త స్మార్ట్ ప్లేలిస్ట్";
-"smartPlaylist.title.edit" = "స్మార్ట్ ప్లేలిస్ట్‌ను సవరించండి";
-"smartPlaylist.save" = "సేవ్ చేయి";
+"smartPlaylist.field.album" = "ఆల్బమ్";
+"smartPlaylist.field.albumArtist" = "ఆల్బమ్ కళాకారుడు";
+"smartPlaylist.field.artist" = "కళాకారుడు";
+"smartPlaylist.field.bpm" = "BPM";
+"smartPlaylist.field.comment" = "వ్యాఖ్య";
+"smartPlaylist.field.composer" = "స్వరకర్త";
+"smartPlaylist.field.discNumber" = "డిస్క్ సంఖ్య";
+"smartPlaylist.field.duration" = "వ్యవధి (సెకన్లు)";
+"smartPlaylist.field.genre" = "శైలి";
+"smartPlaylist.field.grouping" = "సమూహం";
+"smartPlaylist.field.playCount" = "ప్లేల సంఖ్య";
+"smartPlaylist.field.title" = "శీర్షిక";
+"smartPlaylist.field.trackNumber" = "ట్రాక్ సంఖ్య";
+"smartPlaylist.field.year" = "సంవత్సరం";
+"smartPlaylist.limitTo" = "పరిమితి";
 "smartPlaylist.match" = "సరిపోల్చండి";
 "smartPlaylist.match.all" = "అన్ని";
 "smartPlaylist.match.any" = "ఏదైనా ఒకటి";
 "smartPlaylist.matchRules" = "కింది నియమాలలో:";
-"smartPlaylist.addRule" = "నియమాన్ని జోడించండి";
-"smartPlaylist.valuePlaceholder" = "విలువ";
-"smartPlaylist.rangeTo" = "నుండి";
-"smartPlaylist.limitTo" = "పరిమితి";
-"smartPlaylist.songsSelectedBy" = "పాటలు, ఎంపిక ఆధారం:";
-"smartPlaylist.field.title" = "శీర్షిక";
-"smartPlaylist.field.artist" = "కళాకారుడు";
-"smartPlaylist.field.album" = "ఆల్బమ్";
-"smartPlaylist.field.albumArtist" = "ఆల్బమ్ కళాకారుడు";
-"smartPlaylist.field.genre" = "శైలి";
-"smartPlaylist.field.composer" = "స్వరకర్త";
-"smartPlaylist.field.grouping" = "సమూహం";
-"smartPlaylist.field.comment" = "వ్యాఖ్య";
-"smartPlaylist.field.year" = "సంవత్సరం";
-"smartPlaylist.field.playCount" = "ప్లేల సంఖ్య";
-"smartPlaylist.field.bpm" = "BPM";
-"smartPlaylist.field.trackNumber" = "ట్రాక్ సంఖ్య";
-"smartPlaylist.field.discNumber" = "డిస్క్ సంఖ్య";
-"smartPlaylist.field.duration" = "వ్యవధి (సెకన్లు)";
 "smartPlaylist.operator.contains" = "కలిగి ఉంది";
 "smartPlaylist.operator.doesNotContain" = "కలిగి లేదు";
-"smartPlaylist.operator.is" = "ఇది";
-"smartPlaylist.operator.isNot" = "ఇది కాదు";
-"smartPlaylist.operator.startsWith" = "దీనితో ప్రారంభమవుతుంది";
 "smartPlaylist.operator.endsWith" = "దీనితో ముగుస్తుంది";
 "smartPlaylist.operator.equals" = "సమానం";
-"smartPlaylist.operator.notEquals" = "సమానం కాదు";
 "smartPlaylist.operator.greaterThan" = "దీని కంటే ఎక్కువ";
-"smartPlaylist.operator.lessThan" = "దీని కంటే తక్కువ";
 "smartPlaylist.operator.inRange" = "పరిధిలో ఉంది";
-"smartPlaylist.selection.random" = "యాదృచ్ఛికం";
-"smartPlaylist.selection.mostPlayed" = "ఎక్కువగా ప్లే చేసినవి";
-"smartPlaylist.selection.leastPlayed" = "తక్కువగా ప్లే చేసినవి";
-"smartPlaylist.selection.title" = "శీర్షిక";
-"smartPlaylist.selection.artist" = "కళాకారుడు";
+"smartPlaylist.operator.is" = "ఇది";
+"smartPlaylist.operator.isNot" = "ఇది కాదు";
+"smartPlaylist.operator.lessThan" = "దీని కంటే తక్కువ";
+"smartPlaylist.operator.notEquals" = "సమానం కాదు";
+"smartPlaylist.operator.startsWith" = "దీనితో ప్రారంభమవుతుంది";
+"smartPlaylist.rangeTo" = "నుండి";
+"smartPlaylist.save" = "సేవ్ చేయి";
 "smartPlaylist.selection.album" = "ఆల్బమ్";
+"smartPlaylist.selection.artist" = "కళాకారుడు";
+"smartPlaylist.selection.leastPlayed" = "తక్కువగా ప్లే చేసినవి";
+"smartPlaylist.selection.mostPlayed" = "ఎక్కువగా ప్లే చేసినవి";
 "smartPlaylist.selection.newestYear" = "కొత్త సంవత్సరం";
 "smartPlaylist.selection.oldestYear" = "పాత సంవత్సరం";
-"menu.newSmartPlaylist" = "కొత్త స్మార్ట్ ప్లేలిస్ట్…";
-"newPlaylist.type.regular" = "ప్లేలిస్ట్";
-"newPlaylist.type.smart" = "స్మార్ట్ ప్లేలిస్ట్";
+"smartPlaylist.selection.random" = "యాదృచ్ఛికం";
+"smartPlaylist.selection.title" = "శీర్షిక";
+"smartPlaylist.songsSelectedBy" = "పాటలు, ఎంపిక ఆధారం:";
+"smartPlaylist.title.edit" = "స్మార్ట్ ప్లేలిస్ట్‌ను సవరించండి";
+"smartPlaylist.title.new" = "కొత్త స్మార్ట్ ప్లేలిస్ట్";
+"smartPlaylist.valuePlaceholder" = "విలువ";
 
-// MARK: - File choosers
-"panel.choose"                = "ఎంచుకో";
+// MARK: - songInfo
+"songInfo.album" = "ఆల్బమ్";
+"songInfo.albumArtist" = "ఆల్బమ్ కళాకారుడు";
+"songInfo.artist" = "కళాకారుడు";
+"songInfo.artwork.choose" = "ఆర్ట్‌వర్క్ ఎంచుకోండి…";
+"songInfo.artwork.empty" = "ఇక్కడ చిత్రాన్ని లాగండి, లేదా ఫైల్‌ను ఎంచుకోండి";
+"songInfo.artwork.remove" = "ఆర్ట్‌వర్క్ తీసివేయి";
+"songInfo.bitRate" = "బిట్ రేట్";
+"songInfo.bpm" = "బీపీఎం";
+"songInfo.cancel" = "రద్దు చేయి";
+"songInfo.channelCount" = "%d ఛానెల్‌లు";
+"songInfo.channels" = "ఛానెల్‌లు";
+"songInfo.comments" = "వ్యాఖ్యలు";
+"songInfo.compilation" = "సంకలనంలో భాగం";
+"songInfo.composer" = "స్వరకర్త";
+"songInfo.dateModified" = "సవరించిన తేదీ";
+"songInfo.discNumber" = "డిస్క్ నంబర్";
+"songInfo.genre" = "శైలి";
+"songInfo.grouping" = "గ్రూపింగ్";
+"songInfo.kind" = "రకం";
+"songInfo.kind.aac" = "AAC ఆడియో ఫైల్";
+"songInfo.kind.flac" = "FLAC ఆడియో ఫైల్";
+"songInfo.kind.mp3" = "MPEG ఆడియో ఫైల్";
+"songInfo.kind.other" = "ఆడియో ఫైల్";
+"songInfo.kind.wav" = "WAV ఆడియో ఫైల్";
+"songInfo.lastPlayed" = "చివరిసారి ప్లే చేసినది";
+"songInfo.mono" = "మోనో";
+"songInfo.name" = "పేరు";
+"songInfo.plays" = "ప్లేల సంఖ్య";
+"songInfo.sampleRate" = "శాంపిల్ రేట్";
+"songInfo.save" = "సరే";
+"songInfo.saveFailed" = "మార్పులను సేవ్ చేయడం సాధ్యం కాలేదు";
+"songInfo.size" = "పరిమాణం";
+"songInfo.stereo" = "స్టీరియో";
+"songInfo.tab.artwork" = "ఆర్ట్‌వర్క్";
+"songInfo.tab.info" = "సమాచారం";
+"songInfo.tab.lyrics" = "సాహిత్యం";
+"songInfo.tab.summary" = "సారాంశం";
+"songInfo.trackNumber" = "ట్రాక్ నంబర్";
+"songInfo.unsupportedFormat" = "మార్పులు ClassicTunesలోనే ఉంటాయి. ఈ ఫార్మాట్ ట్యాగ్‌లను నిల్వ చేయలేదు.";
+"songInfo.where" = "స్థానం";
+"songInfo.year" = "సంవత్సరం";
 
-// MARK: - Library stats (bottom bar)
-"library.stats.one"           = "%d పాట, %.1f గంటలు, %.2f GB";
-"library.stats.other"         = "%d పాటలు, %.1f గంటలు, %.2f GB";
+// MARK: - storage
+"storage.free" = "ఖాళీ: %@";
+"storage.music" = "సంగీతం: %@";
+"storage.total" = "మొత్తం: %@";
 
-// MARK: - iPod device page
-"device.tab.summary" = "సారాంశం";
-"device.tab.music" = "సంగీతం";
-"device.section.ipod" = "iPod";
-"device.section.options" = "ఎంపికలు";
-"device.info.name" = "పేరు:";
-"device.info.model" = "మోడల్:";
-"device.info.capacity" = "సామర్థ్యం:";
-"device.info.songs" = "పాటలు:";
-"device.info.software" = "సాఫ్ట్‌వేర్ వెర్షన్:";
-"device.info.serial" = "సీరియల్ నంబర్:";
-"device.options.syncMode" = "సింక్ చేసేటప్పుడు:";
-"device.mode.add" = "ఎంచుకున్న పాటలను జోడించు";
-"device.mode.mirror" = "iPodని ఎంచుకున్న పాటలకు సరిపోయేలా చేయి";
-"device.mode.mirror.help" = "సంగీత జాబితాలో లేని iPod పాటలు తొలగించబడతాయి.";
-"device.mode.add.help" = "iPodలో ఇప్పటికే ఉన్న పాటలు అలాగే ఉంటాయి.";
-"device.toSync" = "సింక్ చేయవలసిన పాటలు";
-"device.onIPod" = "iPodలో";
-"device.clear" = "క్లియర్ చేయి";
-"device.col.name" = "పేరు";
-"device.col.artist" = "కళాకారుడు";
-"device.col.time" = "సమయం";
-"device.capacity" = "సామర్థ్యం";
-"device.audio" = "ఆడియో";
-"device.video" = "వీడియో";
-"device.info.videos" = "వీడియోలు:";
-"device.other" = "ఇతరాలు";
-"device.free" = "ఖాళీ";
-"sync.syncing" = "సింక్ అవుతోంది…";
+// MARK: - store
+"store.free" = "ఉచితం";
+"store.media.all" = "అన్నీ";
+"store.media.books" = "పుస్తకాలు";
+"store.media.label" = "మీడియా";
+"store.media.movies" = "సినిమాలు";
+"store.media.music" = "సంగీతం";
+"store.media.tvShows" = "టీవీ షోలు";
+"store.noResults.subtitle" = "వేరే కీవర్డులు లేదా మీడియా రకాన్ని ప్రయత్నించండి";
+"store.noResults.title" = "ఫలితాలు కనుగొనబడలేదు";
+"store.preview" = "ప్రివ్యూ";
+"store.searching" = "Tunes Storeలో వెతుకుతోంది…";
+"store.searchPlaceholder" = "పాటలు, ఆల్బమ్‌లు, కళాకారులు, సినిమాలు వెతకండి…";
+"store.stop" = "ఆపు";
+"store.title" = "Tunes Store";
+"store.unknown" = "తెలియదు";
+"store.viewInStore" = "స్టోర్‌లో చూడు";
+"store.welcome.subtitle" = "సంగీతం, ఆల్బమ్‌లు, సినిమాలు మరియు టీవీ షోలు వెతకండి";
+"store.welcome.title" = "Tunes Store కి స్వాగతం";
+
+// MARK: - sync
+"sync.access.denied" = "iPodకి ప్రాప్యత నిరాకరించబడింది.";
+"sync.access.message" = "ClassicTunes సంగీతాన్ని సింక్ చేయడానికి అనుమతించేందుకు మీ iPodను ఎంచుకోండి.";
+"sync.access.messageSync" = "సంగీతాన్ని సింక్ చేయడానికి ClassicTunesకు మీ iPodకి ప్రాప్యత అవసరం.";
+"sync.access.prompt" = "ప్రాప్యత ఇవ్వు";
+"sync.addSongs" = "పాటలను జోడించు…";
+"sync.cancel" = "రద్దు చేయి";
+"sync.chooseSongs" = "సింక్ చేయడానికి పాటలను ఎంచుకోండి";
+"sync.confirm.message" = "ఇది iPodలోని అన్ని %d పాటలను భర్తీ చేస్తుంది. కొనసాగించాలా?";
 "sync.confirm.messageAdd" = "ఈ %d పాటలు iPodకి జోడించబడతాయి. దానిపై ఏదీ తొలగించబడదు. కొనసాగించాలా?";
 "sync.confirm.messageMirror" = "iPodలో సరిగ్గా ఈ %d పాటలు మాత్రమే ఉంటాయి. మిగిలినవన్నీ తొలగించబడతాయి. కొనసాగించాలా?";
-"device.addAll" = "అన్నీ జోడించు";
-"device.autoActive" = "మొత్తం లైబ్రరీ (%d పాటలు) ఈ iPodలో ఉంచబడింది.";
-"device.options.auto" = "మొత్తం సంగీత లైబ్రరీని ఆటోమేటిక్‌గా సింక్ చేయి";
-"device.options.auto.help" = "లైబ్రరీలోని అన్ని పాటలను iPodలో ఉంచుతుంది మరియు పాటలు జోడించినప్పుడు, మార్చినప్పుడు లేదా తొలగించినప్పుడు దాన్ని అప్‌డేట్ చేస్తుంది. iPodలోని ఇతర పాటలు తొలగించబడతాయి.";
-"picker.selectAll" = "అన్నీ ఎంచుకో";
-"device.options.bitrate" = "ఎక్కువ బిట్‌రేట్ ఉన్న పాటలను దీనికి మార్చు:";
-"device.bitrate.off" = "మార్చవద్దు";
-"device.bitrate.help" = "ఈ రేటు కంటే ఎక్కువగా ఎన్‌కోడ్ చేసిన పాటలు స్థలం ఆదా చేయడానికి iPodకి పంపేటప్పుడు AAC గా మళ్ళీ ఎన్‌కోడ్ చేయబడతాయి. ఈ రేటు లేదా అంతకంటే తక్కువ ఉన్న పాటలు మరియు మీ Mac లైబ్రరీ మారవు. మార్చడానికి ఎక్కువ సమయం పడుతుంది.";
-"device.clear.title" = "ఈ iPodని క్లియర్ చేయాలా?";
-"device.clear.confirm" = "iPodని క్లియర్ చేయి";
-"device.clear.message" = "iPod నుండి ప్రతి పాట మరియు అన్ని కవర్ ఆర్ట్ తొలగించబడతాయి. మీ Mac లైబ్రరీ మారదు. ఆటోమేటిక్ సింక్ ఆఫ్ చేయబడుతుంది.";
-"device.clear.button" = "iPodని క్లియర్ చేయి…";
-"device.clear.help" = "iPod నుండి ప్రతి పాటను తొలగిస్తుంది.";
+"sync.confirm.title" = "iPodని సింక్ చేయాలా?";
+"sync.done" = "సింక్ పూర్తయింది";
+"sync.dragHere" = "ఈ iPodకి సింక్ చేయడానికి,\nమీ లైబ్రరీ నుండి పాటలను జోడించండి.";
+"sync.ejecting" = "ముగిస్తోంది…";
+"sync.failed" = "సింక్ విఫలమైంది";
+"sync.progress" = "%d / %d";
+"sync.sync" = "సింక్ చేయి";
+"sync.syncing" = "సింక్ అవుతోంది…";
+"sync.syncNow" = "సింక్ చేయి";
+"sync.writing" = "డేటాబేస్ వ్రాయబడుతోంది…";
 
-/* Duplicate finder */
-"menu.showDuplicates" = "డూప్లికేట్‌లను చూపించు…";
-"duplicates.title" = "డూప్లికేట్ పాటలు";
-"duplicates.found" = "%d డూప్లికేట్ సమూహాలు";
-"duplicates.finding" = "డూప్లికేట్‌ల కోసం వెతుకుతోంది…";
-"duplicates.none" = "డూప్లికేట్‌లు ఏవీ దొరకలేదు.";
-"duplicates.showInFinder" = "Finderలో చూపించు";
-"duplicates.moveToTrash" = "ట్రాష్‌కి తరలించు";
-"duplicates.confirmTitle" = "“%@”ను ట్రాష్‌కి తరలించాలా?";
-"duplicates.confirmMessage" = "ఫైల్ ట్రాష్‌కి తరలించబడుతుంది. ఇతర కాపీలపై ప్రభావం ఉండదు.";
-"duplicates.failed" = "ఫైల్‌ను ట్రాష్‌కి తరలించడం సాధ్యం కాలేదు.";
-"duplicates.done" = "పూర్తయింది";
-"duplicates.cancel" = "రద్దు చేయి";
+// MARK: - toolbar
+"toolbar.importMusic" = "సంగీతాన్ని దిగుమతి చేయండి";
+"toolbar.search" = "వెతకండి";
 
-/* Video library */
-"Change…" = "మార్చండి…";
-"Choose" = "ఎంచుకోండి";
-"Choose Folder…" = "ఫోల్డర్‌ను ఎంచుకోండి…";
-"Choose the folder that contains your movies and TV shows." = "మీ సినిమాలు మరియు టీవీ షోలు ఉన్న ఫోల్డర్‌ను ఎంచుకోండి.";
-"Date Added" = "జోడించిన తేదీ";
-"Episode" = "ఎపిసోడ్";
-"Name" = "పేరు";
-"No Movies" = "సినిమాలు లేవు";
-"No TV Shows" = "టీవీ షోలు లేవు";
-"No Video Folder" = "వీడియో ఫోల్డర్ లేదు";
-"Play" = "ప్లే చేయండి";
-"device.tab.videos" = "వీడియోలు";
-"Add Videos…" = "వీడియోలను జోడించండి…";
-"Remove the selected videos?" = "ఎంచుకున్న వీడియోలను తీసివేయాలా?";
-"The videos are deleted from the iPod. Your copies on this Mac are not touched." = "వీడియోలు iPod నుండి తొలగించబడతాయి. ఈ Macలోని కాపీలు మారవు.";
-"This iPod plays video up to %lld×%lld. Videos that don't fit are converted while they are copied, which can take a while." = "ఈ iPod %lld×%lld వరకు వీడియోను ప్లే చేస్తుంది. సరిపోని వీడియోలు కాపీ చేసేటప్పుడు మార్చబడతాయి, దీనికి కొంత సమయం పట్టవచ్చు.";
-"No videos are on this iPod." = "ఈ iPodలో వీడియోలు లేవు.";
-"Add Videos to iPod" = "iPodకు వీడియోలను జోడించండి";
-"Your video library is empty. Choose a video folder first." = "వీడియో లైబ్రరీ ఖాళీగా ఉంది. ముందుగా వీడియో ఫోల్డర్‌ను ఎంచుకోండి.";
+// MARK: - video
 "video.sync.unsupported" = "ఈ iPod వీడియోను ప్లే చేయలేదు.";
-"Remove Download" = "డౌన్‌లోడ్‌ను తీసివేయండి";
-"The download failed" = "డౌన్‌లోడ్ విఫలమైంది";
-"Mark as Played" = "ప్లే చేసినట్లు గుర్తించండి";
-"Mark as Unplayed" = "ప్లే చేయనిదిగా గుర్తించండి";
-"Enter an http or https address." = "http లేదా https చిరునామాను నమోదు చేయండి.";
-"The feed couldn't be loaded." = "ఫీడ్‌ను లోడ్ చేయలేకపోయాము.";
-"Refresh" = "రిఫ్రెష్ చేయండి";
-"Copy Feed URL" = "ఫీడ్ URL కాపీ చేయండి";
-"Unsubscribe" = "చందాను రద్దు చేయండి";
-"No Episodes" = "ఎపిసోడ్‌లు లేవు";
-"Select a podcast to see its episodes." = "ఎపిసోడ్‌లను చూడటానికి ఒక పాడ్‌కాస్ట్‌ను ఎంచుకోండి.";
-"Title" = "శీర్షిక";
-"Date" = "తేదీ";
-"No Podcasts" = "పాడ్‌కాస్ట్‌లు లేవు";
-"Search for a podcast, or paste its feed URL." = "పాడ్‌కాస్ట్ కోసం వెతకండి, లేదా దాని ఫీడ్ URLను పేస్ట్ చేయండి.";
-"Add Podcast…" = "పాడ్‌కాస్ట్‌ను జోడించండి…";
-"%lld podcasts" = "%lld పాడ్‌కాస్ట్‌లు";
-"Add Podcast" = "పాడ్‌కాస్ట్ జోడించండి";
-"Search or Feed URL" = "శోధన లేదా ఫీడ్ URL";
-"Subscribed" = "చందా తీసుకున్నారు";
-"Subscribe" = "చందా తీసుకోండి";
-"Done" = "పూర్తయింది";
-"No podcasts were found." = "పాడ్‌కాస్ట్‌లు దొరకలేదు.";
-"The stream was unable to play" = "స్ట్రీమ్ ప్లే చేయబడలేదు";
-"Stream URL" = "స్ట్రీమ్ URL";
-"Edit…" = "సవరించు…";
-"Copy URL" = "URL కాపీ చేయండి";
-"No Radio Stations" = "రేడియో స్టేషన్లు లేవు";
-"Add a stream URL, or import a text file with one URL per line." = "ఒక స్ట్రీమ్ URLను జోడించండి, లేదా ప్రతి లైన్‌లో ఒక URLతో ఉన్న టెక్స్ట్ ఫైల్‌ను దిగుమతి చేసుకోండి.";
-"Add Station…" = "స్టేషన్ జోడించండి…";
-"Import from File…" = "ఫైల్ నుండి దిగుమతి చేసుకోండి…";
-"%lld stations" = "%lld స్టేషన్లు";
-"Imported %lld stations." = "దిగుమతి చేసుకున్న %lld స్టేషన్లు.";
-"No new stations were found in that file." = "ఆ ఫైల్‌లో కొత్త స్టేషన్లు ఏవీ కనుగొనబడలేదు.";
-"That file can't be read." = "ఆ ఫైల్‌ను చదవలేము.";
-"Add Station" = "స్టేషన్ జోడించండి";
-"Edit Station" = "స్టేషన్‌ను సవరించండి";
-"Station Name" = "స్టేషన్ పేరు";
-"Enter an http or https address that isn't already saved." = "ఇప్పటికే సేవ్ చేయని http లేదా https చిరునామాను నమోదు చేయండి.";
-"OK" = "సరే";
-"This book can't be opened." = "ఈ పుస్తకాన్ని తెరవలేము.";
-"Light" = "లైట్";
-"Sepia" = "సెపియా";
-"Dark" = "డార్క్";
-"Previous Chapter" = "మునుపటి అధ్యాయం";
-"Next Chapter" = "తదుపరి అధ్యాయం";
-"Table of Contents" = "విషయసూచిక";
-"Smaller Text" = "చిన్న అక్షరాలు";
-"Larger Text" = "పెద్ద అక్షరాలు";
-"Reading Theme" = "చదవడానికి థీమ్";
-"No Book Folder" = "పుస్తక ఫోల్డర్ లేదు";
-"Choose the folder that contains your books." = "మీ పుస్తకాలు ఉన్న ఫోల్డర్‌ను ఎంచుకోండి.";
-"No Books" = "పుస్తకాలు లేవు";
-"ClassicTunes opens EPUB and PDF books." = "ClassicTunes EPUB మరియు PDF పుస్తకాలను తెరుస్తుంది.";
-"Author" = "రచయిత";
-"File Format" = "ఫైల్ ఫార్మాట్";
-"Open" = "తెరవండి";
-"%lld books" = "%lld పుస్తకాలు";
-"Book Folder" = "పుస్తక ఫోల్డర్";
-"Rescan Books Now" = "పుస్తకాలను ఇప్పుడు తిరిగి స్కాన్ చేయండి";
-"Get Info…" = "వివరాలు పొందండి…";
-"Type" = "రకం";
-"Movie" = "సినిమా";
-"TV Show" = "టీవీ షో";
-"Save" = "సేవ్ చేయండి";
-"Revert" = "తిరిగి మార్చండి";
-"Edits are not saved to the file due to file format." = "ఫైల్ ఫార్మాట్ కారణంగా మార్పులు ఫైల్‌కు సేవ్ చేయబడలేదు.";
-"ClassicTunes plays MP4, M4V, MOV, MKV, AVI, WebM and other common video formats." = "ClassicTunes MP4, M4V, MOV, MKV, AVI, WebM మరియు ఇతర సాధారణ వీడియో ఫార్మాట్‌లను ప్లే చేస్తుంది.";
-"Pause" = "పాజ్";
-"Audio Track" = "శ్రవణ ట్రాక్";
-"Subtitles" = "ఉపశీర్షికలు";
-"Volume" = "వాల్యూమ్";
-"Rescan" = "మళ్లీ స్కాన్ చేయండి";
-"Rescan Videos Now" = "వీడియోలను ఇప్పుడే మళ్లీ స్కాన్ చేయండి";
-"Season" = "సీజన్";
-"Show" = "షో";
-"Show in Finder" = "Finderలో చూపండి";
-"Size" = "పరిమాణం";
-"Time" = "సమయం";
-"Video Folder" = "వీడియో ఫోల్డర్";
-"Year" = "సంవత్సరం";
-"%lld episodes" = "%lld ఎపిసోడ్‌లు";
-"%lld movies" = "%lld సినిమాలు";
 
-/* Games */
-"Choose the folder that contains the click wheel games." = "క్లిక్ వీల్ గేమ్‌లు ఉన్న ఫోల్డర్‌ను ఎంచుకోండి.";
-"Remove the selected games?" = "ఎంచుకున్న గేమ్‌లను తీసివేయాలా?";
-"Remove" = "తీసివేయి";
-"Saved progress and high scores for these games are removed too." = "ఈ గేమ్‌ల సేవ్ చేసిన పురోగతి, హై స్కోర్‌లు కూడా తొలగించబడతాయి.";
-"Download the game collection?" = "గేమ్ కలెక్షన్‌ను డౌన్‌లోడ్ చేయాలా?";
-"Download" = "డౌన్‌లోడ్";
-"About 1.8 GB is downloaded from GitHub and unpacked on this Mac. It needs about 6 GB of free space while it runs." = "GitHub నుండి సుమారు 1.8 GB డౌన్‌లోడ్ చేసి ఈ Macలో అన్‌ప్యాక్ చేస్తారు. ఈ సమయంలో సుమారు 6 GB ఖాళీ స్థలం అవసరం.";
-"ClassicTunes needs access to the iPod to manage its games." = "గేమ్‌లను నిర్వహించడానికి ClassicTunesకు iPod యాక్సెస్ కావాలి.";
-"Grant Access…" = "యాక్సెస్ ఇవ్వండి…";
-"On this iPod" = "ఈ iPodలో";
-"Remove…" = "తీసివేయి…";
-"This iPod has no game authorization file, so games copied to it won't launch. ClassicTunes can't create one." = "ఈ iPodలో గేమ్ ఆథరైజేషన్ ఫైల్ లేదు, కాబట్టి కాపీ చేసిన గేమ్‌లు ప్రారంభం కావు. ClassicTunes ఆ ఫైల్‌ను సృష్టించడం సాధ్యం కాదు.";
-"This iPod has no game authorization file, so games copied to it won't launch until one is installed." = "ఈ ఐపాడ్‌లో గేమ్ అధికార ఫైల్ లేదు, కాబట్టి దీనికి కాపీ చేసిన గేమ్‌లు, ఒకటి ఇన్‌స్టాల్ చేసే వరకు ప్రారంభం కావు.";
-"Choose Authorization File…" = "అధికార ఫైల్‌ను ఎంచుకోండి…";
-"Choose a game authorization file (IC-Info.sidb)." = "గేమ్ అధికార ఫైల్‌ను (IC-Info.sidb) ఎంచుకోండి.";
-"The selected game authorization file has an invalid size." = "ఎంచుకున్న గేమ్ అధికార ఫైల్ పరిమాణం చెల్లనిదిగా ఉంది.";
-"The selected game authorization file failed verification." = "ఎంచుకున్న గేమ్ అధికార ఫైల్ ధ్రువీకరణలో విఫలమైంది.";
-"The source game authorization GUID is invalid." = "మూల గేమ్ అధికార GUID చెల్లదు.";
-"No games are installed." = "ఏ గేమ్‌లూ ఇన్‌స్టాల్ చేయలేదు.";
-"Available games" = "అందుబాటులో ఉన్న గేమ్‌లు";
-"Search" = "వెతకండి";
-"Download Collection…" = "కలెక్షన్ డౌన్‌లోడ్…";
-"From %@" = "%@ నుండి";
-"Select None" = "ఎంపిక తీసివేయి";
-"Select All" = "అన్నీ ఎంచుకోండి";
-"Add to iPod" = "iPodకి జోడించండి";
-"No games to add from this folder." = "ఈ ఫోల్డర్‌లో జోడించడానికి గేమ్‌లు లేవు.";
-"Download the game collection, or choose a folder that already contains it." = "గేమ్ కలెక్షన్‌ను డౌన్‌లోడ్ చేయండి, లేదా అది ఇప్పటికే ఉన్న ఫోల్డర్‌ను ఎంచుకోండి.";
-"Downloading %lld%%" = "డౌన్‌లోడ్ అవుతోంది %lld%%";
-"Cancel" = "రద్దు చేయి";
-"Verifying…" = "ధృవీకరిస్తోంది…";
-"Unpacking…" = "అన్‌ప్యాక్ చేస్తోంది…";
-"Downloaded collection" = "డౌన్‌లోడ్ చేసిన కలెక్షన్";
-"%@ is already on this iPod." = "%@ ఇప్పటికే ఈ iPodలో ఉంది.";
-"The folder for %@ already exists on this iPod." = "%@ ఫోల్డర్ ఇప్పటికే ఈ iPodలో ఉంది.";
-"%@ has an invalid folder name." = "%@ ఫోల్డర్ పేరు చెల్లదు.";
-"The copy of %@ is incomplete." = "%@ యొక్క కాపీ అసంపూర్ణంగా ఉంది.";
-"These games need %@ but the iPod has %@ free." = "ఈ గేమ్‌లకు %@ అవసరం, కానీ iPodలో %@ ఖాళీ స్థలం ఉంది.";
-"The game collection needs about %@ of free space on this Mac." = "గేమ్ కలెక్షన్‌కు ఈ Macలో సుమారు %@ ఖాళీ స్థలం అవసరం.";
-"The downloaded game archive failed verification." = "డౌన్‌లోడ్ చేసిన గేమ్ ఆర్కైవ్ ధృవీకరణలో విఫలమైంది.";
-"The game archive didn't contain the expected folders." = "గేమ్ ఆర్కైవ్‌లో ఆశించిన ఫోల్డర్‌లు లేవు.";
-"Unpacking the game archive failed. %@" = "గేమ్ ఆర్కైవ్‌ను అన్‌ప్యాక్ చేయడం విఫలమైంది. %@";
-"Untrusted game download address." = "నమ్మదగని గేమ్ డౌన్‌లోడ్ చిరునామా.";
-"The download server returned an error." = "డౌన్‌లోడ్ సర్వర్ లోపాన్ని చూపింది.";
-"device.tab.games" = "గేమ్‌లు";
-"device.games" = "గేమ్‌లు";
-"device.tab.playlists" = "ప్లేలిస్ట్‌లు";
-"Songs" = "పాటలు";
-"No playlists are on this iPod." = "ఈ iPodలో ప్లేలిస్ట్‌లు ఏవీ లేవు.";
-"Mac Playlists" = "Mac ప్లేలిస్ట్‌లు";
-"Checked playlists are copied to this iPod when you sync. A playlist you remove from the iPod is unchecked here, so the next sync does not bring it back." = "సింక్ చేసినప్పుడు ఎంచుకున్న ప్లేలిస్ట్‌లు ఈ iPodకు కాపీ అవుతాయి. iPod నుండి మీరు తొలగించిన ప్లేలిస్ట్ ఇక్కడ ఎంపిక తీసివేయబడుతుంది, కాబట్టి తదుపరి సింక్ దాన్ని తిరిగి తీసుకురాదు.";
-"You have no playlists on this Mac." = "ఈ Macలో మీకు ప్లేలిస్ట్‌లు లేవు.";
-"Remove the selected playlists?" = "ఎంచుకున్న ప్లేలిస్ట్‌లను తొలగించాలా?";
-"The playlists are deleted from the iPod. The songs stay on the iPod, and your playlists on this Mac are not touched." = "ప్లేలిస్ట్‌లు iPod నుండి తొలగించబడతాయి. పాటలు iPodలోనే ఉంటాయి, మరియు ఈ Macలోని మీ ప్లేలిస్ట్‌లు మారవు.";
-"The episode was unable to play" = "ఎపిసోడ్ ప్లే చేయబడలేదు";
+// MARK: - videos
+"videos.chooseFolder.hint" = "మీ సినిమాలు మరియు టీవీ షోలు ఉన్న ఫోల్డర్‌ను ఎంచుకోండి.";
+"videos.episodeCount %lld" = "%lld ఎపిసోడ్‌లు";
+"videos.folder" = "వీడియో ఫోల్డర్";
+"videos.formatsNote" = "ClassicTunes MP4, M4V, MOV, MKV, AVI, WebM మరియు ఇతర సాధారణ వీడియో ఫార్మాట్‌లను ప్లే చేస్తుంది.";
+"videos.movieCount %lld" = "%lld సినిమాలు";
+"videos.noMovies" = "సినిమాలు లేవు";
+"videos.noTvShows" = "టీవీ షోలు లేవు";
+"videos.noVideoFolder" = "వీడియో ఫోల్డర్ లేదు";
+"videos.rescanNow" = "వీడియోలను ఇప్పుడే మళ్లీ స్కాన్ చేయండి";
 
-"device.tab.podcasts" = "పాడ్‌కాస్ట్‌లు";
-"Add Episodes…" = "ఎపిసోడ్‌లను జోడించండి…";
-"No podcast episodes are on this iPod." = "ఈ iPodలో పాడ్‌కాస్ట్ ఎపిసోడ్‌లు లేవు.";
-"Remove the selected episodes?" = "ఎంచుకున్న ఎపిసోడ్‌లను తొలగించాలా?";
-"The episodes are deleted from the iPod. Your downloads on this Mac are not touched." = "ఎపిసోడ్‌లు iPod నుండి తొలగించబడతాయి. ఈ Macలోని మీ డౌన్‌లోడ్‌లు మారవు.";
-"Add Episodes to iPod" = "iPodకు ఎపిసోడ్‌లను జోడించండి";
-"No downloaded episodes are waiting. Download episodes in Podcasts first." = "డౌన్‌లోడ్ చేసిన ఎపిసోడ్‌లు లేవు. ముందుగా పాడ్‌కాస్ట్‌లలో ఎపిసోడ్‌లను డౌన్‌లోడ్ చేయండి.";
+// MARK: - visualizer
+"visualizer.accessibility.label" = "ఆడియో విజువలైజర్";
+"visualizer.hint.bass" = "డ్రమ్స్ & బాస్";
+"visualizer.hint.mid" = "గాత్రం & గిటార్లు";
+"visualizer.hint.treble" = "సింబల్స్ & హై-హ్యాట్స్";
+"visualizer.label.bass" = "బాస్";
+"visualizer.label.beat" = "బీట్";
+"visualizer.label.highPitch" = "ఎత్తైన స్వరం";
+"visualizer.label.lowPitch" = "తక్కువ స్వరం";
+"visualizer.label.mid" = "మిడ్";
+"visualizer.label.now" = "ఇప్పుడు";
+"visualizer.label.treble" = "ట్రెబుల్";
+"visualizer.style.analyzerBars" = "ఎనలైజర్ బార్లు";
+"visualizer.style.classic" = "క్లాసిక్";
+"visualizer.style.frequencyMeters" = "బాస్ / మిడ్ / ట్రెబుల్";
+"visualizer.style.jelly" = "జెల్లీ";
+"visualizer.style.kaleidoscope" = "కెలిడోస్కోప్";
+"visualizer.style.oscilloscope" = "ఆసిలోస్కోప్";
+"visualizer.style.particles" = "పార్టికల్స్";
+"visualizer.style.rhythmPulse" = "రిథమ్ పల్స్";
+"visualizer.style.spectrogram" = "స్పెక్ట్రోగ్రామ్";
+"visualizer.style.spectrum" = "స్పెక్ట్రమ్";
+"visualizer.style.tunnel" = "సొరంగం";

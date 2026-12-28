@@ -146,6 +146,7 @@ private struct SmartRuleRow: View {
                 Image(systemName: "minus.circle")
             }
             .buttonStyle(.borderless)
+            .accessibilityLabel(Text("a11y.removeRule"))
         }
     }
 }
