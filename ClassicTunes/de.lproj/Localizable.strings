@@ -184,7 +184,7 @@
 "device.games.about18GbIs" = "Es werden etwa 1,8 GB heruntergeladen und entpackt. Es werden etwa 6 GB freier Speicherplatz benötigt.";
 "device.games.alreadyOnIpod %@" = "%@ ist bereits auf diesem iPod.";
 "device.games.availableGames" = "Verfügbare Spiele";
-"device.games.chooseAGameAuthorizationFile" = "Wählen Sie eine Spielautorisierungsdatei (IC-Info.sidb) aus.";
+"device.games.chooseAGameAuthorizationFile" = "Wählen Sie eine .sidb-Datei und die dazugehörige .json-Datei aus.";
 "device.games.chooseAuthorizationFile" = "Autorisierungsdatei auswählen…";
 "device.games.chooseFolder.hint" = "Wähle den Ordner mit den Click-Wheel-Spielen.";
 "device.games.classictunesNeedsAccessToThe" = "ClassicTunes braucht Zugriff auf den iPod, um seine Spiele zu verwalten.";

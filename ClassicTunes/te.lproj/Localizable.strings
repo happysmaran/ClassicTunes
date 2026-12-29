@@ -184,7 +184,7 @@
 "device.games.about18GbIs" = "సుమారు 1.8 GB డౌన్‌లోడ్ చేసి అన్‌ప్యాక్ చేయబడుతుంది. సుమారు 6 GB ఖాళీ స్థలం అవసరం.";
 "device.games.alreadyOnIpod %@" = "%@ ఇప్పటికే ఈ iPodలో ఉంది.";
 "device.games.availableGames" = "అందుబాటులో ఉన్న గేమ్‌లు";
-"device.games.chooseAGameAuthorizationFile" = "గేమ్ అధికార ఫైల్‌ను (IC-Info.sidb) ఎంచుకోండి.";
+"device.games.chooseAGameAuthorizationFile" = "ఒక .sidb ఫైల్ మరియు దాని .json ఫైల్‌ను ఎంచుకోండి.";
 "device.games.chooseAuthorizationFile" = "అధికార ఫైల్‌ను ఎంచుకోండి…";
 "device.games.chooseFolder.hint" = "క్లిక్ వీల్ గేమ్‌లు ఉన్న ఫోల్డర్‌ను ఎంచుకోండి.";
 "device.games.classictunesNeedsAccessToThe" = "గేమ్‌లను నిర్వహించడానికి ClassicTunesకు iPod యాక్సెస్ కావాలి.";

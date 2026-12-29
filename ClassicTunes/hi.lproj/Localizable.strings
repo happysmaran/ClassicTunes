@@ -184,7 +184,7 @@
 "device.games.about18GbIs" = "लगभग 1.8 GB डाउनलोड और अनपैक किया जाएगा। लगभग 6 GB खाली जगह की ज़रूरत है।";
 "device.games.alreadyOnIpod %@" = "%@ पहले से इस iPod पर है।";
 "device.games.availableGames" = "उपलब्ध गेम";
-"device.games.chooseAGameAuthorizationFile" = "एक गेम प्राधिकरण फ़ाइल (IC-Info.sidb) चुनें।";
+"device.games.chooseAGameAuthorizationFile" = "एक .sidb फ़ाइल और उसकी .json फ़ाइल चुनें।";
 "device.games.chooseAuthorizationFile" = "प्राधिकरण फ़ाइल चुनें…";
 "device.games.chooseFolder.hint" = "क्लिक व्हील गेम वाला फ़ोल्डर चुनें।";
 "device.games.classictunesNeedsAccessToThe" = "iPod के गेम प्रबंधित करने के लिए ClassicTunes को उसकी पहुँच चाहिए।";

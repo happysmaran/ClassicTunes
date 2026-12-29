@@ -184,7 +184,7 @@
 "device.games.about18GbIs" = "将下载并解压约 1.8 GB 的文件。需要约 6 GB 的可用空间。";
 "device.games.alreadyOnIpod %@" = "“%@”已在此 iPod 上。";
 "device.games.availableGames" = "可用游戏";
-"device.games.chooseAGameAuthorizationFile" = "选择一个游戏授权文件（IC-Info.sidb）。";
+"device.games.chooseAGameAuthorizationFile" = "请选择一个 .sidb 文件及其对应的 .json 文件。";
 "device.games.chooseAuthorizationFile" = "选择授权文件…";
 "device.games.chooseFolder.hint" = "请选择包含点按式转盘游戏的文件夹。";
 "device.games.classictunesNeedsAccessToThe" = "ClassicTunes 需要访问 iPod 才能管理其中的游戏。";

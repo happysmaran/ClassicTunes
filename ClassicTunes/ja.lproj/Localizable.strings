@@ -184,7 +184,7 @@
 "device.games.about18GbIs" = "約1.8 GBのデータがダウンロードされ、解凍されます。約6 GBの空き容量が必要です。";
 "device.games.alreadyOnIpod %@" = "%@はすでにこのiPodにあります。";
 "device.games.availableGames" = "利用可能なゲーム";
-"device.games.chooseAGameAuthorizationFile" = "ゲーム認証ファイル（IC-Info.sidb）を選択してください。";
+"device.games.chooseAGameAuthorizationFile" = ".sidb ファイルとその .json ファイルを選択してください。";
 "device.games.chooseAuthorizationFile" = "認証ファイルを選択…";
 "device.games.chooseFolder.hint" = "クリックホイールゲームが入っているフォルダを選択してください。";
 "device.games.classictunesNeedsAccessToThe" = "ゲームを管理するには、ClassicTunesがiPodにアクセスできる必要があります。";

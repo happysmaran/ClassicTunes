@@ -184,7 +184,7 @@
 "device.games.about18GbIs" = "Будет загружено и распаковано около 1,8 ГБ. Требуется около 6 ГБ свободного места.";
 "device.games.alreadyOnIpod %@" = "«%@» уже есть на этом iPod.";
 "device.games.availableGames" = "Доступные игры";
-"device.games.chooseAGameAuthorizationFile" = "Выберите файл авторизации игры (IC-Info.sidb).";
+"device.games.chooseAGameAuthorizationFile" = "Выберите файл с расширением .sidb и соответствующий ему файл с расширением .json.";
 "device.games.chooseAuthorizationFile" = "Выбрать файл авторизации…";
 "device.games.chooseFolder.hint" = "Выберите папку с играми для Click Wheel.";
 "device.games.classictunesNeedsAccessToThe" = "ClassicTunes нужен доступ к iPod, чтобы управлять его играми.";

@@ -184,7 +184,7 @@
 "device.games.about18GbIs" = "Se descargarán y descomprimirán aproximadamente 1,8 GB. Se necesitan unos 6 GB de espacio libre.";
 "device.games.alreadyOnIpod %@" = "%@ ya está en este iPod.";
 "device.games.availableGames" = "Juegos disponibles";
-"device.games.chooseAGameAuthorizationFile" = "Elige un archivo de autorización del juego (IC-Info.sidb).";
+"device.games.chooseAGameAuthorizationFile" = "Selecciona un archivo .sidb y su archivo .json.";
 "device.games.chooseAuthorizationFile" = "Seleccionar archivo de autorización…";
 "device.games.chooseFolder.hint" = "Elige la carpeta que contiene los juegos de click wheel.";
 "device.games.classictunesNeedsAccessToThe" = "ClassicTunes necesita acceso al iPod para gestionar sus juegos.";
