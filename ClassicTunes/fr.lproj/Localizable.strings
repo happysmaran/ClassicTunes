@@ -360,6 +360,30 @@
 "newPlaylist.type.regular" = "Liste de lecture";
 "newPlaylist.type.smart" = "Liste intelligente";
 
+// MARK: - onboarding
+"onboarding.appearance.body" = "Choisissez un style et une couleur d’accentuation.";
+"onboarding.appearance.title" = "Apparence";
+"onboarding.back" = "Retour";
+"onboarding.done.body" = "Branchez un iPod à tout moment pour lancer la synchronisation.";
+"onboarding.done.title" = "Tout est prêt";
+"onboarding.finish" = "Commencer";
+"onboarding.folders.body" = "Choisissez où ClassicTunes trouve votre musique, vos vidéos et vos livres. Seule la musique est obligatoire.";
+"onboarding.folders.books" = "Livres";
+"onboarding.folders.choose" = "Choisir…";
+"onboarding.folders.music" = "Musique";
+"onboarding.folders.notSet" = "Non défini";
+"onboarding.folders.title" = "Vos dossiers";
+"onboarding.folders.videos" = "Vidéos";
+"onboarding.next" = "Continuer";
+"onboarding.skip" = "Ignorer la configuration";
+"onboarding.sound.body" = "Personnalisez la lecture de votre musique.";
+"onboarding.sound.crossfade.help" = "Enchaîne la fin d’un morceau avec le début du suivant.";
+"onboarding.sound.equalizer.help" = "Trouvez l’égaliseur dans les Réglages pour façonner le son.";
+"onboarding.sound.stableVolume.help" = "Équilibre le volume entre les morceaux. Vos fichiers ne sont jamais modifiés.";
+"onboarding.sound.title" = "Son";
+"onboarding.welcome.body" = "Configurez votre bibliothèque, le son et l’apparence en quelques étapes. Vous pourrez tout modifier plus tard dans les Réglages.";
+"onboarding.welcome.title" = "Bienvenue dans ClassicTunes";
+
 // MARK: - panel
 "panel.choose" = "Choisir";
 
@@ -460,6 +484,7 @@
 "settings.data.resetAppearanceConfirm" = "Réinitialiser l'apparence ?";
 "settings.data.resetAppearanceMessage" = "Le mode d'apparence, la couleur du thème et les deux arrière-plans reprendront leurs valeurs par défaut.";
 "settings.data.revealPlaylists" = "Afficher les listes dans le Finder";
+"settings.data.showWelcomeGuide" = "Afficher le guide de bienvenue";
 "settings.library" = "Bibliothèque";
 "settings.library.change" = "Modifier…";
 "settings.library.folder" = "Dossier de musique";

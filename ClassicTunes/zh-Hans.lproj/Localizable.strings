@@ -360,6 +360,30 @@
 "newPlaylist.type.regular" = "播放列表";
 "newPlaylist.type.smart" = "智能播放列表";
 
+// MARK: - onboarding
+"onboarding.appearance.body" = "选择一种风格和一种强调色。";
+"onboarding.appearance.title" = "外观";
+"onboarding.back" = "返回";
+"onboarding.done.body" = "随时连接 iPod 即可开始同步。";
+"onboarding.done.title" = "一切就绪";
+"onboarding.finish" = "开始使用";
+"onboarding.folders.body" = "选择 ClassicTunes 查找您的音乐、视频和图书的位置。只有音乐是必需的。";
+"onboarding.folders.books" = "图书";
+"onboarding.folders.choose" = "选择…";
+"onboarding.folders.music" = "音乐";
+"onboarding.folders.notSet" = "未设置";
+"onboarding.folders.title" = "您的文件夹";
+"onboarding.folders.videos" = "视频";
+"onboarding.next" = "继续";
+"onboarding.skip" = "跳过设置";
+"onboarding.sound.body" = "调整音乐的播放方式。";
+"onboarding.sound.crossfade.help" = "将一首歌曲的结尾与下一首歌曲的开头自然过渡。";
+"onboarding.sound.equalizer.help" = "在“设置”中找到均衡器，以调整音效。";
+"onboarding.sound.stableVolume.help" = "平衡各首歌曲之间的响度。您的文件绝不会被修改。";
+"onboarding.sound.title" = "声音";
+"onboarding.welcome.body" = "只需几个步骤，即可设置您的资料库、音效和外观。您稍后可以在“设置”中更改所有内容。";
+"onboarding.welcome.title" = "欢迎使用 ClassicTunes";
+
 // MARK: - panel
 "panel.choose" = "选择";
 
@@ -460,6 +484,7 @@
 "settings.data.resetAppearanceConfirm" = "重置外观？";
 "settings.data.resetAppearanceMessage" = "外观模式、主题颜色和两个背景将恢复为默认设置。";
 "settings.data.revealPlaylists" = "在访达中显示播放列表";
+"settings.data.showWelcomeGuide" = "显示欢迎指南";
 "settings.library" = "资料库";
 "settings.library.change" = "更改…";
 "settings.library.folder" = "音乐文件夹";

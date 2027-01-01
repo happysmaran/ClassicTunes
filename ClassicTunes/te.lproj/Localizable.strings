@@ -360,6 +360,30 @@
 "newPlaylist.type.regular" = "ప్లేలిస్ట్";
 "newPlaylist.type.smart" = "స్మార్ట్ ప్లేలిస్ట్";
 
+// MARK: - onboarding
+"onboarding.appearance.body" = "ఒక రూపాన్ని, ఒక యాక్సెంట్ రంగును ఎంచుకోండి.";
+"onboarding.appearance.title" = "రూపం";
+"onboarding.back" = "వెనుకకు";
+"onboarding.done.body" = "సింక్ ప్రారంభించడానికి ఎప్పుడైనా iPodను కనెక్ట్ చేయండి.";
+"onboarding.done.title" = "అంతా సిద్ధంగా ఉంది";
+"onboarding.finish" = "ప్రారంభించండి";
+"onboarding.folders.body" = "ClassicTunes మీ సంగీతం, వీడియోలు, పుస్తకాలను ఎక్కడ కనుగొనాలో ఎంచుకోండి. సంగీతం మాత్రమే తప్పనిసరి.";
+"onboarding.folders.books" = "పుస్తకాలు";
+"onboarding.folders.choose" = "ఎంచుకోండి…";
+"onboarding.folders.music" = "సంగీతం";
+"onboarding.folders.notSet" = "సెట్ చేయలేదు";
+"onboarding.folders.title" = "మీ ఫోల్డర్‌లు";
+"onboarding.folders.videos" = "వీడియోలు";
+"onboarding.next" = "కొనసాగించు";
+"onboarding.skip" = "సెటప్ దాటవేయి";
+"onboarding.sound.body" = "మీ సంగీతం ఎలా ప్లే కావాలో సర్దుబాటు చేయండి.";
+"onboarding.sound.crossfade.help" = "ఒక పాట ముగింపును తదుపరి పాట ప్రారంభంతో కలుపుతుంది.";
+"onboarding.sound.equalizer.help" = "సౌండ్‌ను మలచుకోవడానికి సెట్టింగ్‌లలో ఈక్వలైజర్‌ను చూడండి.";
+"onboarding.sound.stableVolume.help" = "పాటల మధ్య వాల్యూమ్‌ను సమానంగా ఉంచుతుంది. మీ ఫైల్‌లు ఎప్పటికీ మారవు.";
+"onboarding.sound.title" = "సౌండ్";
+"onboarding.welcome.body" = "కొన్ని దశల్లో మీ లైబ్రరీ, సౌండ్, రూపాన్ని సెట్ చేసుకోండి. ఇవన్నీ తర్వాత సెట్టింగ్‌లలో మార్చుకోవచ్చు.";
+"onboarding.welcome.title" = "ClassicTunesకు స్వాగతం";
+
 // MARK: - panel
 "panel.choose" = "ఎంచుకో";
 
@@ -460,6 +484,7 @@
 "settings.data.resetAppearanceConfirm" = "రూపాన్ని రీసెట్ చేయాలా?";
 "settings.data.resetAppearanceMessage" = "రూప మోడ్, థీమ్ రంగు, రెండు నేపథ్యాలు డిఫాల్ట్‌కు తిరిగి వస్తాయి.";
 "settings.data.revealPlaylists" = "ప్లేలిస్ట్‌లను Finderలో చూపించు";
+"settings.data.showWelcomeGuide" = "స్వాగత గైడ్‌ను చూపండి";
 "settings.library" = "లైబ్రరీ";
 "settings.library.change" = "మార్చు…";
 "settings.library.folder" = "సంగీత ఫోల్డర్";

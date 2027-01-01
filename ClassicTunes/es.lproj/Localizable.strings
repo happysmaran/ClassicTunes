@@ -360,6 +360,30 @@
 "newPlaylist.type.regular" = "Lista";
 "newPlaylist.type.smart" = "Lista inteligente";
 
+// MARK: - onboarding
+"onboarding.appearance.body" = "Elige un estilo y un color de énfasis.";
+"onboarding.appearance.title" = "Aspecto";
+"onboarding.back" = "Atrás";
+"onboarding.done.body" = "Conecta un iPod cuando quieras para empezar a sincronizar.";
+"onboarding.done.title" = "Ya está todo listo";
+"onboarding.finish" = "Empezar";
+"onboarding.folders.body" = "Elige dónde busca ClassicTunes tu música, tus vídeos y tus libros. Solo es obligatoria la música.";
+"onboarding.folders.books" = "Libros";
+"onboarding.folders.choose" = "Elegir…";
+"onboarding.folders.music" = "Música";
+"onboarding.folders.notSet" = "Sin establecer";
+"onboarding.folders.title" = "Tus carpetas";
+"onboarding.folders.videos" = "Vídeos";
+"onboarding.next" = "Continuar";
+"onboarding.skip" = "Omitir configuración";
+"onboarding.sound.body" = "Ajusta cómo se reproduce tu música.";
+"onboarding.sound.crossfade.help" = "Enlaza el final de una canción con el comienzo de la siguiente.";
+"onboarding.sound.equalizer.help" = "Encuentra el ecualizador en Ajustes para dar forma al sonido.";
+"onboarding.sound.stableVolume.help" = "Equilibra el volumen entre las canciones. Tus archivos nunca se modifican.";
+"onboarding.sound.title" = "Sonido";
+"onboarding.welcome.body" = "Configura tu biblioteca, el sonido y el aspecto en unos pocos pasos. Más adelante podrás modificarlo todo en Ajustes.";
+"onboarding.welcome.title" = "Bienvenido a ClassicTunes";
+
 // MARK: - panel
 "panel.choose" = "Elegir";
 
@@ -460,6 +484,7 @@
 "settings.data.resetAppearanceConfirm" = "¿Restablecer la apariencia?";
 "settings.data.resetAppearanceMessage" = "El modo de apariencia, el color del tema y ambos fondos volverán a sus valores predeterminados.";
 "settings.data.revealPlaylists" = "Mostrar listas en el Finder";
+"settings.data.showWelcomeGuide" = "Mostrar la guía de bienvenida";
 "settings.library" = "Biblioteca";
 "settings.library.change" = "Cambiar…";
 "settings.library.folder" = "Carpeta de música";

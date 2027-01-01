@@ -360,6 +360,30 @@
 "newPlaylist.type.regular" = "Wiedergabeliste";
 "newPlaylist.type.smart" = "Intelligente Wiedergabeliste";
 
+// MARK: - onboarding
+"onboarding.appearance.body" = "Wählen Sie einen Stil und eine Akzentfarbe aus.";
+"onboarding.appearance.title" = "Erscheinungsbild";
+"onboarding.back" = "Zurück";
+"onboarding.done.body" = "Schließen Sie jederzeit einen iPod an, um die Synchronisierung zu starten.";
+"onboarding.done.title" = "Alles bereit";
+"onboarding.finish" = "Los geht’s";
+"onboarding.folders.body" = "Wählen Sie aus, wo ClassicTunes Ihre Musik, Videos und Bücher findet. Nur Musik ist erforderlich.";
+"onboarding.folders.books" = "Bücher";
+"onboarding.folders.choose" = "Auswählen…";
+"onboarding.folders.music" = "Musik";
+"onboarding.folders.notSet" = "Nicht festgelegt";
+"onboarding.folders.title" = "Ihre Ordner";
+"onboarding.folders.videos" = "Videos";
+"onboarding.next" = "Weiter";
+"onboarding.skip" = "Einrichtung überspringen";
+"onboarding.sound.body" = "Stellen Sie ein, wie Ihre Musik abgespielt wird.";
+"onboarding.sound.crossfade.help" = "Blendet das Ende eines Titels in den Anfang des nächsten über.";
+"onboarding.sound.equalizer.help" = "Den Equalizer zum Anpassen des Klangs finden Sie in den Einstellungen.";
+"onboarding.sound.stableVolume.help" = "Gleicht die Lautstärke zwischen den Titeln aus. Ihre Dateien werden dabei nicht verändert.";
+"onboarding.sound.title" = "Klang";
+"onboarding.welcome.body" = "Richten Sie Ihre Mediathek, den Klang und das Erscheinungsbild in wenigen Schritten ein. Sie können alles später in den Einstellungen ändern.";
+"onboarding.welcome.title" = "Willkommen bei ClassicTunes";
+
 // MARK: - panel
 "panel.choose" = "Auswählen";
 
@@ -460,6 +484,7 @@
 "settings.data.resetAppearanceConfirm" = "Erscheinungsbild zurücksetzen?";
 "settings.data.resetAppearanceMessage" = "Erscheinungsmodus, Designfarbe und beide Hintergründe werden auf die Standardwerte zurückgesetzt.";
 "settings.data.revealPlaylists" = "Wiedergabelisten im Finder zeigen";
+"settings.data.showWelcomeGuide" = "Willkommensleitfaden anzeigen";
 "settings.library" = "Mediathek";
 "settings.library.change" = "Ändern …";
 "settings.library.folder" = "Musikordner";

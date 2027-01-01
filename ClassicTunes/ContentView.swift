@@ -287,6 +287,7 @@ struct ContentView: View {
         // just hidden), so view state such as the highlighted row survives the round trip.
         fullPlayerView
             .tint(appearanceManager.themeColor)
+            .overlay { OnboardingOverlay() }
             .task {
                 for await _ in NotificationCenter.default.notifications(named: .toggleMiniPlayerRequested) {
                     toggleMiniPlayer()

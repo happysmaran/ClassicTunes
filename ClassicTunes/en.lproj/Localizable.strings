@@ -360,6 +360,30 @@
 "newPlaylist.type.regular" = "Playlist";
 "newPlaylist.type.smart" = "Smart Playlist";
 
+// MARK: - onboarding
+"onboarding.appearance.body" = "Pick a look and an accent color.";
+"onboarding.appearance.title" = "Appearance";
+"onboarding.back" = "Back";
+"onboarding.done.body" = "Plug in an iPod any time to start syncing.";
+"onboarding.done.title" = "You're all set";
+"onboarding.finish" = "Get Started";
+"onboarding.folders.body" = "Choose where ClassicTunes finds your music, videos, and books. Only music is required.";
+"onboarding.folders.books" = "Books";
+"onboarding.folders.choose" = "Choose…";
+"onboarding.folders.music" = "Music";
+"onboarding.folders.notSet" = "Not set";
+"onboarding.folders.title" = "Your folders";
+"onboarding.folders.videos" = "Videos";
+"onboarding.next" = "Continue";
+"onboarding.skip" = "Skip Setup";
+"onboarding.sound.body" = "Tune how your music plays.";
+"onboarding.sound.crossfade.help" = "Blends the end of one song into the start of the next.";
+"onboarding.sound.equalizer.help" = "Find the equalizer in Settings to shape the sound.";
+"onboarding.sound.stableVolume.help" = "Evens out loudness between songs. Your files are never changed.";
+"onboarding.sound.title" = "Sound";
+"onboarding.welcome.body" = "Set up your library, sound, and look in a few steps. You can change everything later in Settings.";
+"onboarding.welcome.title" = "Welcome to ClassicTunes";
+
 // MARK: - panel
 "panel.choose" = "Choose";
 
@@ -460,6 +484,7 @@
 "settings.data.resetAppearanceConfirm" = "Reset appearance?";
 "settings.data.resetAppearanceMessage" = "Appearance mode, theme color, and both backgrounds will return to their defaults.";
 "settings.data.revealPlaylists" = "Reveal Playlists in Finder";
+"settings.data.showWelcomeGuide" = "Show Welcome Guide";
 "settings.library" = "Library";
 "settings.library.change" = "Change…";
 "settings.library.folder" = "Music Folder";

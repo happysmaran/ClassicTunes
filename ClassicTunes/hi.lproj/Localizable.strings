@@ -360,6 +360,30 @@
 "newPlaylist.type.regular" = "प्लेलिस्ट";
 "newPlaylist.type.smart" = "स्मार्ट प्लेलिस्ट";
 
+// MARK: - onboarding
+"onboarding.appearance.body" = "एक लुक और एक एक्सेंट रंग चुनें।";
+"onboarding.appearance.title" = "दिखावट";
+"onboarding.back" = "वापस";
+"onboarding.done.body" = "सिंक शुरू करने के लिए कभी भी iPod जोड़ें।";
+"onboarding.done.title" = "सब तैयार है";
+"onboarding.finish" = "शुरू करें";
+"onboarding.folders.body" = "चुनें कि ClassicTunes आपका संगीत, वीडियो और किताबें कहाँ से ढूँढे। केवल संगीत ज़रूरी है।";
+"onboarding.folders.books" = "किताबें";
+"onboarding.folders.choose" = "चुनें…";
+"onboarding.folders.music" = "संगीत";
+"onboarding.folders.notSet" = "सेट नहीं है";
+"onboarding.folders.title" = "आपके फ़ोल्डर";
+"onboarding.folders.videos" = "वीडियो";
+"onboarding.next" = "जारी रखें";
+"onboarding.skip" = "सेटअप छोड़ें";
+"onboarding.sound.body" = "अपना संगीत कैसे चले, यह तय करें।";
+"onboarding.sound.crossfade.help" = "एक गाने के अंत को अगले गाने की शुरुआत में मिला देता है।";
+"onboarding.sound.equalizer.help" = "साउंड को अपने अनुसार ढालने के लिए सेटिंग्स में इक्वलाइज़र देखें।";
+"onboarding.sound.stableVolume.help" = "गानों के बीच आवाज़ को एक जैसा रखता है। आपकी फ़ाइलें कभी नहीं बदलतीं।";
+"onboarding.sound.title" = "साउंड";
+"onboarding.welcome.body" = "कुछ ही चरणों में अपनी लाइब्रेरी, साउंड और लुक सेट करें। आप सब कुछ बाद में सेटिंग्स में बदल सकते हैं।";
+"onboarding.welcome.title" = "ClassicTunes में आपका स्वागत है";
+
 // MARK: - panel
 "panel.choose" = "चुनें";
 
@@ -460,6 +484,7 @@
 "settings.data.resetAppearanceConfirm" = "दिखावट रीसेट करें?";
 "settings.data.resetAppearanceMessage" = "दिखावट मोड, थीम रंग और दोनों पृष्ठभूमियाँ डिफ़ॉल्ट पर लौट जाएँगी।";
 "settings.data.revealPlaylists" = "प्लेलिस्ट Finder में दिखाएँ";
+"settings.data.showWelcomeGuide" = "वेलकम गाइड दिखाएँ";
 "settings.library" = "लाइब्रेरी";
 "settings.library.change" = "बदलें…";
 "settings.library.folder" = "संगीत फ़ोल्डर";

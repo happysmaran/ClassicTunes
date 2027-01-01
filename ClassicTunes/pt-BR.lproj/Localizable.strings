@@ -360,6 +360,30 @@
 "newPlaylist.type.regular" = "Playlist";
 "newPlaylist.type.smart" = "Playlist Inteligente";
 
+// MARK: - onboarding
+"onboarding.appearance.body" = "Escolha um estilo e uma cor de destaque.";
+"onboarding.appearance.title" = "Aparência";
+"onboarding.back" = "Voltar";
+"onboarding.done.body" = "Conecte um iPod a qualquer momento para iniciar a sincronização.";
+"onboarding.done.title" = "Está tudo pronto";
+"onboarding.finish" = "Começar";
+"onboarding.folders.body" = "Escolha onde o ClassicTunes encontra suas músicas, vídeos e livros. Apenas a música é obrigatória.";
+"onboarding.folders.books" = "Livros";
+"onboarding.folders.choose" = "Escolher…";
+"onboarding.folders.music" = "Música";
+"onboarding.folders.notSet" = "Não definido";
+"onboarding.folders.title" = "Suas pastas";
+"onboarding.folders.videos" = "Vídeos";
+"onboarding.next" = "Continuar";
+"onboarding.skip" = "Pular configuração";
+"onboarding.sound.body" = "Ajuste a forma como suas músicas são reproduzidas.";
+"onboarding.sound.crossfade.help" = "Faz a transição entre o final de uma música e o início da próxima.";
+"onboarding.sound.equalizer.help" = "Encontre o equalizador em Configurações para ajustar o som.";
+"onboarding.sound.stableVolume.help" = "Uniformiza o volume entre as músicas. Seus arquivos nunca são alterados.";
+"onboarding.sound.title" = "Som";
+"onboarding.welcome.body" = "Configure sua biblioteca, o som e a aparência em poucas etapas. Você pode alterar tudo depois em Configurações.";
+"onboarding.welcome.title" = "Bem-vindo ao ClassicTunes";
+
 // MARK: - panel
 "panel.choose" = "Escolher";
 
@@ -460,6 +484,7 @@
 "settings.data.resetAppearanceConfirm" = "Redefinir a aparência?";
 "settings.data.resetAppearanceMessage" = "O modo de aparência, a cor do tema e os dois fundos voltarão aos padrões.";
 "settings.data.revealPlaylists" = "Mostrar Playlists no Finder";
+"settings.data.showWelcomeGuide" = "Mostrar o Guia de Boas-Vindas";
 "settings.library" = "Biblioteca";
 "settings.library.change" = "Alterar…";
 "settings.library.folder" = "Pasta de Música";

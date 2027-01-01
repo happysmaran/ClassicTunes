@@ -360,6 +360,30 @@
 "newPlaylist.type.regular" = "プレイリスト";
 "newPlaylist.type.smart" = "スマートプレイリスト";
 
+// MARK: - onboarding
+"onboarding.appearance.body" = "スタイルとアクセントカラーを選んでください。";
+"onboarding.appearance.title" = "外観";
+"onboarding.back" = "戻る";
+"onboarding.done.body" = "いつでもiPodを接続すれば、同期が開始されます。";
+"onboarding.done.title" = "これで準備は完了です";
+"onboarding.finish" = "はじめる";
+"onboarding.folders.body" = "ClassicTunesが音楽、ビデオ、書籍を探す場所を選択してください。必須なのは音楽のみです。";
+"onboarding.folders.books" = "書籍";
+"onboarding.folders.choose" = "選択…";
+"onboarding.folders.music" = "音楽";
+"onboarding.folders.notSet" = "未設定";
+"onboarding.folders.title" = "フォルダ";
+"onboarding.folders.videos" = "ビデオ";
+"onboarding.next" = "続ける";
+"onboarding.skip" = "セットアップをスキップ";
+"onboarding.sound.body" = "音楽の再生方法を調整しましょう。";
+"onboarding.sound.crossfade.help" = "ある曲の終わりと次の曲の始まりをシームレスにつなぎ合わせます。";
+"onboarding.sound.equalizer.help" = "「設定」でイコライザーを見つけて、音質を調整しましょう。";
+"onboarding.sound.stableVolume.help" = "曲間の音量を均一にします。ファイル自体は一切変更されません。";
+"onboarding.sound.title" = "サウンド";
+"onboarding.welcome.body" = "いくつかの手順で、ライブラリ、サウンド、外観を設定しましょう。設定は後で「設定」からいつでも変更できます。";
+"onboarding.welcome.title" = "ClassicTunesへようこそ";
+
 // MARK: - panel
 "panel.choose" = "選択";
 
@@ -460,6 +484,7 @@
 "settings.data.resetAppearanceConfirm" = "外観をリセットしますか？";
 "settings.data.resetAppearanceMessage" = "外観モード、テーマカラー、2つの背景が初期設定に戻ります。";
 "settings.data.revealPlaylists" = "プレイリストをFinderで表示";
+"settings.data.showWelcomeGuide" = "ウェルカムガイドを表示";
 "settings.library" = "ライブラリ";
 "settings.library.change" = "変更…";
 "settings.library.folder" = "ミュージックフォルダ";

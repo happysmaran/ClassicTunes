@@ -360,6 +360,30 @@
 "newPlaylist.type.regular" = "Плейлист";
 "newPlaylist.type.smart" = "Смарт-плейлист";
 
+// MARK: - onboarding
+"onboarding.appearance.body" = "Выберите стиль и акцентный цвет.";
+"onboarding.appearance.title" = "Внешний вид";
+"onboarding.back" = "Назад";
+"onboarding.done.body" = "Подключите iPod в любое время, чтобы начать синхронизацию.";
+"onboarding.done.title" = "Всё готово";
+"onboarding.finish" = "Начать";
+"onboarding.folders.body" = "Выберите, где ClassicTunes будет искать вашу музыку, видео и книги. Обязательна только музыка.";
+"onboarding.folders.books" = "Книги";
+"onboarding.folders.choose" = "Выбрать…";
+"onboarding.folders.music" = "Музыка";
+"onboarding.folders.notSet" = "Не указано";
+"onboarding.folders.title" = "Ваши папки";
+"onboarding.folders.videos" = "Видео";
+"onboarding.next" = "Продолжить";
+"onboarding.skip" = "Пропустить настройку";
+"onboarding.sound.body" = "Настройте воспроизведение музыки.";
+"onboarding.sound.crossfade.help" = "Плавный переход от конца одной песни к началу следующей.";
+"onboarding.sound.equalizer.help" = "Эквалайзер для настройки звука находится в настройках.";
+"onboarding.sound.stableVolume.help" = "Выравнивает громкость между композициями. Ваши файлы при этом остаются неизменными.";
+"onboarding.sound.title" = "Звук";
+"onboarding.welcome.body" = "Настройте медиатеку, звук и внешний вид за несколько шагов. Позже все это можно изменить в настройках.";
+"onboarding.welcome.title" = "Добро пожаловать в ClassicTunes";
+
 // MARK: - panel
 "panel.choose" = "Выбрать";
 
@@ -460,6 +484,7 @@
 "settings.data.resetAppearanceConfirm" = "Сбросить внешний вид?";
 "settings.data.resetAppearanceMessage" = "Режим оформления, цвет темы и оба фона вернутся к значениям по умолчанию.";
 "settings.data.revealPlaylists" = "Показать плейлисты в Finder";
+"settings.data.showWelcomeGuide" = "Показать приветственное руководство";
 "settings.library" = "Медиатека";
 "settings.library.change" = "Изменить…";
 "settings.library.folder" = "Папка с музыкой";

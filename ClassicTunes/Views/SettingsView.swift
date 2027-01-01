@@ -6,6 +6,7 @@ struct SettingsView: View {
     @AppStorage("musicFolderBookmark") private var musicFolderBookmarkData: Data = Data()
     @AppStorage("videoFolderBookmark") private var videoFolderBookmarkData: Data = Data()
     @AppStorage("bookFolderBookmark") private var bookFolderBookmarkData: Data = Data()
+    @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding: Bool = false
     @AppStorage("resumeLastSongOnLaunch") private var resumeLastSongOnLaunch: Bool = false
     @AppStorage("pauseOnOutputDeviceChange") private var pauseOnOutputDeviceChange: Bool = false
     // Persisted so menu commands can open a specific tab ("general", "backgrounds", "equalizer", "shortcuts").
@@ -167,6 +168,8 @@ struct SettingsView: View {
                         Button("settings.data.resetAppearance") { showResetAppearanceConfirm = true }
                     }
                     .controlSize(.small)
+                    Button("settings.data.showWelcomeGuide") { hasCompletedOnboarding = false }
+                        .controlSize(.small)
                 }
             }
             .formStyle(.grouped)
