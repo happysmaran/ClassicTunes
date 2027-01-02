@@ -420,7 +420,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = ClassicTunes;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Smaran Vallabhaneni, 2025-2026";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Smaran Vallabhaneni, 2025-2027";
 				INFOPLIST_KEY_NSRemovableVolumesUsageDescription = "ClassicTunes needs access to removable volumes to detect your iPod and sync music to it.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -488,7 +488,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = ClassicTunes;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Smaran Vallabhaneni, 2025-2026";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Smaran Vallabhaneni, 2025-2027";
 				INFOPLIST_KEY_NSRemovableVolumesUsageDescription = "ClassicTunes needs access to removable volumes to detect your iPod and sync music to it.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
